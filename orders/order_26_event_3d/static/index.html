@@ -52,8 +52,8 @@
  <use href="#bank" x="232" y="177"/><use href="#bank" x="252" y="185"/><use href="#bank" x="272" y="193"/>
  <use href="#bank" x="331" y="137"/><use href="#bank" x="351" y="145"/><use href="#bank" x="371" y="153"/>
 </svg>
-<h1>AI 活动空间布置工作台</h1>
-<div class="benefits"><span>3D 交互排布</span><span>实景与四视图</span><span>实时含税报价</span><span>5 页甲方送审 PDF</span></div>
+<h1>蜂鸟创意 · AI 活动空间布置全流程工作台</h1>
+<div class="benefits"><span>Three.js 3D 交互与拖拽排布</span><span>消防通道/强电/动线工程图层</span><span>第一人称走场 + Blender PBR</span><span>10 点位实时 BOM 含税报价</span><span>5 页甲方送审 PDF + T05 一键流转</span></div>
 </section>
 <aside>
 <section class="card" id="survey">
@@ -80,17 +80,21 @@
 </form></details>
 <button class="primary full" id="go" form="brief" disabled>生成布置方案 →</button>
 </section></aside></div>
-<div id="step2" hidden>
+<div id="step2">
 <section class="card studio">
-<div id="tabs"><button>3D 交互预览</button><button>实景效果图</button><button>平面与四视图</button></div>
+<div id="tabs"><button class="on" data-v="0">🧊 3D 交互预览</button><button data-v="1">🖼️ 实景效果图</button><button data-v="4">🎨 Blender PBR</button><button data-v="3">📐 平面尺寸图</button><button data-v="2">🗂️ 同源四视图</button></div>
+<div class="pro-toolbar" id="proBar">
+  <div id="layers"><button id="layerFire" aria-pressed="true">🔥 消防通道</button><button id="layerPower" aria-pressed="true">⚡ 强电走线</button><button id="layerFlow" aria-pressed="false">🚶 嘉宾动线</button><button id="layerScale" aria-pressed="true">🧍 1.7m 比例尺</button></div>
+  <div class="pro-divider"></div>
+  <div class="pro-actions"><button id="tour" aria-pressed="false">▶ 第一人称走场</button><button id="move">✋ 拖拽点位</button></div>
+  <div class="pro-divider"></div>
+  <div id="angles"><button>鸟瞰</button><button>正视</button><button>俯视</button><button>入口</button><button>重置</button></div>
+  <div class="pro-divider"></div>
+  <div class="pro-actions"><button id="model">⬇ .glb</button><button id="blend">🎨 Blender 重建</button></div>
+</div>
 <div id="stage">
 <div id="three"><canvas id="cv"></canvas><div id="pins"></div><output id="coords" hidden></output>
-<details class="menu" id="pro"><summary>专业视图 ▾</summary><div>
-<div id="layers"><button id="layerFire" aria-pressed="true">🔥 消防通道</button><button id="layerPower" aria-pressed="true">⚡ 强电走线</button><button id="layerFlow" aria-pressed="false">🚶 嘉宾动线</button><button id="layerScale" aria-pressed="true">🧍 1.7m 比例尺</button></div>
-
-<button id="tour" aria-pressed="false">▶ 第一人称走场</button><button id="move">✋ 拖拽调整点位</button>
-<div id="angles"><button>鸟瞰</button><button>正视</button><button>俯视</button><button>入口</button><button>重置</button></div>
-<button id="model">下载 .glb</button><button id="blend">Blender 重建</button></div></details>
+<details class="menu" id="pro" hidden><summary>专业视图</summary><div></div></details>
 <button id="tourState" hidden onclick="stopTour()">正在第一人称走场 · 点击退出</button>
 <div id="editing" hidden>拖拽模式 <span id="check"></span><button id="undo">撤销</button><button class="primary" id="sync">保存布局</button><button id="orbit">退出</button></div></div>
 <img id="preview" alt="方案预览" hidden><p id="missing" hidden></p>
@@ -98,15 +102,35 @@
 <div id="subviews" class="row" hidden><button onclick="view(1)">实景效果图</button><button onclick="view(4)">Blender PBR</button><button onclick="view(3)">平面尺寸图</button><button onclick="view(2)">同源四视图</button><button id="rebuild" onclick="$('blend').click()">Blender 重建</button><button id="complete" onclick="generate()">补生成效果图</button><a id="svgDL">下载 SVG</a><a id="imageDL" download>下载当前图</a></div>
 </section>
 <div class="card side">
-<div class="price"><small>含税总价</small><strong id="total"></strong><div id="metrics"></div>
-<button class="link" id="toPK">查看报价明细与版本 ▾</button></div>
-<section class="chat"><h3>想怎么改？直接说</h3>
+<div class="price"><small>含税总价（实时随 3D 与点位重算）</small><strong id="total"></strong><div id="metrics"></div>
+<button class="link" id="toPK">↓ 查看下方 10 点位 BOM 报价与版本对比</button></div>
+<section class="chat"><h3>AI 对话实时改方案</h3>
 <div id="agentLog" aria-live="polite"></div>
-<div class="quick"><button onclick="quickAgent('预算压到 60000 元以内')">预算压到 6 万</button><button onclick="quickAgent('人数增加到 220 人')">扩到 220 人</button></div>
-<form id="agentForm" onsubmit="runAgentChat(event)"><div class="speech"><input id="agentInput" maxlength="500" placeholder="输入调整要求…" aria-label="调整要求"><button type="button" class="mic" aria-label="语音输入" onclick="voiceAgent(this)"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-4 0h8"/></svg></button></div><button class="primary" id="agentBtn">发送</button></form></section>
-<button class="primary full" onclick="goStep(3)">满意，去第 3 步送审交付 →</button>
-<button class="link" id="returnSite" onclick="goStep(1)">← 返回修改场地</button></div></div>
-<div id="step3" hidden>
+<div class="quick"><button onclick="quickAgent('预算压到 60000 元以内')">预算压到 6 万</button><button onclick="quickAgent('人数增加到 220 人')">扩到 220 人</button><button onclick="quickAgent('把主舞台背景墙加宽到 10 米')">加宽主舞台</button></div>
+<form id="agentForm" onsubmit="runAgentChat(event)"><div class="speech"><input id="agentInput" maxlength="500" placeholder="输入调整要求（如：加 2 个互动打卡区、预算压到 5.5 万）…" aria-label="调整要求"><button type="button" class="mic" aria-label="语音输入" onclick="voiceAgent(this)"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-4 0h8"/></svg></button></div><button class="primary" id="agentBtn">发送</button></form></section>
+<div class="side-actions">
+  <button class="primary full" onclick="goStep(3)">↓ 跳转送审 PDF 与 T05 流转</button>
+  <button class="full" id="editQuick" onclick="$('edit').click()">⚙️ 调整单价 / 税率价格表</button>
+</div>
+</div></div>
+
+<!-- Directly Visible Full 10-Point BOM, Quotation, Version PK & Execution Advice -->
+<section class="card bom-panel" id="quoteDialog">
+  <div class="row bom-head">
+    <div><h2>📋 10 点位物料 BOM 含税报价明细 &amp; 版本对比</h2><small>点击表格任意行可直接定位高亮上方 3D 对应点位 · 支持版本对比、回退与定稿锁定</small></div>
+    <div class="row push"><button id="lock26"></button></div>
+  </div>
+  <div id="pk26" class="row"><span id="version26"></span><select id="base26" aria-label="选择对比版本"></select><button id="back26">回退</button><button id="restore26" hidden>恢复上次改稿</button><div id="delta26"></div></div>
+  <details id="historyWrap"><summary>展开历史版本迭代记录</summary><div id="history26List"></div></details>
+  <div id="summary"></div>
+  <div class="bar"><a id="excel" class="bom-dl">📊 导出报价 Excel</a><a id="sheet26" class="bom-dl">📐 导出物料尺寸表</a><a id="flowPdf" class="bom-dl" target="_blank" rel="noopener">📄 预览 5 页送审 PDF</a><a id="csv" class="bom-dl push">↓ BOM CSV</a><a id="quoteCsv" class="bom-dl">↓ 报价 CSV</a></div>
+  <div id="details" class="bom-grid">
+    <section><div class="bar"><h3>十点位施工物料清单</h3><small id="selection">点击行定位 3D</small></div><div class="scroll"><table><thead><tr><th>点位</th><th>物料编码 / 名称</th><th>类别 / 材质</th><th>长 × 宽 × 高</th><th>数量</th><th>计费量</th><th>单价</th><th>小计</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+    <section class="advice-box"><div class="bar"><h3>🧠 AI 动线分析与施工执行建议</h3><small id="source"></small></div><p id="advice"></p></section>
+  </div>
+</section>
+
+<div id="step3">
 <div class="row overview"><img id="siteThumb" alt="当前场地"><div><h2 id="title"></h2><p id="finalSummary"></p></div><div class="push"><small>含税总价</small><strong id="finalPrice"></strong></div><button class="link" onclick="goStep(2)">← 返回第 2 步继续微调</button></div>
 <div class="pair"><section class="card">
 <svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM13 2v6h6M9 12h6m-6 4h4"/></svg>
@@ -120,15 +144,6 @@
 <a target="_blank" rel="noopener" id="visit26">前往 #28 现场验收<small>对照 10 个施工点位，手机拍照打卡验收</small></a>
 </section></div></div></main>
 <footer>示意 · 仅供参考，非现场实景</footer>
-<dialog id="quoteDialog"><div class="row"><h2>报价明细与版本记录</h2><button id="lock26" class="push"></button><button onclick="$('quoteDialog').close()">关闭</button></div>
-<div id="pk26" class="row"><span id="version26"></span><select id="base26" aria-label="选择对比版本"></select><button id="back26">回退</button><button id="restore26" hidden>恢复上次改稿</button></div>
-<div id="delta26"></div><details><summary>版本记录</summary><div id="history26List"></div></details>
-<div id="summary"></div>
-<div class="bar"><a id="excel">报价 Excel</a><a id="sheet26">物料尺寸表</a><a id="flowPdf" target="_blank" rel="noopener">送审 PDF</a></div>
-<div id="details">
-<section><div class="bar"><h3>物料与报价</h3><small id="selection"></small><a id="csv" class="push">↓ BOM</a><a id="quoteCsv">↓ 报价 CSV</a></div><div class="scroll"><table><thead><tr><th>点位</th><th>物料编码 / 名称</th><th>类别 / 材质</th><th>长 × 宽 × 高</th><th>数量</th><th>计费量</th><th>单价</th><th>小计</th></tr></thead><tbody id="rows"></tbody></table></div></section>
-<section><div class="bar"><h3>动线与执行建议</h3><small id="source"></small></div><p id="advice"></p></section>
-</div></dialog>
 <div hidden><span id="survey26"></span><span id="aisle26"></span><span id="history26Panel"></span></div>
 <dialog id="prices"><div class="bar"><h3>蜂鸟创意价格表</h3><small>演示单价 · 修改后保存并生成新方案</small><button class="push" onclick="this.closest('dialog').close()">关闭</button></div>
 <div class="scroll"><table><thead><tr><th>编码</th><th>对应点位</th><th>名称</th><th>单位</th><th>计价</th><th>未税单价</th><th>数量</th></tr></thead><tbody id="rates"></tbody></table></div>
@@ -203,7 +218,7 @@ function show(p,reset=false){
 }
 function view(i){
  if(i)stopTour()
- tab=i;$('stage').dataset.tab=i;Array.from($('tabs').children).forEach((el,k)=>el.classList.toggle('on',[0,1,2,2,1][i]===k))
+ tab=i;$('stage').dataset.tab=i;Array.from($('tabs').children).forEach(el=>el.classList.toggle('on',Number(el.dataset.v)===i))
  $('three').hidden=i!==0
  $('editing').hidden=i!==0||(!moving&&!history26.length)
  $('svgDL').hidden=i!==3
@@ -244,7 +259,7 @@ async function runAgentChat(e){
  }
 }
 $('preview').onclick=()=>{$('large').querySelector('img').src=$('preview').src;$('large').showModal()}
-Array.from($('tabs').children).forEach((el,i)=>el.onclick=()=>view(i===2?3:i))
+Array.from($('tabs').children).forEach(el=>el.onclick=()=>view(Number(el.dataset.v)))
 const angles=['main','back','left','right']
 const photos={}
 let revision=0,uploading=false
@@ -348,7 +363,7 @@ function select(id){
  $('selection').textContent=id?id+' · '+plan.points.find(x=>x.point_id===id).name:'点击行定位 3D'
  if(tab===0)draw()
 }
-$('rows').onclick=e=>{$('quoteDialog').close();view(0);select(e.target.closest('tr').dataset.id);$('stage').scrollIntoView({block:'center'})}
+$('rows').onclick=e=>{const tr=e.target.closest('tr');if(!tr)return;view(0);select(tr.dataset.id);$('stage').scrollIntoView({behavior:'smooth',block:'center'})}
 initVenue()
 function rateRow(item){
  let tr=$('rates').insertRow()
@@ -380,28 +395,19 @@ $('render').onclick=async()=>{
 </script>
 <script src="/static/delivery.js?v=wizard2"></script>
 <script>
-let current=1
+let current=2
 function goStep(n){
- if(busy||document.querySelector('main').inert||uploading)return notice('请等待当前操作完成')
- if(n===current)return
- if(n>1&&!plan)return notice('请先生成方案或选择示例')
- if(current===1&&surveyDirty26)return notice('场地或需求已修改，请先生成新方案')
- if(n===3&&!ready26())return
- if(n===1&&history26.length)return notice('请先保存或撤销布局')
- if(n===1&&locked26)return notice('请先在报价明细中解锁定稿')
- stopTour()
- $('pro').open=false
  current=n
  document.querySelectorAll('nav button').forEach((el,i)=>{
-  $('step'+(i+1)).hidden=i+1!==n
   if(i+1===n)el.setAttribute('aria-current','step')
   else el.removeAttribute('aria-current')
  })
- window.scrollTo(0,0)
+ const target=$(n===1?'step1':n===2?'step2':'step3')
+ if(target)target.scrollIntoView({behavior:'smooth',block:'start'})
  if(n===2)draw()
 }
 for(const [i,id] of ['toSite','to3d','toSend'].entries())$(id).onclick=()=>goStep(i+1)
-$('toPK').onclick=()=>$('quoteDialog').showModal()
+$('toPK').onclick=()=>$('quoteDialog').scrollIntoView({behavior:'smooth',block:'start'})
 document.addEventListener('click',e=>{
  for(const menu of document.querySelectorAll('.menu[open]')){
   if(!menu.contains(e.target)||e.target.closest('a,#tour,#move,#angles button,#blend,#model'))menu.open=false
@@ -460,6 +466,10 @@ api('presets').then(data=>{
  defaults=data[0]
  fillBrief(defaults)
  $('go').disabled=false
+ // Immediately boot live 3D interactive venue + BOM quotation + delivery workspace on first load!
+ show(structuredClone(defaults),true)
+ goStep(2)
+ window.scrollTo(0,0)
  data.forEach((p,i)=>{
   const btn=$('demo'+(i+1))
   btn.disabled=false
