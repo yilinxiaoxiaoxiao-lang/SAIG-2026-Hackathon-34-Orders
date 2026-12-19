@@ -1,0 +1,20 @@
+.specGroup{margin:13px 0;color:#402819;font-size:1em}
+.specGroup small{margin-left:8px;color:#84644c;font-weight:400}
+.chips,.kSpecs{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.chips button,.chooseSpec{font:inherit;font-size:.9em;cursor:pointer;border:1px solid #e7d7c2;background:#fffdfa;color:#603d26;border-radius:10px;min-height:38px;padding:7px 12px}
+.chips button span{font-size:.87em;color:#98401a}
+.chips button[aria-pressed=true],.chooseSpec{background:#983513;color:white;border-color:#983513;font-weight:600}
+.chips button[aria-pressed=true] span{color:#ffebc3}
+#itemNote,.orderNote{width:100%;font:inherit;font-size:.92em;border:1px solid #ddcbb6;padding:11px;border-radius:10px;margin:3px 0 13px}
+.specLabels{font-size:.85em;color:#9a401a;margin:4px 0;overflow-wrap:anywhere}
+.specHead{display:flex;gap:14px;align-items:center}
+.specHead img{width:100px;height:76px;object-fit:cover;border-radius:13px}
+.specHead p{color:#775943;font-size:.9em}
+.specFoot{position:sticky;bottom:0;background:#fffcf6;padding:6px 0}
+.kSpecs{margin:3px 0 12px;font-weight:700;font-size:.94rem}
+.kSpecs span,.ticket .note{background:#ffeadf;color:#992b0b;border-radius:12px;padding:4px 10px;overflow-wrap:anywhere}
+.kSpecs .extra{background:#ffe39b;color:#703807}
+.kSpecs .remark{background:#a63715;color:white}
+.dish,.dish-card{cursor:pointer}
+.cartItem .step{flex-shrink:0}
+@media(max-width:520px){.chips button{padding:8px 10px;min-height:40px}.specGroup{margin:10px 0}.specHead img{width:76px;height:60px}}

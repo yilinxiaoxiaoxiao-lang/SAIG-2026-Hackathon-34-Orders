@@ -1,0 +1,446 @@
+{
+  "version": "e4858ac0a67a",
+  "created": "2026-12-18T04:22:30.173649+00:00",
+  "settings": {
+    "noodle_title": "鱼籽炸酱面",
+    "noodle_line": "酱香裹面，粒粒鱼籽鲜",
+    "meal_title": "一人食套餐",
+    "meal_line": "一碗面 · 一碟小菜 · 一杯酸梅汤",
+    "noodle": "18",
+    "meal": "24",
+    "pickle": "3",
+    "drink": "5"
+  },
+  "source": {
+    "hero_noodle.jpg": "c238fa36833ab26f0bd170ac07f76e9ad4eee8b74b995324454a1926eb52d21b",
+    "set_meal.jpg": "ee603d30ee22b4446d3b9afc31ff14bfaad1cf96451d7c7eed2be785abca3431",
+    "storefront.jpg": "0df2c93fb84485362a7369eb98182634d4b96e4af6b9b83b00e389d3abd71802"
+  },
+  "design": "71a707fe33756e9d816deca6e17fa4e3fb596868a6cd532adfc9762b045a9759d4e080d8f528fd1151ebc90e13b5c4052c55418f54733114bccc6cef6cf862ca7a34b25794999a128c9f3af137d3b095842fd812b3e08ffb0913e3fc410163f6",
+  "items": [
+    {
+      "id": "poster_01_noodle",
+      "title": "鱼籽炸酱面",
+      "kind": "poster",
+      "image": "posters/poster_01_noodle.png",
+      "pdf": "posters/poster_01_noodle.pdf",
+      "preview": "previews/poster_01_noodle.jpg"
+    },
+    {
+      "id": "poster_02_meal",
+      "title": "一人食套餐",
+      "kind": "poster",
+      "image": "posters/poster_02_meal.png",
+      "pdf": "posters/poster_02_meal.pdf",
+      "preview": "previews/poster_02_meal.jpg"
+    },
+    {
+      "id": "menu",
+      "title": "堂食菜单",
+      "kind": "menu",
+      "image": "posters/menu.png",
+      "pdf": "posters/menu.pdf",
+      "preview": "previews/menu.jpg"
+    },
+    {
+      "id": "note_01",
+      "title": "拌开这一碗，鱼籽藏不住了",
+      "kind": "social",
+      "story": {
+        "id": "note_01",
+        "title": "拌开这一碗，鱼籽藏不住了",
+        "cover_title": "鱼籽炸酱面",
+        "subtitle": "拌开才有戏",
+        "photo": "hero",
+        "heading": "先别急着拌",
+        "lines": [
+          "挑几粒鱼籽，试试轻轻咬破的口感。",
+          "再从碗底挑起面条，翻两下裹上炸酱。",
+          "带一撮黄瓜丝入口，咸香里多一口脆。"
+        ],
+        "body": "这碗面上桌，橙亮的鱼籽堆在酱边上，旁边是一小撮黄瓜丝。你会一筷子全拌开，还是给鱼籽留个角落？\n\n在陶仙居，鱼籽炸酱面 18 元一碗。试试把鱼籽分成两份，一份拌进面里，一份留给收尾那一筷子。两种吃法，一碗就能试完。",
+        "tags": [
+          "#陶仙居",
+          "#鱼籽炸酱面",
+          "#拌面日记",
+          "#武汉美食",
+          "#武汉探店"
+        ],
+        "notice": "配图为 AI 辅助生成示意图，菜品与环境以门店实际为准。",
+        "copy": "拌开这一碗，鱼籽藏不住了\n\n这碗面上桌，橙亮的鱼籽堆在酱边上，旁边是一小撮黄瓜丝。你会一筷子全拌开，还是给鱼籽留个角落？\n\n在陶仙居，鱼籽炸酱面 18 元一碗。试试把鱼籽分成两份，一份拌进面里，一份留给收尾那一筷子。两种吃法，一碗就能试完。\n\n配图为 AI 辅助生成示意图，菜品与环境以门店实际为准。\n\n#陶仙居 #鱼籽炸酱面 #拌面日记 #武汉美食 #武汉探店"
+      },
+      "image": "xiaohongshu/note_01/cover.png",
+      "preview": "previews/note_01_cover.jpg",
+      "body": "xiaohongshu/note_01/body.png",
+      "inside": "previews/note_01_body.jpg"
+    },
+    {
+      "id": "note_02",
+      "title": "一个人的午饭，也摆成一桌",
+      "kind": "social",
+      "story": {
+        "id": "note_02",
+        "title": "一个人的午饭，也摆成一桌",
+        "cover_title": "一人食",
+        "subtitle": "刚好一桌",
+        "photo": "set",
+        "heading": "一份套餐，三种口感",
+        "lines": [
+          "鱼籽炸酱面，拌到面条裹上酱。",
+          "夹两块腌萝卜，脆生生地嚼。",
+          "酸梅汤慢慢喝，留一点酸甜收尾。"
+        ],
+        "body": "一个人来吃午饭，坐下先给杯子挪个位置。面碗摆在手边，腌萝卜搁在筷子够得到的地方，旁边留给酸梅汤。\n\n陶仙居的单人套餐 24 元。鱼籽炸酱面、腌萝卜、酸梅汤各一份。今天中午，给自己留一张小桌吧。",
+        "tags": [
+          "#陶仙居",
+          "#一人食",
+          "#武汉午餐",
+          "#今天吃面",
+          "#武汉探店"
+        ],
+        "notice": "配图为 AI 辅助生成示意图，菜品与环境以门店实际为准。",
+        "copy": "一个人的午饭，也摆成一桌\n\n一个人来吃午饭，坐下先给杯子挪个位置。面碗摆在手边，腌萝卜搁在筷子够得到的地方，旁边留给酸梅汤。\n\n陶仙居的单人套餐 24 元。鱼籽炸酱面、腌萝卜、酸梅汤各一份。今天中午，给自己留一张小桌吧。\n\n配图为 AI 辅助生成示意图，菜品与环境以门店实际为准。\n\n#陶仙居 #一人食 #武汉午餐 #今天吃面 #武汉探店"
+      },
+      "image": "xiaohongshu/note_02/cover.png",
+      "preview": "previews/note_02_cover.jpg",
+      "body": "xiaohongshu/note_02/body.png",
+      "inside": "previews/note_02_body.jpg"
+    },
+    {
+      "id": "note_03",
+      "title": "武汉街巷的灯亮了，进来吃碗面吧",
+      "kind": "social",
+      "story": {
+        "id": "note_03",
+        "title": "武汉街巷的灯亮了，进来吃碗面吧",
+        "cover_title": "灯亮了",
+        "subtitle": "来吃面吧",
+        "photo": "shop",
+        "heading": "把傍晚留给一碗面",
+        "lines": [
+          "一盏暖灯，一张木桌。",
+          "筷子轻轻一挑，面条带着酱香。",
+          "想起谁了？约他下回来坐坐。"
+        ],
+        "body": "把陶仙居的傍晚画成一张明信片，会是什么样？砖墙、木窗，檐下几盏灯笼，窗口飘出一缕白汽。\n\n我们把想象中的江城小面馆放在封面。翻到下一张，是想请你坐下来慢慢拌的鱼籽炸酱面。你会把这张明信片寄给谁？",
+        "tags": [
+          "#陶仙居",
+          "#武汉街巷",
+          "#江城烟火气",
+          "#晚饭吃什么",
+          "#武汉探店"
+        ],
+        "notice": "配图为 AI 辅助生成示意图，菜品与环境以门店实际为准。",
+        "copy": "武汉街巷的灯亮了，进来吃碗面吧\n\n把陶仙居的傍晚画成一张明信片，会是什么样？砖墙、木窗，檐下几盏灯笼，窗口飘出一缕白汽。\n\n我们把想象中的江城小面馆放在封面。翻到下一张，是想请你坐下来慢慢拌的鱼籽炸酱面。你会把这张明信片寄给谁？\n\n配图为 AI 辅助生成示意图，菜品与环境以门店实际为准。\n\n#陶仙居 #武汉街巷 #江城烟火气 #晚饭吃什么 #武汉探店"
+      },
+      "image": "xiaohongshu/note_03/cover.png",
+      "preview": "previews/note_03_cover.jpg",
+      "body": "xiaohongshu/note_03/body.png",
+      "inside": "previews/note_03_body.jpg"
+    },
+    {
+      "id": "note_04",
+      "title": "拌面有顺序吗？试试这三步",
+      "kind": "social",
+      "story": {
+        "id": "note_04",
+        "title": "拌面有顺序吗？试试这三步",
+        "cover_title": "挑、翻、拌",
+        "subtitle": "一碗面的节奏",
+        "photo": "hero",
+        "heading": "筷子从碗底走一圈",
+        "lines": [
+          "挑｜从碗边伸筷子，挑起一小束面。",
+          "翻｜把面翻到酱上，一筷一筷来。",
+          "拌｜拨入鱼籽和黄瓜丝，轻轻拌匀。"
+        ],
+        "body": "端上来的炸酱面，酱和面各占一边。要是头几口只吃到酱，碗底就容易剩下一团白面。\n\n来陶仙居吃鱼籽炸酱面，可以先靠碗边挑一束，翻到酱上，再把鱼籽和黄瓜丝拌进去。喜欢浓一点，就在酱多的地方多绕一圈。",
+        "tags": [
+          "#陶仙居",
+          "#吃面小技巧",
+          "#炸酱面",
+          "#拌面三步",
+          "#武汉探店"
+        ],
+        "notice": "配图为 AI 辅助生成示意图，菜品与环境以门店实际为准。",
+        "copy": "拌面有顺序吗？试试这三步\n\n端上来的炸酱面，酱和面各占一边。要是头几口只吃到酱，碗底就容易剩下一团白面。\n\n来陶仙居吃鱼籽炸酱面，可以先靠碗边挑一束，翻到酱上，再把鱼籽和黄瓜丝拌进去。喜欢浓一点，就在酱多的地方多绕一圈。\n\n配图为 AI 辅助生成示意图，菜品与环境以门店实际为准。\n\n#陶仙居 #吃面小技巧 #炸酱面 #拌面三步 #武汉探店"
+      },
+      "image": "xiaohongshu/note_04/cover.png",
+      "preview": "previews/note_04_cover.jpg",
+      "body": "xiaohongshu/note_04/body.png",
+      "inside": "previews/note_04_body.jpg"
+    },
+    {
+      "id": "note_05",
+      "title": "炸酱面旁边，想留一口酸甜",
+      "kind": "social",
+      "story": {
+        "id": "note_05",
+        "title": "炸酱面旁边，想留一口酸甜",
+        "cover_title": "一脆一酸",
+        "subtitle": "面碗旁的好搭档",
+        "photo": "set",
+        "heading": "小碟和杯子都别落下",
+        "lines": [
+          "腌萝卜  ¥3  /  碟",
+          "小块萝卜，咬下去咔嚓一声。",
+          "酸梅汤  ¥5  /  杯，酸甜穿插着喝。"
+        ],
+        "body": "炸酱裹着面条，吃起来咸香。中途夹一小块腌萝卜，咔嚓一声，再接一口酸梅汤。面碗边的这对搭档，也值得单独拍一张。\n\n在陶仙居可以单点。腌萝卜每碟 3 元，酸梅汤每杯 5 元。只选一样配面，你站脆口还是酸甜？",
+        "tags": [
+          "#陶仙居",
+          "#酸梅汤",
+          "#佐面小菜",
+          "#我的午饭搭子",
+          "#武汉探店"
+        ],
+        "notice": "配图为 AI 辅助生成示意图，菜品与环境以门店实际为准。",
+        "copy": "炸酱面旁边，想留一口酸甜\n\n炸酱裹着面条，吃起来咸香。中途夹一小块腌萝卜，咔嚓一声，再接一口酸梅汤。面碗边的这对搭档，也值得单独拍一张。\n\n在陶仙居可以单点。腌萝卜每碟 3 元，酸梅汤每杯 5 元。只选一样配面，你站脆口还是酸甜？\n\n配图为 AI 辅助生成示意图，菜品与环境以门店实际为准。\n\n#陶仙居 #酸梅汤 #佐面小菜 #我的午饭搭子 #武汉探店"
+      },
+      "image": "xiaohongshu/note_05/cover.png",
+      "preview": "previews/note_05_cover.jpg",
+      "body": "xiaohongshu/note_05/body.png",
+      "inside": "previews/note_05_body.jpg"
+    },
+    {
+      "id": "note_06",
+      "title": "来陶仙居，照着这张小单点面",
+      "kind": "social",
+      "story": {
+        "id": "note_06",
+        "title": "来陶仙居，照着这张小单点面",
+        "cover_title": "今天吃什么",
+        "subtitle": "点单小抄",
+        "photo": "shop",
+        "heading": "按今天的胃口来",
+        "lines": [
+          "想单吃面｜鱼籽炸酱面  ¥18",
+          "想要三样｜单人套餐  ¥24",
+          "另加小食｜腌萝卜 ¥3   酸梅汤 ¥5"
+        ],
+        "body": "进门还没想好怎么点？先看想不想配一杯酸的。\n\n🍜 只想吃面，鱼籽炸酱面 18 元。\n🥢 想来点脆的，腌萝卜 3 元一碟。\n🧊 想搭一杯酸甜的，酸梅汤 5 元。\n\n三样都想尝，直接点 24 元的单人套餐就行。把这页留着，下次来陶仙居慢慢选。",
+        "tags": [
+          "#陶仙居",
+          "#武汉吃面",
+          "#点单攻略",
+          "#午饭灵感",
+          "#武汉探店"
+        ],
+        "notice": "配图为 AI 辅助生成示意图，菜品与环境以门店实际为准。",
+        "copy": "来陶仙居，照着这张小单点面\n\n进门还没想好怎么点？先看想不想配一杯酸的。\n\n🍜 只想吃面，鱼籽炸酱面 18 元。\n🥢 想来点脆的，腌萝卜 3 元一碟。\n🧊 想搭一杯酸甜的，酸梅汤 5 元。\n\n三样都想尝，直接点 24 元的单人套餐就行。把这页留着，下次来陶仙居慢慢选。\n\n配图为 AI 辅助生成示意图，菜品与环境以门店实际为准。\n\n#陶仙居 #武汉吃面 #点单攻略 #午饭灵感 #武汉探店"
+      },
+      "image": "xiaohongshu/note_06/cover.png",
+      "preview": "previews/note_06_cover.jpg",
+      "body": "xiaohongshu/note_06/body.png",
+      "inside": "previews/note_06_body.jpg"
+    }
+  ],
+  "artwork": {
+    "posters/poster_01_noodle.png": [
+      "陶仙居",
+      "鱼籽炸酱面",
+      "酱香裹面，粒粒鱼籽鲜",
+      "门 店 价",
+      "¥18",
+      "招牌拌面",
+      "TAO XIAN JU    /    WUHAN",
+      "AI 辅助生成示意图"
+    ],
+    "posters/poster_02_meal.png": [
+      "陶仙居",
+      "一人食套餐",
+      "一碗面 · 一碟小菜 · 一杯酸梅汤",
+      "¥24",
+      "鱼籽炸酱面",
+      "腌萝卜  +  酸梅汤",
+      "TAO XIAN JU    /    SET MEAL",
+      "AI 辅助生成示意图"
+    ],
+    "posters/menu.png": [
+      "陶仙居",
+      "堂食菜单",
+      "武",
+      "汉",
+      "T A O   X I A N   J U     /     M E N U",
+      "鱼籽炸酱面",
+      "¥18",
+      "鱼籽 · 炸酱 · 黄瓜丝",
+      "单人套餐",
+      "¥24",
+      "鱼籽炸酱面 · 腌萝卜 · 酸梅汤",
+      "腌萝卜",
+      "/  碟",
+      "¥3",
+      "酸梅汤",
+      "/  杯",
+      "¥5",
+      "价格单位  /  人民币（元）",
+      "AI 辅助生成示意图"
+    ],
+    "xiaohongshu/note_01/cover.png": [
+      "陶仙居",
+      "鱼籽炸酱面",
+      "拌开才有戏",
+      "AI 辅助生成示意图"
+    ],
+    "xiaohongshu/note_01/body.png": [
+      "01  /  陶 仙 居",
+      "先别急着拌",
+      "01",
+      "挑几粒鱼籽，试试轻轻咬破的口感。",
+      "02",
+      "再从碗底挑起面条，翻两下裹上炸酱。",
+      "03",
+      "带一撮黄瓜丝入口，咸香里多一口脆。",
+      "TAO XIAN JU   /   WUHAN",
+      "AI 辅助生成示意图"
+    ],
+    "xiaohongshu/note_02/cover.png": [
+      "陶仙居",
+      "一人食",
+      "刚好一桌",
+      "TAO XIAN JU   /   02",
+      "AI 辅助生成示意图"
+    ],
+    "xiaohongshu/note_02/body.png": [
+      "02  /  陶 仙 居",
+      "一份套餐，三种口感",
+      "01",
+      "鱼籽炸酱面，拌到面条裹上酱。",
+      "02",
+      "夹两块腌萝卜，脆生生地嚼。",
+      "03",
+      "酸梅汤慢慢喝，留一点酸甜收尾。",
+      "TAO XIAN JU   /   WUHAN",
+      "AI 辅助生成示意图"
+    ],
+    "xiaohongshu/note_03/cover.png": [
+      "武汉  /  陶仙居",
+      "灯亮了",
+      "来吃面吧",
+      "江",
+      "城",
+      "AI 辅助生成示意图"
+    ],
+    "xiaohongshu/note_03/body.png": [
+      "03  /  陶 仙 居",
+      "把傍晚留给一碗面",
+      "01",
+      "一盏暖灯，一张木桌。",
+      "02",
+      "筷子轻轻一挑，面条带着酱香。",
+      "03",
+      "想起谁了？约他下回来坐坐。",
+      "TAO XIAN JU   /   WUHAN",
+      "AI 辅助生成示意图"
+    ],
+    "xiaohongshu/note_04/cover.png": [
+      "陶仙居",
+      "挑、翻、拌",
+      "一碗面的节奏",
+      "TAO XIAN JU   /   04",
+      "AI 辅助生成示意图"
+    ],
+    "xiaohongshu/note_04/body.png": [
+      "04  /  陶 仙 居",
+      "筷子从碗底走一圈",
+      "01",
+      "挑｜从碗边伸筷子，挑起一小束面。",
+      "02",
+      "翻｜把面翻到酱上，一筷一筷来。",
+      "03",
+      "拌｜拨入鱼籽和黄瓜丝，轻轻拌匀。",
+      "TAO XIAN JU   /   WUHAN",
+      "AI 辅助生成示意图"
+    ],
+    "xiaohongshu/note_05/cover.png": [
+      "陶仙居",
+      "一脆一酸",
+      "面碗旁的好搭档",
+      "TAO XIAN JU   /   05",
+      "AI 辅助生成示意图"
+    ],
+    "xiaohongshu/note_05/body.png": [
+      "05  /  陶 仙 居",
+      "小碟和杯子都别落下",
+      "01",
+      "腌萝卜  ¥3  /  碟",
+      "02",
+      "小块萝卜，咬下去咔嚓一声。",
+      "03",
+      "酸梅汤  ¥5  /  杯，酸甜穿插着喝。",
+      "TAO XIAN JU   /   WUHAN",
+      "AI 辅助生成示意图"
+    ],
+    "xiaohongshu/note_06/cover.png": [
+      "陶仙居",
+      "今天吃什么",
+      "点单小抄",
+      "TAO XIAN JU   /   06",
+      "AI 辅助生成示意图"
+    ],
+    "xiaohongshu/note_06/body.png": [
+      "06  /  陶 仙 居",
+      "按今天的胃口来",
+      "01",
+      "想单吃面｜鱼籽炸酱面  ¥18",
+      "02",
+      "想要三样｜单人套餐  ¥24",
+      "03",
+      "另加小食｜腌萝卜 ¥3   酸梅汤 ¥5",
+      "TAO XIAN JU   /   WUHAN",
+      "AI 辅助生成示意图"
+    ]
+  },
+  "files": {
+    "posters/menu.pdf": "8747679c52ce2f438530c38555d18fc526779c607365b3cafe5d3fc9c3a8ba86",
+    "posters/menu.png": "3dd3672c5e1394c3615c711e228d3314172d496bb3ed4764c8d756764bb800b0",
+    "posters/poster_01_noodle.pdf": "827368ea2ad7db891b95fbb89b3c1d2e4df85e84c98e512c7b503a79788a1944",
+    "posters/poster_01_noodle.png": "e89ac42f2e8bae64ee02a4a8cd0ce15f8493c1e682db047c34ecf7a151d9607f",
+    "posters/poster_02_meal.pdf": "186a1a682ddfd572f06540b38453bdc8b2520b3598f2b32e7665055a4d6fdce4",
+    "posters/poster_02_meal.png": "303e696f69056014ebd0d598d21472f9afe0f1f71fbb0602beb87496e9fbc05b",
+    "previews/menu.jpg": "71ecb0306719341867c84977b1ec1290a2564b2054cdde0fcd4b0c93d00c0a6d",
+    "previews/note_01_body.jpg": "15fa702d0eacb53da1bdb5d7f9be6415f2d4180fedd60fdaaaac67c76f403791",
+    "previews/note_01_cover.jpg": "800a7817f414b2e84417befb3866a0bfad53a3accd9b73b68095fafd08bfedce",
+    "previews/note_02_body.jpg": "262a5b370486af2e152a5c8792c6ee4e0fb5e53e31908f653573cf56df34f59a",
+    "previews/note_02_cover.jpg": "68df222ae8ddb40197b06d7e80ebfdb9f3a0c35729c06b1dec2c09b78d8e7f68",
+    "previews/note_03_body.jpg": "22c329d17e984a7372939ec3d664b6fe9944e36ec1b1ac37daf096cace32f168",
+    "previews/note_03_cover.jpg": "8d4d3f483b612ab0a129fcc6ccbb42637419fb4730e97c4d28eaf367a8cfca68",
+    "previews/note_04_body.jpg": "3bd8738a13864f52aa03e7bbed8c5d84a0c9de35f19975da1d48f665081c9765",
+    "previews/note_04_cover.jpg": "aa63cc9e1d585b401a95d7e01113e669368c7d6c5390686fc925e5aa1d87ad86",
+    "previews/note_05_body.jpg": "e0bc7d328cc3c24e8177cefe0444adcc9756db3bd01147799fc150964ea13fc2",
+    "previews/note_05_cover.jpg": "9967301b81d8e4bddbb1832f93c4101f8cd94d26ba87a562d80cb86e27337fe4",
+    "previews/note_06_body.jpg": "3af360c43108c65d3211c29a1e03f3681f3674e8c9c26f910a1a3eea968f8f60",
+    "previews/note_06_cover.jpg": "3c5df6926299cd04164a925055cca33a5e6f65863f15f82c53a0d78a435b9f82",
+    "previews/poster_01_noodle.jpg": "1a899bef2e5c4c5f9de1025440ccd2857d0ecff6f331ed276529114799583da2",
+    "previews/poster_02_meal.jpg": "6113beaccc8aabc8768a9340facf42be0fc59ec9c75f6c6efdf8e41530f4a611",
+    "previews/shop.jpg": "8e97f74e40f411191eccdf3acc25a45d49b54dce2a39ab2071f318e32cd42062",
+    "xiaohongshu/note_01/body.png": "a1f67a8393a10bfe2e7dfac0650cecd63745318dbc205fc4e071c2d9019a3a70",
+    "xiaohongshu/note_01/copy.json": "c60b1df9e9dc38b3fd7b98763f00a79e74437b78e6f7bd31afae9f149f3749b4",
+    "xiaohongshu/note_01/copy.md": "3468528bf60db2fcf12219ac8584aa9ab44baf365bf859e3c89096335a3733b7",
+    "xiaohongshu/note_01/cover.png": "341bfab344bb1f96af9ca4b832b7bb04b0c2befd405f6d87a0accff11aeccc52",
+    "xiaohongshu/note_02/body.png": "9bf0bd829c91928315fd1a1e1d4b4e642efa1182fcca908840cfd82dd4957545",
+    "xiaohongshu/note_02/copy.json": "dc546328059acbbfece93bbe93d481ac8237e28b31699f76e4fa179b81b2617f",
+    "xiaohongshu/note_02/copy.md": "31645ba4282ee3e5d0ffa18a3057e1e59285033acbb6a35e6a3e61ae881b3027",
+    "xiaohongshu/note_02/cover.png": "6ea930d95c31b1c8cfec0962672d7e7adba02825f1b66230c04828b9c8dea3f8",
+    "xiaohongshu/note_03/body.png": "4822866e1e024da9ab95b840b5e522392f7242d875621f480cb2335943e663a3",
+    "xiaohongshu/note_03/copy.json": "f025b309820ea694db99746d9215a3d925f1f1e7f9bcb3aa43d27a5227dd2f03",
+    "xiaohongshu/note_03/copy.md": "b098ac5cf07111e713803de26bd19b0c99c6e9636074cb4dd74d8c59620f7c66",
+    "xiaohongshu/note_03/cover.png": "8848af78ea76d79a0aa5c742d8d463cd86f7bc7165c525899160aac2e5bbdc68",
+    "xiaohongshu/note_04/body.png": "041acbfa00ca0cba79f4e59b1944b4b9766f10b83996e9b5cd7b7a210985744a",
+    "xiaohongshu/note_04/copy.json": "31490714dd150908d9a72cb790e010022e873ae63bbe1905deff685a4376eda0",
+    "xiaohongshu/note_04/copy.md": "f49c197d86009f1d46cb03af9688d746eea80b777ced22bd714626b7b9cea389",
+    "xiaohongshu/note_04/cover.png": "0567b98fe7693fd4ce6bc4b4cf2089f3ea902bf9cf3e3b9d50ed4ec24f10201e",
+    "xiaohongshu/note_05/body.png": "943eab05434068528c3d1ce637bd77ed3fc4d83634051012594da92474aeb61a",
+    "xiaohongshu/note_05/copy.json": "eda5c48eb023575eceae0985a1ec02b2ee19c14bcd2e7dbe6499fc04a6af7493",
+    "xiaohongshu/note_05/copy.md": "b4ac24fbc8cc3e8866dc8e35025bd4616cab9bdcc8c2136edcd5cee859fa12a7",
+    "xiaohongshu/note_05/cover.png": "c671221c96a66dc516c430ba2766b6694b968bd0baf27348fb23fdf49a3c8bb7",
+    "xiaohongshu/note_06/body.png": "ddbbec464f8e8e42ee169e72db0f50d892430337553165d67944e92c75a7ed00",
+    "xiaohongshu/note_06/copy.json": "1f50466639b8479eb5dc87a3b96fc247ebae6e9c0fa84ce33f4e569401a1a837",
+    "xiaohongshu/note_06/copy.md": "f9b3d8dcffe189dc7404d19364a09032f161b33c9b30677e0129b9d07c88a900",
+    "xiaohongshu/note_06/cover.png": "23f92183b95086afd19157f075332bd5d7a289edd6e3790e05026a71ecf1e348",
+    "xiaohongshu/posts.json": "337d8145c7bc345857891a708a26a6ff85f4219bb2b25f74c6d19083e2e755a2",
+    "xiaohongshu/posts.md": "994be7f998b0601fde322cd633f72e4acdbc3a49cd83255ef1dc50c22ea38f0f",
+    "使用说明.txt": "71d41e084649d73a7b1658ff82e3c0703a091629852fc0958bbabc580ba41783"
+  }
+}

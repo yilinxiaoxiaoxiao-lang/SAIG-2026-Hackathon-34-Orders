@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<script src="http://127.0.0.1:8000/api/voice-polyfill.js"></script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fffbeb">
+  <title>扫码点单 · 陶仙居鱼籽炸酱面</title>
+  <link rel="icon" href="/static/images/logo.svg">
+  <link rel="preload" href="/static/fonts/MaShanZheng-menu.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/static/style.css?v=care3">
+  <link rel="stylesheet" href="/static/specs.css?v=care3">
+  <script defer src="/static/specs.js?v=care3"></script>
+  <script defer src="/static/shared.js?v=care3"></script>
+  <script defer src="/static/voice.js?v=care3"></script>
+  <script defer src="/static/care.js?v=care3"></script>
+  <script defer src="/static/order.js?v=care3"></script>
+  <link rel="stylesheet" href="/static/care.css?v=care3">
+</head>
+<body class="customer">
+  <header><div class="wrap mast"><div id="brand"></div>
+    <div class="tools">
+      <a id="mobileLink" href="/mobile" target="_blank" style="padding:7px 13px;border-radius:99px;background:#9a3412;color:#fff;text-decoration:none;font-weight:700;font-size:13px;">📱 手机扫码端</a>
+      <a href="/download/mobile-html" download="陶仙居_手机扫码点单_独立可操作版.html" style="padding:7px 12px;border-radius:99px;border:1px solid #d97706;color:#9a3412;text-decoration:none;font-weight:700;font-size:13px;">📥 下载独立手机HTML</a>
+      <button class="primary voiceAsk">🎙️ 语音点单助手</button>
+      <button id="bigger" aria-label="老人大字模式" aria-pressed="false"><span class="letters" aria-hidden="true">A<span>+</span></span><span id="sizeText">大字模式</span></button>
+      <button id="history" data-icon="orders">我的订单</button>
+    </div></div></header>
+  <main class="wrap">
+    
+    <div id="queueBar"></div>
+    <section class="hero" aria-label="点单助手">
+      <div class="heroContent">
+        <h1>过早咯，来碗面！<span class="seal">汉味</span></h1>
+        <div class="voiceTools">
+          <button class="primary voiceAsk">🎙️ 语音点单助手</button>
+          <label><input type="checkbox" id="autoVoice" checked> 🔊 自动语音播报</label>
+        </div>
+        <form id="ask" class="askBar">
+          <button type="button" class="mic" data-icon="mic" aria-label="语音问菜单" title="语音问菜单"></button>
+          <input name="question" autocomplete="off" maxlength="160" placeholder="想吃什么口味？问问点单助手" aria-label="向点单助手提问">
+          <button type="submit" class="primary" data-icon="spark">帮我选</button>
+        </form>
+        <div class="prompts">
+          <button data-scene="light">想吃清淡的</button>
+          <button data-scene="quick">赶时间打包</button>
+          <button data-scene="family">一家人一起吃</button>
+        </div>
+      </div>
+    </section>
+    <div class="shop">
+      <section class="menu" aria-label="菜品菜单">
+        <div class="filters split">
+          <nav aria-label="菜品分类" id="categories">
+            <button data-cat="" data-icon="all" aria-pressed="true">全部</button>
+            <button data-cat="面食" data-icon="noodles" aria-pressed="false">招牌面食</button>
+            <button data-cat="小吃" data-icon="snack" aria-pressed="false">风味小吃</button>
+            <button data-cat="饮品" data-icon="drink" aria-pressed="false">饮品甜汤</button>
+          </nav>
+          <button class="listen" data-icon="volume" id="listen">听菜单</button>
+        </div>
+        <div id="shield"></div><div id="repeatBar"></div>
+        <div id="dishes"><p class="muted">正在取菜单…</p></div>
+      </section>
+      <aside id="basket" aria-label="我的餐单"></aside>
+    </div>
+    <div id="dock"></div>
+    <footer><span>陶仙居 · 鱼籽炸酱面</span><a href="/kitchen">后厨收单</a><a href="/admin">店主管理</a></footer>
+  </main>
+  <dialog id="modal" aria-labelledby="modalTitle">
+    <div class="modalTop split"><h2 id="modalTitle"></h2><button class="close" data-icon="close" aria-label="关闭"></button></div>
+    <div id="panel"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+<!-- SAIG_GLOBAL_PROGRESS_HUD -->
+<script src="/static/progress.js"></script>
+
+  <script src="/static/sagi_theme.js" defer></script>
+</body>
+</html>

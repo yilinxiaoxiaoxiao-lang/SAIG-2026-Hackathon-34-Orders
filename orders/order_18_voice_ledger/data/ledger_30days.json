@@ -1,0 +1,3352 @@
+[
+  {
+    "date": "2026-11-19",
+    "entries": [
+      {
+        "time": "05:12",
+        "kind": "支出",
+        "item": "鲜碱面",
+        "qty": 51,
+        "unit": "斤",
+        "amount_cents": 22950
+      },
+      {
+        "time": "05:20",
+        "kind": "支出",
+        "item": "鲜鱼籽",
+        "qty": 3.6,
+        "unit": "斤",
+        "amount_cents": 11520
+      },
+      {
+        "time": "05:36",
+        "kind": "支出",
+        "item": "猪肉",
+        "qty": 7.3,
+        "unit": "斤",
+        "amount_cents": 10220
+      },
+      {
+        "time": "05:42",
+        "kind": "支出",
+        "item": "葱花",
+        "qty": 2.1,
+        "unit": "斤",
+        "amount_cents": 798
+      },
+      {
+        "time": "06:03",
+        "kind": "支出",
+        "item": "牛肉",
+        "qty": 2.9,
+        "unit": "斤",
+        "amount_cents": 10440
+      },
+      {
+        "time": "06:19",
+        "kind": "支出",
+        "item": "食用油",
+        "qty": 1,
+        "unit": "桶",
+        "amount_cents": 9500
+      },
+      {
+        "time": "07:27",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 45,
+        "unit": "碗",
+        "amount_cents": 81000
+      },
+      {
+        "time": "08:03",
+        "kind": "收入",
+        "item": "热干面",
+        "qty": 39,
+        "unit": "碗",
+        "amount_cents": 23400
+      },
+      {
+        "time": "08:32",
+        "kind": "收入",
+        "item": "卤蛋",
+        "qty": 33,
+        "unit": "个",
+        "amount_cents": 6600
+      },
+      {
+        "time": "09:10",
+        "kind": "收入",
+        "item": "三鲜豆皮",
+        "qty": 21,
+        "unit": "份",
+        "amount_cents": 16800
+      },
+      {
+        "time": "09:26",
+        "kind": "收入",
+        "item": "牛肉面",
+        "qty": 19,
+        "unit": "碗",
+        "amount_cents": 34200
+      },
+      {
+        "time": "10:02",
+        "kind": "收入",
+        "item": "豆浆",
+        "qty": 53,
+        "unit": "杯",
+        "amount_cents": 13250
+      },
+      {
+        "time": "10:15",
+        "kind": "支出",
+        "item": "黄豆酱",
+        "qty": 2.2,
+        "unit": "斤",
+        "amount_cents": 1760
+      },
+      {
+        "time": "10:38",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 46,
+        "unit": "碗",
+        "amount_cents": 82800
+      }
+    ]
+  },
+  {
+    "date": "2026-11-20",
+    "entries": [
+      {
+        "time": "05:12",
+        "kind": "支出",
+        "item": "鲜碱面",
+        "qty": 56,
+        "unit": "斤",
+        "amount_cents": 25200
+      },
+      {
+        "time": "05:20",
+        "kind": "支出",
+        "item": "鲜鱼籽",
+        "qty": 4.0,
+        "unit": "斤",
+        "amount_cents": 12800
+      },
+      {
+        "time": "05:36",
+        "kind": "支出",
+        "item": "猪肉",
+        "qty": 8.0,
+        "unit": "斤",
+        "amount_cents": 11200
+      },
+      {
+        "time": "05:42",
+        "kind": "支出",
+        "item": "葱花",
+        "qty": 2.3,
+        "unit": "斤",
+        "amount_cents": 874
+      },
+      {
+        "time": "06:03",
+        "kind": "支出",
+        "item": "牛肉",
+        "qty": 3.6,
+        "unit": "斤",
+        "amount_cents": 12960
+      },
+      {
+        "time": "07:27",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 50,
+        "unit": "碗",
+        "amount_cents": 90000
+      },
+      {
+        "time": "08:03",
+        "kind": "收入",
+        "item": "热干面",
+        "qty": 41,
+        "unit": "碗",
+        "amount_cents": 24600
+      },
+      {
+        "time": "08:32",
+        "kind": "收入",
+        "item": "卤蛋",
+        "qty": 40,
+        "unit": "个",
+        "amount_cents": 8000
+      },
+      {
+        "time": "09:10",
+        "kind": "收入",
+        "item": "三鲜豆皮",
+        "qty": 30,
+        "unit": "份",
+        "amount_cents": 24000
+      },
+      {
+        "time": "09:26",
+        "kind": "收入",
+        "item": "牛肉面",
+        "qty": 24,
+        "unit": "碗",
+        "amount_cents": 43200
+      },
+      {
+        "time": "10:02",
+        "kind": "收入",
+        "item": "豆浆",
+        "qty": 57,
+        "unit": "杯",
+        "amount_cents": 14250
+      },
+      {
+        "time": "10:15",
+        "kind": "支出",
+        "item": "黄豆酱",
+        "qty": 2.4,
+        "unit": "斤",
+        "amount_cents": 1920
+      },
+      {
+        "time": "10:38",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 50,
+        "unit": "碗",
+        "amount_cents": 90000
+      }
+    ]
+  },
+  {
+    "date": "2026-11-21",
+    "entries": [
+      {
+        "time": "05:12",
+        "kind": "支出",
+        "item": "鲜碱面",
+        "qty": 60,
+        "unit": "斤",
+        "amount_cents": 27000
+      },
+      {
+        "time": "05:20",
+        "kind": "支出",
+        "item": "鲜鱼籽",
+        "qty": 4.2,
+        "unit": "斤",
+        "amount_cents": 13440
+      },
+      {
+        "time": "05:36",
+        "kind": "支出",
+        "item": "猪肉",
+        "qty": 8.5,
+        "unit": "斤",
+        "amount_cents": 11900
+      },
+      {
+        "time": "05:42",
+        "kind": "支出",
+        "item": "葱花",
+        "qty": 2.5,
+        "unit": "斤",
+        "amount_cents": 950
+      },
+      {
+        "time": "06:03",
+        "kind": "支出",
+        "item": "牛肉",
+        "qty": 3.3,
+        "unit": "斤",
+        "amount_cents": 11880
+      },
+      {
+        "time": "07:27",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 53,
+        "unit": "碗",
+        "amount_cents": 95400
+      },
+      {
+        "time": "08:03",
+        "kind": "收入",
+        "item": "热干面",
+        "qty": 47,
+        "unit": "碗",
+        "amount_cents": 28200
+      },
+      {
+        "time": "08:32",
+        "kind": "收入",
+        "item": "卤蛋",
+        "qty": 42,
+        "unit": "个",
+        "amount_cents": 8400
+      },
+      {
+        "time": "09:10",
+        "kind": "收入",
+        "item": "三鲜豆皮",
+        "qty": 25,
+        "unit": "份",
+        "amount_cents": 20000
+      },
+      {
+        "time": "09:26",
+        "kind": "收入",
+        "item": "牛肉面",
+        "qty": 22,
+        "unit": "碗",
+        "amount_cents": 39600
+      },
+      {
+        "time": "10:02",
+        "kind": "收入",
+        "item": "豆浆",
+        "qty": 61,
+        "unit": "杯",
+        "amount_cents": 15250
+      },
+      {
+        "time": "10:15",
+        "kind": "支出",
+        "item": "黄豆酱",
+        "qty": 2.5,
+        "unit": "斤",
+        "amount_cents": 2000
+      },
+      {
+        "time": "10:38",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 53,
+        "unit": "碗",
+        "amount_cents": 95400
+      }
+    ]
+  },
+  {
+    "date": "2026-11-22",
+    "entries": [
+      {
+        "time": "05:12",
+        "kind": "支出",
+        "item": "鲜碱面",
+        "qty": 62,
+        "unit": "斤",
+        "amount_cents": 27900
+      },
+      {
+        "time": "05:20",
+        "kind": "支出",
+        "item": "鲜鱼籽",
+        "qty": 4.6,
+        "unit": "斤",
+        "amount_cents": 14720
+      },
+      {
+        "time": "05:36",
+        "kind": "支出",
+        "item": "猪肉",
+        "qty": 9.1,
+        "unit": "斤",
+        "amount_cents": 12740
+      },
+      {
+        "time": "05:42",
+        "kind": "支出",
+        "item": "葱花",
+        "qty": 2.5,
+        "unit": "斤",
+        "amount_cents": 950
+      },
+      {
+        "time": "06:03",
+        "kind": "支出",
+        "item": "牛肉",
+        "qty": 3.0,
+        "unit": "斤",
+        "amount_cents": 10800
+      },
+      {
+        "time": "06:19",
+        "kind": "支出",
+        "item": "食用油",
+        "qty": 1,
+        "unit": "桶",
+        "amount_cents": 9500
+      },
+      {
+        "time": "07:27",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 57,
+        "unit": "碗",
+        "amount_cents": 102600
+      },
+      {
+        "time": "08:03",
+        "kind": "收入",
+        "item": "热干面",
+        "qty": 47,
+        "unit": "碗",
+        "amount_cents": 28200
+      },
+      {
+        "time": "08:32",
+        "kind": "收入",
+        "item": "卤蛋",
+        "qty": 39,
+        "unit": "个",
+        "amount_cents": 7800
+      },
+      {
+        "time": "09:10",
+        "kind": "收入",
+        "item": "三鲜豆皮",
+        "qty": 29,
+        "unit": "份",
+        "amount_cents": 23200
+      },
+      {
+        "time": "09:26",
+        "kind": "收入",
+        "item": "牛肉面",
+        "qty": 20,
+        "unit": "碗",
+        "amount_cents": 36000
+      },
+      {
+        "time": "10:02",
+        "kind": "收入",
+        "item": "豆浆",
+        "qty": 55,
+        "unit": "杯",
+        "amount_cents": 13750
+      },
+      {
+        "time": "10:15",
+        "kind": "支出",
+        "item": "黄豆酱",
+        "qty": 2.7,
+        "unit": "斤",
+        "amount_cents": 2160
+      },
+      {
+        "time": "10:38",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 57,
+        "unit": "碗",
+        "amount_cents": 102600
+      }
+    ]
+  },
+  {
+    "date": "2026-11-23",
+    "entries": [
+      {
+        "time": "05:12",
+        "kind": "支出",
+        "item": "鲜碱面",
+        "qty": 51,
+        "unit": "斤",
+        "amount_cents": 22950
+      },
+      {
+        "time": "05:20",
+        "kind": "支出",
+        "item": "鲜鱼籽",
+        "qty": 3.8,
+        "unit": "斤",
+        "amount_cents": 12160
+      },
+      {
+        "time": "05:36",
+        "kind": "支出",
+        "item": "猪肉",
+        "qty": 7.5,
+        "unit": "斤",
+        "amount_cents": 10500
+      },
+      {
+        "time": "05:42",
+        "kind": "支出",
+        "item": "葱花",
+        "qty": 2.1,
+        "unit": "斤",
+        "amount_cents": 798
+      },
+      {
+        "time": "06:03",
+        "kind": "支出",
+        "item": "牛肉",
+        "qty": 2.5,
+        "unit": "斤",
+        "amount_cents": 9000
+      },
+      {
+        "time": "07:27",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 47,
+        "unit": "碗",
+        "amount_cents": 84600
+      },
+      {
+        "time": "08:03",
+        "kind": "收入",
+        "item": "热干面",
+        "qty": 38,
+        "unit": "碗",
+        "amount_cents": 22800
+      },
+      {
+        "time": "08:32",
+        "kind": "收入",
+        "item": "卤蛋",
+        "qty": 29,
+        "unit": "个",
+        "amount_cents": 5800
+      },
+      {
+        "time": "09:10",
+        "kind": "收入",
+        "item": "三鲜豆皮",
+        "qty": 22,
+        "unit": "份",
+        "amount_cents": 17600
+      },
+      {
+        "time": "09:26",
+        "kind": "收入",
+        "item": "牛肉面",
+        "qty": 17,
+        "unit": "碗",
+        "amount_cents": 30600
+      },
+      {
+        "time": "10:02",
+        "kind": "收入",
+        "item": "豆浆",
+        "qty": 52,
+        "unit": "杯",
+        "amount_cents": 13000
+      },
+      {
+        "time": "10:15",
+        "kind": "支出",
+        "item": "黄豆酱",
+        "qty": 2.2,
+        "unit": "斤",
+        "amount_cents": 1760
+      },
+      {
+        "time": "10:38",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 47,
+        "unit": "碗",
+        "amount_cents": 84600
+      }
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "entries": [
+      {
+        "time": "05:12",
+        "kind": "支出",
+        "item": "鲜碱面",
+        "qty": 54,
+        "unit": "斤",
+        "amount_cents": 24300
+      },
+      {
+        "time": "05:20",
+        "kind": "支出",
+        "item": "鲜鱼籽",
+        "qty": 4.1,
+        "unit": "斤",
+        "amount_cents": 13120
+      },
+      {
+        "time": "05:36",
+        "kind": "支出",
+        "item": "猪肉",
+        "qty": 8.2,
+        "unit": "斤",
+        "amount_cents": 11480
+      },
+      {
+        "time": "05:42",
+        "kind": "支出",
+        "item": "葱花",
+        "qty": 2.2,
+        "unit": "斤",
+        "amount_cents": 836
+      },
+      {
+        "time": "06:03",
+        "kind": "支出",
+        "item": "牛肉",
+        "qty": 3.3,
+        "unit": "斤",
+        "amount_cents": 11880
+      },
+      {
+        "time": "07:27",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 51,
+        "unit": "碗",
+        "amount_cents": 91800
+      },
+      {
+        "time": "08:03",
+        "kind": "收入",
+        "item": "热干面",
+        "qty": 36,
+        "unit": "碗",
+        "amount_cents": 21600
+      },
+      {
+        "time": "08:32",
+        "kind": "收入",
+        "item": "卤蛋",
+        "qty": 33,
+        "unit": "个",
+        "amount_cents": 6600
+      },
+      {
+        "time": "09:10",
+        "kind": "收入",
+        "item": "三鲜豆皮",
+        "qty": 26,
+        "unit": "份",
+        "amount_cents": 20800
+      },
+      {
+        "time": "09:26",
+        "kind": "收入",
+        "item": "牛肉面",
+        "qty": 22,
+        "unit": "碗",
+        "amount_cents": 39600
+      },
+      {
+        "time": "10:02",
+        "kind": "收入",
+        "item": "豆浆",
+        "qty": 51,
+        "unit": "杯",
+        "amount_cents": 12750
+      },
+      {
+        "time": "10:15",
+        "kind": "支出",
+        "item": "黄豆酱",
+        "qty": 2.4,
+        "unit": "斤",
+        "amount_cents": 1920
+      },
+      {
+        "time": "10:38",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 51,
+        "unit": "碗",
+        "amount_cents": 91800
+      }
+    ]
+  },
+  {
+    "date": "2026-11-25",
+    "entries": [
+      {
+        "time": "05:12",
+        "kind": "支出",
+        "item": "鲜碱面",
+        "qty": 52,
+        "unit": "斤",
+        "amount_cents": 23400
+      },
+      {
+        "time": "05:20",
+        "kind": "支出",
+        "item": "鲜鱼籽",
+        "qty": 4.0,
+        "unit": "斤",
+        "amount_cents": 12800
+      },
+      {
+        "time": "05:36",
+        "kind": "支出",
+        "item": "猪肉",
+        "qty": 7.9,
+        "unit": "斤",
+        "amount_cents": 11060
+      },
+      {
+        "time": "05:42",
+        "kind": "支出",
+        "item": "葱花",
+        "qty": 2.1,
+        "unit": "斤",
+        "amount_cents": 798
+      },
+      {
+        "time": "06:03",
+        "kind": "支出",
+        "item": "牛肉",
+        "qty": 2.7,
+        "unit": "斤",
+        "amount_cents": 9720
+      },
+      {
+        "time": "06:19",
+        "kind": "支出",
+        "item": "食用油",
+        "qty": 1,
+        "unit": "桶",
+        "amount_cents": 9500
+      },
+      {
+        "time": "07:27",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 49,
+        "unit": "碗",
+        "amount_cents": 88200
+      },
+      {
+        "time": "08:03",
+        "kind": "收入",
+        "item": "热干面",
+        "qty": 35,
+        "unit": "碗",
+        "amount_cents": 21000
+      },
+      {
+        "time": "08:32",
+        "kind": "收入",
+        "item": "卤蛋",
+        "qty": 33,
+        "unit": "个",
+        "amount_cents": 6600
+      },
+      {
+        "time": "09:10",
+        "kind": "收入",
+        "item": "三鲜豆皮",
+        "qty": 23,
+        "unit": "份",
+        "amount_cents": 18400
+      },
+      {
+        "time": "09:26",
+        "kind": "收入",
+        "item": "牛肉面",
+        "qty": 18,
+        "unit": "碗",
+        "amount_cents": 32400
+      },
+      {
+        "time": "10:02",
+        "kind": "收入",
+        "item": "豆浆",
+        "qty": 55,
+        "unit": "杯",
+        "amount_cents": 13750
+      },
+      {
+        "time": "10:15",
+        "kind": "支出",
+        "item": "黄豆酱",
+        "qty": 2.4,
+        "unit": "斤",
+        "amount_cents": 1920
+      },
+      {
+        "time": "10:38",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 50,
+        "unit": "碗",
+        "amount_cents": 90000
+      }
+    ]
+  },
+  {
+    "date": "2026-11-26",
+    "entries": [
+      {
+        "time": "05:12",
+        "kind": "支出",
+        "item": "鲜碱面",
+        "qty": 53,
+        "unit": "斤",
+        "amount_cents": 23850
+      },
+      {
+        "time": "05:20",
+        "kind": "支出",
+        "item": "鲜鱼籽",
+        "qty": 3.8,
+        "unit": "斤",
+        "amount_cents": 12160
+      },
+      {
+        "time": "05:36",
+        "kind": "支出",
+        "item": "猪肉",
+        "qty": 7.5,
+        "unit": "斤",
+        "amount_cents": 10500
+      },
+      {
+        "time": "05:42",
+        "kind": "支出",
+        "item": "葱花",
+        "qty": 2.2,
+        "unit": "斤",
+        "amount_cents": 836
+      },
+      {
+        "time": "06:03",
+        "kind": "支出",
+        "item": "牛肉",
+        "qty": 3.4,
+        "unit": "斤",
+        "amount_cents": 12240
+      },
+      {
+        "time": "07:27",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 47,
+        "unit": "碗",
+        "amount_cents": 84600
+      },
+      {
+        "time": "08:03",
+        "kind": "收入",
+        "item": "热干面",
+        "qty": 40,
+        "unit": "碗",
+        "amount_cents": 24000
+      },
+      {
+        "time": "08:32",
+        "kind": "收入",
+        "item": "卤蛋",
+        "qty": 39,
+        "unit": "个",
+        "amount_cents": 7800
+      },
+      {
+        "time": "09:10",
+        "kind": "收入",
+        "item": "三鲜豆皮",
+        "qty": 25,
+        "unit": "份",
+        "amount_cents": 20000
+      },
+      {
+        "time": "09:26",
+        "kind": "收入",
+        "item": "牛肉面",
+        "qty": 23,
+        "unit": "碗",
+        "amount_cents": 41400
+      },
+      {
+        "time": "10:02",
+        "kind": "收入",
+        "item": "豆浆",
+        "qty": 61,
+        "unit": "杯",
+        "amount_cents": 15250
+      },
+      {
+        "time": "10:15",
+        "kind": "支出",
+        "item": "黄豆酱",
+        "qty": 2.2,
+        "unit": "斤",
+        "amount_cents": 1760
+      },
+      {
+        "time": "10:38",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 47,
+        "unit": "碗",
+        "amount_cents": 84600
+      }
+    ]
+  },
+  {
+    "date": "2026-11-27",
+    "entries": [
+      {
+        "time": "05:12",
+        "kind": "支出",
+        "item": "鲜碱面",
+        "qty": 57,
+        "unit": "斤",
+        "amount_cents": 25650
+      },
+      {
+        "time": "05:20",
+        "kind": "支出",
+        "item": "鲜鱼籽",
+        "qty": 4.2,
+        "unit": "斤",
+        "amount_cents": 13440
+      },
+      {
+        "time": "05:36",
+        "kind": "支出",
+        "item": "猪肉",
+        "qty": 8.3,
+        "unit": "斤",
+        "amount_cents": 11620
+      },
+      {
+        "time": "05:42",
+        "kind": "支出",
+        "item": "葱花",
+        "qty": 2.4,
+        "unit": "斤",
+        "amount_cents": 912
+      },
+      {
+        "time": "06:03",
+        "kind": "支出",
+        "item": "牛肉",
+        "qty": 3.3,
+        "unit": "斤",
+        "amount_cents": 11880
+      },
+      {
+        "time": "07:27",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 52,
+        "unit": "碗",
+        "amount_cents": 93600
+      },
+      {
+        "time": "08:03",
+        "kind": "收入",
+        "item": "热干面",
+        "qty": 43,
+        "unit": "碗",
+        "amount_cents": 25800
+      },
+      {
+        "time": "08:32",
+        "kind": "收入",
+        "item": "卤蛋",
+        "qty": 39,
+        "unit": "个",
+        "amount_cents": 7800
+      },
+      {
+        "time": "09:10",
+        "kind": "收入",
+        "item": "三鲜豆皮",
+        "qty": 24,
+        "unit": "份",
+        "amount_cents": 19200
+      },
+      {
+        "time": "09:26",
+        "kind": "收入",
+        "item": "牛肉面",
+        "qty": 22,
+        "unit": "碗",
+        "amount_cents": 39600
+      },
+      {
+        "time": "10:02",
+        "kind": "收入",
+        "item": "豆浆",
+        "qty": 60,
+        "unit": "杯",
+        "amount_cents": 15000
+      },
+      {
+        "time": "10:15",
+        "kind": "支出",
+        "item": "黄豆酱",
+        "qty": 2.5,
+        "unit": "斤",
+        "amount_cents": 2000
+      },
+      {
+        "time": "10:38",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 52,
+        "unit": "碗",
+        "amount_cents": 93600
+      }
+    ]
+  },
+  {
+    "date": "2026-11-28",
+    "entries": [
+      {
+        "time": "05:12",
+        "kind": "支出",
+        "item": "鲜碱面",
+        "qty": 80,
+        "unit": "斤",
+        "amount_cents": 36000
+      },
+      {
+        "time": "05:20",
+        "kind": "支出",
+        "item": "鲜鱼籽",
+        "qty": 6.1,
+        "unit": "斤",
+        "amount_cents": 19520
+      },
+      {
+        "time": "05:36",
+        "kind": "支出",
+        "item": "猪肉",
+        "qty": 12.2,
+        "unit": "斤",
+        "amount_cents": 17080
+      },
+      {
+        "time": "05:42",
+        "kind": "支出",
+        "item": "葱花",
+        "qty": 3.3,
+        "unit": "斤",
+        "amount_cents": 1254
+      },
+      {
+        "time": "06:03",
+        "kind": "支出",
+        "item": "牛肉",
+        "qty": 4.3,
+        "unit": "斤",
+        "amount_cents": 15480
+      },
+      {
+        "time": "06:19",
+        "kind": "支出",
+        "item": "食用油",
+        "qty": 1,
+        "unit": "桶",
+        "amount_cents": 9500
+      },
+      {
+        "time": "07:27",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 76,
+        "unit": "碗",
+        "amount_cents": 136800
+      },
+      {
+        "time": "08:03",
+        "kind": "收入",
+        "item": "热干面",
+        "qty": 54,
+        "unit": "碗",
+        "amount_cents": 32400
+      },
+      {
+        "time": "08:32",
+        "kind": "收入",
+        "item": "卤蛋",
+        "qty": 45,
+        "unit": "个",
+        "amount_cents": 9000
+      },
+      {
+        "time": "09:10",
+        "kind": "收入",
+        "item": "三鲜豆皮",
+        "qty": 30,
+        "unit": "份",
+        "amount_cents": 24000
+      },
+      {
+        "time": "09:26",
+        "kind": "收入",
+        "item": "牛肉面",
+        "qty": 29,
+        "unit": "碗",
+        "amount_cents": 52200
+      },
+      {
+        "time": "10:02",
+        "kind": "收入",
+        "item": "豆浆",
+        "qty": 81,
+        "unit": "杯",
+        "amount_cents": 20250
+      },
+      {
+        "time": "10:15",
+        "kind": "支出",
+        "item": "黄豆酱",
+        "qty": 3.6,
+        "unit": "斤",
+        "amount_cents": 2880
+      },
+      {
+        "time": "10:38",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 77,
+        "unit": "碗",
+        "amount_cents": 138600
+      }
+    ]
+  },
+  {
+    "date": "2026-11-29",
+    "entries": [
+      {
+        "time": "05:12",
+        "kind": "支出",
+        "item": "鲜碱面",
+        "qty": 56,
+        "unit": "斤",
+        "amount_cents": 25200
+      },
+      {
+        "time": "05:20",
+        "kind": "支出",
+        "item": "鲜鱼籽",
+        "qty": 4.2,
+        "unit": "斤",
+        "amount_cents": 13440
+      },
+      {
+        "time": "05:36",
+        "kind": "支出",
+        "item": "猪肉",
+        "qty": 8.5,
+        "unit": "斤",
+        "amount_cents": 11900
+      },
+      {
+        "time": "05:42",
+        "kind": "支出",
+        "item": "葱花",
+        "qty": 2.3,
+        "unit": "斤",
+        "amount_cents": 874
+      },
+      {
+        "time": "06:03",
+        "kind": "支出",
+        "item": "牛肉",
+        "qty": 3.1,
+        "unit": "斤",
+        "amount_cents": 11160
+      },
+      {
+        "time": "07:27",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 53,
+        "unit": "碗",
+        "amount_cents": 95400
+      },
+      {
+        "time": "08:03",
+        "kind": "收入",
+        "item": "热干面",
+        "qty": 38,
+        "unit": "碗",
+        "amount_cents": 22800
+      },
+      {
+        "time": "08:32",
+        "kind": "收入",
+        "item": "卤蛋",
+        "qty": 34,
+        "unit": "个",
+        "amount_cents": 6800
+      },
+      {
+        "time": "09:10",
+        "kind": "收入",
+        "item": "三鲜豆皮",
+        "qty": 25,
+        "unit": "份",
+        "amount_cents": 20000
+      },
+      {
+        "time": "09:26",
+        "kind": "收入",
+        "item": "牛肉面",
+        "qty": 21,
+        "unit": "碗",
+        "amount_cents": 37800
+      },
+      {
+        "time": "10:02",
+        "kind": "收入",
+        "item": "豆浆",
+        "qty": 53,
+        "unit": "杯",
+        "amount_cents": 13250
+      },
+      {
+        "time": "10:15",
+        "kind": "支出",
+        "item": "黄豆酱",
+        "qty": 2.5,
+        "unit": "斤",
+        "amount_cents": 2000
+      },
+      {
+        "time": "10:38",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 53,
+        "unit": "碗",
+        "amount_cents": 95400
+      }
+    ]
+  },
+  {
+    "date": "2026-11-30",
+    "entries": [
+      {
+        "time": "05:12",
+        "kind": "支出",
+        "item": "鲜碱面",
+        "qty": 58,
+        "unit": "斤",
+        "amount_cents": 26100
+      },
+      {
+        "time": "05:20",
+        "kind": "支出",
+        "item": "鲜鱼籽",
+        "qty": 4.3,
+        "unit": "斤",
+        "amount_cents": 13760
+      },
+      {
+        "time": "05:36",
+        "kind": "支出",
+        "item": "猪肉",
+        "qty": 8.6,
+        "unit": "斤",
+        "amount_cents": 12040
+      },
+      {
+        "time": "05:42",
+        "kind": "支出",
+        "item": "葱花",
+        "qty": 2.4,
+        "unit": "斤",
+        "amount_cents": 912
+      },
+      {
+        "time": "06:03",
+        "kind": "支出",
+        "item": "牛肉",
+        "qty": 3.1,
+        "unit": "斤",
+        "amount_cents": 11160
+      },
+      {
+        "time": "07:27",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 54,
+        "unit": "碗",
+        "amount_cents": 97200
+      },
+      {
+        "time": "08:03",
+        "kind": "收入",
+        "item": "热干面",
+        "qty": 41,
+        "unit": "碗",
+        "amount_cents": 24600
+      },
+      {
+        "time": "08:32",
+        "kind": "收入",
+        "item": "卤蛋",
+        "qty": 31,
+        "unit": "个",
+        "amount_cents": 6200
+      },
+      {
+        "time": "09:10",
+        "kind": "收入",
+        "item": "三鲜豆皮",
+        "qty": 22,
+        "unit": "份",
+        "amount_cents": 17600
+      },
+      {
+        "time": "09:26",
+        "kind": "收入",
+        "item": "牛肉面",
+        "qty": 21,
+        "unit": "碗",
+        "amount_cents": 37800
+      },
+      {
+        "time": "10:02",
+        "kind": "收入",
+        "item": "豆浆",
+        "qty": 53,
+        "unit": "杯",
+        "amount_cents": 13250
+      },
+      {
+        "time": "10:15",
+        "kind": "支出",
+        "item": "黄豆酱",
+        "qty": 2.6,
+        "unit": "斤",
+        "amount_cents": 2080
+      },
+      {
+        "time": "10:38",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 54,
+        "unit": "碗",
+        "amount_cents": 97200
+      }
+    ]
+  },
+  {
+    "date": "2026-12-01",
+    "entries": [
+      {
+        "time": "05:12",
+        "kind": "支出",
+        "item": "鲜碱面",
+        "qty": 52,
+        "unit": "斤",
+        "amount_cents": 23400
+      },
+      {
+        "time": "05:20",
+        "kind": "支出",
+        "item": "鲜鱼籽",
+        "qty": 3.8,
+        "unit": "斤",
+        "amount_cents": 12160
+      },
+      {
+        "time": "05:36",
+        "kind": "支出",
+        "item": "猪肉",
+        "qty": 7.6,
+        "unit": "斤",
+        "amount_cents": 10640
+      },
+      {
+        "time": "05:42",
+        "kind": "支出",
+        "item": "葱花",
+        "qty": 2.2,
+        "unit": "斤",
+        "amount_cents": 836
+      },
+      {
+        "time": "06:03",
+        "kind": "支出",
+        "item": "牛肉",
+        "qty": 3.0,
+        "unit": "斤",
+        "amount_cents": 10800
+      },
+      {
+        "time": "06:19",
+        "kind": "支出",
+        "item": "食用油",
+        "qty": 1,
+        "unit": "桶",
+        "amount_cents": 9500
+      },
+      {
+        "time": "07:27",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 47,
+        "unit": "碗",
+        "amount_cents": 84600
+      },
+      {
+        "time": "08:03",
+        "kind": "收入",
+        "item": "热干面",
+        "qty": 39,
+        "unit": "碗",
+        "amount_cents": 23400
+      },
+      {
+        "time": "08:32",
+        "kind": "收入",
+        "item": "卤蛋",
+        "qty": 38,
+        "unit": "个",
+        "amount_cents": 7600
+      },
+      {
+        "time": "09:10",
+        "kind": "收入",
+        "item": "三鲜豆皮",
+        "qty": 22,
+        "unit": "份",
+        "amount_cents": 17600
+      },
+      {
+        "time": "09:26",
+        "kind": "收入",
+        "item": "牛肉面",
+        "qty": 20,
+        "unit": "碗",
+        "amount_cents": 36000
+      },
+      {
+        "time": "10:02",
+        "kind": "收入",
+        "item": "豆浆",
+        "qty": 54,
+        "unit": "杯",
+        "amount_cents": 13500
+      },
+      {
+        "time": "10:15",
+        "kind": "支出",
+        "item": "黄豆酱",
+        "qty": 2.3,
+        "unit": "斤",
+        "amount_cents": 1840
+      },
+      {
+        "time": "10:38",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 48,
+        "unit": "碗",
+        "amount_cents": 86400
+      }
+    ]
+  },
+  {
+    "date": "2026-12-02",
+    "entries": [
+      {
+        "time": "05:12",
+        "kind": "支出",
+        "item": "鲜碱面",
+        "qty": 52,
+        "unit": "斤",
+        "amount_cents": 23400
+      },
+      {
+        "time": "05:20",
+        "kind": "支出",
+        "item": "鲜鱼籽",
+        "qty": 3.7,
+        "unit": "斤",
+        "amount_cents": 11840
+      },
+      {
+        "time": "05:36",
+        "kind": "支出",
+        "item": "猪肉",
+        "qty": 7.4,
+        "unit": "斤",
+        "amount_cents": 10360
+      },
+      {
+        "time": "05:42",
+        "kind": "支出",
+        "item": "葱花",
+        "qty": 2.2,
+        "unit": "斤",
+        "amount_cents": 836
+      },
+      {
+        "time": "06:03",
+        "kind": "支出",
+        "item": "牛肉",
+        "qty": 3.1,
+        "unit": "斤",
+        "amount_cents": 11160
+      },
+      {
+        "time": "07:27",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 46,
+        "unit": "碗",
+        "amount_cents": 82800
+      },
+      {
+        "time": "08:03",
+        "kind": "收入",
+        "item": "热干面",
+        "qty": 41,
+        "unit": "碗",
+        "amount_cents": 24600
+      },
+      {
+        "time": "08:32",
+        "kind": "收入",
+        "item": "卤蛋",
+        "qty": 34,
+        "unit": "个",
+        "amount_cents": 6800
+      },
+      {
+        "time": "09:10",
+        "kind": "收入",
+        "item": "三鲜豆皮",
+        "qty": 23,
+        "unit": "份",
+        "amount_cents": 18400
+      },
+      {
+        "time": "09:26",
+        "kind": "收入",
+        "item": "牛肉面",
+        "qty": 21,
+        "unit": "碗",
+        "amount_cents": 37800
+      },
+      {
+        "time": "10:02",
+        "kind": "收入",
+        "item": "豆浆",
+        "qty": 56,
+        "unit": "杯",
+        "amount_cents": 14000
+      },
+      {
+        "time": "10:15",
+        "kind": "支出",
+        "item": "黄豆酱",
+        "qty": 2.2,
+        "unit": "斤",
+        "amount_cents": 1760
+      },
+      {
+        "time": "10:38",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 46,
+        "unit": "碗",
+        "amount_cents": 82800
+      }
+    ]
+  },
+  {
+    "date": "2026-12-03",
+    "entries": [
+      {
+        "time": "05:12",
+        "kind": "支出",
+        "item": "鲜碱面",
+        "qty": 49,
+        "unit": "斤",
+        "amount_cents": 22050
+      },
+      {
+        "time": "05:20",
+        "kind": "支出",
+        "item": "鲜鱼籽",
+        "qty": 3.7,
+        "unit": "斤",
+        "amount_cents": 11840
+      },
+      {
+        "time": "05:36",
+        "kind": "支出",
+        "item": "猪肉",
+        "qty": 7.4,
+        "unit": "斤",
+        "amount_cents": 10360
+      },
+      {
+        "time": "05:42",
+        "kind": "支出",
+        "item": "葱花",
+        "qty": 2.0,
+        "unit": "斤",
+        "amount_cents": 760
+      },
+      {
+        "time": "06:03",
+        "kind": "支出",
+        "item": "牛肉",
+        "qty": 2.4,
+        "unit": "斤",
+        "amount_cents": 8640
+      },
+      {
+        "time": "07:27",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 46,
+        "unit": "碗",
+        "amount_cents": 82800
+      },
+      {
+        "time": "08:03",
+        "kind": "收入",
+        "item": "热干面",
+        "qty": 36,
+        "unit": "碗",
+        "amount_cents": 21600
+      },
+      {
+        "time": "08:32",
+        "kind": "收入",
+        "item": "卤蛋",
+        "qty": 32,
+        "unit": "个",
+        "amount_cents": 6400
+      },
+      {
+        "time": "09:10",
+        "kind": "收入",
+        "item": "三鲜豆皮",
+        "qty": 19,
+        "unit": "份",
+        "amount_cents": 15200
+      },
+      {
+        "time": "09:26",
+        "kind": "收入",
+        "item": "牛肉面",
+        "qty": 16,
+        "unit": "碗",
+        "amount_cents": 28800
+      },
+      {
+        "time": "10:02",
+        "kind": "收入",
+        "item": "豆浆",
+        "qty": 52,
+        "unit": "杯",
+        "amount_cents": 13000
+      },
+      {
+        "time": "10:15",
+        "kind": "支出",
+        "item": "黄豆酱",
+        "qty": 2.2,
+        "unit": "斤",
+        "amount_cents": 1760
+      },
+      {
+        "time": "10:38",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 46,
+        "unit": "碗",
+        "amount_cents": 82800
+      }
+    ]
+  },
+  {
+    "date": "2026-12-04",
+    "entries": [
+      {
+        "time": "05:12",
+        "kind": "支出",
+        "item": "鲜碱面",
+        "qty": 53,
+        "unit": "斤",
+        "amount_cents": 23850
+      },
+      {
+        "time": "05:20",
+        "kind": "支出",
+        "item": "鲜鱼籽",
+        "qty": 3.7,
+        "unit": "斤",
+        "amount_cents": 11840
+      },
+      {
+        "time": "05:36",
+        "kind": "支出",
+        "item": "猪肉",
+        "qty": 7.4,
+        "unit": "斤",
+        "amount_cents": 10360
+      },
+      {
+        "time": "05:42",
+        "kind": "支出",
+        "item": "葱花",
+        "qty": 2.2,
+        "unit": "斤",
+        "amount_cents": 836
+      },
+      {
+        "time": "06:03",
+        "kind": "支出",
+        "item": "牛肉",
+        "qty": 3.3,
+        "unit": "斤",
+        "amount_cents": 11880
+      },
+      {
+        "time": "06:19",
+        "kind": "支出",
+        "item": "食用油",
+        "qty": 1,
+        "unit": "桶",
+        "amount_cents": 9500
+      },
+      {
+        "time": "07:27",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 46,
+        "unit": "碗",
+        "amount_cents": 82800
+      },
+      {
+        "time": "08:03",
+        "kind": "收入",
+        "item": "热干面",
+        "qty": 40,
+        "unit": "碗",
+        "amount_cents": 24000
+      },
+      {
+        "time": "08:32",
+        "kind": "收入",
+        "item": "卤蛋",
+        "qty": 38,
+        "unit": "个",
+        "amount_cents": 7600
+      },
+      {
+        "time": "09:10",
+        "kind": "收入",
+        "item": "三鲜豆皮",
+        "qty": 23,
+        "unit": "份",
+        "amount_cents": 18400
+      },
+      {
+        "time": "09:26",
+        "kind": "收入",
+        "item": "牛肉面",
+        "qty": 22,
+        "unit": "碗",
+        "amount_cents": 39600
+      },
+      {
+        "time": "10:02",
+        "kind": "收入",
+        "item": "豆浆",
+        "qty": 56,
+        "unit": "杯",
+        "amount_cents": 14000
+      },
+      {
+        "time": "10:15",
+        "kind": "支出",
+        "item": "黄豆酱",
+        "qty": 2.2,
+        "unit": "斤",
+        "amount_cents": 1760
+      },
+      {
+        "time": "10:38",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 47,
+        "unit": "碗",
+        "amount_cents": 84600
+      }
+    ]
+  },
+  {
+    "date": "2026-12-05",
+    "entries": [
+      {
+        "time": "05:12",
+        "kind": "支出",
+        "item": "鲜碱面",
+        "qty": 64,
+        "unit": "斤",
+        "amount_cents": 28800
+      },
+      {
+        "time": "05:20",
+        "kind": "支出",
+        "item": "鲜鱼籽",
+        "qty": 5.0,
+        "unit": "斤",
+        "amount_cents": 16000
+      },
+      {
+        "time": "05:36",
+        "kind": "支出",
+        "item": "猪肉",
+        "qty": 9.9,
+        "unit": "斤",
+        "amount_cents": 13860
+      },
+      {
+        "time": "05:42",
+        "kind": "支出",
+        "item": "葱花",
+        "qty": 2.6,
+        "unit": "斤",
+        "amount_cents": 988
+      },
+      {
+        "time": "06:03",
+        "kind": "支出",
+        "item": "牛肉",
+        "qty": 3.6,
+        "unit": "斤",
+        "amount_cents": 12960
+      },
+      {
+        "time": "07:27",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 62,
+        "unit": "碗",
+        "amount_cents": 111600
+      },
+      {
+        "time": "08:03",
+        "kind": "收入",
+        "item": "热干面",
+        "qty": 41,
+        "unit": "碗",
+        "amount_cents": 24600
+      },
+      {
+        "time": "08:32",
+        "kind": "收入",
+        "item": "卤蛋",
+        "qty": 43,
+        "unit": "个",
+        "amount_cents": 8600
+      },
+      {
+        "time": "09:10",
+        "kind": "收入",
+        "item": "三鲜豆皮",
+        "qty": 27,
+        "unit": "份",
+        "amount_cents": 21600
+      },
+      {
+        "time": "09:26",
+        "kind": "收入",
+        "item": "牛肉面",
+        "qty": 24,
+        "unit": "碗",
+        "amount_cents": 43200
+      },
+      {
+        "time": "10:02",
+        "kind": "收入",
+        "item": "豆浆",
+        "qty": 60,
+        "unit": "杯",
+        "amount_cents": 15000
+      },
+      {
+        "time": "10:15",
+        "kind": "支出",
+        "item": "黄豆酱",
+        "qty": 3.0,
+        "unit": "斤",
+        "amount_cents": 2400
+      },
+      {
+        "time": "10:38",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 62,
+        "unit": "碗",
+        "amount_cents": 111600
+      }
+    ]
+  },
+  {
+    "date": "2026-12-06",
+    "entries": [
+      {
+        "time": "05:12",
+        "kind": "支出",
+        "item": "鲜碱面",
+        "qty": 58,
+        "unit": "斤",
+        "amount_cents": 26100
+      },
+      {
+        "time": "05:20",
+        "kind": "支出",
+        "item": "鲜鱼籽",
+        "qty": 4.1,
+        "unit": "斤",
+        "amount_cents": 13120
+      },
+      {
+        "time": "05:36",
+        "kind": "支出",
+        "item": "猪肉",
+        "qty": 8.2,
+        "unit": "斤",
+        "amount_cents": 11480
+      },
+      {
+        "time": "05:42",
+        "kind": "支出",
+        "item": "葱花",
+        "qty": 2.4,
+        "unit": "斤",
+        "amount_cents": 912
+      },
+      {
+        "time": "06:03",
+        "kind": "支出",
+        "item": "牛肉",
+        "qty": 3.3,
+        "unit": "斤",
+        "amount_cents": 11880
+      },
+      {
+        "time": "07:27",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 51,
+        "unit": "碗",
+        "amount_cents": 91800
+      },
+      {
+        "time": "08:03",
+        "kind": "收入",
+        "item": "热干面",
+        "qty": 45,
+        "unit": "碗",
+        "amount_cents": 27000
+      },
+      {
+        "time": "08:32",
+        "kind": "收入",
+        "item": "卤蛋",
+        "qty": 41,
+        "unit": "个",
+        "amount_cents": 8200
+      },
+      {
+        "time": "09:10",
+        "kind": "收入",
+        "item": "三鲜豆皮",
+        "qty": 25,
+        "unit": "份",
+        "amount_cents": 20000
+      },
+      {
+        "time": "09:26",
+        "kind": "收入",
+        "item": "牛肉面",
+        "qty": 22,
+        "unit": "碗",
+        "amount_cents": 39600
+      },
+      {
+        "time": "10:02",
+        "kind": "收入",
+        "item": "豆浆",
+        "qty": 57,
+        "unit": "杯",
+        "amount_cents": 14250
+      },
+      {
+        "time": "10:15",
+        "kind": "支出",
+        "item": "黄豆酱",
+        "qty": 2.5,
+        "unit": "斤",
+        "amount_cents": 2000
+      },
+      {
+        "time": "10:38",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 52,
+        "unit": "碗",
+        "amount_cents": 93600
+      }
+    ]
+  },
+  {
+    "date": "2026-12-07",
+    "entries": [
+      {
+        "time": "05:12",
+        "kind": "支出",
+        "item": "鲜碱面",
+        "qty": 50,
+        "unit": "斤",
+        "amount_cents": 22500
+      },
+      {
+        "time": "05:20",
+        "kind": "支出",
+        "item": "鲜鱼籽",
+        "qty": 3.7,
+        "unit": "斤",
+        "amount_cents": 11840
+      },
+      {
+        "time": "05:36",
+        "kind": "支出",
+        "item": "猪肉",
+        "qty": 7.4,
+        "unit": "斤",
+        "amount_cents": 10360
+      },
+      {
+        "time": "05:42",
+        "kind": "支出",
+        "item": "葱花",
+        "qty": 2.1,
+        "unit": "斤",
+        "amount_cents": 798
+      },
+      {
+        "time": "06:03",
+        "kind": "支出",
+        "item": "牛肉",
+        "qty": 2.5,
+        "unit": "斤",
+        "amount_cents": 9000
+      },
+      {
+        "time": "06:19",
+        "kind": "支出",
+        "item": "食用油",
+        "qty": 1,
+        "unit": "桶",
+        "amount_cents": 9500
+      },
+      {
+        "time": "07:27",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 46,
+        "unit": "碗",
+        "amount_cents": 82800
+      },
+      {
+        "time": "08:03",
+        "kind": "收入",
+        "item": "热干面",
+        "qty": 37,
+        "unit": "碗",
+        "amount_cents": 22200
+      },
+      {
+        "time": "08:32",
+        "kind": "收入",
+        "item": "卤蛋",
+        "qty": 31,
+        "unit": "个",
+        "amount_cents": 6200
+      },
+      {
+        "time": "09:10",
+        "kind": "收入",
+        "item": "三鲜豆皮",
+        "qty": 21,
+        "unit": "份",
+        "amount_cents": 16800
+      },
+      {
+        "time": "09:26",
+        "kind": "收入",
+        "item": "牛肉面",
+        "qty": 17,
+        "unit": "碗",
+        "amount_cents": 30600
+      },
+      {
+        "time": "10:02",
+        "kind": "收入",
+        "item": "豆浆",
+        "qty": 46,
+        "unit": "杯",
+        "amount_cents": 11500
+      },
+      {
+        "time": "10:15",
+        "kind": "支出",
+        "item": "黄豆酱",
+        "qty": 2.2,
+        "unit": "斤",
+        "amount_cents": 1760
+      },
+      {
+        "time": "10:38",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 47,
+        "unit": "碗",
+        "amount_cents": 84600
+      }
+    ]
+  },
+  {
+    "date": "2026-12-08",
+    "entries": [
+      {
+        "time": "05:12",
+        "kind": "支出",
+        "item": "鲜碱面",
+        "qty": 51,
+        "unit": "斤",
+        "amount_cents": 22950
+      },
+      {
+        "time": "05:20",
+        "kind": "支出",
+        "item": "鲜鱼籽",
+        "qty": 3.7,
+        "unit": "斤",
+        "amount_cents": 11840
+      },
+      {
+        "time": "05:36",
+        "kind": "支出",
+        "item": "猪肉",
+        "qty": 7.4,
+        "unit": "斤",
+        "amount_cents": 10360
+      },
+      {
+        "time": "05:42",
+        "kind": "支出",
+        "item": "葱花",
+        "qty": 2.1,
+        "unit": "斤",
+        "amount_cents": 798
+      },
+      {
+        "time": "06:03",
+        "kind": "支出",
+        "item": "牛肉",
+        "qty": 2.7,
+        "unit": "斤",
+        "amount_cents": 9720
+      },
+      {
+        "time": "07:27",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 46,
+        "unit": "碗",
+        "amount_cents": 82800
+      },
+      {
+        "time": "08:03",
+        "kind": "收入",
+        "item": "热干面",
+        "qty": 40,
+        "unit": "碗",
+        "amount_cents": 24000
+      },
+      {
+        "time": "08:32",
+        "kind": "收入",
+        "item": "卤蛋",
+        "qty": 40,
+        "unit": "个",
+        "amount_cents": 8000
+      },
+      {
+        "time": "09:10",
+        "kind": "收入",
+        "item": "三鲜豆皮",
+        "qty": 22,
+        "unit": "份",
+        "amount_cents": 17600
+      },
+      {
+        "time": "09:26",
+        "kind": "收入",
+        "item": "牛肉面",
+        "qty": 18,
+        "unit": "碗",
+        "amount_cents": 32400
+      },
+      {
+        "time": "10:02",
+        "kind": "收入",
+        "item": "豆浆",
+        "qty": 52,
+        "unit": "杯",
+        "amount_cents": 13000
+      },
+      {
+        "time": "10:15",
+        "kind": "支出",
+        "item": "黄豆酱",
+        "qty": 2.2,
+        "unit": "斤",
+        "amount_cents": 1760
+      },
+      {
+        "time": "10:38",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 46,
+        "unit": "碗",
+        "amount_cents": 82800
+      }
+    ]
+  },
+  {
+    "date": "2026-12-09",
+    "entries": [
+      {
+        "time": "05:12",
+        "kind": "支出",
+        "item": "鲜碱面",
+        "qty": 48,
+        "unit": "斤",
+        "amount_cents": 21600
+      },
+      {
+        "time": "05:20",
+        "kind": "支出",
+        "item": "鲜鱼籽",
+        "qty": 3.6,
+        "unit": "斤",
+        "amount_cents": 11520
+      },
+      {
+        "time": "05:36",
+        "kind": "支出",
+        "item": "猪肉",
+        "qty": 7.3,
+        "unit": "斤",
+        "amount_cents": 10220
+      },
+      {
+        "time": "05:42",
+        "kind": "支出",
+        "item": "葱花",
+        "qty": 2.0,
+        "unit": "斤",
+        "amount_cents": 760
+      },
+      {
+        "time": "06:03",
+        "kind": "支出",
+        "item": "牛肉",
+        "qty": 2.9,
+        "unit": "斤",
+        "amount_cents": 10440
+      },
+      {
+        "time": "07:27",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 45,
+        "unit": "碗",
+        "amount_cents": 81000
+      },
+      {
+        "time": "08:03",
+        "kind": "收入",
+        "item": "热干面",
+        "qty": 31,
+        "unit": "碗",
+        "amount_cents": 18600
+      },
+      {
+        "time": "08:32",
+        "kind": "收入",
+        "item": "卤蛋",
+        "qty": 30,
+        "unit": "个",
+        "amount_cents": 6000
+      },
+      {
+        "time": "09:10",
+        "kind": "收入",
+        "item": "三鲜豆皮",
+        "qty": 20,
+        "unit": "份",
+        "amount_cents": 16000
+      },
+      {
+        "time": "09:26",
+        "kind": "收入",
+        "item": "牛肉面",
+        "qty": 19,
+        "unit": "碗",
+        "amount_cents": 34200
+      },
+      {
+        "time": "10:02",
+        "kind": "收入",
+        "item": "豆浆",
+        "qty": 44,
+        "unit": "杯",
+        "amount_cents": 11000
+      },
+      {
+        "time": "10:15",
+        "kind": "支出",
+        "item": "黄豆酱",
+        "qty": 2.2,
+        "unit": "斤",
+        "amount_cents": 1760
+      },
+      {
+        "time": "10:38",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 46,
+        "unit": "碗",
+        "amount_cents": 82800
+      }
+    ]
+  },
+  {
+    "date": "2026-12-10",
+    "entries": [
+      {
+        "time": "05:12",
+        "kind": "支出",
+        "item": "鲜碱面",
+        "qty": 51,
+        "unit": "斤",
+        "amount_cents": 22950
+      },
+      {
+        "time": "05:20",
+        "kind": "支出",
+        "item": "鲜鱼籽",
+        "qty": 3.6,
+        "unit": "斤",
+        "amount_cents": 11520
+      },
+      {
+        "time": "05:36",
+        "kind": "支出",
+        "item": "猪肉",
+        "qty": 7.2,
+        "unit": "斤",
+        "amount_cents": 10080
+      },
+      {
+        "time": "05:42",
+        "kind": "支出",
+        "item": "葱花",
+        "qty": 2.1,
+        "unit": "斤",
+        "amount_cents": 798
+      },
+      {
+        "time": "06:03",
+        "kind": "支出",
+        "item": "牛肉",
+        "qty": 3.0,
+        "unit": "斤",
+        "amount_cents": 10800
+      },
+      {
+        "time": "06:19",
+        "kind": "支出",
+        "item": "食用油",
+        "qty": 1,
+        "unit": "桶",
+        "amount_cents": 9500
+      },
+      {
+        "time": "07:27",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 45,
+        "unit": "碗",
+        "amount_cents": 81000
+      },
+      {
+        "time": "08:03",
+        "kind": "收入",
+        "item": "热干面",
+        "qty": 41,
+        "unit": "碗",
+        "amount_cents": 24600
+      },
+      {
+        "time": "08:32",
+        "kind": "收入",
+        "item": "卤蛋",
+        "qty": 31,
+        "unit": "个",
+        "amount_cents": 6200
+      },
+      {
+        "time": "09:10",
+        "kind": "收入",
+        "item": "三鲜豆皮",
+        "qty": 21,
+        "unit": "份",
+        "amount_cents": 16800
+      },
+      {
+        "time": "09:26",
+        "kind": "收入",
+        "item": "牛肉面",
+        "qty": 20,
+        "unit": "碗",
+        "amount_cents": 36000
+      },
+      {
+        "time": "10:02",
+        "kind": "收入",
+        "item": "豆浆",
+        "qty": 51,
+        "unit": "杯",
+        "amount_cents": 12750
+      },
+      {
+        "time": "10:15",
+        "kind": "支出",
+        "item": "黄豆酱",
+        "qty": 2.1,
+        "unit": "斤",
+        "amount_cents": 1680
+      },
+      {
+        "time": "10:38",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 45,
+        "unit": "碗",
+        "amount_cents": 81000
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
+    "entries": [
+      {
+        "time": "05:12",
+        "kind": "支出",
+        "item": "鲜碱面",
+        "qty": 65,
+        "unit": "斤",
+        "amount_cents": 29250
+      },
+      {
+        "time": "05:20",
+        "kind": "支出",
+        "item": "鲜鱼籽",
+        "qty": 4.8,
+        "unit": "斤",
+        "amount_cents": 15360
+      },
+      {
+        "time": "05:36",
+        "kind": "支出",
+        "item": "猪肉",
+        "qty": 9.5,
+        "unit": "斤",
+        "amount_cents": 13300
+      },
+      {
+        "time": "05:42",
+        "kind": "支出",
+        "item": "葱花",
+        "qty": 2.7,
+        "unit": "斤",
+        "amount_cents": 1026
+      },
+      {
+        "time": "06:03",
+        "kind": "支出",
+        "item": "牛肉",
+        "qty": 3.6,
+        "unit": "斤",
+        "amount_cents": 12960
+      },
+      {
+        "time": "07:27",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 59,
+        "unit": "碗",
+        "amount_cents": 106200
+      },
+      {
+        "time": "08:03",
+        "kind": "收入",
+        "item": "热干面",
+        "qty": 47,
+        "unit": "碗",
+        "amount_cents": 28200
+      },
+      {
+        "time": "08:32",
+        "kind": "收入",
+        "item": "卤蛋",
+        "qty": 40,
+        "unit": "个",
+        "amount_cents": 8000
+      },
+      {
+        "time": "09:10",
+        "kind": "收入",
+        "item": "三鲜豆皮",
+        "qty": 29,
+        "unit": "份",
+        "amount_cents": 23200
+      },
+      {
+        "time": "09:26",
+        "kind": "收入",
+        "item": "牛肉面",
+        "qty": 24,
+        "unit": "碗",
+        "amount_cents": 43200
+      },
+      {
+        "time": "10:02",
+        "kind": "收入",
+        "item": "豆浆",
+        "qty": 57,
+        "unit": "杯",
+        "amount_cents": 14250
+      },
+      {
+        "time": "10:15",
+        "kind": "支出",
+        "item": "黄豆酱",
+        "qty": 2.8,
+        "unit": "斤",
+        "amount_cents": 2240
+      },
+      {
+        "time": "10:38",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 60,
+        "unit": "碗",
+        "amount_cents": 108000
+      }
+    ]
+  },
+  {
+    "date": "2026-12-12",
+    "entries": [
+      {
+        "time": "05:12",
+        "kind": "支出",
+        "item": "鲜碱面",
+        "qty": 68,
+        "unit": "斤",
+        "amount_cents": 30600
+      },
+      {
+        "time": "05:20",
+        "kind": "支出",
+        "item": "鲜鱼籽",
+        "qty": 5.1,
+        "unit": "斤",
+        "amount_cents": 16320
+      },
+      {
+        "time": "05:36",
+        "kind": "支出",
+        "item": "猪肉",
+        "qty": 10.2,
+        "unit": "斤",
+        "amount_cents": 14280
+      },
+      {
+        "time": "05:42",
+        "kind": "支出",
+        "item": "葱花",
+        "qty": 2.8,
+        "unit": "斤",
+        "amount_cents": 1064
+      },
+      {
+        "time": "06:03",
+        "kind": "支出",
+        "item": "牛肉",
+        "qty": 3.9,
+        "unit": "斤",
+        "amount_cents": 14040
+      },
+      {
+        "time": "07:27",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 63,
+        "unit": "碗",
+        "amount_cents": 113400
+      },
+      {
+        "time": "08:03",
+        "kind": "收入",
+        "item": "热干面",
+        "qty": 48,
+        "unit": "碗",
+        "amount_cents": 28800
+      },
+      {
+        "time": "08:32",
+        "kind": "收入",
+        "item": "卤蛋",
+        "qty": 47,
+        "unit": "个",
+        "amount_cents": 9400
+      },
+      {
+        "time": "09:10",
+        "kind": "收入",
+        "item": "三鲜豆皮",
+        "qty": 32,
+        "unit": "份",
+        "amount_cents": 25600
+      },
+      {
+        "time": "09:26",
+        "kind": "收入",
+        "item": "牛肉面",
+        "qty": 26,
+        "unit": "碗",
+        "amount_cents": 46800
+      },
+      {
+        "time": "10:02",
+        "kind": "收入",
+        "item": "豆浆",
+        "qty": 69,
+        "unit": "杯",
+        "amount_cents": 17250
+      },
+      {
+        "time": "10:15",
+        "kind": "支出",
+        "item": "黄豆酱",
+        "qty": 3.0,
+        "unit": "斤",
+        "amount_cents": 2400
+      },
+      {
+        "time": "10:38",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 64,
+        "unit": "碗",
+        "amount_cents": 115200
+      }
+    ]
+  },
+  {
+    "date": "2026-12-13",
+    "entries": [
+      {
+        "time": "05:12",
+        "kind": "支出",
+        "item": "鲜碱面",
+        "qty": 65,
+        "unit": "斤",
+        "amount_cents": 29250
+      },
+      {
+        "time": "05:20",
+        "kind": "支出",
+        "item": "鲜鱼籽",
+        "qty": 4.7,
+        "unit": "斤",
+        "amount_cents": 15040
+      },
+      {
+        "time": "05:36",
+        "kind": "支出",
+        "item": "猪肉",
+        "qty": 9.4,
+        "unit": "斤",
+        "amount_cents": 13160
+      },
+      {
+        "time": "05:42",
+        "kind": "支出",
+        "item": "葱花",
+        "qty": 2.7,
+        "unit": "斤",
+        "amount_cents": 1026
+      },
+      {
+        "time": "06:03",
+        "kind": "支出",
+        "item": "牛肉",
+        "qty": 4.2,
+        "unit": "斤",
+        "amount_cents": 15120
+      },
+      {
+        "time": "06:19",
+        "kind": "支出",
+        "item": "食用油",
+        "qty": 1,
+        "unit": "桶",
+        "amount_cents": 9500
+      },
+      {
+        "time": "07:27",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 58,
+        "unit": "碗",
+        "amount_cents": 104400
+      },
+      {
+        "time": "08:03",
+        "kind": "收入",
+        "item": "热干面",
+        "qty": 46,
+        "unit": "碗",
+        "amount_cents": 27600
+      },
+      {
+        "time": "08:32",
+        "kind": "收入",
+        "item": "卤蛋",
+        "qty": 49,
+        "unit": "个",
+        "amount_cents": 9800
+      },
+      {
+        "time": "09:10",
+        "kind": "收入",
+        "item": "三鲜豆皮",
+        "qty": 29,
+        "unit": "份",
+        "amount_cents": 23200
+      },
+      {
+        "time": "09:26",
+        "kind": "收入",
+        "item": "牛肉面",
+        "qty": 28,
+        "unit": "碗",
+        "amount_cents": 50400
+      },
+      {
+        "time": "10:02",
+        "kind": "收入",
+        "item": "豆浆",
+        "qty": 64,
+        "unit": "杯",
+        "amount_cents": 16000
+      },
+      {
+        "time": "10:15",
+        "kind": "支出",
+        "item": "黄豆酱",
+        "qty": 2.8,
+        "unit": "斤",
+        "amount_cents": 2240
+      },
+      {
+        "time": "10:38",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 59,
+        "unit": "碗",
+        "amount_cents": 106200
+      }
+    ]
+  },
+  {
+    "date": "2026-12-14",
+    "entries": [
+      {
+        "time": "05:12",
+        "kind": "支出",
+        "item": "鲜碱面",
+        "qty": 42,
+        "unit": "斤",
+        "amount_cents": 18900
+      },
+      {
+        "time": "05:20",
+        "kind": "支出",
+        "item": "鲜鱼籽",
+        "qty": 3.1,
+        "unit": "斤",
+        "amount_cents": 9920
+      },
+      {
+        "time": "05:36",
+        "kind": "支出",
+        "item": "猪肉",
+        "qty": 6.2,
+        "unit": "斤",
+        "amount_cents": 8680
+      },
+      {
+        "time": "05:42",
+        "kind": "支出",
+        "item": "葱花",
+        "qty": 1.7,
+        "unit": "斤",
+        "amount_cents": 646
+      },
+      {
+        "time": "06:03",
+        "kind": "支出",
+        "item": "牛肉",
+        "qty": 2.4,
+        "unit": "斤",
+        "amount_cents": 8640
+      },
+      {
+        "time": "07:27",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 38,
+        "unit": "碗",
+        "amount_cents": 68400
+      },
+      {
+        "time": "08:03",
+        "kind": "收入",
+        "item": "热干面",
+        "qty": 31,
+        "unit": "碗",
+        "amount_cents": 18600
+      },
+      {
+        "time": "08:32",
+        "kind": "收入",
+        "item": "卤蛋",
+        "qty": 28,
+        "unit": "个",
+        "amount_cents": 5600
+      },
+      {
+        "time": "09:10",
+        "kind": "收入",
+        "item": "三鲜豆皮",
+        "qty": 19,
+        "unit": "份",
+        "amount_cents": 15200
+      },
+      {
+        "time": "09:26",
+        "kind": "收入",
+        "item": "牛肉面",
+        "qty": 16,
+        "unit": "碗",
+        "amount_cents": 28800
+      },
+      {
+        "time": "10:02",
+        "kind": "收入",
+        "item": "豆浆",
+        "qty": 47,
+        "unit": "杯",
+        "amount_cents": 11750
+      },
+      {
+        "time": "10:15",
+        "kind": "支出",
+        "item": "黄豆酱",
+        "qty": 1.8,
+        "unit": "斤",
+        "amount_cents": 1440
+      },
+      {
+        "time": "10:38",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 39,
+        "unit": "碗",
+        "amount_cents": 70200
+      }
+    ]
+  },
+  {
+    "date": "2026-12-15",
+    "entries": [
+      {
+        "time": "05:12",
+        "kind": "支出",
+        "item": "鲜碱面",
+        "qty": 49,
+        "unit": "斤",
+        "amount_cents": 22050
+      },
+      {
+        "time": "05:20",
+        "kind": "支出",
+        "item": "鲜鱼籽",
+        "qty": 3.7,
+        "unit": "斤",
+        "amount_cents": 11840
+      },
+      {
+        "time": "05:36",
+        "kind": "支出",
+        "item": "猪肉",
+        "qty": 7.4,
+        "unit": "斤",
+        "amount_cents": 10360
+      },
+      {
+        "time": "05:42",
+        "kind": "支出",
+        "item": "葱花",
+        "qty": 2.0,
+        "unit": "斤",
+        "amount_cents": 760
+      },
+      {
+        "time": "06:03",
+        "kind": "支出",
+        "item": "牛肉",
+        "qty": 2.2,
+        "unit": "斤",
+        "amount_cents": 7920
+      },
+      {
+        "time": "07:27",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 46,
+        "unit": "碗",
+        "amount_cents": 82800
+      },
+      {
+        "time": "08:03",
+        "kind": "收入",
+        "item": "热干面",
+        "qty": 36,
+        "unit": "碗",
+        "amount_cents": 21600
+      },
+      {
+        "time": "08:32",
+        "kind": "收入",
+        "item": "卤蛋",
+        "qty": 29,
+        "unit": "个",
+        "amount_cents": 5800
+      },
+      {
+        "time": "09:10",
+        "kind": "收入",
+        "item": "三鲜豆皮",
+        "qty": 22,
+        "unit": "份",
+        "amount_cents": 17600
+      },
+      {
+        "time": "09:26",
+        "kind": "收入",
+        "item": "牛肉面",
+        "qty": 15,
+        "unit": "碗",
+        "amount_cents": 27000
+      },
+      {
+        "time": "10:02",
+        "kind": "收入",
+        "item": "豆浆",
+        "qty": 53,
+        "unit": "杯",
+        "amount_cents": 13250
+      },
+      {
+        "time": "10:15",
+        "kind": "支出",
+        "item": "黄豆酱",
+        "qty": 2.2,
+        "unit": "斤",
+        "amount_cents": 1760
+      },
+      {
+        "time": "10:38",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 46,
+        "unit": "碗",
+        "amount_cents": 82800
+      }
+    ]
+  },
+  {
+    "date": "2026-12-16",
+    "entries": [
+      {
+        "time": "05:12",
+        "kind": "支出",
+        "item": "鲜碱面",
+        "qty": 55,
+        "unit": "斤",
+        "amount_cents": 24750
+      },
+      {
+        "time": "05:20",
+        "kind": "支出",
+        "item": "鲜鱼籽",
+        "qty": 4.0,
+        "unit": "斤",
+        "amount_cents": 12800
+      },
+      {
+        "time": "05:36",
+        "kind": "支出",
+        "item": "猪肉",
+        "qty": 8.0,
+        "unit": "斤",
+        "amount_cents": 11200
+      },
+      {
+        "time": "05:42",
+        "kind": "支出",
+        "item": "葱花",
+        "qty": 2.3,
+        "unit": "斤",
+        "amount_cents": 874
+      },
+      {
+        "time": "06:03",
+        "kind": "支出",
+        "item": "牛肉",
+        "qty": 3.1,
+        "unit": "斤",
+        "amount_cents": 11160
+      },
+      {
+        "time": "06:19",
+        "kind": "支出",
+        "item": "食用油",
+        "qty": 1,
+        "unit": "桶",
+        "amount_cents": 9500
+      },
+      {
+        "time": "07:27",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 50,
+        "unit": "碗",
+        "amount_cents": 90000
+      },
+      {
+        "time": "08:03",
+        "kind": "收入",
+        "item": "热干面",
+        "qty": 42,
+        "unit": "碗",
+        "amount_cents": 25200
+      },
+      {
+        "time": "08:32",
+        "kind": "收入",
+        "item": "卤蛋",
+        "qty": 34,
+        "unit": "个",
+        "amount_cents": 6800
+      },
+      {
+        "time": "09:10",
+        "kind": "收入",
+        "item": "三鲜豆皮",
+        "qty": 24,
+        "unit": "份",
+        "amount_cents": 19200
+      },
+      {
+        "time": "09:26",
+        "kind": "收入",
+        "item": "牛肉面",
+        "qty": 21,
+        "unit": "碗",
+        "amount_cents": 37800
+      },
+      {
+        "time": "10:02",
+        "kind": "收入",
+        "item": "豆浆",
+        "qty": 55,
+        "unit": "杯",
+        "amount_cents": 13750
+      },
+      {
+        "time": "10:15",
+        "kind": "支出",
+        "item": "黄豆酱",
+        "qty": 2.4,
+        "unit": "斤",
+        "amount_cents": 1920
+      },
+      {
+        "time": "10:38",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 50,
+        "unit": "碗",
+        "amount_cents": 90000
+      }
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "entries": [
+      {
+        "time": "05:12",
+        "kind": "支出",
+        "item": "鲜碱面",
+        "qty": 56,
+        "unit": "斤",
+        "amount_cents": 25200
+      },
+      {
+        "time": "05:20",
+        "kind": "支出",
+        "item": "鲜鱼籽",
+        "qty": 4.0,
+        "unit": "斤",
+        "amount_cents": 12800
+      },
+      {
+        "time": "05:36",
+        "kind": "支出",
+        "item": "猪肉",
+        "qty": 8.1,
+        "unit": "斤",
+        "amount_cents": 11340
+      },
+      {
+        "time": "05:42",
+        "kind": "支出",
+        "item": "葱花",
+        "qty": 2.3,
+        "unit": "斤",
+        "amount_cents": 874
+      },
+      {
+        "time": "06:03",
+        "kind": "支出",
+        "item": "牛肉",
+        "qty": 2.9,
+        "unit": "斤",
+        "amount_cents": 10440
+      },
+      {
+        "time": "07:27",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 50,
+        "unit": "碗",
+        "amount_cents": 90000
+      },
+      {
+        "time": "08:03",
+        "kind": "收入",
+        "item": "热干面",
+        "qty": 44,
+        "unit": "碗",
+        "amount_cents": 26400
+      },
+      {
+        "time": "08:32",
+        "kind": "收入",
+        "item": "卤蛋",
+        "qty": 38,
+        "unit": "个",
+        "amount_cents": 7600
+      },
+      {
+        "time": "09:10",
+        "kind": "收入",
+        "item": "三鲜豆皮",
+        "qty": 25,
+        "unit": "份",
+        "amount_cents": 20000
+      },
+      {
+        "time": "09:26",
+        "kind": "收入",
+        "item": "牛肉面",
+        "qty": 19,
+        "unit": "碗",
+        "amount_cents": 34200
+      },
+      {
+        "time": "10:02",
+        "kind": "收入",
+        "item": "豆浆",
+        "qty": 51,
+        "unit": "杯",
+        "amount_cents": 12750
+      },
+      {
+        "time": "10:15",
+        "kind": "支出",
+        "item": "黄豆酱",
+        "qty": 2.4,
+        "unit": "斤",
+        "amount_cents": 1920
+      },
+      {
+        "time": "10:38",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 51,
+        "unit": "碗",
+        "amount_cents": 91800
+      }
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "entries": [
+      {
+        "time": "05:12",
+        "kind": "支出",
+        "item": "鲜碱面",
+        "qty": 61,
+        "unit": "斤",
+        "amount_cents": 27450
+      },
+      {
+        "time": "05:20",
+        "kind": "支出",
+        "item": "鲜鱼籽",
+        "qty": 4.5,
+        "unit": "斤",
+        "amount_cents": 14400
+      },
+      {
+        "time": "05:36",
+        "kind": "支出",
+        "item": "猪肉",
+        "qty": 9.0,
+        "unit": "斤",
+        "amount_cents": 12600
+      },
+      {
+        "time": "05:42",
+        "kind": "支出",
+        "item": "葱花",
+        "qty": 2.5,
+        "unit": "斤",
+        "amount_cents": 950
+      },
+      {
+        "time": "06:03",
+        "kind": "支出",
+        "item": "牛肉",
+        "qty": 3.3,
+        "unit": "斤",
+        "amount_cents": 11880
+      },
+      {
+        "time": "07:27",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 56,
+        "unit": "碗",
+        "amount_cents": 100800
+      },
+      {
+        "time": "08:03",
+        "kind": "收入",
+        "item": "热干面",
+        "qty": 45,
+        "unit": "碗",
+        "amount_cents": 27000
+      },
+      {
+        "time": "08:32",
+        "kind": "收入",
+        "item": "卤蛋",
+        "qty": 40,
+        "unit": "个",
+        "amount_cents": 8000
+      },
+      {
+        "time": "09:10",
+        "kind": "收入",
+        "item": "三鲜豆皮",
+        "qty": 25,
+        "unit": "份",
+        "amount_cents": 20000
+      },
+      {
+        "time": "09:26",
+        "kind": "收入",
+        "item": "牛肉面",
+        "qty": 22,
+        "unit": "碗",
+        "amount_cents": 39600
+      },
+      {
+        "time": "10:02",
+        "kind": "收入",
+        "item": "豆浆",
+        "qty": 54,
+        "unit": "杯",
+        "amount_cents": 13500
+      },
+      {
+        "time": "10:15",
+        "kind": "支出",
+        "item": "黄豆酱",
+        "qty": 2.7,
+        "unit": "斤",
+        "amount_cents": 2160
+      },
+      {
+        "time": "10:38",
+        "kind": "收入",
+        "item": "招牌鱼籽炸酱面",
+        "qty": 56,
+        "unit": "碗",
+        "amount_cents": 100800
+      }
+    ]
+  }
+]

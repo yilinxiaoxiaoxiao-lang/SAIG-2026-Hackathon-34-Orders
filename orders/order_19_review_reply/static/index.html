@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#9a3412">
+  <title>外卖评价回复助手 · 陶仙居鱼籽炸酱面</title>
+  <link rel="icon" href="/static/brand.svg">
+  <link rel="stylesheet" href="/static/style.css?v=refine2">
+  <script src="http://127.0.0.1:8000/api/voice-polyfill.js"></script>
+  <script src="/static/main.js?v=refine2" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <div class="identity">
+        <img src="/static/brand.svg" width="46" height="46" alt="">
+        <div class="wordmark">陶仙居<small>鱼籽炸酱面</small></div>
+        <h1>外卖评价回复助手</h1>
+      </div>
+      <div class="tools">
+        <button id="pack-choice" class="button subtle" aria-haspopup="dialog"><i data-icon="database"></i><span id="pack-name">选择评价包</span><i data-icon="down"></i></button>
+        <button id="import" class="button primary"><i data-icon="upload"></i>导入评价</button>
+      </div>
+    </div>
+  </header>
+  <section id="notice" aria-label="差评即时提醒">
+    <div class="wrap alertbar">
+      <div class="alarm">
+        <strong><i data-icon="bell"></i>差评即时提醒</strong>
+        <span id="alert-text" role="status">正在读取评价…</span>
+        <button id="urgent" hidden>立即处理<i data-icon="right"></i></button>
+      </div>
+      <div class="redline"><i data-icon="shield"></i>严禁生成假评价/刷好评 · 回复严禁泄露顾客信息</div>
+    </div>
+  </section>
+  <main class="wrap">
+    <section id="metrics" aria-label="评价概览与筛选"></section>
+    <div class="panels">
+      <section class="card inbox" aria-label="评价列表">
+        <div class="list-top">
+          <div class="spread">
+            <h2>评价列表<span class="count" id="count"></span></h2>
+            <div class="segments" id="states">
+              <button data-state="all" aria-pressed="true">全部</button>
+              <button data-state="draft" aria-pressed="false">待回复</button>
+              <button data-state="sent" aria-pressed="false">已发送</button>
+            </div>
+          </div>
+          <div class="searchline">
+            <label class="search"><i data-icon="search"></i><input aria-label="搜索评价、菜品或问题" type="search" id="search" placeholder="搜索评价内容、菜品"></label>
+            <label class="sort"><i data-icon="sort"></i><span id="sort-label">最新优先</span><i data-icon="down"></i>
+              <select id="sort" aria-label="评价排序"><option value="new">最新优先</option><option value="old">最早优先</option><option value="bad">差评优先</option></select>
+            </label>
+          </div>
+        </div>
+        <div id="list" aria-label="选择一条评价"><div class="empty">正在读取评价…</div></div>
+      </section>
+      <section class="card editor" aria-label="回复工作台">
+        <div class="detail-top spread">
+          <h2><button id="back" class="square" aria-label="返回评价列表"><i data-icon="left"></i></button>评价详情</h2>
+          <div class="paging">
+            <span id="position"></span>
+            <button class="square" id="prev" aria-label="上一条评价" title="上一条评价"><i data-icon="left"></i></button>
+            <button class="square" id="next" aria-label="下一条评价" title="下一条评价"><i data-icon="right"></i></button>
+          </div>
+        </div>
+        <div id="detail"></div>
+      </section>
+    </div>
+  </main>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div class="spread modal-top"><h2 id="modal-title"></h2><button id="close" class="square" aria-label="关闭"><i data-icon="x"></i></button></div>
+    <div id="modal-body"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+<!-- SAIG_GLOBAL_PROGRESS_HUD -->
+<script src="/static/progress.js?v=refine2"></script>
+
+  <script src="/static/sagi_theme.js" defer></script>
+</body>
+</html>

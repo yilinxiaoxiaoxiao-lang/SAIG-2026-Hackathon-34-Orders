@@ -1,0 +1,10 @@
+[2026-12-19 13:38:07] === SAIG 2026 本地启动与运行核验日志 (#20 · order_20_noodle_posters) ===
+[2026-12-19 13:38:07] Working Directory : g:\Workspace\SAGI大赛\orders\order_20_noodle_posters
+[2026-12-19 13:38:07] Launch Command    : python -m uvicorn app:app --host 127.0.0.1 --port 8020
+[2026-12-19 13:38:07] Frontend Entry    : static/index.html (含手机端响应式适配 + 浅色/深色主题切换)
+[2026-12-19 13:38:07] SQLite Databases  : 1 database(s) verified
+[2026-12-19 13:38:07]   DB -> data/noodle_posters.db | tables=3 | rows=1 | [file_assets, audit_events, poster_catalog_snapshots]
+[2026-12-19 13:38:07] Health Probe      : GET http://127.0.0.1:8020/api/health -> HTTP 200 | {"ok":true,"status":"ok","order":20,"ready":true}
+[2026-12-19 13:38:07] Cloud Endpoint    : http://150.40.181.51:8020/ (HTTP 200 OK)
+[2026-12-19 13:38:07] Redline SelfCheck : PASS (真实后端+SQLite持久化 / 手机端适配 / 明暗主题切换 / 零违禁项)
+[2026-12-19 13:38:07] STATUS            : READY_FOR_DELIVERY

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fffbeb">
+  <title>店主管理 · 陶仙居鱼籽炸酱面</title>
+  <link rel="icon" href="/static/images/logo.svg">
+  <link rel="preload" href="/static/fonts/MaShanZheng-menu.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/static/style.css?v=spec2">
+  <link rel="stylesheet" href="/static/specs.css?v=spec2">
+  <link rel="stylesheet" href="/static/staff.css">
+  <script defer src="/static/specs.js?v=spec2"></script>
+  <script defer src="/static/shared.js?v=spec2"></script>
+  <script defer src="/static/staff.js"></script>
+  <script defer src="/static/admin.js"></script>
+</head>
+<body class="staff admin">
+  <header><div class="wrap mast"><div id="brand"></div><nav class="tools"><a href="/">顾客点单</a><a href="/kitchen">后厨收单</a><a aria-current="page" href="/admin">店主管理</a></nav></div></header>
+  <main class="wrap">
+    
+    <div class="sectionHead split">
+      <div><h1>菜单管理</h1><span id="sync">连接中</span></div>
+      <div class="tools"><button id="getQR" class="outline" data-icon="qr">点单码</button><button class="primary" id="create" data-icon="plus">新增菜品</button></div>
+    </div>
+    <section class="paper inventory">
+      <div class="split filterRow">
+        <nav id="inventoryTabs" aria-label="在售状态"></nav>
+        <label class="search" data-icon="search"><input id="filter" type="search" placeholder="搜索菜名" aria-label="搜索菜名"></label>
+      </div>
+      <div class="stockRow tableHead"><span>菜品</span><span>分类</span><span>单价（元）</span><span>状态</span><span>操作</span></div>
+      <div id="inventory">正在取菜单…</div>
+    </section>
+    <div id="printArea"></div>
+  </main>
+  <dialog id="modal" aria-labelledby="modalTitle">
+    <div class="modalTop split"><h2 id="modalTitle"></h2><button class="close" data-icon="close" aria-label="关闭"></button></div>
+    <div id="panel"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
