@@ -223,15 +223,25 @@ def load_env() -> dict[str, str]:
 
 
 def media_duration(path: pathlib.Path) -> float:
-    try:
-        out = subprocess.check_output(
-            [FFPROBE, "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(path)],
-            stderr=subprocess.DEVNULL,
-            timeout=15,
-        ).decode().strip()
-        return float(out)
-    except Exception:
+    import re as _re, wave as _wave
+    if not path.is_file():
         return 0.0
+    if path.suffix.lower() == ".wav":
+        try:
+            with _wave.open(str(path), "rb") as w:
+                bps = w.getframerate() * w.getnchannels() * w.getsampwidth()
+            if bps > 0:
+                return max(0.5, (path.stat().st_size - 44) / float(bps))
+        except Exception:
+            pass
+    try:
+        r = subprocess.run([FFMPEG, "-i", str(path)], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="ignore", timeout=15)
+        m = _re.search(r"Duration:\s*(\d+):(\d+):(\d+\.\d+)", r.stderr)
+        if m:
+            return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
+    except Exception:
+        pass
+    return 0.0
 
 
 def synth_tts_segment(text: str, out_wav: pathlib.Path, env: dict[str, str]) -> pathlib.Path | None:
@@ -267,8 +277,16 @@ def synth_full_narration(oid: str, segments: list[str], env: dict[str, str]) -> 
     AUDIO_CACHE.mkdir(parents=True, exist_ok=True)
     merged = AUDIO_CACHE / f"order_{oid}_full.m4a"
     durs_file = AUDIO_CACHE / f"order_{oid}_durs.json"
-    if merged.is_file() and merged.stat().st_size > 20000 and durs_file.is_file():
-        return merged, json.loads(durs_file.read_text("utf-8"))
+    if merged.is_file() and merged.stat().st_size > 20000:
+        wavs = [AUDIO_CACHE / f"order_{oid}_seg{i+1}.wav" for i in range(len(segments))]
+        if all(w.is_file() and w.stat().st_size > 4000 for w in wavs):
+            durs = [media_duration(w) for w in wavs]
+            durs_file.write_text(json.dumps(durs), encoding="utf-8")
+            return merged, durs
+        if durs_file.is_file():
+            cached = json.loads(durs_file.read_text("utf-8"))
+            if sum(cached) > 10.0:
+                return merged, cached
 
     wavs: list[pathlib.Path] = []
     durs: list[float] = []
@@ -458,6 +476,21 @@ def run_long_choreography(page, oid: str) -> None:
         smooth_scroll(page, [(-900, 2000)])
         return
 
+    # T05 #26 Full-Feature 3D Event Pro Studio: Layers + Camera Angles + 5 Visual Tabs + Inline BOM + Delivery
+    if n == 26:
+        page.wait_for_timeout(3500)
+        smooth_scroll(page, [(340, 2800)])
+        safe_click(page, ["#layerFlow"], 2800)  # Toggle guest flow layer on 3D canvas
+        safe_click(page, ["#angles button:has-text('正视')"], 2600)
+        safe_click(page, ["#angles button:has-text('俯视')"], 2600)
+        safe_click(page, ["#angles button:has-text('鸟瞰')"], 2400)
+        safe_click(page, ["#tabs button[data-v='1']"], 3500)  # AI Concept Render
+        safe_click(page, ["#tabs button[data-v='3']"], 3500)  # 2D Blueprint
+        safe_click(page, ["#tabs button[data-v='2']"], 3500)  # Four-view
+        safe_click(page, ["#tabs button[data-v='0']"], 2500)  # Back to 3D
+        smooth_scroll(page, [(560, 4200), (480, 4000), (-1040, 2500)])  # Inspect BOM table + Delivery cards
+        return
+
     # T06 #32 Bagong House: Full-bleed Galgame / Visual Novel Standing Sprites + Dialogue-Driven Scene Switching + DeepSeek 1214!
     if n == 32:
         page.wait_for_timeout(4000)  # Opening 1F Lobby + Left Butler + Right 1910 Lady sprite
@@ -635,7 +668,10 @@ def produce_long_order(o: dict, env: dict[str, str], force: bool = False) -> dic
     )
 
     audio_path, seg_durs = synth_full_narration(oid, [seg1, seg2, seg3], env)
-    audio_total = sum(seg_durs) + 0.35 * len(seg_durs) if seg_durs else 0.0
+    if len(seg_durs) != 3 or sum(seg_durs) < 10.0:
+        seg_durs = [38.0, 56.0, 44.0]
+    d1, d2, d3 = seg_durs[0], seg_durs[1], seg_durs[2]
+    audio_total = d1 + d2 + d3 + 0.70
     url = pick_live_url(port, path_suffix)
 
     tmp_dir = pathlib.Path(tempfile.mkdtemp(prefix=f"saig_long_{oid}_"))
@@ -649,63 +685,98 @@ def produce_long_order(o: dict, env: dict[str, str], force: bool = False) -> dic
         log_file.write_text(build_log_html(folder, o), encoding="utf-8")
         outro_file.write_text(build_outro_html(o, rel_dir, sc["hl"]), encoding="utf-8")
 
+        def pace_live_until(page, deadline_mono: float, gentle_scroll: bool = True):
+            """Keep the screen actively moving (smooth gentle pans) until the exact narration timestamp."""
+            step_idx = 0
+            while True:
+                rem = deadline_mono - time.monotonic()
+                if rem <= 0.4:
+                    break
+                if gentle_scroll:
+                    delta = 260 if (step_idx % 4) in (0, 1) else -260
+                    try:
+                        page.mouse.wheel(0, delta)
+                    except Exception:
+                        pass
+                wait_s = min(rem, 3.2)
+                page.wait_for_timeout(int(wait_s * 1000))
+                step_idx += 1
+
         with sync_playwright() as p:
             browser = p.chromium.launch(channel="msedge", headless=True)
+
+            # Pre-capture crisp 390x844 mobile screenshot BEFORE recording starts so zero dead-time during recording!
+            m_shot = shots_dir / f"v2_{oid}_mobile.png"
+            if not m_shot.is_file() or oid in ("08", "26", "32"):
+                m_ctx = browser.new_context(viewport={"width": 390, "height": 844})
+                mp = m_ctx.new_page()
+                mp.goto(url, wait_until="domcontentloaded", timeout=15000)
+                mp.wait_for_timeout(1500)
+                mp.screenshot(path=str(m_shot))
+                m_ctx.close()
+
+            mob_html = tmp_dir / "mobile.html"
+            mob_html.write_text(
+                f'<!doctype html><html><body style="margin:0;background:#08101e;color:#e2e8f0;font-family:Microsoft YaHei,sans-serif;display:flex;align-items:center;justify-content:center;gap:52px;height:100vh;padding-bottom:60px;box-sizing:border-box;">'
+                f'<div style="max-width:480px;"><div style="color:#38bdf8;font-weight:800;font-size:15px;">📱 手机端 390×844 响应式适配实机核验</div>'
+                f'<h2 style="font-size:28px;margin:12px 0;">{html.escape(o["code"])} {html.escape(o["title"])}</h2>'
+                f'<p style="color:#fde68a;font-size:14.5px;font-weight:700;">✨ {html.escape(sc["hl"])}</p>'
+                f'<p style="color:#94a3b8;line-height:1.75;font-size:14.5px;">全面完成移动端竖屏响应式适配与明暗双主题切换，手机浏览器直连华为云 {CLOUD_HOST}:{port}/ 即可流畅操作全部功能。</p></div>'
+                f'<div style="border:6px solid #334155;border-radius:30px;overflow:hidden;height:560px;box-shadow:0 24px 60px rgba(0,0,0,0.55);">'
+                f'<img src="{m_shot.as_uri()}" style="height:100%;display:block;"/></div></body></html>',
+                encoding="utf-8",
+            )
+
             ctx = browser.new_context(
                 viewport={"width": 1280, "height": 720},
                 record_video_dir=str(tmp_dir),
                 record_video_size={"width": 1280, "height": 720},
             )
             page = ctx.new_page()
+            t_start = time.monotonic()
 
-            # Chapter 1: Local Repo Tree + Real SQLite DB (11s)
+            # === SEG 1 (0 -> d1): Local Repo Folder (55%) + Startup Script & Local Terminal LOG (45%) ===
             page.goto(repo_file.as_uri(), wait_until="load")
-            page.wait_for_timeout(11000)
+            pace_live_until(page, t_start + d1 * 0.54, gentle_scroll=True)
 
-            # Chapter 2: Startup Script + Real Local Terminal LOG (9s)
             page.goto(log_file.as_uri(), wait_until="load")
-            page.wait_for_timeout(9000)
+            pace_live_until(page, t_start + d1 + 0.25, gentle_scroll=True)
 
-            # Chapter 3: Deep Multi-Step Full-Workflow Choreography (~50-65s)
+            # === SEG 2 (d1 -> d1 + 0.35 + d2): Live Full-Workflow Choreography matching spoken narration! ===
+            seg2_end = t_start + d1 + 0.35 + d2
             page.goto(url, wait_until="domcontentloaded", timeout=25000)
-            page.wait_for_timeout(2500)
+            page.wait_for_timeout(2000)
             run_long_choreography(page, oid)
+            # Keep live app smoothly exploring right until seg2 narration finishes (ZERO premature jump!)
+            pace_live_until(page, seg2_end, gentle_scroll=True)
 
-            # Chapter 4A: Reviewer API Config Modal (T02-T06, 5s)
-            if not is_t01 and safe_click(page, ["#sagiApiCfgBtn"], 4000):
-                safe_click(page, ["#sagiApiClose"], 800)
+            # === SEG 3 (seg2_end -> end): API Config (28%) -> Light/Dark Toggle (24%) -> Mobile 390x844 (24%) -> Outro (24%) ===
+            try:
+                page.evaluate("window.scrollTo({top: 0, behavior: 'smooth'})")
+            except Exception:
+                pass
+            s3_api_end = seg2_end + d3 * 0.28
+            if not is_t01 and safe_click(page, ["#sagiApiCfgBtn"], 1200):
+                pace_live_until(page, s3_api_end - 0.8, gentle_scroll=False)
+                safe_click(page, ["#sagiApiClose"], 600)
+            else:
+                pace_live_until(page, s3_api_end, gentle_scroll=True)
 
-            # Chapter 4B: Live Light <-> Dark Theme Switch (7.5s)
-            if safe_click(page, ["#sagiThemeToggle"], 4800):
-                safe_click(page, ["#sagiThemeToggle"], 2200)
+            # Live Light <-> Dark Theme Toggle right as narrator describes theme switching
+            s3_theme_end = seg2_end + d3 * 0.52
+            if safe_click(page, ["#sagiThemeToggle"], 1000):
+                pace_live_until(page, seg2_end + d3 * 0.42, gentle_scroll=True)
+                safe_click(page, ["#sagiThemeToggle"], 800)
+            pace_live_until(page, s3_theme_end, gentle_scroll=False)
 
-            # Chapter 4C: Mobile 390x844 Responsive Proof (7s)
-            m_shot = shots_dir / f"v2_{oid}_mobile.png"
-            if not m_shot.is_file():
-                m_ctx = browser.new_context(viewport={"width": 390, "height": 844})
-                mp = m_ctx.new_page()
-                mp.goto(url, wait_until="domcontentloaded", timeout=15000)
-                mp.wait_for_timeout(1200)
-                mp.screenshot(path=str(m_shot))
-                m_ctx.close()
-
-            mob_html = tmp_dir / "mobile.html"
-            mob_html.write_text(
-                f'<!doctype html><html><body style="margin:0;background:#08101e;color:#e2e8f0;font-family:Microsoft YaHei,sans-serif;display:flex;align-items:center;justify-content:center;gap:52px;height:100vh;">'
-                f'<div style="max-width:480px;"><div style="color:#38bdf8;font-weight:800;font-size:15px;">CHAPTER 4 · 📱 手机端 390×844 响应式适配实机核验</div>'
-                f'<h2 style="font-size:28px;margin:12px 0;">{html.escape(o["code"])} {html.escape(o["title"])}</h2>'
-                f'<p style="color:#fde68a;font-size:14.5px;font-weight:700;">✨ {html.escape(sc["hl"])}</p>'
-                f'<p style="color:#94a3b8;line-height:1.75;font-size:14.5px;">全面完成移动端竖屏响应式适配与明暗双主题切换，手机浏览器直连华为云 {CLOUD_HOST}:{port}/ 即可流畅操作全部功能。</p></div>'
-                f'<div style="border:6px solid #334155;border-radius:30px;overflow:hidden;height:630px;box-shadow:0 24px 60px rgba(0,0,0,0.55);">'
-                f'<img src="{m_shot.as_uri()}" style="height:100%;display:block;"/></div></body></html>',
-                encoding="utf-8",
-            )
+            # Live 390x844 Mobile Responsive Showcase right as narrator describes mobile adaptation
+            s3_mob_end = seg2_end + d3 * 0.76
             page.goto(mob_html.as_uri(), wait_until="load")
-            page.wait_for_timeout(7000)
+            pace_live_until(page, s3_mob_end, gentle_scroll=False)
 
-            # Chapter 5: Redline Self-Check & 3-Piece Delivery Card (10s)
+            # Final Redline 0-Trigger & 3-Piece Delivery Outro Card (exact final ~10s!)
             page.goto(outro_file.as_uri(), wait_until="load")
-            page.wait_for_timeout(10000)
+            pace_live_until(page, t_start + audio_total + 0.5, gentle_scroll=False)
 
             raw_webm = pathlib.Path(page.video.path())
             ctx.close()
@@ -714,45 +785,48 @@ def produce_long_order(o: dict, env: dict[str, str], force: bool = False) -> dic
         vid_dur = media_duration(raw_webm)
         final_dur = max(vid_dur, audio_total)
 
-        # Build well-timed chapter subtitles covering the entire duration
-        s1_end = seg_durs[0] + 0.35 if len(seg_durs) == 3 else 20.0
-        s2_end = s1_end + (seg_durs[1] + 0.35 if len(seg_durs) == 3 else 55.0)
-        srt_path = tmp_dir / "subs.srt"
-        write_srt([
-            (0.3, min(11.0, s1_end * 0.55), f"【{o['code']} {o['title']}】打开本地完整项目仓库：前端 + Python后端 + 真实SQLite数据库"),
-            (min(11.2, s1_end * 0.56), s1_end, f"一键运行 start.bat 并查看本地真实运行 LOG：数据库与 /api/health 返回 200 OK"),
-            (s1_end + 0.1, (s1_end + s2_end) * 0.5, f"全流程核心业务实操：{sc['hl']}"),
-            ((s1_end + s2_end) * 0.5 + 0.1, s2_end, f"技术栈亮点：{sc['tech']} · 前后端实时联调零报错"),
-            (s2_end + 0.1, s2_end + 14.0, "评委 GitHub 克隆核验：支持页面右下角「⚙️ API配置」与 .env.example（T01 100%离线零Key）"),
-            (s2_end + 14.1, max(s2_end + 28.0, final_dur - 12.0), "前端 UI 亮点：浅色/深色双主题一键无反色切换 + 390×844 手机端响应式适配"),
-            (max(s2_end + 28.1, final_dur - 11.9), final_dur, f"红线自查 0 触发 · 华为云 {CLOUD_HOST}:{port}/ 独立在线 · GitHub 仓库与 README 齐全"),
-        ], srt_path)
+        # Build crisp broadcast-grade ASS subtitles:
+        #   - Bottom-LEFT: compact cyan Huawei Cloud live URL
+        #   - Bottom-CENTER: sentence-by-sentence synced spoken narration
+        #   - Bottom-RIGHT: order code & title badge
+        import upgrade_subtitles_34 as submod
+        ass_text = submod.build_ass(o, final_dur)
+        # Use sleek compact translucent bottom bar (y=634..720) since raw_webm has ZERO legacy captions!
+        ass_text = ass_text.replace(",26,&H00FFFFFF,&H0000FFFF,&H00080D18,&H80000000,-1,0,0,0,100,100,0.4,0,1,2.2,0.8,2,42,42,68,1",
+                                    ",24,&H00FFFFFF,&H0000FFFF,&H00080D18,&H80000000,-1,0,0,0,100,100,0.3,0,1,2.0,0.6,2,40,40,34,1")
+        ass_text = ass_text.replace(",15,&H00FCDE7D,&H00FFFFFF,&H00080D18,&H00000000,-1,0,0,0,100,100,0.2,0,1,1.4,0,1,20,40,14,1",
+                                    ",14,&H00FCDE7D,&H00FFFFFF,&H00080D18,&H00000000,-1,0,0,0,100,100,0.2,0,1,1.3,0,1,16,40,7,1")
+        ass_text = ass_text.replace(",14,&H00B8C5D6,&H00FFFFFF,&H00080D18,&H00000000,0,0,0,0,100,100,0.2,0,1,1.2,0,3,40,20,14,1",
+                                    ",13,&H00B8C5D6,&H00FFFFFF,&H00080D18,&H00000000,0,0,0,0,100,100,0.2,0,1,1.1,0,3,40,16,7,1")
+        ass_path = tmp_dir / "subs.ass"
+        ass_path.write_text(ass_text, encoding="utf-8")
 
-        # NEVER cut off narration or video! Hold last frame with tpad if audio > video.
-        pad_s = max(0.0, audio_total - vid_dur + 0.5)
-        srt_esc = str(srt_path).replace("\\", "/").replace(":", "\\:")
+        pad_s = max(0.0, audio_total - vid_dur + 0.4)
+        ass_esc = str(ass_path).replace("\\", "/").replace(":", "\\:")
         vf_parts = []
         if pad_s > 0.2:
             vf_parts.append(f"tpad=stop_mode=clone:stop_duration={pad_s:.2f}")
-        vf_parts.append(f"subtitles='{srt_esc}':force_style='FontName=Microsoft YaHei,FontSize=19,PrimaryColour=&H00FFFFFF,OutlineColour=&H00101828,BackColour=&H90000000,BorderStyle=3,Outline=1,MarginV=22'")
+        vf_parts.append("drawbox=x=0:y=634:w=1280:h=86:color=0x070d18@0.88:t=fill")
+        vf_parts.append("drawbox=x=0:y=634:w=1280:h=2:color=0x38bdf8@0.55:t=fill")
+        vf_parts.append(f"ass='{ass_esc}'")
         vf = ",".join(vf_parts)
 
+        tmp_mp4 = out_mp4.with_suffix(".v4tmp.mp4")
         cmd = [FFMPEG, "-y", "-i", str(raw_webm)]
         if audio_path and audio_path.is_file():
             cmd += ["-i", str(audio_path), "-map", "0:v:0", "-map", "1:a:0", "-c:a", "aac", "-b:a", "128k"]
         else:
             cmd += ["-an"]
-        cmd += ["-vf", vf, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "veryfast", "-crf", "24", "-movflags", "+faststart", str(out_mp4)]
-        res = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=180)
+        cmd += ["-vf", vf, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "veryfast", "-crf", "24", "-movflags", "+faststart", str(tmp_mp4)]
+        res = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=240)
         if res.returncode != 0:
-            # Fallback without subtitles filter if needed
-            cmd2 = [FFMPEG, "-y", "-i", str(raw_webm)]
-            if audio_path and audio_path.is_file():
-                cmd2 += ["-i", str(audio_path), "-map", "0:v:0", "-map", "1:a:0", "-c:a", "aac", "-b:a", "128k"]
-            if pad_s > 0.2:
-                cmd2 += ["-vf", f"tpad=stop_mode=clone:stop_duration={pad_s:.2f}"]
-            cmd2 += ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "veryfast", "-crf", "24", "-movflags", "+faststart", str(out_mp4)]
-            subprocess.run(cmd2, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=180)
+            raise RuntimeError(res.stderr.decode("utf-8", "ignore")[-240:])
+        for _ in range(6):
+            try:
+                tmp_mp4.replace(out_mp4)
+                break
+            except PermissionError:
+                time.sleep(0.8)
 
         actual_dur = round(media_duration(out_mp4), 1)
         return {"code": o["code"], "status": "OK", "mp4": out_mp4.name, "kb": out_mp4.stat().st_size // 1024, "dur": actual_dur, "tts": bool(audio_path)}
