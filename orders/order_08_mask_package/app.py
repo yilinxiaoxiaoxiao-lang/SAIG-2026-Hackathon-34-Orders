@@ -16,7 +16,7 @@ DB_PATH=BASE/'data'/'mask_package.db'
 ORDER_CODE='order_08'
 TZ_CN=timezone(timedelta(hours=8))
 PACK=BASE/'verify_pack'
-MEDIA={'.gif':'image/gif','.jpg':'image/jpeg'}
+MEDIA={'.gif':'image/gif','.jpg':'image/jpeg','.webp':'image/webp','.png':'image/png'}
 LOCK=RLock()
 DB_LOCK=RLock()
 LIMIT=8*1024*1024

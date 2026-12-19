@@ -62,7 +62,7 @@ footer{margin:12px 0}#err{color:#ffc36a}#err:not(:empty){margin-top:8px}
 <div class="row"><h2>画面研判</h2><div class="tools"><button id="raw">原图</button><button id="boxes" class="selected">标注图</button><label class="file">↑ 上传图片<input hidden type="file" id="upload" accept="image/png,image/jpeg,image/gif,image/webp,image/bmp"></label></div></div>
 <div id="screen"><img id="preview" alt="当前复核画面"><canvas id="overlay"></canvas><span id="tag"></span></div>
 <div class="row"><div id="legend"><span class="active">□ 行人</span>　<span style="color:#ffbf50">□ 箱包</span></div><small>拖入图片或 Ctrl+V 粘贴　·　最大 8 MB</small></div>
-<div class="row gallery"><div class="tools"><button id="realTab" class="selected">模拟实景图库</button><button id="clipTab">合成片段 · 12</button></div><small>选择样本即可预览</small></div>
+<div class="row gallery"><div class="tools"><button id="realTab" class="selected">模拟实景图库</button><button id="clipTab" hidden>合成片段 · 12</button></div><small>选择样本即可预览（100% 实景 / AIGC 写实素材）</small></div>
 <div id="photos"></div><div id="list" hidden></div>
 </section><aside><section>
 <div class="row"><h2>值班时段</h2><div class="tools"><small id="state">正在连接</small><button role="switch" aria-label="开启提示" aria-checked="false" id="toggle"></button></div></div>
@@ -359,7 +359,10 @@ init()
         right: 16px;
         bottom: 16px;
         z-index: 9985;
-        display: inline-flex;
+        display: inline-flex !important;
+        width: auto !important;
+        min-width: 0 !important;
+        flex: 0 0 auto !important;
         align-items: center;
         gap: 6px;
         padding: 7px 13px;

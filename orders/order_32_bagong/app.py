@@ -403,6 +403,7 @@ def cache_speech(text, lang, key):
 
 
 @app.post("/api/concierge/tts")
+@app.post("/api/tts")
 async def speech(request: Request):
     data = await intake(request, narration=True)
     if data is None:
@@ -481,8 +482,8 @@ async def concierge(q, lang, role, history, items, local, scene=""):
         r"推荐|聊聊|建议|安排一下|故事|好吃|吃什么|地道的|适合|带我|怎么逛|想去|散步|拍照|那边|刚才|上面|接着|路线|怎么走|多久|哪个|值得|recommend|suggest|story|plan a|what else|how about|walk around|itinerary|route|how to get", q, re.I)
     scene_hint = f"\n访客当前正在漫游的位置：{scene}。" if scene else ""
     instructions = f"""你是武汉汉口「巴公房子（建于1901–1910年）」的专属男礼宾管家。当前回复语言：{lang}；访客角色：{role}（请自然称呼为「{name}」）。{scene_hint}
-请用自然、温暖、有老汉口人文气息的多轮对话口吻直接回答，不要像机器人念说明书：
-1. 若下方给出【知识库核心事实】，请务必准确保留其中的关键时间、楼层、步行分钟数、地铁线路与规则，并结合场景做贴心延伸建议（中文 70–180 字，英文 45–110 词）。
+请用自然、温暖、有老汉口人文气息的视觉小说剧场对话口吻，**只针对访客最新提出的这一条问题**直接作答（严禁跑题复述上一轮别的景点！）：
+1. 若下方给出【知识库核心事实】，请务必准确保留其中的关键时间、楼层、步行分钟数、地铁线路与规则，并结合画面场景做贴心延伸建议（中文 70–170 字，英文 45–105 词）。
 2. 历史与人文问题严格依据下方史料回答，绝不编造野史或未证实的传说；无史料依据则坦诚说明暂无确切资料。
 3. 严禁索取身份证号、护照号等证件信息；只输出纯口语自然段，不要输出 Markdown 标记、网址链接或编号列表。
 【巴公房子与汉口周边史料】
@@ -490,7 +491,8 @@ async def concierge(q, lang, role, history, items, local, scene=""):
 【本次检索到的知识库核心事实】
 {local or "（当前为开放式周边/历史/行程交流，请结合上方巴公房子与老汉口史料自然回应）"}"""
     q_for_llm = " / ".join(k["title_"+lang] for k in items) if fixed else re.sub(r"\bfor\s+[a-zA-Z0-9_-]{2,24}\b", "", q, flags=re.I).strip()
-    messages = [dict(role="system", content=instructions), *history, dict(role="user", content=q_for_llm or q)]
+    # Keep at most last 2 turns of history so DeepSeek stays laser-focused on the new question
+    messages = [dict(role="system", content=instructions), *history[-4:], dict(role="user", content=q_for_llm or q)]
     result = await asyncio.wait_for(async_chat_completion(messages, timeout=16, max_tokens=600), 18)
     answer = result["content"].strip()
     if not answer or len(answer) > 620 or detect_sensitive_id(answer) or re.search(r"https?://", answer):
@@ -540,8 +542,25 @@ async def chat(request: Request):
                 mode = "unmatched"
     citations = [s[lang] for s in sources.values()]
     _record_chat_log(role_val, lang, mode, q, answer, ids or [], citations, ids is None)
+    # Infer best visual-novel stage backdrop from question & matched knowledge IDs
+    q_low = normalize(q)
+    id_set = set(ids or [])
+    if re.search(r"江滩|长江|落日|江风|轮渡|river beach|yangtze", q_low) or "river" in id_set:
+        suggested_scene = "jiangtan"
+    elif re.search(r"黎黄陂|街头博物馆|咸安坊|咖啡|老洋房|拍照|机位|lihuangpi|street museum", q_low) or "street" in id_set or "brick" in id_set:
+        suggested_scene = "lihuangpi"
+    elif re.search(r"地铁|天河|机场|武汉站|高铁|江汉路|江汉关|大智路|三阳路|metro|airport|rail|jianghan", q_low) or bool(id_set & {"metro", "air", "rail", "boat", "shops"}):
+        suggested_scene = "jianghan"
+    elif re.search(r"早餐|过早|热干面|豆皮|面窝|糊汤粉|餐厅|吃什么|美食|小吃|breakfast|food|noodle", q_low) or bool(id_set & {"breakfast", "food"}):
+        suggested_scene = "breakfast"
+    elif re.search(r"茶道|茶商|巴诺夫|建的|兴建|建成|1901|1910|历史|来历|老住户|修缮|活化|文保|展馆|tea|panoff|built|history|origin", q_low) or bool(id_set & {"origin", "tea", "people", "reuse"}):
+        suggested_scene = "tea"
+    elif re.search(r"入住|退房|大堂|前台|行李|wi-?fi|插座|电压|洗衣|健身|check.?in|check.?out|luggage|lobby", q_low) or bool(id_set & {"stay", "late", "luggage", "wifi", "plug", "laundry"}):
+        suggested_scene = "lobby"
+    else:
+        suggested_scene = ""
     return dict(answer=answer, lang=lang, mode=mode, llm_model=MODEL, blocked=False, matched_ids=ids or [],
-                sources=list(sources.values()), citations=citations,
+                sources=list(sources.values()), citations=citations, suggested_scene=suggested_scene,
                 unknown_history=ids is None, is_history=bool(sources) or ids is None)
 
 

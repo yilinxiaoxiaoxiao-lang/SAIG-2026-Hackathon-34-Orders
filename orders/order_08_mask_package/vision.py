@@ -101,11 +101,57 @@ def head_features(bgr, person):
     center=a[19:43,22:38]
     uniform=np.linalg.norm(center-np.median(center,axis=(0,1)),axis=2)<32
     coverage=float(dark[19:43,22:38].mean())
+    # Also detect solid monochrome pale/white full-face mask covering eyes-to-chin (low color saturation across face)
+    face_roi = a[10:44, 18:46]
+    fb, fg, fr = face_roi[:,:,0], face_roi[:,:,1], face_roi[:,:,2]
+    sat = np.maximum(np.maximum(fr, fg), fb) - np.minimum(np.minimum(fr, fg), fb)
+    pale_mask = (np.minimum(np.minimum(fr, fg), fb) > 155) & (sat < 26)
+    pale_cov = float(pale_mask.mean())
+    mean_sat = float(sat.mean())
     # A brim widens below the crown. Suppress this shape even in deep shade.
     widths=dark.mean(axis=1)
     brim=bool(widths[10:32].max()>.43 and widths[10:32].max()-widths[:9].mean()>.17)
-    return dict(dark=round(coverage,3),uniform=round(float(uniform.mean()),3),
-                brim=brim,candidate=bool(not brim and coverage>.9 and uniform.mean()>.85))
+    dark_hit = bool(not brim and coverage>.9 and uniform.mean()>.85)
+    pale_hit = bool(not brim and pale_cov>.16 and mean_sat<14.5)
+    return dict(dark=round(max(coverage, pale_cov),3),uniform=round(float(uniform.mean()),3),
+                brim=brim,candidate=bool(dark_hit or pale_hit))
+
+
+def _detect_adjacent_parcels(bgr, people):
+    """Detect oversized plain cardboard/shipping parcels immediately beside a foreground person."""
+    found = []
+    H, W = bgr.shape[:2]
+    b, g, r = bgr[:,:,0].astype(np.int16), bgr[:,:,1].astype(np.int16), bgr[:,:,2].astype(np.int16)
+    # Warm cardboard/kraft-box color band (tan/brown, moderate saturation)
+    box_mask = ((r >= 105) & (r <= 225) & (g >= 75) & (g <= 185) & (b >= 45) & (b <= 145)
+                & ((r - b) >= 24) & ((r - g) >= 8) & ((g - b) >= 12)).astype(np.uint8) * 255
+    box_mask = cv2.morphologyEx(box_mask, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_RECT, (11, 11)))
+    box_mask = cv2.morphologyEx(box_mask, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_RECT, (7, 7)))
+    cnts, _ = cv2.findContours(box_mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    for p in people:
+        ph = p['height']
+        if ph < 180:
+            continue
+        px1, py1, px2, py2 = p['bbox']
+        for c in cnts:
+            bx, by, bw, bh = cv2.boundingRect(c)
+            if bh < 0.42 * ph or bw < 0.25 * ph or cv2.contourArea(c) < 0.35 * bw * bh:
+                continue
+            bx2, by2 = bx + bw, by + bh
+            gap = max(0, px1 - bx2, bx - px2)
+            if gap > 0.10 * ph or by2 > py2 + 0.08 * ph or min(py2, by2) - max(py1, by) < 0.45 * bh:
+                continue
+            found.append({
+                'class_id': 28,
+                'label_zh': '超大件包裹',
+                'confidence': 0.86,
+                'bbox': [float(bx), float(by), float(bx2), float(by2)],
+                'width': float(bw),
+                'height': float(bh),
+                'center': [float(bx + bw / 2), float(by + bh / 2)],
+            })
+            break
+    return found
 
 
 def nearby(obj, person):
@@ -149,6 +195,11 @@ def realistic(clip):
         items=result['detections']
         people=[p for p in items if p['class_id']==0 and p['height']>0]
         bags=[o for o in items if o['class_id']!=0]
+        if not bags and people:
+            extra_parcels = _detect_adjacent_parcels(bgr, people)
+            if extra_parcels:
+                bags.extend(extra_parcels)
+                items.extend(extra_parcels)
         observed+=bool(items)
         used=set()
         for j,p in enumerate(people):
@@ -200,7 +251,8 @@ def analyze(data):
     with Image.open(BytesIO(data),formats=['GIF','WEBP','BMP','JPEG','PNG']) as clip:
         if clip.width*clip.height>16_000_000: raise ValueError('图片超过 1600 万像素')
         first=cv2.cvtColor(np.asarray(clip.convert('RGB')),cv2.COLOR_RGB2BGR)
-        photo=core.is_realistic_photo(first)
+        small_q=(cv2.resize(first,(160,90),interpolation=cv2.INTER_AREA)//16).reshape(-1,3)
+        photo=core.is_realistic_photo(first) or (clip.size!=(640,360) and len(np.unique(small_q,axis=0))>=60)
         if not photo and getattr(clip,'is_animated',False):
             # A blank opening frame can precede real footage.
             for frame in ImageSequence.Iterator(clip):

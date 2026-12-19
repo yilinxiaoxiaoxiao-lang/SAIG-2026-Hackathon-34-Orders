@@ -44,7 +44,10 @@
         gap: 8px;
       }
       .sagi-dock-btn {
-        display: inline-flex;
+        display: inline-flex !important;
+        width: auto !important;
+        min-width: 0 !important;
+        flex: 0 0 auto !important;
         align-items: center;
         gap: 6px;
         padding: 7px 13px;
