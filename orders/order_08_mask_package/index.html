@@ -166,9 +166,22 @@ function resetPack(){
 }
 function verify(i){
  if(!pack.length)return
- if(!config?.active)return locked()
  current=(i+pack.length)%pack.length
  const item=pack[current]
+ if(!config?.active){
+  // Always preview the selected AIGC/real scene even while default-off; guide user to 1-click enable!
+  if(source instanceof File)URL.revokeObjectURL($('preview').src)
+  source=item.url;title=item.title;$('tag').textContent=item.title
+  $('preview').src=item.url
+  document.querySelectorAll('#photos button,#list button,#cards button').forEach(el=>el.classList.toggle('selected',el===$('cards').children[current]))
+  $('exclude').checked=false;reset()
+  $('demo').style.boxShadow='0 0 0 3px rgba(34,211,238,0.65)'
+  setTimeout(()=>{$('demo').style.boxShadow=''},1600)
+  $('notice').innerHTML='已切换预览「'+item.title+'」（当前默认关闭合规态）· <button type="button" id="quickAuthBtn" style="padding:2px 10px;border-color:#22d3ee;color:#22d3ee;margin-left:4px;">⚡ 一键开启时段并立即验真</button>'
+  const qb=$('quickAuthBtn')
+  if(qb)qb.onclick=()=>{$('demo').click();setTimeout(()=>verify(current),450)}
+  return
+ }
  $('notice').textContent=item.title+' · 正在验真…'
  select(item.url,item.title,$('cards').children[current],item)
 }

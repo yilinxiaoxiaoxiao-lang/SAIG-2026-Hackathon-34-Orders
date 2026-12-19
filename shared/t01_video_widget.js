@@ -451,6 +451,8 @@
     }
 
     demoBtn.onclick = () => {
+      const opt = modal.querySelector("#t01MaskOptIn");
+      if (opt && !opt.checked) opt.checked = true;
       const fd = new FormData();
       fd.append("demo_id", "demo_" + meta.mode);
       runAnalysis(fd, "内置实景演示视频");
@@ -460,6 +462,8 @@
       const f = fileIn.files && fileIn.files[0];
       fileIn.value = "";
       if (!f) return;
+      const opt = modal.querySelector("#t01MaskOptIn");
+      if (opt && !opt.checked) opt.checked = true;
       const fd = new FormData();
       fd.append("file", f);
       runAnalysis(fd, f.name);
