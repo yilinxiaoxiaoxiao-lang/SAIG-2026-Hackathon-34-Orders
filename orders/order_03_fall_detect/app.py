@@ -234,7 +234,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type",mime)
         self.send_header("Content-Length",str(len(body)))
         self.send_header("Cache-Control","no-store")
-        self.send_header("Content-Security-Policy","default-src 'self'; img-src 'self' data: blob:; media-src blob:; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'")
+        self.send_header("Content-Security-Policy","default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'")
         self.end_headers()
         self.wfile.write(body)
 

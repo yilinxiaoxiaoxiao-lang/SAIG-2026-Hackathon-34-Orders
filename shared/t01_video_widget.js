@@ -97,7 +97,11 @@
         width: 100%; height: 100%; object-fit: contain; display: block; background: #040914;
       }
       .t01-vm-stage canvas {
-        position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+        position: absolute !important; inset: 0 !important;
+        width: 100% !important; height: 100% !important;
+        aspect-ratio: auto !important;
+        background: transparent !important;
+        pointer-events: none !important;
       }
       .t01-vm-empty {
         text-align: center; padding: 28px; color: #94a3b8; font-size: 13.5px; line-height: 1.7;
