@@ -18,7 +18,7 @@
   <path fill="#bc430b" d="m22 33 9-6-5 8-12 11Z"/>
 </svg>
 <strong>蜂鸟创意</strong><span>空间布置</span></div>
-<nav><button id="toSite"><i>1</i>场地与需求</button><hr><button id="to3d" aria-current="step"><i>2</i>蓝图点位四视图</button><hr><button id="toSend"><i>3</i>送审与交付</button></nav>
+<nav><button id="toSite" aria-current="step"><i>1</i>场地与需求</button><hr><button id="to3d"><i>2</i>蓝图点位四视图</button><hr><button id="toSend"><i>3</i>送审与交付</button></nav>
 <details class="menu"><summary>切换 T05 工具 ▾</summary><div>
 <a data-port="8027">智能报价核价</a><a data-port="8028">现场施工打卡</a><a data-port="8029">设计稿印前出片</a><a data-port="8000">← 返回大赛总控台</a>
 </div></details></header>
@@ -545,16 +545,22 @@ $('render').onclick=async()=>{
 </script>
 <script src="/static/delivery.js?v=wizard2"></script>
 <script>
-let current=2
+let current=1
 function goStep(n){
  current=n
  document.querySelectorAll('nav button').forEach((el,i)=>{
   if(i+1===n)el.setAttribute('aria-current','step')
   else el.removeAttribute('aria-current')
  })
- const target=$(n===1?'step1':n===2?'step2':'step3')
- if(target)target.scrollIntoView({behavior:'smooth',block:'start'})
- if(n===2)draw()
+ $('step1').hidden=n!==1
+ $('step2').hidden=n!==2
+ $('quoteDialog').hidden=n!==2
+ $('step3').hidden=n!==3
+ window.scrollTo({top:0,behavior:'smooth'})
+ if(n===2){
+  if(window.CadBlueprint&&plan)window.CadBlueprint.loadPlan(plan)
+  if(typeof draw==='function')draw()
+ }
 }
 for(const [i,id] of ['toSite','to3d','toSend'].entries())$(id).onclick=()=>goStep(i+1)
 $('toPK').onclick=()=>$('quoteDialog').scrollIntoView({behavior:'smooth',block:'start'})
@@ -616,9 +622,9 @@ api('presets').then(data=>{
  defaults=data[0]
  fillBrief(defaults)
  $('go').disabled=false
- // Immediately boot live 3D interactive venue + BOM quotation + delivery workspace on first load!
+ // Preload default plan in memory, start cleanly on Step 1 (场地与需求)!
  show(structuredClone(defaults),true)
- goStep(2)
+ goStep(1)
  window.scrollTo(0,0)
  data.forEach((p,i)=>{
   const btn=$('demo'+(i+1))

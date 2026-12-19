@@ -47,7 +47,7 @@ function setLock26(on){
  $('back26').disabled=on||revisions26.length<2
  $('move').disabled=on
  $('edit').disabled=on
- document.querySelector('aside').inert=on
+ const step1Aside=document.querySelector('#step1 aside');if(step1Aside)step1Aside.inert=on
  $('agentForm').closest('section').inert=on
 }
 function ready26(){
