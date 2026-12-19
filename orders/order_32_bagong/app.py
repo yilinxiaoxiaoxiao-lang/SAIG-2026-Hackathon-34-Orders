@@ -606,6 +606,17 @@ async def lookup(ticket_id: str):
     return res
 
 
+
+
+# --- Universal Reviewer API Key Config Endpoint (GET/POST /api/config/keys) ---
+import sys as _apicfg_sys
+from pathlib import Path as _ApiCfgPath
+_apicfg_root = str(_ApiCfgPath(__file__).resolve().parent.parent.parent if _ApiCfgPath(__file__).resolve().parent.name != "portal" else _ApiCfgPath(__file__).resolve().parent.parent)
+if _apicfg_root not in _apicfg_sys.path:
+    _apicfg_sys.path.insert(0, _apicfg_root)
+from shared.sagi_api_config import mount_api_config_routes as _mount_api_cfg
+_mount_api_cfg(app)
+
 if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=8032)
 

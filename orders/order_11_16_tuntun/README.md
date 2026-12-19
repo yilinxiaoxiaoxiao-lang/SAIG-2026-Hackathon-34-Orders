@@ -62,3 +62,33 @@
 ### 3. 项目管理说明
 - 使用 Git 进行多阶段版本管理，保留真实功能迭代、红线整改、数据库持久化与云端部署提交记录；
 - 每个项目目录内均附带 `README.md`、`ONE_PAGER.md`、`start.bat`、`start.sh`、`logs/local_run.log` 与 `screenshots/` 最新实机截图。
+---
+
+## 五、 评委 GitHub 克隆核验：API 密钥配置端口说明（热生效）
+
+> 出于安全规范，仓库内 `.env` 已被 `.gitignore` 屏蔽，不含作者私人密钥。评委从 GitHub 克隆本地核验时，可通过以下**任意一种方式**接入您自己的 API Key（支持 DeepSeek 官方 / OpenAI 兼容接口 / 阿里云百炼语音图像 / Tavily 搜索）：
+
+### 方式 A：前端页面一键可视化配置（推荐 · 无需重启）
+1. 启动本项目后，在页面右下角点击 **`⚙️ API 配置`** 按钮（或访问总控门户 `:8000` 顶部 **`⚙️ API 密钥配置`**）；
+2. 填入您自己的 `DEEPSEEK_API_KEY`、`DEEPSEEK_BASE_URL`（如 `https://api.deepseek.com/v1`）、`DEEPSEEK_MODEL`（如 `deepseek-chat`）以及可选的 `DASHSCOPE_API_KEY`；
+3. 点击 **「保存并热生效」**，后端自动写入本地 `.env` 并立即刷新内存配置，无需重启服务。
+
+### 方式 B：直接调用配置 API 端口
+- 查询配置状态：`GET /api/config/keys`
+- 写入并热加载密钥：`POST /api/config/keys`
+  ```json
+  {
+    "DEEPSEEK_API_KEY": "sk-your-key",
+    "DEEPSEEK_BASE_URL": "https://api.deepseek.com/v1",
+    "DEEPSEEK_MODEL": "deepseek-chat",
+    "DASHSCOPE_API_KEY": "sk-your-dashscope-key"
+  }
+  ```
+
+### 方式 C：复制 `.env.example` 本地配置
+```bash
+cp .env.example .env
+# 编辑 .env 填入您的 API Key 后启动 start.bat / start.sh
+```
+
+> **离线兜底保障**：即使暂不填写外部 API Key，本项目的核心业务流程、本地 SQLite 数据库读写、规则引擎、知识库检索与前端交互仍可 100% 正常运行；填入自有 Key 后立即解锁实时大模型深度对话与真人语音合成。

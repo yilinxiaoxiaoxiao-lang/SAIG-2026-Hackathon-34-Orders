@@ -13,37 +13,44 @@ import httpx
 ROOT_DIR = Path(__file__).resolve().parent.parent
 
 
-def _load_dotenv() -> None:
-    env_path = ROOT_DIR / ".env"
-    if not env_path.exists():
-        return
-    for raw_line in env_path.read_text(encoding="utf-8").splitlines():
-        line = raw_line.strip()
-        if not line or line.startswith("#") or "=" not in line:
+def _load_dotenv(force: bool = False) -> None:
+    for env_path in (ROOT_DIR / ".env", Path.cwd() / ".env"):
+        if not env_path.exists():
             continue
-        k, v = line.split("=", 1)
-        k = k.strip()
-        v = v.strip().strip('"').strip("'")
-        if k and k not in os.environ:
-            os.environ[k] = v
+        for raw_line in env_path.read_text(encoding="utf-8", errors="ignore").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            k = k.strip()
+            v = v.strip().strip('"').strip("'")
+            if k and (force or k not in os.environ):
+                os.environ[k] = v
 
 
 _load_dotenv()
 
-DEFAULT_BASE_URL = os.getenv("DEEPSEEK_BASE_URL", "http://127.0.0.1:15721/v1").rstrip("/")
-DEFAULT_MODEL = os.getenv("DEEPSEEK_MODEL", "ccs-p48398b/deepseek-v4.1-flash-1214")
-DEFAULT_API_KEY = os.getenv("DEEPSEEK_API_KEY", "cc-switch-local")
+DEFAULT_BASE_URL = "http://127.0.0.1:15721/v1"
+DEFAULT_MODEL = "ccs-p48398b/deepseek-v4.1-flash-1214"
+DEFAULT_API_KEY = "cc-switch-local"
 
 
 def get_llm_config() -> dict[str, str]:
+    _load_dotenv(force=True)
+    custom_key = (os.getenv("DEEPSEEK_API_KEY") or os.getenv("OPENAI_API_KEY") or "").strip()
+    if custom_key and custom_key != DEFAULT_API_KEY:
+        base = os.getenv("DEEPSEEK_BASE_URL") or os.getenv("OPENAI_BASE_URL") or "https://api.deepseek.com/v1"
+        model = os.getenv("DEEPSEEK_MODEL") or os.getenv("LLM_MODEL") or "deepseek-chat"
+        return {"base_url": base.rstrip("/"), "model": model}
     return {
-        "base_url": os.getenv("DEEPSEEK_BASE_URL", DEFAULT_BASE_URL).rstrip("/"),
-        "model": os.getenv("DEEPSEEK_MODEL", DEFAULT_MODEL),
+        "base_url": (os.getenv("DEEPSEEK_BASE_URL") or DEFAULT_BASE_URL).rstrip("/"),
+        "model": os.getenv("DEEPSEEK_MODEL") or DEFAULT_MODEL,
     }
 
 
 def _headers() -> dict[str, str]:
-    key = os.getenv("DEEPSEEK_API_KEY", DEFAULT_API_KEY)
+    _load_dotenv(force=True)
+    key = (os.getenv("DEEPSEEK_API_KEY") or os.getenv("OPENAI_API_KEY") or DEFAULT_API_KEY).strip()
     headers = {"Content-Type": "application/json"}
     if key:
         headers["Authorization"] = f"Bearer {key}"

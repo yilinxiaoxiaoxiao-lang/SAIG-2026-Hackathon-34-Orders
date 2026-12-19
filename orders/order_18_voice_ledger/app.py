@@ -23,6 +23,7 @@ from urllib.parse import urlsplit
 from uuid import UUID
 
 # The contest launcher runs "python app.py" with the global interpreter.
+
 if __name__ == "__main__":
     venv_python = Path(__file__).resolve().parent / ".venv/Scripts/python.exe"
     if venv_python.is_file() and Path(sys.executable).resolve() != venv_python.resolve():
@@ -472,6 +473,11 @@ def export(request: Request, format: Literal["csv", "xlsx"] = "csv", period: Per
     wb.save(buf)
     return Response(buf.getvalue(), media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                     headers=headers)
+
+
+# --- Universal Reviewer API Key Config Endpoint (GET/POST /api/config/keys) ---
+from shared.sagi_api_config import mount_api_config_routes as _mount_api_cfg
+_mount_api_cfg(app)
 
 
 if __name__ == "__main__":

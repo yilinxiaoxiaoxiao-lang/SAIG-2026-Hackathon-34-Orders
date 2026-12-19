@@ -59,3 +59,9 @@
 ### 3. 项目管理说明
 - 使用 Git 进行多阶段版本管理，保留真实功能迭代、红线整改、数据库持久化与云端部署提交记录；
 - 每个项目目录内均附带 `README.md`、`ONE_PAGER.md`、`start.bat`、`start.sh`、`logs/local_run.log` 与 `screenshots/` 最新实机截图。
+---
+
+## 五、 评委 GitHub 克隆核验：API 密钥配置说明（零 Key 开箱即用）
+
+- ✅ **本项目 100% 本地离线 ONNX 推理，不依赖任何外部云端大模型或第三方 API Key**。
+- 评委克隆仓库后，无需申请或配置任何密钥，直接运行 `start.bat`（Windows）或 `bash start.sh`（Linux/macOS）即可完成全部图片与视频离线视觉核验。
