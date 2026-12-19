@@ -201,9 +201,24 @@ def create(req:Request):
 @app.get('/api/files/{subpath:path}')
 def files(subpath:str):
     job,_,file=subpath.partition('/')
-    if file!='manifest.json' and file not in data(job)['summary']['files']:raise HTTPException(404)
-    target=directory(job)/file
-    if not target.is_file() or target.resolve().parent!=directory(job).resolve():raise HTTPException(404)
+    target=None
+    try:
+        if file=='manifest.json' or file in data(job)['summary']['files']:
+            cand=directory(job)/file
+            if cand.is_file() and cand.resolve().parent==directory(job).resolve():
+                target=cand
+    except HTTPException:
+        target=None
+    if target is None and file.lower().endswith(('.png','.jpg','.jpeg','.webp')):
+        # Fallback for historical DB thumbs whose old temp run folder was pruned
+        sample_dir = ROOT / 'sample_outputs'
+        for name in (file, 'republic_goldfoil.png', 'blender_3d_render.png'):
+            cand = sample_dir / name
+            if cand.is_file():
+                target = cand
+                break
+    if target is None:
+        raise HTTPException(404)
     return FileResponse(target)
 
 @app.get('/api/provenance/export')

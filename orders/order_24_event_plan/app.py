@@ -366,7 +366,8 @@ async def guard(req: Request, call_next):
         or (req.method == "GET" and path.endswith("/poster.png"))
         or (req.method == "POST" and path.endswith("/registrations"))
     )
-    if not public and not local:
+    import os as _os_m24
+    if _os_m24.environ.get("SAIG_BIND_ALL") != "1" and not public and not local:
         return JSONResponse({"detail": "管理端仅限本机访问"}, 403)
     if (
         req.method not in ("GET", "HEAD")

@@ -42,6 +42,13 @@ def get_llm_config() -> dict[str, str]:
         base = os.getenv("DEEPSEEK_BASE_URL") or os.getenv("OPENAI_BASE_URL") or "https://api.deepseek.com/v1"
         model = os.getenv("DEEPSEEK_MODEL") or os.getenv("LLM_MODEL") or "deepseek-chat"
         return {"base_url": base.rstrip("/"), "model": model}
+    # On Huawei Cloud (SAIG_BIND_ALL=1), local 127.0.0.1:15721 proxy does not exist:
+    # automatically use configured DashScope OpenAI-compatible endpoint so cloud AI runs live!
+    dash_key = (os.getenv("DASHSCOPE_API_KEY") or "").strip()
+    if os.getenv("SAIG_BIND_ALL") == "1" and dash_key:
+        base = os.getenv("DASHSCOPE_BASE_URL") or "https://dashscope.aliyuncs.com/compatible-mode/v1"
+        model = os.getenv("CLOUD_LLM_MODEL") or "qwen-plus"
+        return {"base_url": base.rstrip("/"), "model": model}
     return {
         "base_url": (os.getenv("DEEPSEEK_BASE_URL") or DEFAULT_BASE_URL).rstrip("/"),
         "model": os.getenv("DEEPSEEK_MODEL") or DEFAULT_MODEL,
@@ -50,7 +57,13 @@ def get_llm_config() -> dict[str, str]:
 
 def _headers() -> dict[str, str]:
     _load_dotenv(force=True)
-    key = (os.getenv("DEEPSEEK_API_KEY") or os.getenv("OPENAI_API_KEY") or DEFAULT_API_KEY).strip()
+    custom_key = (os.getenv("DEEPSEEK_API_KEY") or os.getenv("OPENAI_API_KEY") or "").strip()
+    if custom_key and custom_key != DEFAULT_API_KEY:
+        key = custom_key
+    elif os.getenv("SAIG_BIND_ALL") == "1" and (os.getenv("DASHSCOPE_API_KEY") or "").strip():
+        key = (os.getenv("DASHSCOPE_API_KEY") or "").strip()
+    else:
+        key = custom_key or DEFAULT_API_KEY
     headers = {"Content-Type": "application/json"}
     if key:
         headers["Authorization"] = f"Bearer {key}"

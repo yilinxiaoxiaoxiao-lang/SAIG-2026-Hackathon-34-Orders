@@ -104,13 +104,15 @@ app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
 @app.middleware("http")
 async def local_only(request: Request, call_next):
     # Bind as requested, but refuse LAN clients, DNS rebinding and cross-origin writes.
+    import os as _os_m18
+    _cloud_18 = _os_m18.environ.get("SAIG_BIND_ALL") == "1"
     hosts = {"127.0.0.1", "localhost", "::1"}
     peer = request.client.host if request.client else ""
     if peer == "testclient":
         hosts.update(("testclient", "testserver"))
     host = request.headers.get("host", "")
     origin = request.headers.get("origin")
-    if (peer not in hosts or request.url.hostname not in hosts
+    if ((not _cloud_18 and (peer not in hosts or request.url.hostname not in hosts))
             or (origin and origin != f"{request.url.scheme}://{host}")
             or request.headers.get("sec-fetch-site") == "cross-site" and request.url.path.startswith("/api/")):
         return JSONResponse({"detail": "账本仅限本机同源访问。"}, status_code=403)

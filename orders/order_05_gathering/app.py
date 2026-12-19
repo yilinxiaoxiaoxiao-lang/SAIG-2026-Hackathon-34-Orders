@@ -89,7 +89,9 @@ class Monitor:
         return dict(count=len(pts),total=len(points),delta=delta,age=int(age),events=events,timed=timed)
 
 app=FastAPI(docs_url=None,redoc_url=None,openapi_url=None)
-app.add_middleware(TrustedHostMiddleware,allowed_hosts=['127.0.0.1','localhost','testserver'])
+import os as _os_m5
+_m5_hosts = ['*'] if _os_m5.environ.get('SAIG_BIND_ALL') == '1' else ['127.0.0.1','localhost','testserver']
+app.add_middleware(TrustedHostMiddleware,allowed_hosts=_m5_hosts)
 path=ROOT/'rules.json'
 DB_PATH=ROOT/'data'/'gathering.db'
 ORDER_CODE='order_05'

@@ -401,7 +401,9 @@ class Handler(BaseHTTPRequestHandler):
             from shared.t01_video_core import handle_video_http
             if handle_video_http(self, 'mask', Path(__file__).resolve().parent / 'data' / 'video_jobs.db'):
                 return
-        if self.headers.get('X-Local')!='1' or self.headers.get('Host') not in (f'127.0.0.1:{self.server.server_port}',f'localhost:{self.server.server_port}'):
+        import os as _os_m8
+        _m8_cloud = _os_m8.environ.get('SAIG_BIND_ALL') == '1'
+        if self.headers.get('X-Local')!='1' or (not _m8_cloud and self.headers.get('Host') not in (f'127.0.0.1:{self.server.server_port}',f'localhost:{self.server.server_port}')):
             return self.send({'error':'仅限本机值班台'},403)
         try:
             n=int(self.headers.get('Content-Length','0'))

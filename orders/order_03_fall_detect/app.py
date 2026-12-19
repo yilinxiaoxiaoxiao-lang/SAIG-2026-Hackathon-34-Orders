@@ -240,7 +240,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def handle_request(self):
         host = self.headers.get("Host","")
-        if host not in ("localhost:8003","127.0.0.1:8003") or self.headers.get("Origin","http:"+"//"+host)!="http:"+"//"+host:
+        import os as _os_m3
+        _cloud_ok = _os_m3.environ.get("SAIG_BIND_ALL") == "1"
+        if (not _cloud_ok and host not in ("localhost:8003","127.0.0.1:8003")) or (self.headers.get("Origin") and self.headers.get("Origin")!="http:"+"//"+host):
             return self.send({},status=403)
         p = self.path
         if self.command=="GET":

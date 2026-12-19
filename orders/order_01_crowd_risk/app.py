@@ -40,8 +40,9 @@ app.mount("/static", StaticFiles(directory=BASE/"static"), name="static")
 
 @app.middleware("http")
 async def offline_only(request: Request, call_next):
-    # Bind on the requested interface, but never expose images or logs to LAN peers.
-    if request.client and request.client.host not in {"127.0.0.1", "::1", "testclient"}:
+    # Bind on the requested interface, but never expose images or logs to LAN peers unless cloud-deployed.
+    import os as _os_m1
+    if _os_m1.environ.get("SAIG_BIND_ALL") != "1" and request.client and request.client.host not in {"127.0.0.1", "::1", "testclient"}:
         return JSONResponse({"detail": "仅允许本机访问"}, status_code=403)
     if request.headers.get("sec-fetch-site") == "cross-site" and request.method != "GET":
         return JSONResponse({"detail": "拒绝跨站请求"}, status_code=403)
