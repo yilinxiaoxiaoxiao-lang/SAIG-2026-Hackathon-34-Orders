@@ -1,0 +1,112 @@
+[
+  {
+    "index": 1,
+    "file": "01_pos.jpg",
+    "expected": true,
+    "expected_label": "正例 · 应检出低姿态提示",
+    "origin": "街景实景",
+    "source_name": "test_03_elder_fall_bench.png",
+    "verified_hit": true,
+    "verified_match": true,
+    "summary": "检出 5 人 · 低姿态 1 人 (124.6ms)"
+  },
+  {
+    "index": 2,
+    "file": "02_neg.jpg",
+    "expected": false,
+    "expected_label": "反例 · 正常行走/站立不误报",
+    "origin": "公网实拍",
+    "source_name": "fall_neg_02.jpg",
+    "verified_hit": false,
+    "verified_match": true,
+    "summary": "检出 3 人 · 低姿态 0 人 (112.6ms)"
+  },
+  {
+    "index": 3,
+    "file": "03_pos.jpg",
+    "expected": true,
+    "expected_label": "正例 · 应检出低姿态提示",
+    "origin": "公网实拍",
+    "source_name": "fall_pos_14.jpg",
+    "verified_hit": true,
+    "verified_match": true,
+    "summary": "检出 4 人 · 低姿态 1 人 (115.0ms)"
+  },
+  {
+    "index": 4,
+    "file": "04_neg.jpg",
+    "expected": false,
+    "expected_label": "反例 · 正常行走/站立不误报",
+    "origin": "公网实拍",
+    "source_name": "fall_neg_03.jpg",
+    "verified_hit": false,
+    "verified_match": true,
+    "summary": "检出 8 人 · 低姿态 0 人 (115.6ms)"
+  },
+  {
+    "index": 5,
+    "file": "05_pos.jpg",
+    "expected": true,
+    "expected_label": "正例 · 应检出低姿态提示",
+    "origin": "公网实拍",
+    "source_name": "web_03_fall.jpg",
+    "verified_hit": true,
+    "verified_match": true,
+    "summary": "检出 5 人 · 低姿态 3 人 (118.2ms)"
+  },
+  {
+    "index": 6,
+    "file": "06_neg.jpg",
+    "expected": false,
+    "expected_label": "反例 · 正常行走/站立不误报",
+    "origin": "公网实拍",
+    "source_name": "fall_neg_04.jpg",
+    "verified_hit": false,
+    "verified_match": true,
+    "summary": "检出 4 人 · 低姿态 0 人 (113.8ms)"
+  },
+  {
+    "index": 7,
+    "file": "07_neg.jpg",
+    "expected": false,
+    "expected_label": "反例 · 正常行走/站立不误报",
+    "origin": "公网实拍",
+    "source_name": "veh_neg_02.jpg",
+    "verified_hit": false,
+    "verified_match": true,
+    "summary": "检出 3 人 · 低姿态 0 人 (110.0ms)"
+  },
+  {
+    "index": 8,
+    "file": "08_neg.jpg",
+    "expected": false,
+    "expected_label": "反例 · 正常行走/站立不误报",
+    "origin": "公网实拍",
+    "source_name": "fight_neg_04.jpg",
+    "verified_hit": false,
+    "verified_match": true,
+    "summary": "检出 2 人 · 低姿态 0 人 (113.0ms)"
+  },
+  {
+    "index": 9,
+    "file": "09_pos.png",
+    "expected": true,
+    "expected_label": "正例 · 应检出低姿态提示",
+    "origin": "街景实景",
+    "source_name": "03_fall_down.png",
+    "verified_hit": true,
+    "verified_match": true,
+    "summary": "检出 5 人 · 低姿态 1 人 (113.8ms)"
+  },
+  {
+    "index": 10,
+    "file": "10_neg.jpg",
+    "expected": false,
+    "expected_label": "反例 · 正常行走/站立不误报",
+    "origin": "公网实拍",
+    "source_name": "mask_neg_01.jpg",
+    "verified_hit": false,
+    "verified_match": true,
+    "summary": "检出 12 人 · 低姿态 0 人 (117.1ms)"
+  }
+]

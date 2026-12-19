@@ -1,0 +1,112 @@
+[
+  {
+    "index": 1,
+    "file": "01_pos.jpg",
+    "expected": true,
+    "expected_label": "正例 · 应关联多路轨迹",
+    "origin": "街景/跨镜图",
+    "source_name": "07_cross_camera_track.png",
+    "verified_hit": true,
+    "verified_match": true,
+    "summary": "关联 4 路镜头 · 最高相似度 96.9%"
+  },
+  {
+    "index": 2,
+    "file": "02_pos.jpg",
+    "expected": true,
+    "expected_label": "正例 · 应关联多路轨迹",
+    "origin": "街景/跨镜图",
+    "source_name": "09_text_image_search.png",
+    "verified_hit": true,
+    "verified_match": true,
+    "summary": "关联 4 路镜头 · 最高相似度 85.1%"
+  },
+  {
+    "index": 3,
+    "file": "03_neg.jpg",
+    "expected": false,
+    "expected_label": "反例 · 无关目标不误关",
+    "origin": "公网实拍",
+    "source_name": "knife_neg_01.jpg",
+    "verified_hit": false,
+    "verified_match": true,
+    "summary": "关联 0 路镜头 · 最高相似度 0.0%"
+  },
+  {
+    "index": 4,
+    "file": "04_pos.jpg",
+    "expected": true,
+    "expected_label": "正例 · 应关联多路轨迹",
+    "origin": "街景/跨镜图",
+    "source_name": "plaza.png",
+    "verified_hit": true,
+    "verified_match": true,
+    "summary": "关联 4 路镜头 · 最高相似度 97.3%"
+  },
+  {
+    "index": 5,
+    "file": "05_pos.jpg",
+    "expected": true,
+    "expected_label": "正例 · 应关联多路轨迹",
+    "origin": "街景/跨镜图",
+    "source_name": "river.png",
+    "verified_hit": true,
+    "verified_match": true,
+    "summary": "关联 4 路镜头 · 最高相似度 98.1%"
+  },
+  {
+    "index": 6,
+    "file": "06_neg.jpg",
+    "expected": false,
+    "expected_label": "反例 · 无关目标不误关",
+    "origin": "公网实拍",
+    "source_name": "knife_neg_03.jpg",
+    "verified_hit": false,
+    "verified_match": true,
+    "summary": "关联 1 路镜头 · 最高相似度 77.6%"
+  },
+  {
+    "index": 7,
+    "file": "07_pos.jpg",
+    "expected": true,
+    "expected_label": "正例 · 应关联多路轨迹",
+    "origin": "街景/跨镜图",
+    "source_name": "query0.jpg",
+    "verified_hit": true,
+    "verified_match": true,
+    "summary": "关联 4 路镜头 · 最高相似度 98.4%"
+  },
+  {
+    "index": 8,
+    "file": "08_neg.jpg",
+    "expected": false,
+    "expected_label": "反例 · 无关目标不误关",
+    "origin": "公网实拍",
+    "source_name": "knife_neg_06.jpg",
+    "verified_hit": false,
+    "verified_match": true,
+    "summary": "关联 0 路镜头 · 最高相似度 0.0%"
+  },
+  {
+    "index": 9,
+    "file": "09_pos.jpg",
+    "expected": true,
+    "expected_label": "正例 · 应关联多路轨迹",
+    "origin": "街景/跨镜图",
+    "source_name": "query1.jpg",
+    "verified_hit": true,
+    "verified_match": true,
+    "summary": "关联 4 路镜头 · 最高相似度 98.5%"
+  },
+  {
+    "index": 10,
+    "file": "10_neg.jpg",
+    "expected": false,
+    "expected_label": "反例 · 无关目标不误关",
+    "origin": "公网实拍",
+    "source_name": "knife_neg_07.jpg",
+    "verified_hit": false,
+    "verified_match": true,
+    "summary": "关联 0 路镜头 · 最高相似度 0.0%"
+  }
+]

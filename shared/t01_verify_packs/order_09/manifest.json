@@ -1,0 +1,122 @@
+[
+  {
+    "index": 1,
+    "query": "下午3点后穿红外套、背黑色双肩包的人",
+    "expected": true,
+    "expected_label": "正例 · 时段+红衣+黑包命中",
+    "verified_hit": true,
+    "verified_match": true,
+    "count": 1,
+    "top_id": 1,
+    "confidence": 99.2,
+    "summary": "命中 1 张（#01 · 99.2%）"
+  },
+  {
+    "index": 2,
+    "query": "中午白上衣蓝裤子拖蓝色拉杆箱",
+    "expected": true,
+    "expected_label": "正例 · 中午+白衣蓝裤+蓝箱",
+    "verified_hit": true,
+    "verified_match": true,
+    "count": 1,
+    "top_id": 9,
+    "confidence": 100.0,
+    "summary": "命中 1 张（#09 · 100.0%）"
+  },
+  {
+    "index": 3,
+    "query": "凌晨2点在黎黄陂路穿红外套打紫伞的人",
+    "expected": false,
+    "expected_label": "反例 · 库外时段组合零误报",
+    "verified_hit": false,
+    "verified_match": true,
+    "count": 0,
+    "top_id": null,
+    "confidence": 0.0,
+    "summary": "准确排除 · 0 条误匹配"
+  },
+  {
+    "index": 4,
+    "query": "拉红色行李箱的游客",
+    "expected": true,
+    "expected_label": "正例 · 红行李箱精准命中",
+    "verified_hit": true,
+    "verified_match": true,
+    "count": 1,
+    "top_id": 3,
+    "confidence": 100.0,
+    "summary": "命中 1 张（#03 · 100.0%）"
+  },
+  {
+    "index": 5,
+    "query": "早上在江汉路打黄伞的蓝衣行人",
+    "expected": true,
+    "expected_label": "正例 · 早间+江汉路+黄伞+蓝衣",
+    "verified_hit": true,
+    "verified_match": true,
+    "count": 1,
+    "top_id": 4,
+    "confidence": 100.0,
+    "summary": "命中 1 张（#04 · 100.0%）"
+  },
+  {
+    "index": 6,
+    "query": "晚上11点在汉口江滩骑紫色单车穿白衣",
+    "expected": false,
+    "expected_label": "反例 · 无匹配组合精准排除",
+    "verified_hit": false,
+    "verified_match": true,
+    "count": 0,
+    "top_id": null,
+    "confidence": 0.0,
+    "summary": "准确排除 · 0 条误匹配"
+  },
+  {
+    "index": 7,
+    "query": "上午10点到12点在江滩骑黄色单车",
+    "expected": true,
+    "expected_label": "正例 · 时段+江滩+黄单车",
+    "verified_hit": true,
+    "verified_match": true,
+    "count": 1,
+    "top_id": 6,
+    "confidence": 88.9,
+    "summary": "命中 1 张（#06 · 88.9%）"
+  },
+  {
+    "index": 8,
+    "query": "早上6点在巴公房子拉绿色行李箱打黑伞",
+    "expected": false,
+    "expected_label": "反例 · 冲突多属性零误报",
+    "verified_hit": false,
+    "verified_match": true,
+    "count": 0,
+    "top_id": null,
+    "confidence": 0.0,
+    "summary": "准确排除 · 0 条误匹配"
+  },
+  {
+    "index": 9,
+    "query": "17:00至18:00江滩撑蓝伞穿粉色外套",
+    "expected": true,
+    "expected_label": "正例 · 傍晚+蓝伞+粉外套",
+    "verified_hit": true,
+    "verified_match": true,
+    "count": 1,
+    "top_id": 10,
+    "confidence": 100.0,
+    "summary": "命中 1 张（#10 · 100.0%）"
+  },
+  {
+    "index": 10,
+    "query": "上午8点在江汉路穿黑衣骑红色电动车提白袋",
+    "expected": false,
+    "expected_label": "反例 · 库外多条件零误报",
+    "verified_hit": false,
+    "verified_match": true,
+    "count": 0,
+    "top_id": null,
+    "confidence": 0.0,
+    "summary": "准确排除 · 0 条误匹配"
+  }
+]

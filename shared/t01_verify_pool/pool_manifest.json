@@ -1,0 +1,528 @@
+{
+  "crowd_pos": [
+    {
+      "file": "crowd_pos_01.jpg",
+      "title": "File:Crowd holding umbrellas (Unsplash).jpg",
+      "bytes": 213859
+    },
+    {
+      "file": "crowd_pos_02.jpg",
+      "title": "File:HK TWD 荃灣 Tsuen Wan 大河道 Tai Ho Road April 2024 R12S 12.jpg",
+      "bytes": 359232
+    },
+    {
+      "file": "crowd_pos_03.jpg",
+      "title": "File:Large crowd at pedestrian crossing on Tulane campus.jpg",
+      "bytes": 440688
+    },
+    {
+      "file": "crowd_pos_04.jpg",
+      "title": "File:Lion King draws crowds in Minnreapolis (53646152128).jpg",
+      "bytes": 377918
+    },
+    {
+      "file": "crowd_pos_05.jpg",
+      "title": "File:Pedestrians cross road in Mong Kok.jpg",
+      "bytes": 308541
+    },
+    {
+      "file": "crowd_pos_06.jpg",
+      "title": "File:Personeel van openbaar vervoer in Den Haag is 5-daagse staking begonnen, hollende mensen in Den Haag, Bestanddeelnr 931-4741.jpg",
+      "bytes": 451056
+    },
+    {
+      "file": "crowd_pos_07.jpg",
+      "title": "File:Shibuya Crossing (53083520646).jpg",
+      "bytes": 342227
+    },
+    {
+      "file": "crowd_pos_08.jpg",
+      "title": "File:Shibuya Crossing (53333799585).jpg",
+      "bytes": 326084
+    }
+  ],
+  "crowd_neg": [
+    {
+      "file": "crowd_neg_01.jpg",
+      "title": "File:Beautiful Spot for a Picnic, Oak Glen, CA 12-16 (31123858974).jpg",
+      "bytes": 415155
+    },
+    {
+      "file": "crowd_neg_02.jpg",
+      "title": "File:Lady and Child asleep in a punter under the willows (1887) - John Singer Sargent (1886 - 1925) (30462902862).jpg",
+      "bytes": 344685
+    },
+    {
+      "file": "crowd_neg_03.jpg",
+      "title": "File:1-5 Quiet Way sign - 2024-08-21.jpg",
+      "bytes": 366088
+    },
+    {
+      "file": "crowd_neg_04.jpg",
+      "title": "File:Alley Solitude.jpg",
+      "bytes": 2247529
+    },
+    {
+      "file": "crowd_neg_05.jpg",
+      "title": "File:DFC 4515 A quiet alley between apartment blocks at sunset with street art of a throwing figure painted on the wall.jpg",
+      "bytes": 201196
+    },
+    {
+      "file": "crowd_neg_06.jpg",
+      "title": "File:DFC 4541, Quiet sunlit alley between rows of low-rise buildings, lined with potted trees and shaded walkways. - Flickr - PattayaPatrol.jpg",
+      "bytes": 339411
+    },
+    {
+      "file": "crowd_neg_07.jpg",
+      "title": "File:DSCF1210 Quiet alley at night outside a row of small shops and apartments dimly lit with puddles reflecting the streetlights.jpg",
+      "bytes": 190174
+    },
+    {
+      "file": "crowd_neg_08.jpg",
+      "title": "File:Quiet Back Alley (Unsplash).jpg",
+      "bytes": 182286
+    }
+  ],
+  "veh_pos": [
+    {
+      "file": "veh_pos_01.jpg",
+      "title": "File:DFC 0831 A narrow city street with scooters and a motorbike weaving past shops and pedestrians as a woman in a red skirt walks along the sidewalk.jpg",
+      "bytes": 315686
+    },
+    {
+      "file": "veh_pos_02.jpg",
+      "title": "File:DFC 1646 A busy street market with colorful umbrellas and stalls lining a narrow lane pedestrians browsing and a row of blue motorbikes parked in the foreground.jpg",
+      "bytes": 391674
+    },
+    {
+      "file": "veh_pos_03.jpg",
+      "title": "File:DFC 1791 A quiet street market at night with rows of parked motorbikes small shops lit up and a lone pedestrian in a red jacket walking past.jpg",
+      "bytes": 364398
+    },
+    {
+      "file": "veh_pos_04.jpg",
+      "title": "File:DFC 4529 Busy street scene in a Southeast Asian town with parked motorbikes in the foreground and scooters and pedestrians moving along storefronts under bright daylight.jpg",
+      "bytes": 396516
+    },
+    {
+      "file": "veh_pos_05.jpg",
+      "title": "File:DFC 5486 Evening street scene in Nong Pla Lai Pattaya - pedestrians motorbikes and neon signs come to life as the city prepares for night.jpg",
+      "bytes": 370267
+    },
+    {
+      "file": "veh_pos_06.jpg",
+      "title": "File:DSCF1205 A quiet city street at night with a person sorting recyclables beside a motorbike piled with bags parked cars along the road and pedestrians and shops lit up in the background.jpg",
+      "bytes": 292011
+    },
+    {
+      "file": "veh_pos_07.jpg",
+      "title": "File:DSC 8327 A quiet residential street at night softly lit by a bright streetlamp as a lone pedestrian crosses the road near parked scooters and small homes.jpg",
+      "bytes": 256327
+    },
+    {
+      "file": "veh_pos_08.jpg",
+      "title": "File:DSC 9727 Street food vendor serves sizzling skewers to customers next to a parked scooter in a busy outdoor market.jpg",
+      "bytes": 384912
+    }
+  ],
+  "veh_neg": [
+    {
+      "file": "veh_neg_01.jpg",
+      "title": "File:Foley Square Park protest against killing of Renee Good 011.jpg",
+      "bytes": 376129
+    },
+    {
+      "file": "veh_neg_02.jpg",
+      "title": "File:Gantry Plaza td (2019-05-11) 066.jpg",
+      "bytes": 348471
+    },
+    {
+      "file": "veh_neg_03.jpg",
+      "title": "File:Gantry Plaza td (2019-05-11) 075 - Peninsula Park.jpg",
+      "bytes": 398404
+    },
+    {
+      "file": "veh_neg_04.jpg",
+      "title": "File:Gantry Plaza td (2019-09-24) 044 - Peninsula Park.jpg",
+      "bytes": 362830
+    },
+    {
+      "file": "veh_neg_05.jpg",
+      "title": "File:Gantry Plaza td (2019-09-24) 047 - Peninsula Park.jpg",
+      "bytes": 302550
+    },
+    {
+      "file": "veh_neg_06.jpg",
+      "title": "File:Parsons Jamaica td (2019-08-15) 04.jpg",
+      "bytes": 403562
+    },
+    {
+      "file": "veh_neg_07.jpg",
+      "title": "File:Parsons Jamaica td (2019-08-15) 05.jpg",
+      "bytes": 381872
+    },
+    {
+      "file": "veh_neg_08.jpg",
+      "title": "File:Parsons Jamaica td (2019-08-15) 06.jpg",
+      "bytes": 355457
+    }
+  ],
+  "fall_pos": [
+    {
+      "file": "fall_pos_01.jpg",
+      "title": "File:Höhenrettungsübung der Feuerwehr Köln im Rheinenergie-Stadion-49678.jpg",
+      "bytes": 293232
+    },
+    {
+      "file": "fall_pos_02.jpg",
+      "title": "File:Höhenrettungsübung der Feuerwehr Köln im Rheinenergie-Stadion-49750.jpg",
+      "bytes": 377273
+    },
+    {
+      "file": "fall_pos_03.jpg",
+      "title": "File:IAF personnel carry an injured pilgrim on s stretcher in Dehradun, on their rescue work in flood-hit Uttarakhand.jpg",
+      "bytes": 342078
+    },
+    {
+      "file": "fall_pos_04.jpg",
+      "title": "File:Korbtrage.jpg",
+      "bytes": 181805
+    },
+    {
+      "file": "fall_pos_05.jpg",
+      "title": "File:The Mountain Rescue Stretcher Box at Sty Head - geograph.org.uk - 8376113.jpg",
+      "bytes": 488141
+    },
+    {
+      "file": "fall_pos_06.jpg",
+      "title": "File:Fly sunbathing on the wheat (Triticum) grass D35 2329 01.jpg",
+      "bytes": 157000
+    },
+    {
+      "file": "fall_pos_07.jpg",
+      "title": "File:Jackson sunbathing.jpg",
+      "bytes": 507328
+    },
+    {
+      "file": "fall_pos_08.jpg",
+      "title": "File:People playing football and sunbathing in the meadow of Parco del Lura in Saronno, Italy 2015-05-10.JPG",
+      "bytes": 340833
+    }
+  ],
+  "fall_neg": [
+    {
+      "file": "fall_neg_01.jpg",
+      "title": "File:-Street Scene, Natchez, Mississippi- Two Women Walking along Sidewalk before Storefront- MET DP106376.jpg",
+      "bytes": 317865
+    },
+    {
+      "file": "fall_neg_02.jpg",
+      "title": "File:People walking by Old Tombstone City Hall.jpg",
+      "bytes": 278545
+    },
+    {
+      "file": "fall_neg_03.jpg",
+      "title": "File:People walking on the street in Nairobi, Kenya.jpg",
+      "bytes": 205475
+    },
+    {
+      "file": "fall_neg_04.jpg",
+      "title": "File:Street view in the quite Utrechtsestraat with people walking & talking; free photo Amsterdam, Fons Heijnsbroek 12-10-2021.jpg",
+      "bytes": 476724
+    }
+  ],
+  "fight_pos": [
+    {
+      "file": "fight_pos_01.jpg",
+      "title": "File:Amateur Kick boxing (72386820).jpg",
+      "bytes": 146509
+    },
+    {
+      "file": "fight_pos_02.jpg",
+      "title": "File:Ben Nosa Ehis landing a straight punch during boxing match.jpg",
+      "bytes": 248414
+    },
+    {
+      "file": "fight_pos_03.jpg",
+      "title": "File:Ben Nosa Ehis throwing a punch during professional boxing match.jpg",
+      "bytes": 266403
+    },
+    {
+      "file": "fight_pos_04.jpg",
+      "title": "File:Olanda Anderson (Red) tries to land a punch against Rudolf Kraj, 2000.jpg",
+      "bytes": 307000
+    },
+    {
+      "file": "fight_pos_05.jpg",
+      "title": "File:U S Army Soldier Throws a Punch in Boxing Competition (7693790).jpg",
+      "bytes": 192876
+    },
+    {
+      "file": "fight_pos_06.jpg",
+      "title": "File:2018-10-13 Bronze medal match (Wrestling Women's Freestyle 65kg) at 2018 Summer Youth Olympics by Sandro Halank–120.jpg",
+      "bytes": 156021
+    },
+    {
+      "file": "fight_pos_07.jpg",
+      "title": "File:Arena for an Ekpeye wrestling match.jpg",
+      "bytes": 456061
+    },
+    {
+      "file": "fight_pos_08.jpg",
+      "title": "File:Arena for an Ekpeye wrestling match showing drummers.jpg",
+      "bytes": 336623
+    }
+  ],
+  "fight_neg": [
+    {
+      "file": "fight_neg_01.jpg",
+      "title": "File:Cape Town (ZA), Wale Street -- 2024 -- 3536.jpg",
+      "bytes": 294857
+    },
+    {
+      "file": "fight_neg_02.jpg",
+      "title": "File:Cape Town (ZA), Wale Street -- 2024 -- 3544.jpg",
+      "bytes": 225670
+    },
+    {
+      "file": "fight_neg_03.jpg",
+      "title": "File:One voyeur, two girls talking and one girl reading (50248192842).jpg",
+      "bytes": 334313
+    },
+    {
+      "file": "fight_neg_04.jpg",
+      "title": "File:People talking by office building - DPLA - b7c0470fc068cb953ef771c6140ca4fd.jpg",
+      "bytes": 243581
+    },
+    {
+      "file": "fight_neg_05.jpg",
+      "title": "File:Two couples talking (9444059038).jpg",
+      "bytes": 471199
+    },
+    {
+      "file": "fight_neg_06.jpg",
+      "title": "File:Two girls tasting the sun and talking during Winter (50144156606).jpg",
+      "bytes": 528554
+    },
+    {
+      "file": "fight_neg_07.jpg",
+      "title": "File:Friends Walk At Eastwood Arch.jpg",
+      "bytes": 539796
+    },
+    {
+      "file": "fight_neg_08.jpg",
+      "title": "File:Friends Walk At Eastwood Arch 2.jpg",
+      "bytes": 528550
+    }
+  ],
+  "gather_pos": [
+    {
+      "file": "gather_pos_01.jpg",
+      "title": "File:Group portrait, indoors, of people gathered at the Garrett Coffee House, ca. 1912-1917. (9561318539).jpg",
+      "bytes": 297387
+    },
+    {
+      "file": "gather_pos_02.jpg",
+      "title": "File:Moscow. (People gathered in city square). Effect of the Bolshevik Revolution LCCN2011647890.jpg",
+      "bytes": 250591
+    },
+    {
+      "file": "gather_pos_03.jpg",
+      "title": "File:Public Gathering in Enghelab Square 10 (Images published by Mehr News on 11 January 2026).jpg",
+      "bytes": 172769
+    },
+    {
+      "file": "gather_pos_04.jpg",
+      "title": "File:Public Gathering in Enghelab Square 13 (Images published by Mehr News on 11 January 2026).jpg",
+      "bytes": 148022
+    },
+    {
+      "file": "gather_pos_05.jpg",
+      "title": "File:Public Gathering in Enghelab Square 16 (Images published by Mehr News on 11 January 2026).jpg",
+      "bytes": 270999
+    },
+    {
+      "file": "gather_pos_06.jpg",
+      "title": "File:Public Gathering in Enghelab Square 1 (Images published by Mehr News on 11 January 2026).jpg",
+      "bytes": 294989
+    },
+    {
+      "file": "gather_pos_07.jpg",
+      "title": "File:Public Gathering in Enghelab Square 3 (Images published by Mehr News on 11 January 2026).jpg",
+      "bytes": 219713
+    },
+    {
+      "file": "gather_pos_08.jpg",
+      "title": "File:Public Gathering in Enghelab Square 6 (Images published by Mehr News on 11 January 2026).jpg",
+      "bytes": 142232
+    }
+  ],
+  "knife_pos": [
+    {
+      "file": "knife_pos_01.jpg",
+      "title": "File:Board, knife and cucumbers.JPG",
+      "bytes": 348260
+    },
+    {
+      "file": "knife_pos_02.jpg",
+      "title": "File:Chefs knifes on a wooden cutting board.jpg",
+      "bytes": 308976
+    },
+    {
+      "file": "knife_pos_03.jpg",
+      "title": "File:Chopping Board.jpg",
+      "bytes": 298414
+    },
+    {
+      "file": "knife_pos_04.jpg",
+      "title": "File:Flickr - cyclonebill - Citrongræs, chili, ingefær og hvidløg.jpg",
+      "bytes": 133142
+    },
+    {
+      "file": "knife_pos_05.jpg",
+      "title": "File:Kikuichi Cutlery Seven Hundred Year Tradition (80750251).jpeg",
+      "bytes": 331158
+    },
+    {
+      "file": "knife_pos_06.jpg",
+      "title": "File:Messer mit Kräutern und Schneidebrett-20090708-RM-193038.jpg",
+      "bytes": 321148
+    },
+    {
+      "file": "knife_pos_07.jpg",
+      "title": "File:November 15, 2012, The Right Cut (8223639251).jpg",
+      "bytes": 528966
+    },
+    {
+      "file": "knife_pos_08.jpg",
+      "title": "File:Pioneer woman items.jpg",
+      "bytes": 284688
+    }
+  ],
+  "knife_neg": [
+    {
+      "file": "knife_neg_01.jpg",
+      "title": "File:Clear Umbrella Rain Liverpool (Unsplash).jpg",
+      "bytes": 185429
+    },
+    {
+      "file": "knife_neg_02.jpg",
+      "title": "File:Les Parapluies de Viborg.jpg",
+      "bytes": 308411
+    },
+    {
+      "file": "knife_neg_03.jpg",
+      "title": "File:Man with umbrella crossing road in the rain.jpg",
+      "bytes": 316820
+    },
+    {
+      "file": "knife_neg_04.jpg",
+      "title": "File:Rain Umbrella 01.JPG",
+      "bytes": 213762
+    },
+    {
+      "file": "knife_neg_05.jpg",
+      "title": "File:Umbrella in Wellington.jpg",
+      "bytes": 380013
+    },
+    {
+      "file": "knife_neg_06.jpg",
+      "title": "File:Coffee cups on a table with ash tray.jpg",
+      "bytes": 331960
+    },
+    {
+      "file": "knife_neg_07.jpg",
+      "title": "File:Cup of coffee on café table.jpg",
+      "bytes": 230956
+    },
+    {
+      "file": "knife_neg_08.jpg",
+      "title": "File:The cup of coffee on a wooden table (47939081677).jpg",
+      "bytes": 179843
+    }
+  ],
+  "mask_pos": [
+    {
+      "file": "mask_pos_01.jpg",
+      "title": "File:Discarded Mask on street - 50361862626.jpg",
+      "bytes": 261623
+    },
+    {
+      "file": "mask_pos_02.jpg",
+      "title": "File:Surgical mask in dry grass at Brädgårdsvägen in Brastad.jpg",
+      "bytes": 649768
+    },
+    {
+      "file": "mask_pos_03.jpg",
+      "title": "File:Surgical masks during the COVID-19 pandemic.jpg",
+      "bytes": 786110
+    },
+    {
+      "file": "mask_pos_04.jpg",
+      "title": "File:Woman wearing a surgical mask in Brazzaville - COVID 19.jpg",
+      "bytes": 89909
+    },
+    {
+      "file": "mask_pos_05.jpg",
+      "title": "File:008 People with suitcases at Malaga Airport train station - Malaga Airport.jpg",
+      "bytes": 267715
+    },
+    {
+      "file": "mask_pos_06.jpg",
+      "title": "File:Erbil International Airport entrance.jpg",
+      "bytes": 323541
+    },
+    {
+      "file": "mask_pos_07.jpg",
+      "title": "File:Passengers with suitcases boarding Cercanías Málaga train at Málaga Airport train station, Spain.jpg",
+      "bytes": 373256
+    },
+    {
+      "file": "mask_pos_08.jpg",
+      "title": "File:SAKURAKO- New Chitose Airport (30436067390).jpg",
+      "bytes": 235487
+    }
+  ],
+  "mask_neg": [
+    {
+      "file": "mask_neg_01.jpg",
+      "title": "File:People wearing Hanfu at IDO32 (20200118144427).jpg",
+      "bytes": 343110
+    },
+    {
+      "file": "mask_neg_02.jpg",
+      "title": "File:Karl Johans gate Universitetsplassen Spikersuppa Oslo CitySightseeing Norway ticket stand pavement spring 2026-04-24 IMG 3993.jpg",
+      "bytes": 588371
+    },
+    {
+      "file": "mask_neg_03.jpg",
+      "title": "File:Lunar Encounter in Budapest (on explore July 21, 2026) - Flickr - Sandor Somkuti.jpg",
+      "bytes": 462710
+    },
+    {
+      "file": "mask_neg_04.jpg",
+      "title": "File:Archery department of a Hanfu club.jpg",
+      "bytes": 509000
+    },
+    {
+      "file": "mask_neg_05.jpg",
+      "title": "File:Some students in Hanfu having a picnic.jpg",
+      "bytes": 259509
+    },
+    {
+      "file": "mask_neg_06.jpg",
+      "title": "File:015 Jaguar walking in Encontro das Águas State Park Photo by Giles Laurent.jpg",
+      "bytes": 445312
+    },
+    {
+      "file": "mask_neg_07.jpg",
+      "title": "File:060 Olive baboon walking at Queen Elizabeth National Park Photo by Giles Laurent.jpg",
+      "bytes": 283440
+    },
+    {
+      "file": "mask_neg_08.jpg",
+      "title": "File:Niepołomickie Błonia Park, walking path, Niepołomice, Poland.jpg",
+      "bytes": 494097
+    }
+  ]
+}

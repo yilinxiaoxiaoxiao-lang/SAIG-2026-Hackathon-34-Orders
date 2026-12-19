@@ -1,0 +1,1941 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAIG 赛场总控门户</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230284c7'/%3E%3Cstop offset='100%25' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cellipse cx='32' cy='21' rx='15' ry='6' fill='none' stroke='%23ffffff' stroke-width='3.5'/%3E%3Cpath d='M17 21v22c0 3.3 6.7 6 15 6s15-2.7 15-6V21' fill='none' stroke='%23ffffff' stroke-width='3.5'/%3E%3Cpath d='M17 32c0 3.3 6.7 6 15 6s15-2.7 15-6' fill='none' stroke='%237dd3fc' stroke-width='3'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121a30;
+      --panel-2: #182341;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #eef2ff;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 52%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 28px;
+    }
+    .wrap { max-width: 1280px; margin: 0 auto; }
+    .hero {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      padding: 22px 26px; border-radius: 18px;
+      background: linear-gradient(135deg, rgba(56,189,248,0.14), rgba(167,139,250,0.10));
+      border: 1px solid var(--border); margin-bottom: 22px;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 24px; letter-spacing: 0.4px; }
+    .hero p { margin: 0; color: var(--muted); font-size: 14px; }
+    .hero > div:first-child { min-width:0; flex:1; }
+    .kpi { display:flex; gap:10px; flex-wrap:wrap; max-width:100%; }
+    .kpi .btn { min-height:44px; }
+    @media(max-width:1200px) { .hero { flex-wrap:wrap; } }
+    .kpi-box {
+      background: rgba(11,16,32,0.72); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px 18px; text-align: right; min-width: 130px;
+    }
+    .kpi-box .num { font-size: 26px; font-weight: 700; color: var(--accent); }
+    .kpi-box .lbl { font-size: 12px; color: var(--muted); }
+    .toolbar {
+      background: rgba(18, 26, 48, 0.88); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px 18px; margin-bottom: 20px; display: flex; flex-direction: column; gap: 12px;
+      backdrop-filter: blur(8px); position: sticky; top: 12px; z-index: 20;
+      box-shadow: 0 10px 30px rgba(2, 6, 23, 0.45);
+    }
+    .cat-tabs { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .cat-pill {
+      padding: 7px 13px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      background: var(--panel-2); color: #cbd5e1; border: 1px solid var(--border);
+      cursor: pointer; transition: all 0.15s ease; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .cat-pill:hover { border-color: rgba(56,189,248,0.5); color: #fff; }
+    .cat-pill.active {
+      background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff;
+      border-color: transparent; box-shadow: 0 4px 14px rgba(37,99,235,0.35);
+    }
+    .cat-pill .cnt {
+      font-size: 11px; padding: 1px 6px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.45); color: #e2e8f0;
+    }
+    .filter-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .search-box {
+      flex: 1 1 240px; padding: 9px 14px; border-radius: 10px; font-size: 13px;
+      background: #0b1020; color: #fff; border: 1px solid rgba(148,163,184,0.28);
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(56,189,248,0.18); }
+    .filter-select {
+      padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      background: var(--panel-2); color: #e2e8f0; border: 1px solid var(--border); cursor: pointer;
+    }
+    .view-toggle { display: inline-flex; background: #0b1020; border: 1px solid var(--border); border-radius: 10px; padding: 3px; }
+    .view-toggle button {
+      padding: 6px 12px; border-radius: 7px; font-size: 12px; font-weight: 600;
+      border: none; background: transparent; color: var(--muted); cursor: pointer;
+    }
+    .view-toggle button.active { background: #1e3a8a; color: #fff; }
+    .result-hint { font-size: 12px; color: var(--muted); margin-left: auto; }
+    .group-section { margin-bottom: 26px; }
+    .group-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 16px; margin-bottom: 14px; border-radius: 12px;
+      background: linear-gradient(90deg, rgba(56,189,248,0.14), rgba(18,26,48,0.4));
+      border-left: 4px solid var(--accent); border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .group-header.hall-b {
+      background: linear-gradient(90deg, rgba(167,139,250,0.16), rgba(18,26,48,0.4));
+      border-left-color: var(--purple);
+    }
+    .group-title { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+    .group-meta { font-size: 12px; color: #cbd5e1; display: flex; gap: 10px; align-items: center; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px 20px; display: flex; flex-direction: column; gap: 12px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: rgba(56,189,248,0.45); }
+    .top { display: flex; justify-content: space-between; align-items: center; }
+    .badges { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .badge {
+      font-size: 12px; padding: 3px 9px; border-radius: 999px;
+      background: var(--panel-2); color: #cbd5e1; border: 1px solid var(--border);
+    }
+    .badge.hall { color: #38bdf8; border-color: rgba(56,189,248,0.35); }
+    .badge.pts { color: #fbbf24; border-color: rgba(251,191,36,0.35); font-weight: 600; }
+    .status { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #475569; }
+    .dot.on { background: var(--green); box-shadow: 0 0 10px var(--green); }
+    .title { font-size: 17px; font-weight: 650; line-height: 1.35; }
+    .meta { font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; }
+    .actions { display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; }
+    .actions .btn { flex:1 0 auto; padding:10px 5px; white-space:nowrap; }
+    .btn {
+      flex: 1; text-align: center; text-decoration: none; cursor: pointer;
+      padding: 9px 10px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
+    }
+    .btn.primary { background: linear-gradient(135deg, #0284c7, #2563eb); border: none; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .modal {
+      position: fixed; inset: 0; background: rgba(2,6,23,0.75); display: none;
+      align-items: center; justify-content: center; padding: 24px; z-index: 99;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      width: min(860px, 95vw); max-height: 85vh; overflow: auto;
+      background: #0f172a; border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    pre { white-space: pre-wrap; word-break: break-word; font-family: inherit; line-height: 1.65; color: #e2e8f0; margin: 0; }
+
+    /* ===== Main View Switcher ===== */
+    .portal-nav {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      background: rgba(18, 26, 48, 0.84); border: 1px solid var(--border); border-radius: 15px;
+      padding: 8px 14px; margin-bottom: 18px; backdrop-filter: blur(8px);
+    }
+    .portal-nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .nav-tab {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 18px; border-radius: 11px; font-size: 14px; font-weight: 700;
+      border: 1px solid transparent; background: transparent; color: #cbd5e1;
+      cursor: pointer; transition: all 0.16s ease;
+    }
+    .nav-tab:hover { background: rgba(56,189,248,0.10); color: #fff; border-color: rgba(56,189,248,0.28); }
+    .nav-tab.active {
+      background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.38);
+    }
+    .nav-tab.dc-tab.active {
+      background: linear-gradient(135deg, #0891b2, #4f46e5);
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.38);
+    }
+    .nav-badge {
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.55); color: #e0f2fe; border: 1px solid rgba(255,255,255,0.14);
+    }
+    .portal-nav-meta {
+      display: flex; align-items: center; gap: 10px; font-size: 12px; color: #94a3b8; flex-wrap: wrap;
+    }
+    .portal-nav-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.10); border: 1px solid rgba(16, 185, 129, 0.28); color: #6ee7b7;
+      font-weight: 600;
+    }
+
+    /* ===== Global Data Management Center ===== */
+    .dc-view { display: flex; flex-direction: column; gap: 12px; }
+    .dc-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.13), rgba(99, 102, 241, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.24); border-radius: 16px; padding: 14px 20px;
+    }
+    .dc-header h2 { margin: 0 0 4px; font-size: 20px; letter-spacing: 0.3px; display: flex; align-items: center; gap: 8px; }
+    .dc-header p { margin: 0; font-size: 13px; color: #94a3b8; }
+    .dc-header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .dc-btn-backup {
+      background: linear-gradient(135deg, #059669, #0d9488) !important;
+      border: 1px solid rgba(52, 211, 153, 0.4) !important; color: #fff !important;
+      padding: 10px 18px !important; border-radius: 11px !important;
+      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.32);
+      flex: 0 0 auto !important;
+    }
+    .dc-btn-backup:hover { filter: brightness(1.08); }
+    .dc-btn-sec {
+      flex: 0 0 auto !important; padding: 10px 14px !important; border-radius: 11px !important;
+      background: rgba(15, 23, 42, 0.72) !important; border: 1px solid rgba(148, 163, 184, 0.28) !important;
+    }
+    .dc-btn-sec:hover { border-color: rgba(56, 189, 248, 0.55) !important; color: #fff; }
+
+    .dc-banner {
+      display: none; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 13px 18px; border-radius: 13px;
+      background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(52, 211, 153, 0.42);
+      color: #d1fae5; font-size: 13px;
+    }
+    .dc-banner.show { display: flex; }
+    .dc-banner.err { background: rgba(239, 68, 68, 0.14); border-color: rgba(248, 113, 113, 0.45); color: #fee2e2; }
+
+    .dc-kpi-grid {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px;
+    }
+    .dc-kpi-card {
+      position: relative; overflow: hidden;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 15px; display: flex; flex-direction: column; gap: 3px;
+    }
+    .dc-kpi-card::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--kpi-c1, #38bdf8), var(--kpi-c2, #818cf8));
+    }
+    .dc-kpi-lbl { font-size: 12px; color: #94a3b8; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .dc-kpi-val { font-size: 25px; font-weight: 800; color: #f8fafc; letter-spacing: 0.2px; font-variant-numeric: tabular-nums; }
+    .dc-kpi-sub { font-size: 11px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .dc-controls {
+      background: rgba(18, 26, 48, 0.88); border: 1px solid var(--border); border-radius: 15px;
+      padding: 12px 16px; display: flex; flex-direction: column; gap: 11px;
+    }
+    .dc-controls-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .dc-subtabs {
+      display: inline-flex; gap: 4px; padding: 4px; border-radius: 11px;
+      background: #0b1020; border: 1px solid var(--border); flex-wrap: wrap;
+    }
+    .dc-subtab {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 14px; border-radius: 8px; border: none; background: transparent;
+      color: #94a3b8; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.14s ease;
+    }
+    .dc-subtab:hover { color: #e2e8f0; }
+    .dc-subtab.active { background: #1e3a8a; color: #fff; box-shadow: 0 2px 10px rgba(30, 58, 138, 0.45); }
+    .dc-subtab .cnt {
+      font-size: 11px; padding: 1px 6px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.55); color: #cbd5e1;
+    }
+    .dc-track-pills { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+
+    .dc-split {
+      display: grid; grid-template-columns: 375px minmax(0, 1fr); gap: 16px; align-items: start;
+    }
+    .dc-list-panel, .dc-detail-panel, .dc-panel {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+      min-width: 0; overflow: hidden;
+    }
+    .dc-list-head {
+      padding: 12px 14px; border-bottom: 1px solid var(--border);
+      background: rgba(11, 16, 32, 0.55); display: flex; flex-direction: column; gap: 8px;
+    }
+    .dc-list-head-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #94a3b8; }
+    .dc-db-list {
+      max-height: 670px; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 9px;
+    }
+    .dc-db-list::-webkit-scrollbar, .dc-table-wrap::-webkit-scrollbar { width: 7px; height: 7px; }
+    .dc-db-list::-webkit-scrollbar-thumb, .dc-table-wrap::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.28); border-radius: 999px; }
+    .dc-db-card {
+      background: rgba(24, 35, 65, 0.62); border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 12px; padding: 12px 13px; cursor: pointer;
+      transition: all 0.14s ease; display: flex; flex-direction: column; gap: 6px;
+      text-align: left; width: 100%; color: var(--text); font-family: inherit;
+    }
+    .dc-db-card:hover { border-color: rgba(56, 189, 248, 0.5); background: rgba(24, 35, 65, 0.95); }
+    .dc-db-card.active {
+      border-color: #38bdf8; background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(37, 99, 235, 0.16));
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), 0 8px 20px rgba(2, 6, 23, 0.35);
+    }
+    .dc-db-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .dc-db-tags { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .dc-chip {
+      font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.25); background: rgba(15, 23, 42, 0.65); color: #cbd5e1;
+      white-space: nowrap;
+    }
+    .dc-chip.track-T01 { color: #38bdf8; border-color: rgba(56,189,248,0.4); background: rgba(56,189,248,0.12); }
+    .dc-chip.track-T02 { color: #c4b5fd; border-color: rgba(167,139,250,0.4); background: rgba(167,139,250,0.12); }
+    .dc-chip.track-T03 { color: #fbbf24; border-color: rgba(251,191,36,0.4); background: rgba(251,191,36,0.12); }
+    .dc-chip.track-T04 { color: #f472b6; border-color: rgba(244,114,182,0.4); background: rgba(244,114,182,0.12); }
+    .dc-chip.track-T05 { color: #2dd4bf; border-color: rgba(45,212,191,0.4); background: rgba(45,212,191,0.12); }
+    .dc-chip.track-T06 { color: #4ade80; border-color: rgba(74,222,128,0.4); background: rgba(74,222,128,0.12); }
+    .dc-chip.track-PORTAL { color: #818cf8; border-color: rgba(129,140,248,0.45); background: rgba(129,140,248,0.14); }
+    .dc-chip.wal { color: #4ade80; border-color: rgba(74,222,128,0.38); background: rgba(34,197,94,0.12); }
+    .dc-chip.mode { color: #94a3b8; }
+    .dc-chip.compliance {
+      color: #6ee7b7; border-color: rgba(16, 185, 129, 0.32); background: rgba(16, 185, 129, 0.09);
+      font-weight: 600; align-self: flex-start;
+    }
+    .dc-db-title { font-size: 14px; font-weight: 700; line-height: 1.35; color: #f1f5f9; }
+    .dc-db-path {
+      font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+      font-size: 11px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .dc-db-foot {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 11px; color: #94a3b8; padding-top: 2px; border-top: 1px dashed rgba(148,163,184,0.14);
+    }
+
+    .dc-detail-head {
+      padding: 16px 18px; border-bottom: 1px solid var(--border);
+      background: linear-gradient(90deg, rgba(14, 165, 233, 0.10), rgba(18, 26, 48, 0.55));
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap;
+    }
+    .dc-detail-title { font-size: 17px; font-weight: 750; color: #f8fafc; margin: 0 0 6px; }
+    .dc-detail-meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 12px; color: #94a3b8; }
+    .dc-table-pills {
+      padding: 11px 18px; border-bottom: 1px solid var(--border);
+      background: rgba(11, 16, 32, 0.45); display: flex; gap: 7px; flex-wrap: wrap; align-items: center;
+    }
+    .dc-tpill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--panel-2); color: #cbd5e1;
+      font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.14s ease;
+    }
+    .dc-tpill:hover { border-color: rgba(56, 189, 248, 0.5); color: #fff; }
+    .dc-tpill.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    .dc-tpill .rcnt {
+      font-size: 11px; padding: 1px 6px; border-radius: 999px;
+      background: rgba(11, 16, 32, 0.5); color: #e2e8f0; font-variant-numeric: tabular-nums;
+    }
+
+    .dc-table-toolbar {
+      padding: 11px 18px; border-bottom: 1px solid var(--border);
+      display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+    }
+    .dc-table-wrap {
+      width: 100%; overflow-x: auto; max-height: 490px; overflow-y: auto;
+    }
+    .dc-table {
+      min-width: 100%; width: max-content; border-collapse: collapse; font-size: 12.5px;
+    }
+    .dc-table thead th {
+      position: sticky; top: 0; z-index: 2;
+      background: #0f172a; color: #cbd5e1; text-align: left;
+      padding: 9px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.24);
+      white-space: nowrap; font-weight: 700;
+    }
+    .dc-col-type { display: block; font-size: 10px; font-weight: 500; color: #64748b; margin-top: 2px; }
+    .dc-table tbody td {
+      padding: 8px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.10);
+      color: #e2e8f0; vertical-align: top; min-width: 74px; max-width: 260px;
+    }
+    .dc-cell-short { white-space: nowrap; }
+    .dc-table tbody tr:nth-child(even) { background: rgba(15, 23, 42, 0.34); }
+    .dc-table tbody tr:hover { background: rgba(56, 189, 248, 0.08); }
+    .dc-cell-text {
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+      overflow: hidden; word-break: break-word; cursor: pointer; line-height: 1.45;
+    }
+    .dc-cell-null { color: #64748b; font-style: italic; font-size: 12px; }
+    .dc-cell-blob {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600;
+      background: rgba(139, 92, 246, 0.16); border: 1px solid rgba(167, 139, 250, 0.38); color: #ddd6fe;
+      white-space: nowrap;
+    }
+    .dc-mono { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace; font-size: 12px; }
+    .dc-pager {
+      padding: 11px 18px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      font-size: 12px; color: #94a3b8; background: rgba(11, 16, 32, 0.45);
+    }
+    .dc-empty {
+      padding: 44px 20px; text-align: center; color: #94a3b8; font-size: 13px;
+    }
+    .dc-panel-head {
+      padding: 14px 18px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      background: rgba(11, 16, 32, 0.45);
+    }
+
+    @media (max-width: 1120px) {
+      .dc-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .dc-split { grid-template-columns: 1fr; }
+      .dc-db-list { max-height: 360px; }
+    }
+    @media (max-width: 680px) {
+      body { padding: 14px; }
+      .dc-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>SAIG 32h 黑客松 · 赛场总控门户</h1>
+        <p>总指挥：Gemini 4 Neon ｜ 执行层：Codex CLI (gpt-6.3-astra) + DeepSeek 1214 API</p>
+      </div>
+      <div class="kpi">
+        <div class="kpi-box"><div class="num" id="onlineCount">—</div><div class="lbl">在线服务</div></div>
+        <div class="kpi-box"><div class="num" id="poolPts">2380</div><div class="lbl">34单全满贯总分池</div></div>
+        <a class="btn" href="http://150.40.181.51:8000/" rel="noopener" target="_blank" style="flex:0 0 auto;padding:0 16px;border-radius:14px;background:linear-gradient(120deg,#0f766e,#0284c7);border-color:#38bdf8;color:#fff;font-weight:700;">☁️ 华为云公网总控 (150.40.181.51:8000)</a>
+        <button class="btn" id="apiCenterBtn" style="flex:0 0 auto;padding:0 16px;border-radius:14px;background:#1e3a8a;border-color:#3b82f6;" onclick="openApiModal()">⚙️ API 密钥配置（OpenAI图像/语音 + Tavily）</button>
+        <button class="btn" style="flex:0 0 auto;padding:0 16px;border-radius:14px;background:#1e293b;" onclick="openFolder('ALL')">打开总截图库</button>
+        <button class="btn primary" style="flex:0 0 auto;padding:0 18px;border-radius:14px;" onclick="startAll(this)">一键启动全部已就绪</button>
+      </div>
+    </div>
+    <div class="portal-nav">
+      <div class="portal-nav-tabs">
+        <button id="navOverviewBtn" class="nav-tab active" onclick="switchPortalView('overview')">
+          <span>🚀 赛道总览</span>
+          <span class="nav-badge" id="navOrderCnt">34单</span>
+        </button>
+        <button id="navDataBtn" class="nav-tab dc-tab" onclick="switchPortalView('data-center')">
+          <span>🗄️ 数据管理中心</span>
+          <span class="nav-badge" id="navDbCnt">扫描中…</span>
+        </button>
+      </div>
+      <div class="portal-nav-meta">
+        <span class="portal-nav-pill">🛡️ SQLite 只读监管 · WAL 在线热备就绪</span>
+        <span id="navBackupHint">支持全站 ZIP 事务一致快照</span>
+      </div>
+    </div>
+
+    <div id="overviewView">
+    <div class="toolbar">
+      <div class="cat-tabs" id="catTabs"></div>
+      <div class="filter-row">
+        <input id="searchInput" class="search-box" type="search" placeholder="🔍 搜索题号（如 #25）、项目名、发单公司（如 陶仙居/墨以/蜂鸟）或端口号..." oninput="renderCards()" />
+        <select id="tierFilter" class="filter-select" onchange="renderCards()">
+          <option value="ALL">全部难度</option>
+          <option value="S">S 级大单</option>
+          <option value="A">A 级重点</option>
+          <option value="B">B 级</option>
+          <option value="C">C 级</option>
+        </select>
+        <select id="sortOrder" class="filter-select" onchange="renderCards()">
+          <option value="code">按题号 #01→#34</option>
+          <option value="points">按分值从高到低</option>
+          <option value="default">按原始波次</option>
+        </select>
+        <div class="view-toggle">
+          <button id="btnGroupView" class="active" onclick="setViewMode('group')">📂 按导师席位分组</button>
+          <button id="btnGridView" onclick="setViewMode('grid')">▦ 平铺网格</button>
+        </div>
+        <span class="result-hint" id="resultHint"></span>
+      </div>
+    </div>
+    <div id="grid"></div>
+    </div>
+
+    <section id="dataCenterView" class="dc-view" style="display:none;">
+      <div class="dc-header">
+        <div>
+          <h2>🗄️ 全局数据管理中心 · SQLite 数据库与文件资产统一监管</h2>
+          <p>动态只读纳管 portal/ 与全部 orders/*/ SQLite 数据库（自动排除临时测试库）· 零 SQL 注入 · 支持 Excel UTF-8 导出与 WAL 事务一致热备份</p>
+        </div>
+        <div class="dc-header-actions">
+          <button id="dcBackupBtn" class="btn dc-btn-backup" onclick="runBackupAll()">📦 全站一键热备份 (ZIP)</button>
+          <button id="dcRefreshBtn" class="btn dc-btn-sec" onclick="loadDataCenter(true)">🔄 刷新扫描</button>
+        </div>
+      </div>
+
+      <div id="dcBanner" class="dc-banner">
+        <div id="dcBannerText"></div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <a id="dcBannerLink" class="btn primary" style="flex:0 0 auto;padding:6px 14px;display:none;" href="#" download>⬇️ 下载 ZIP</a>
+          <button class="btn" style="flex:0 0 auto;padding:5px 10px;" onclick="hideDcBanner()">关闭</button>
+        </div>
+      </div>
+
+      <div class="dc-kpi-grid">
+        <div class="dc-kpi-card" style="--kpi-c1:#38bdf8;--kpi-c2:#2563eb;">
+          <div class="dc-kpi-lbl"><span>已纳管数据库</span><span>SQLite</span></div>
+          <div class="dc-kpi-val" id="dcKpiDbs">—</div>
+          <div class="dc-kpi-sub" id="dcKpiWal">WAL 持久化库统计中…</div>
+        </div>
+        <div class="dc-kpi-card" style="--kpi-c1:#818cf8;--kpi-c2:#a78bfa;">
+          <div class="dc-kpi-lbl"><span>总数据表数</span><span>Tables</span></div>
+          <div class="dc-kpi-val" id="dcKpiTables">—</div>
+          <div class="dc-kpi-sub" id="dcKpiTracksSub">覆盖 T01–T06 + 总控</div>
+        </div>
+        <div class="dc-kpi-card" style="--kpi-c1:#2dd4bf;--kpi-c2:#10b981;">
+          <div class="dc-kpi-lbl"><span>总记录行数</span><span>Rows</span></div>
+          <div class="dc-kpi-val" id="dcKpiRows">—</div>
+          <div class="dc-kpi-sub">跨全站实时只读统计</div>
+        </div>
+        <div class="dc-kpi-card" style="--kpi-c1:#f59e0b;--kpi-c2:#f97316;">
+          <div class="dc-kpi-lbl"><span>已登记文件资产</span><span>file_assets</span></div>
+          <div class="dc-kpi-val" id="dcKpiFiles">—</div>
+          <div class="dc-kpi-sub" id="dcKpiFilesSub">SHA-256 哈希可追溯</div>
+        </div>
+        <div class="dc-kpi-card" style="--kpi-c1:#34d399;--kpi-c2:#06b6d4;">
+          <div class="dc-kpi-lbl"><span>总数据体积</span><span id="dcKpiBackupBadge">热备</span></div>
+          <div class="dc-kpi-val" id="dcKpiSize">—</div>
+          <div class="dc-kpi-sub" id="dcKpiLastBackup">最近备份：暂无</div>
+        </div>
+      </div>
+
+      <div class="dc-controls">
+        <div class="dc-controls-top">
+          <div class="dc-subtabs">
+            <button id="dcTabBrowse" class="dc-subtab active" onclick="setDcSubTab('browse')">
+              <span>📚 数据库与数据表浏览</span><span class="cnt" id="dcSubCntDb">0</span>
+            </button>
+            <button id="dcTabFiles" class="dc-subtab" onclick="setDcSubTab('files')">
+              <span>🗂️ 全站文件资产台账</span><span class="cnt" id="dcSubCntFiles">0</span>
+            </button>
+            <button id="dcTabBackups" class="dc-subtab" onclick="setDcSubTab('backups')">
+              <span>💾 备份历史</span><span class="cnt" id="dcSubCntBackups">0</span>
+            </button>
+          </div>
+          <span id="dcScanTime" style="font-size:12px;color:#94a3b8;">最近扫描：—</span>
+        </div>
+        <div class="dc-track-pills" id="dcTrackPills"></div>
+      </div>
+
+      <div id="dcPaneBrowse" class="dc-split">
+        <div class="dc-list-panel">
+          <div class="dc-list-head">
+            <div class="dc-list-head-row">
+              <strong style="color:#e2e8f0;font-size:13px;">项目 SQLite 数据库清单</strong>
+              <span id="dcDbListCount">0 个库</span>
+            </div>
+            <input id="dcDbFilterInput" class="search-box" style="flex:none;width:100%;padding:7px 11px;font-size:12.5px;" type="search" placeholder="🔍 筛选题号、项目名、表名或合规标签..." oninput="renderDcDbList()" />
+          </div>
+          <div id="dcDbList" class="dc-db-list"></div>
+        </div>
+
+        <div class="dc-detail-panel">
+          <div id="dcDetailEmpty" class="dc-empty">请选择左侧任意项目数据库以查看其表结构与实时记录。</div>
+          <div id="dcDetailContent" style="display:none;">
+            <div class="dc-detail-head">
+              <div style="min-width:0;flex:1;">
+                <h3 class="dc-detail-title" id="dcSelTitle">—</h3>
+                <div class="dc-detail-meta" id="dcSelMeta"></div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <a id="dcDownloadDbBtn" class="btn primary" style="flex:0 0 auto;padding:8px 14px;font-size:12.5px;" href="#" download>⬇️ 下载热备 .db</a>
+              </div>
+            </div>
+
+            <div id="dcTablePills" class="dc-table-pills"></div>
+
+            <div class="dc-table-toolbar">
+              <input id="dcTableSearch" class="search-box" style="flex:1 1 220px;padding:8px 12px;font-size:12.5px;" type="search" placeholder="🔍 跨列模糊搜索当前数据表（回车或输入自动查询）..." oninput="onDcTableSearchInput()" onkeydown="if(event.key==='Enter') fetchDcTableRows(0)" />
+              <select id="dcPageSize" class="filter-select" style="padding:7px 10px;font-size:12.5px;" onchange="fetchDcTableRows(0)">
+                <option value="20">20 条/页</option>
+                <option value="50" selected>50 条/页</option>
+                <option value="100">100 条/页</option>
+              </select>
+              <a id="dcExportCsvBtn" class="btn" style="flex:0 0 auto;padding:7px 12px;font-size:12.5px;border-color:rgba(34,197,94,0.45);color:#86efac;" href="#" download>📄 导出 CSV</a>
+              <a id="dcExportJsonBtn" class="btn" style="flex:0 0 auto;padding:7px 12px;font-size:12.5px;border-color:rgba(56,189,248,0.45);color:#7dd3fc;" href="#" download>{ } 导出 JSON</a>
+            </div>
+
+            <div class="dc-table-wrap" id="dcTableWrap">
+              <div class="dc-empty">请选择数据表…</div>
+            </div>
+
+            <div class="dc-pager">
+              <span id="dcPagerInfo">共 0 条记录</span>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <button id="dcPrevBtn" class="btn" style="flex:0 0 auto;padding:6px 12px;font-size:12px;" onclick="dcPageStep(-1)">← 上一页</button>
+                <span id="dcPageIndicator" class="dc-mono">1 / 1</span>
+                <button id="dcNextBtn" class="btn" style="flex:0 0 auto;padding:6px 12px;font-size:12px;" onclick="dcPageStep(1)">下一页 →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="dcPaneFiles" class="dc-panel" style="display:none;">
+        <div class="dc-panel-head">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;flex:1;">
+            <input id="dcFileSearch" class="search-box" style="flex:1 1 240px;max-width:400px;padding:8px 12px;font-size:12.5px;" type="search" placeholder="🔍 搜索文件名、相对路径、类别、SHA-256 或项目名..." oninput="onDcFileSearchInput()" />
+            <select id="dcFileCatFilter" class="filter-select" style="padding:7px 11px;font-size:12.5px;" onchange="loadDcFiles()">
+              <option value="">全部类别</option>
+            </select>
+          </div>
+          <span id="dcFilesSummary" style="font-size:12px;color:#94a3b8;">共 0 个文件资产</span>
+        </div>
+        <div class="dc-table-wrap" style="max-height:580px;" id="dcFilesWrap">
+          <div class="dc-empty">正在加载全站文件资产台账…</div>
+        </div>
+      </div>
+
+      <div id="dcPaneBackups" class="dc-panel" style="display:none;">
+        <div class="dc-panel-head">
+          <div>
+            <strong style="font-size:14px;color:#f1f5f9;">💾 全站热备份归档历史（portal_admin.db · backup_history）</strong>
+            <div id="dcBackupsDirHint" style="font-size:12px;color:#94a3b8;margin-top:3px;">落盘目录：g:\Workspace\SAGI大赛\backups\ · 含 backup_manifest.json 完整性清单</div>
+          </div>
+          <button class="btn dc-btn-backup" style="padding:8px 14px !important;font-size:12.5px;" onclick="runBackupAll()">📦 立即创建新热备</button>
+        </div>
+        <div class="dc-table-wrap" style="max-height:560px;" id="dcBackupsWrap">
+          <div class="dc-empty">正在加载备份历史…</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal" id="modal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="modalTitle">文档预览</strong>
+        <button class="btn" style="flex:0 0 auto;padding:6px 14px;" onclick="closeModal()">关闭</button>
+      </div>
+      <pre id="modalBody"></pre>
+    </div>
+  </div>
+
+  <div class="modal" id="shotModal" onclick="if(event.target===this) closeShotModal()">
+    <div class="modal-box" style="width:min(1120px,96vw);">
+      <div class="modal-head">
+        <div>
+          <strong id="shotTitle">关键截图预览</strong>
+          <div id="shotPath" style="font-size:12px;color:#94a3b8;margin-top:4px;"></div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn primary" style="flex:0 0 auto;padding:8px 16px;" id="openFolderBtn">打开截图文件夹去交付</button>
+          <button class="btn" style="flex:0 0 auto;padding:8px 14px;" onclick="closeShotModal()">关闭</button>
+        </div>
+      </div>
+      <div id="shotGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(480px,1fr));gap:14px;"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="apiModal" onclick="if(event.target===this) closeApiModal()">
+    <div class="modal-box" style="width:min(680px,95vw);max-height:90vh;overflow:auto;">
+      <div class="modal-head">
+        <strong>⚙️ 统一 API 密钥配置中心（仅存本机 .env · 绝不回显 · 热生效）</strong>
+        <button class="btn" style="flex:0 0 auto;padding:6px 14px;" onclick="closeApiModal()">关闭</button>
+      </div>
+
+      <div style="background:#121a30;border:1px solid rgba(251,146,60,0.45);border-radius:12px;padding:16px;margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <strong style="color:#fb923c;">1. 阿里云百炼（DashScope）生图 & 语音 API（国内直连推荐）</strong>
+          <span id="bailianBadge" style="font-size:12px;color:#94a3b8;">未配置</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+          <div style="grid-column:1/-1;">
+            <label style="font-size:12px;color:#94a3b8;display:block;margin-bottom:4px;">阿里云百炼 API Key（DASHSCOPE_API_KEY，密码掩码输入）</label>
+            <input id="bailianKeyInput" type="password" placeholder="粘贴百炼 sk-xxxxxxxx..." style="width:100%;padding:10px 12px;border-radius:9px;border:1px solid rgba(148,163,184,0.3);background:#0b1020;color:#fff;font-size:14px;" />
+          </div>
+          <div>
+            <label style="font-size:12px;color:#94a3b8;display:block;margin-bottom:4px;">生图模型（qwen-image-plus / wanx2.1-t2i-turbo）</label>
+            <input id="bailianImgModel" type="text" value="qwen-image-plus" style="width:100%;padding:9px 12px;border-radius:9px;border:1px solid rgba(148,163,184,0.3);background:#0b1020;color:#fff;font-size:13px;" />
+          </div>
+          <div>
+            <label style="font-size:12px;color:#94a3b8;display:block;margin-bottom:4px;">语音合成模型（qwen-tts / qwen3-tts-flash）</label>
+            <input id="bailianTtsModel" type="text" value="qwen-tts" style="width:100%;padding:9px 12px;border-radius:9px;border:1px solid rgba(148,163,184,0.3);background:#0b1020;color:#fff;font-size:13px;" />
+          </div>
+          <div>
+            <label style="font-size:12px;color:#94a3b8;display:block;margin-bottom:4px;">百炼音色（Cherry / Serena / Ethan / Chelsie）</label>
+            <input id="bailianTtsVoice" type="text" value="Cherry" style="width:100%;padding:9px 12px;border-radius:9px;border:1px solid rgba(148,163,184,0.3);background:#0b1020;color:#fff;font-size:13px;" />
+          </div>
+          <div>
+            <label style="font-size:12px;color:#94a3b8;display:block;margin-bottom:4px;">OpenAI 兼容接入点（如 https://dashscope.aliyuncs.com/compatible-mode/v1）</label>
+            <input id="bailianBaseInput" type="text" value="https://dashscope.aliyuncs.com/compatible-mode/v1" style="width:100%;padding:9px 12px;border-radius:9px;border:1px solid rgba(148,163,184,0.3);background:#0b1020;color:#fff;font-size:13px;" />
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button class="btn primary" style="flex:0 0 auto;padding:8px 16px;background:linear-gradient(135deg,#ea580c,#f59e0b);" id="saveBailianBtn" onclick="saveBailian()">保存并测试百炼连通</button>
+          <button class="btn" style="flex:0 0 auto;padding:8px 14px;" onclick="testMediaTts('bailian','bailianMsg','bailianPreview')">🔊 试听百炼语音</button>
+          <button class="btn" style="flex:0 0 auto;padding:8px 14px;" onclick="testMediaImg('bailian','bailianMsg','bailianPreview')">🎨 实测百炼生图</button>
+        </div>
+        <div id="bailianMsg" style="font-size:13px;color:#fdba74;margin-top:8px;"></div>
+        <div id="bailianPreview" style="margin-top:10px;"></div>
+      </div>
+
+      <div style="background:#121a30;border:1px solid rgba(56,189,248,0.28);border-radius:12px;padding:16px;margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <strong style="color:#38bdf8;">2. OpenAI 图像生成 & 语音（TTS / Whisper）API（可选）</strong>
+          <span id="openaiBadge" style="font-size:12px;color:#94a3b8;">未配置</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+          <div style="grid-column:1/-1;">
+            <label style="font-size:12px;color:#94a3b8;display:block;margin-bottom:4px;">OpenAI API Key（密码掩码输入，留空则保留原 Key）</label>
+            <input id="openaiKeyInput" type="password" placeholder="粘贴 sk-xxxxxxxx..." style="width:100%;padding:10px 12px;border-radius:9px;border:1px solid rgba(148,163,184,0.3);background:#0b1020;color:#fff;font-size:14px;" />
+          </div>
+          <div style="grid-column:1/-1;">
+            <label style="font-size:12px;color:#94a3b8;display:block;margin-bottom:4px;">Base URL（官方默认 https://api.openai.com/v1，中转站可改）</label>
+            <input id="openaiBaseInput" type="text" value="https://api.openai.com/v1" style="width:100%;padding:9px 12px;border-radius:9px;border:1px solid rgba(148,163,184,0.3);background:#0b1020;color:#fff;font-size:13px;" />
+          </div>
+          <div>
+            <label style="font-size:12px;color:#94a3b8;display:block;margin-bottom:4px;">生图模型（如 gpt-image-1 / dall-e-3）</label>
+            <input id="openaiImgModel" type="text" value="gpt-image-1" style="width:100%;padding:9px 12px;border-radius:9px;border:1px solid rgba(148,163,184,0.3);background:#0b1020;color:#fff;font-size:13px;" />
+          </div>
+          <div>
+            <label style="font-size:12px;color:#94a3b8;display:block;margin-bottom:4px;">语音合成 TTS 模型（如 gpt-4o-mini-tts / tts-1）</label>
+            <input id="openaiTtsModel" type="text" value="gpt-4o-mini-tts" style="width:100%;padding:9px 12px;border-radius:9px;border:1px solid rgba(148,163,184,0.3);background:#0b1020;color:#fff;font-size:13px;" />
+          </div>
+          <div>
+            <label style="font-size:12px;color:#94a3b8;display:block;margin-bottom:4px;">默认音色（alloy / shimmer / nova / coral）</label>
+            <input id="openaiTtsVoice" type="text" value="alloy" style="width:100%;padding:9px 12px;border-radius:9px;border:1px solid rgba(148,163,184,0.3);background:#0b1020;color:#fff;font-size:13px;" />
+          </div>
+          <div>
+            <label style="font-size:12px;color:#94a3b8;display:block;margin-bottom:4px;">语音识别 STT 模型（如 whisper-1）</label>
+            <input id="openaiSttModel" type="text" value="whisper-1" style="width:100%;padding:9px 12px;border-radius:9px;border:1px solid rgba(148,163,184,0.3);background:#0b1020;color:#fff;font-size:13px;" />
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button class="btn primary" style="flex:0 0 auto;padding:8px 16px;" id="saveOpenaiBtn" onclick="saveOpenai()">保存并测试 OpenAI 连通</button>
+          <button class="btn" style="flex:0 0 auto;padding:8px 14px;" onclick="testMediaTts('openai','openaiMsg','openaiPreview')">🔊 试听语音合成</button>
+          <button class="btn" style="flex:0 0 auto;padding:8px 14px;" onclick="testMediaImg('openai','openaiMsg','openaiPreview')">🎨 实测生成一张图</button>
+        </div>
+        <div id="openaiMsg" style="font-size:13px;color:#38bdf8;margin-top:8px;"></div>
+        <div id="openaiPreview" style="margin-top:10px;"></div>
+      </div>
+
+      <div style="background:#121a30;border:1px solid rgba(148,163,184,0.22);border-radius:12px;padding:16px;margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="color:#a78bfa;">3. Tavily 全网搜图 / 信息搜集 API</strong>
+          <span id="tavilyBadge" style="font-size:12px;color:#94a3b8;">未配置</span>
+        </div>
+        <input id="tavilyInput" type="password" placeholder="粘贴 tvly-xxxxxxxx..." style="width:100%;padding:10px 12px;border-radius:9px;border:1px solid rgba(148,163,184,0.3);background:#0b1020;color:#fff;font-size:14px;margin-bottom:10px;" />
+        <div style="display:flex;gap:10px;align-items:center;">
+          <button class="btn primary" style="flex:0 0 auto;padding:8px 16px;" id="saveTavilyBtn" onclick="saveTavily()">保存并测试 Tavily 连通</button>
+          <span id="tavilyMsg" style="font-size:13px;color:#38bdf8;"></span>
+        </div>
+      </div>
+
+      <div style="background:#121a30;border:1px solid rgba(34,197,94,0.4);border-radius:12px;padding:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="color:#4ade80;">4. SerpAPI（Google Lens 真正以图搜原图 · #25 版权反查核武）</strong>
+          <span id="serpapiBadge" style="font-size:12px;color:#94a3b8;">未配置</span>
+        </div>
+        <p style="font-size:12px;color:#94a3b8;margin:0 0 8px;">配置后，#25 上传任意网图即可直接像素级反查全网原图出处链接与视觉完全一致作品。</p>
+        <input id="serpapiInput" type="password" placeholder="粘贴 SerpAPI Private API Key..." style="width:100%;padding:10px 12px;border-radius:9px;border:1px solid rgba(148,163,184,0.3);background:#0b1020;color:#fff;font-size:14px;margin-bottom:10px;" />
+        <div style="display:flex;gap:10px;align-items:center;">
+          <button class="btn primary" style="flex:0 0 auto;padding:8px 16px;background:linear-gradient(135deg,#059669,#10b981);" id="saveSerpapiBtn" onclick="saveSerpapi()">保存并测试 SerpAPI 连通</button>
+          <span id="serpapiMsg" style="font-size:13px;color:#4ade80;"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let ALL_ORDERS = [];
+    let activeCategory = 'ALL';
+    let viewMode = 'group';
+
+    function codeNum(o) {
+      const m = String(o.code || '').match(/\d+/);
+      return m ? parseInt(m[0], 10) : 999;
+    }
+    function deskCode(o) {
+      const m = String(o.mentor || '').match(/T\d+/i);
+      return m ? m[0].toUpperCase() : 'T99';
+    }
+    function deskKey(o) {
+      return `${o.hall} · ${o.mentor}`;
+    }
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategoryTabs();
+      renderCards();
+    }
+    function setViewMode(mode) {
+      viewMode = mode;
+      document.getElementById('btnGroupView').classList.toggle('active', mode === 'group');
+      document.getElementById('btnGridView').classList.toggle('active', mode === 'grid');
+      renderCards();
+    }
+    const portCount = rows => new Set(rows.map(x => x.port)).size;
+    function cardHtml(o) {
+      return `
+        <div class="card">
+          <div class="top">
+            <div class="badges">
+              <span class="badge hall">${o.hall} · ${o.mentor}</span>
+              <span class="badge pts">${o.tier} · ${o.points}分</span>
+            </div>
+            <span class="status"><span class="dot ${o.online ? 'on' : ''}"></span>${o.online ? '在线 :' + o.port : '待启动 :' + o.port}</span>
+          </div>
+          <div class="title">${o.code} ${o.title}</div>
+          <div class="meta">
+            <span>${o.wave}</span>
+            <span>截图 ${o.screenshots_count}/5</span>
+          </div>
+          <div class="actions">
+            ${o.online
+              ? `<a class="btn primary" href="http://${location.hostname}:${o.port}${o.path || '/'}" rel="noopener" target="_blank">打开演示</a>`
+              : `<button class="btn" style="background:#0f766e;border:none;" onclick="startOne('${o.id}', this)">一键启动</button>`}
+            <a class="btn" style="border-color:rgba(45,212,191,0.55);color:#5eead4;" href="http://150.40.181.51:${o.port}${o.path || '/'}" rel="noopener" target="_blank" title="http://150.40.181.51:${o.port}${o.path || '/'}">☁️ 华为云 :${o.port}</a>
+            <button class="btn" style="border-color:rgba(251,191,36,0.45);color:#fde68a;" onclick="openInputs('${o.id}')">素材文件夹</button>
+            <button class="btn" style="border-color:rgba(56,189,248,0.45);color:#7dd3fc;" onclick="openShots('${o.id}')">5张截图</button>
+            <button class="btn" onclick="openDoc('${o.id}','onepager','${o.code} 一页说明')">一页说明</button>
+            <button class="btn" onclick="openDoc('${o.id}','script','${o.code} 5分钟话术')">话术</button>
+          </div>
+        </div>
+      `;
+    }
+    function renderCategoryTabs() {
+      const deskMap = new Map();
+      for (const o of ALL_ORDERS) {
+        const k = deskKey(o);
+        if (!deskMap.has(k)) deskMap.set(k, { key: k, desk: deskCode(o), hall: o.hall, mentor: o.mentor, count: 0, pts: 0 });
+        const item = deskMap.get(k);
+        item.count += 1;
+        item.pts += Number(o.points || 0);
+      }
+      const desks = [...deskMap.values()].sort((a, b) => a.desk.localeCompare(b.desk));
+      const aCount = ALL_ORDERS.filter(o => o.hall === 'A厅').length;
+      const bCount = ALL_ORDERS.filter(o => o.hall === 'B厅').length;
+      const tabs = [
+        { id: 'ALL', label: '全部项目', count: ALL_ORDERS.length },
+        { id: 'HALL:A厅', label: 'A厅全部', count: aCount },
+        { id: 'HALL:B厅', label: 'B厅全部', count: bCount },
+        ...desks.map(d => ({ id: 'DESK:' + d.key, label: `${d.mentor}`, count: d.count }))
+      ];
+      document.getElementById('catTabs').innerHTML = tabs.map(t => `
+        <button class="cat-pill ${activeCategory === t.id ? 'active' : ''}" onclick="setCategory('${t.id.replace(/'/g, "\\'")}')">
+          <span>${t.label}</span><span class="cnt">${t.count}</span>
+        </button>
+      `).join('');
+    }
+    function renderCards() {
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const tier = document.getElementById('tierFilter').value;
+      const sortBy = document.getElementById('sortOrder').value;
+      let list = ALL_ORDERS.filter(o => {
+        if (activeCategory.startsWith('HALL:') && o.hall !== activeCategory.slice(5)) return false;
+        if (activeCategory.startsWith('DESK:') && deskKey(o) !== activeCategory.slice(5)) return false;
+        if (tier !== 'ALL' && !String(o.tier || '').includes(tier)) return false;
+        if (q) {
+          const hay = `${o.code} ${o.title} ${o.hall} ${o.mentor} ${o.port} ${o.wave} ${o.tier}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      if (sortBy === 'code') list.sort((a, b) => codeNum(a) - codeNum(b));
+      else if (sortBy === 'points') list.sort((a, b) => Number(b.points || 0) - Number(a.points || 0) || codeNum(a) - codeNum(b));
+
+      const totalPts = list.reduce((s, o) => s + Number(o.points || 0), 0);
+      document.getElementById('resultHint').textContent = `当前显示 ${list.length} / ${ALL_ORDERS.length} 个订单 · 分值 ${totalPts} 分`;
+      const container = document.getElementById('grid');
+      if (!list.length) {
+        container.innerHTML = `<div style="text-align:center;padding:48px;color:#94a3b8;background:#121a30;border-radius:16px;border:1px solid var(--border);">没有匹配的项目，请清空搜索或切换分类。</div>`;
+        return;
+      }
+      if (viewMode === 'grid' || activeCategory.startsWith('DESK:')) {
+        container.innerHTML = `<div class="grid">${list.map(cardHtml).join('')}</div>`;
+        return;
+      }
+      const groups = new Map();
+      for (const o of list) {
+        const k = deskKey(o);
+        if (!groups.has(k)) groups.set(k, { key: k, desk: deskCode(o), hall: o.hall, mentor: o.mentor, items: [] });
+        groups.get(k).items.push(o);
+      }
+      const sortedGroups = [...groups.values()].sort((a, b) => a.desk.localeCompare(b.desk));
+      container.innerHTML = sortedGroups.map(g => {
+        const pts = g.items.reduce((s, x) => s + Number(x.points || 0), 0);
+        const on = portCount(g.items.filter(x => x.online));
+        return `
+          <section class="group-section">
+            <div class="group-header ${g.hall === 'B厅' ? 'hall-b' : ''}">
+              <div class="group-title">
+                <span class="badge hall">${g.hall}</span>
+                <span>${g.mentor}</span>
+              </div>
+              <div class="group-meta">
+                <span>服务在线 ${on}/${portCount(g.items)}</span>
+                <span class="badge pts">本席位 ${pts} 分</span>
+              </div>
+            </div>
+            <div class="grid">${g.items.map(cardHtml).join('')}</div>
+          </section>
+        `;
+      }).join('');
+    }
+    async function load() {
+      const res = await fetch('/api/orders');
+      const data = await res.json();
+      ALL_ORDERS = data;
+      const online = portCount(data.filter(x => x.online));
+      document.getElementById('onlineCount').textContent = `${online}/${portCount(data)}`;
+      renderCategoryTabs();
+      renderCards();
+    }
+    async function openDoc(id, kind, title) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').textContent = '加载中...';
+      document.getElementById('modal').classList.add('open');
+      const r = await fetch(`/api/doc/${id}/${kind}`);
+      document.getElementById('modalBody').textContent = await r.text();
+    }
+    async function startOne(id, btn) {
+      btn.disabled = true; btn.textContent = '启动中...';
+      try {
+        const r = await fetch(`/api/start/${id}`, { method: 'POST' });
+        const d = await r.json();
+        if (!d.ok) alert(d.message);
+      } finally {
+        await load();
+      }
+    }
+    async function startAll(btn) {
+      btn.disabled = true; btn.textContent = '正在启动...';
+      try {
+        await fetch('/api/start_all', { method: 'POST' });
+      } finally {
+        btn.disabled = false; btn.textContent = '一键启动全部已就绪';
+        await load();
+      }
+    }
+    async function openShots(id) {
+      document.getElementById('shotTitle').textContent = '加载关键截图中...';
+      document.getElementById('shotPath').textContent = '';
+      document.getElementById('shotGrid').innerHTML = '';
+      document.getElementById('shotModal').classList.add('open');
+      const r = await fetch(`/api/screenshots/${id}`);
+      const d = await r.json();
+      document.getElementById('shotTitle').textContent = `${d.code} ${d.title} · 关键截图 (${d.images.length}/5)`;
+      document.getElementById('shotPath').textContent = `交付文件夹：${d.folder}`;
+      document.getElementById('openFolderBtn').onclick = () => openFolder(id);
+      if (!d.images.length) {
+        document.getElementById('shotGrid').innerHTML = '<div style="color:#94a3b8;padding:18px;">正在生成带讲解栏的 5 张关键截图，请稍候几秒刷新...</div>';
+        return;
+      }
+      document.getElementById('shotGrid').innerHTML = d.images.map(img => `
+        <div style="background:#121a30;border:1px solid rgba(148,163,184,0.2);border-radius:12px;overflow:hidden;">
+          <a href="${img.url}" target="_blank"><img src="${img.url}" style="width:100%;display:block;" /></a>
+          <div style="padding:8px 12px;font-size:12px;color:#cbd5e1;display:flex;justify-content:space-between;">
+            <span>${img.name}</span>
+            <a href="${img.url}" download="${img.name}" style="color:#38bdf8;text-decoration:none;">下载原图</a>
+          </div>
+        </div>
+      `).join('');
+    }
+    async function openFolder(id) {
+      await fetch(`/api/open-screenshots/${id}`, { method: 'POST' });
+    }
+    async function openInputs(id) {
+      await fetch(`/api/open-demo-inputs/${id}`, { method: 'POST' });
+    }
+    async function refreshApiStatus() {
+      try {
+        const d = await (await fetch('/api/config/status')).json();
+        const bl = d.bailian || {};
+        const oai = d.openai || {};
+        document.getElementById('bailianBaseInput').value = bl.base_url || 'https://dashscope.aliyuncs.com/compatible-mode/v1';
+        document.getElementById('bailianImgModel').value = bl.image_model || 'qwen-image-plus';
+        document.getElementById('bailianTtsModel').value = bl.tts_model || 'qwen-tts';
+        document.getElementById('bailianTtsVoice').value = bl.tts_voice || 'Cherry';
+        document.getElementById('bailianBadge').textContent = bl.configured ? '✅ 已配置' : '未配置';
+        document.getElementById('bailianBadge').style.color = bl.configured ? '#22c55e' : '#94a3b8';
+
+        document.getElementById('openaiBaseInput').value = oai.base_url || 'https://api.openai.com/v1';
+        document.getElementById('openaiImgModel').value = oai.image_model || 'gpt-image-1';
+        document.getElementById('openaiTtsModel').value = oai.tts_model || 'gpt-4o-mini-tts';
+        document.getElementById('openaiTtsVoice').value = oai.tts_voice || 'alloy';
+        document.getElementById('openaiSttModel').value = oai.stt_model || 'whisper-1';
+        document.getElementById('openaiBadge').textContent = oai.configured ? '✅ 已配置' : '未配置';
+        document.getElementById('openaiBadge').style.color = oai.configured ? '#22c55e' : '#94a3b8';
+        document.getElementById('tavilyBadge').textContent = d.tavily_configured ? '✅ 已配置' : '未配置';
+        document.getElementById('tavilyBadge').style.color = d.tavily_configured ? '#22c55e' : '#94a3b8';
+        document.getElementById('serpapiBadge').textContent = d.serpapi_configured ? '✅ 已配置' : '未配置';
+        document.getElementById('serpapiBadge').style.color = d.serpapi_configured ? '#22c55e' : '#94a3b8';
+        const parts = [];
+        if (bl.configured) parts.push('百炼✅');
+        if (oai.configured) parts.push('OpenAI✅');
+        if (d.tavily_configured) parts.push('Tavily✅');
+        if (d.serpapi_configured) parts.push('SerpAPI✅');
+        document.getElementById('apiCenterBtn').textContent = parts.length ? `⚙️ API 密钥（${parts.join(' · ')}）` : '⚙️ API 密钥配置（百炼 / OpenAI / Tavily / SerpAPI）';
+      } catch (e) {}
+    }
+    function openApiModal() {
+      document.getElementById('bailianMsg').textContent = '';
+      document.getElementById('bailianPreview').innerHTML = '';
+      document.getElementById('openaiMsg').textContent = '';
+      document.getElementById('tavilyMsg').textContent = '';
+      document.getElementById('openaiPreview').innerHTML = '';
+      refreshApiStatus();
+      document.getElementById('apiModal').classList.add('open');
+    }
+    function closeApiModal() { document.getElementById('apiModal').classList.remove('open'); }
+    async function saveBailian() {
+      const btn = document.getElementById('saveBailianBtn');
+      btn.disabled = true; btn.textContent = '正在保存并测试...';
+      try {
+        const payload = {
+          api_key: document.getElementById('bailianKeyInput').value.trim(),
+          base_url: document.getElementById('bailianBaseInput').value.trim(),
+          image_model: document.getElementById('bailianImgModel').value.trim(),
+          tts_model: document.getElementById('bailianTtsModel').value.trim(),
+          tts_voice: document.getElementById('bailianTtsVoice').value.trim(),
+        };
+        const r = await fetch('/api/config/bailian', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+        const d = await r.json();
+        document.getElementById('bailianMsg').textContent = d.message || d.detail || '已保存';
+        document.getElementById('bailianKeyInput').value = '';
+        await refreshApiStatus();
+      } finally {
+        btn.disabled = false; btn.textContent = '保存并测试百炼连通';
+      }
+    }
+    async function testMediaTts(provider, msgId, prevId) {
+      document.getElementById(msgId).textContent = `正在调用 ${provider === 'bailian' ? '阿里云百炼' : 'OpenAI'} 语音合成...`;
+      const r = await fetch('/api/media/tts', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ provider, text: '欢迎来到武汉汉口巴公房子，SAIG 大赛百炼语音与图像端口已连通。' }) });
+      const d = await r.json();
+      if (!r.ok) { document.getElementById(msgId).textContent = d.detail || '语音测试失败'; return; }
+      document.getElementById(msgId).textContent = `✅ 语音合成成功（${d.model} / ${d.voice}，耗时 ${d.elapsed_ms}ms）`;
+      document.getElementById(prevId).innerHTML = `<audio controls autoplay src="${d.url}" style="width:100%;"></audio>`;
+    }
+    async function testMediaImg(provider, msgId, prevId) {
+      document.getElementById(msgId).textContent = `正在调用 ${provider === 'bailian' ? '阿里云百炼' : 'OpenAI'} 生图模型（约 5–15 秒）...`;
+      const r = await fetch('/api/media/image', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ provider, prompt: '武汉汉口历史建筑巴公房子红砖文创海报，暖金色晨光，高级博物馆文创质感，摄影级光影' }) });
+      const d = await r.json();
+      if (!r.ok) { document.getElementById(msgId).textContent = d.detail || '生图测试失败'; return; }
+      document.getElementById(msgId).textContent = `✅ 生图成功（${d.model}，耗时 ${d.elapsed_ms}ms）`;
+      document.getElementById(prevId).innerHTML = `<img src="${d.url}" style="max-height:240px;border-radius:10px;border:1px solid rgba(148,163,184,0.3);" />`;
+    }
+    async function saveOpenai() {
+      const btn = document.getElementById('saveOpenaiBtn');
+      btn.disabled = true; btn.textContent = '正在保存并测试...';
+      try {
+        const payload = {
+          api_key: document.getElementById('openaiKeyInput').value.trim(),
+          base_url: document.getElementById('openaiBaseInput').value.trim(),
+          image_model: document.getElementById('openaiImgModel').value.trim(),
+          tts_model: document.getElementById('openaiTtsModel').value.trim(),
+          tts_voice: document.getElementById('openaiTtsVoice').value.trim(),
+          stt_model: document.getElementById('openaiSttModel').value.trim(),
+        };
+        const r = await fetch('/api/config/openai', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+        const d = await r.json();
+        document.getElementById('openaiMsg').textContent = d.message || d.detail || '已保存';
+        document.getElementById('openaiKeyInput').value = '';
+        await refreshApiStatus();
+      } finally {
+        btn.disabled = false; btn.textContent = '保存并测试 OpenAI 连通';
+      }
+    }
+    async function testOpenaiTts() {
+      document.getElementById('openaiMsg').textContent = '正在调用 OpenAI 语音合成...';
+      const r = await fetch('/api/media/tts', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ text: '欢迎来到武汉汉口巴公房子，SAIG 大赛 OpenAI 语音端口已连通。' }) });
+      const d = await r.json();
+      if (!r.ok) { document.getElementById('openaiMsg').textContent = d.detail || '语音测试失败'; return; }
+      document.getElementById('openaiMsg').textContent = `✅ 语音合成成功（${d.model} / ${d.voice}，耗时 ${d.elapsed_ms}ms）`;
+      document.getElementById('openaiPreview').innerHTML = `<audio controls autoplay src="${d.url}" style="width:100%;"></audio>`;
+    }
+    async function testOpenaiImg() {
+      document.getElementById('openaiMsg').textContent = '正在调用 OpenAI 生图模型（约 5–15 秒）...';
+      const r = await fetch('/api/media/image', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ prompt: 'Wuhan Hankou historic red brick Bagong House cultural creative poster, warm amber sunlight, clean studio photography' }) });
+      const d = await r.json();
+      if (!r.ok) { document.getElementById('openaiMsg').textContent = d.detail || '生图测试失败'; return; }
+      document.getElementById('openaiMsg').textContent = `✅ 生图成功（${d.model}，耗时 ${d.elapsed_ms}ms）`;
+      document.getElementById('openaiPreview').innerHTML = `<img src="${d.url}" style="max-height:240px;border-radius:10px;border:1px solid rgba(148,163,184,0.3);" />`;
+    }
+    async function saveSerpapi() {
+      const val = document.getElementById('serpapiInput').value.trim();
+      if (!val) { document.getElementById('serpapiMsg').textContent = '请先粘贴 SerpAPI Key'; return; }
+      const btn = document.getElementById('saveSerpapiBtn');
+      btn.disabled = true; btn.textContent = '正在保存并测试...';
+      try {
+        const r = await fetch('/api/config/serpapi', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ api_key: val }) });
+        const d = await r.json();
+        document.getElementById('serpapiMsg').textContent = d.message || d.detail || '已保存';
+        document.getElementById('serpapiInput').value = '';
+        await refreshApiStatus();
+      } finally {
+        btn.disabled = false; btn.textContent = '保存并测试 SerpAPI 连通';
+      }
+    }
+    async function saveTavily() {
+      const val = document.getElementById('tavilyInput').value.trim();
+      if (!val) { document.getElementById('tavilyMsg').textContent = '请先粘贴 Key'; return; }
+      const btn = document.getElementById('saveTavilyBtn');
+      btn.disabled = true; btn.textContent = '正在保存并测试...';
+      try {
+        const r = await fetch('/api/tavily-key', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ api_key: val }) });
+        const d = await r.json();
+        document.getElementById('tavilyMsg').textContent = d.message || '已保存';
+        document.getElementById('tavilyInput').value = '';
+        await refreshApiStatus();
+      } finally {
+        btn.disabled = false; btn.textContent = '保存并测试 Tavily 连通';
+      }
+    }
+    refreshApiStatus();
+    function closeShotModal() { document.getElementById('shotModal').classList.remove('open'); }
+    function closeModal() { document.getElementById('modal').classList.remove('open'); }
+    load();
+    // ===== Global Data Management Center State & Logic =====
+    let PORTAL_VIEW = 'overview';
+    let DC_OVERVIEW = null;
+    let DC_TRACK = 'ALL';
+    let DC_SUBTAB = 'browse';
+    let DC_SELECTED_DB_KEY = '';
+    let DC_SELECTED_TABLE = '';
+    let DC_TABLE_OFFSET = 0;
+    let DC_TABLE_TOTAL = 0;
+    let DC_TABLE_FILTERED = 0;
+    let DC_SEARCH_TIMER = null;
+    let DC_FILE_TIMER = null;
+    let DC_BACKUPS_CACHE = [];
+    let DC_LAST_ROWS = [];
+    let DC_FETCH_SEQ = 0;
+
+    function escHtml(v) {
+      return String(v ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function fmtNum(n) {
+      return Number(n || 0).toLocaleString('zh-CN');
+    }
+
+    function fmtShortTime(iso) {
+      if (!iso) return '—';
+      return String(iso).replace('T', ' ').replace(/\+08:00$/, '').slice(0, 19);
+    }
+
+    function trackClass(track) {
+      if (track === '总控') return 'track-PORTAL';
+      return /^T0[1-6]$/.test(track || '') ? 'track-' + track : 'track-PORTAL';
+    }
+
+    function showDcBanner(text, opts = {}) {
+      const el = document.getElementById('dcBanner');
+      const txt = document.getElementById('dcBannerText');
+      const lnk = document.getElementById('dcBannerLink');
+      el.classList.toggle('err', !!opts.error);
+      el.classList.add('show');
+      txt.innerHTML = text;
+      if (opts.downloadUrl) {
+        lnk.href = opts.downloadUrl;
+        lnk.setAttribute('download', opts.filename || 'sagi_backup.zip');
+        lnk.style.display = 'inline-block';
+      } else {
+        lnk.style.display = 'none';
+      }
+    }
+
+    function hideDcBanner() {
+      document.getElementById('dcBanner').classList.remove('show');
+    }
+
+    function switchPortalView(view, fromHash = false) {
+      PORTAL_VIEW = view === 'data-center' ? 'data-center' : 'overview';
+      const isDc = PORTAL_VIEW === 'data-center';
+      document.getElementById('overviewView').style.display = isDc ? 'none' : '';
+      document.getElementById('dataCenterView').style.display = isDc ? 'flex' : 'none';
+      document.getElementById('navOverviewBtn').classList.toggle('active', !isDc);
+      document.getElementById('navDataBtn').classList.toggle('active', isDc);
+      if (!fromHash) {
+        const targetHash = isDc ? '#data-center' : '';
+        if (location.hash !== targetHash) {
+          history.replaceState(null, '', targetHash || location.pathname + location.search);
+        }
+      }
+      if (isDc) {
+        loadDataCenter(!DC_OVERVIEW);
+      }
+    }
+
+    function setDcSubTab(tab) {
+      DC_SUBTAB = tab;
+      document.getElementById('dcTabBrowse').classList.toggle('active', tab === 'browse');
+      document.getElementById('dcTabFiles').classList.toggle('active', tab === 'files');
+      document.getElementById('dcTabBackups').classList.toggle('active', tab === 'backups');
+      document.getElementById('dcPaneBrowse').style.display = tab === 'browse' ? 'grid' : 'none';
+      document.getElementById('dcPaneFiles').style.display = tab === 'files' ? 'block' : 'none';
+      document.getElementById('dcPaneBackups').style.display = tab === 'backups' ? 'block' : 'none';
+      if (tab === 'files') loadDcFiles();
+      if (tab === 'backups') loadDcBackups();
+    }
+
+    function setDcTrack(track) {
+      DC_TRACK = track;
+      renderDcTrackPills();
+      renderDcDbList();
+      if (DC_SUBTAB === 'files') loadDcFiles();
+    }
+
+    async function prefetchDataCenterBadge() {
+      try {
+        const r = await fetch('/api/data/overview');
+        if (!r.ok) return;
+        const d = await r.json();
+        DC_OVERVIEW = d;
+        const k = d.kpi || {};
+        document.getElementById('navDbCnt').textContent = `${k.db_count || 0} 库`;
+        if (k.last_backup_at) {
+          document.getElementById('navBackupHint').textContent = `最近热备：${fmtShortTime(k.last_backup_at)}`;
+        }
+        if (PORTAL_VIEW === 'data-center') {
+          applyDataOverview(d);
+        }
+      } catch (e) {}
+    }
+
+    async function loadDataCenter(forceReload = false) {
+      const btn = document.getElementById('dcRefreshBtn');
+      if (btn && forceReload) {
+        btn.disabled = true;
+        btn.textContent = '扫描中…';
+      }
+      try {
+        const r = await fetch('/api/data/overview');
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        const d = await r.json();
+        DC_OVERVIEW = d;
+        applyDataOverview(d);
+        if (DC_SUBTAB === 'files') await loadDcFiles();
+        if (DC_SUBTAB === 'backups') await loadDcBackups();
+      } catch (err) {
+        showDcBanner(`数据中心扫描失败：${escHtml(err.message || err)}`, { error: true });
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = '🔄 刷新扫描';
+        }
+      }
+    }
+
+    function applyDataOverview(d) {
+      const k = d.kpi || {};
+      document.getElementById('navDbCnt').textContent = `${k.db_count || 0} 库`;
+      document.getElementById('dcKpiDbs').textContent = fmtNum(k.db_count);
+      document.getElementById('dcKpiWal').textContent = `WAL 并发模式 ${k.wal_count || 0} / ${k.db_count || 0} 库`;
+      document.getElementById('dcKpiTables').textContent = fmtNum(k.total_tables);
+      const activeTracks = (d.tracks || []).filter(t => t.db_count > 0).length;
+      document.getElementById('dcKpiTracksSub').textContent = `已纳管 ${activeTracks} 个赛道/域`;
+      document.getElementById('dcKpiRows').textContent = fmtNum(k.total_rows);
+      document.getElementById('dcKpiFiles').textContent = fmtNum(k.file_asset_count);
+      const fileDbCnt = (d.databases || []).filter(x => x.has_file_assets).length;
+      document.getElementById('dcKpiFilesSub').textContent = `${fileDbCnt} 个库启用 file_assets`;
+      document.getElementById('dcKpiSize').textContent = k.total_size_human || '0 B';
+      document.getElementById('dcKpiBackupBadge').textContent = `已备 ${k.backup_count || 0} 次`;
+      document.getElementById('dcKpiLastBackup').textContent = k.last_backup_at
+        ? `最近热备：${fmtShortTime(k.last_backup_at)}`
+        : '最近热备：尚未执行';
+      if (k.last_backup_at) {
+        document.getElementById('navBackupHint').textContent = `最近热备：${fmtShortTime(k.last_backup_at)}`;
+      }
+      document.getElementById('dcSubCntDb').textContent = fmtNum(k.db_count);
+      document.getElementById('dcSubCntFiles').textContent = fmtNum(k.file_asset_count);
+      document.getElementById('dcSubCntBackups').textContent = fmtNum(k.backup_count);
+      document.getElementById('dcScanTime').textContent = `最近扫描：${fmtShortTime(d.scanned_at)}`;
+
+      renderDcTrackPills();
+      renderDcDbList();
+    }
+
+    function renderDcTrackPills() {
+      const tracks = (DC_OVERVIEW && DC_OVERVIEW.tracks) || [];
+      const totalDbs = (DC_OVERVIEW && DC_OVERVIEW.databases ? DC_OVERVIEW.databases.length : 0);
+      const pills = [
+        { id: 'ALL', label: '全部赛道', count: totalDbs },
+        ...tracks.map(t => ({ id: t.track, label: t.track === '总控' ? '总控' : t.track, count: t.db_count }))
+      ];
+      document.getElementById('dcTrackPills').innerHTML = pills.map(p => `
+        <button class="cat-pill ${DC_TRACK === p.id ? 'active' : ''}" onclick="setDcTrack('${escHtml(p.id)}')">
+          <span>${escHtml(p.label)}</span><span class="cnt">${p.count}</span>
+        </button>
+      `).join('');
+    }
+
+    function getFilteredDbs() {
+      const dbs = (DC_OVERVIEW && DC_OVERVIEW.databases) || [];
+      const q = (document.getElementById('dcDbFilterInput')?.value || '').trim().toLowerCase();
+      return dbs.filter(d => {
+        if (DC_TRACK !== 'ALL' && d.track !== DC_TRACK) return false;
+        if (q) {
+          const tNames = (d.tables || []).map(t => t.name).join(' ');
+          const hay = `${d.track} ${d.track_label} ${d.order_code} ${d.project_title} ${d.db_name} ${d.db_rel_path} ${d.compliance_tag} ${tNames}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderDcDbList() {
+      const list = getFilteredDbs();
+      document.getElementById('dcDbListCount').textContent = `${list.length} 个库`;
+      const container = document.getElementById('dcDbList');
+      if (!list.length) {
+        container.innerHTML = `<div class="dc-empty">当前赛道/筛选条件下暂无 SQLite 数据库。</div>`;
+        return;
+      }
+      container.innerHTML = list.map(d => `
+        <button class="dc-db-card ${DC_SELECTED_DB_KEY === d.key ? 'active' : ''}" data-dbkey="${escHtml(d.key)}" onclick="selectDcDb('${escHtml(d.key)}')">
+          <div class="dc-db-top">
+            <div class="dc-db-tags">
+              <span class="dc-chip ${trackClass(d.track)}">${escHtml(d.track)}</span>
+              <span class="dc-chip">${escHtml(d.order_code)}</span>
+              <span class="dc-chip ${d.is_wal ? 'wal' : 'mode'}">${escHtml((d.journal_mode || 'delete').toUpperCase())}</span>
+            </div>
+            <span class="dc-mono" style="color:#7dd3fc;font-size:11.5px;">${escHtml(d.size_human)}</span>
+          </div>
+          <div class="dc-db-title">${escHtml(d.project_title)}</div>
+          <div class="dc-db-path" title="${escHtml(d.db_rel_path)}">${escHtml(d.db_rel_path)}</div>
+          <span class="dc-chip compliance">🛡️ ${escHtml(d.compliance_tag)}</span>
+          <div class="dc-db-foot">
+            <span>${d.table_count} 表 · ${fmtNum(d.total_rows)} 行 · 资产 ${fmtNum(d.file_asset_count)}</span>
+            <span>${escHtml(fmtShortTime(d.updated_at).slice(5, 16))}</span>
+          </div>
+        </button>
+      `).join('');
+
+      const existsInList = list.some(d => d.key === DC_SELECTED_DB_KEY);
+      if (!DC_SELECTED_DB_KEY || !existsInList) {
+        const preferred = list.find(d => d.total_rows > 0) || list[0];
+        if (preferred) selectDcDb(preferred.key);
+      }
+    }
+
+    function selectDcDb(dbKey) {
+      const dbs = (DC_OVERVIEW && DC_OVERVIEW.databases) || [];
+      const db = dbs.find(d => d.key === dbKey);
+      if (!db) return;
+      DC_SELECTED_DB_KEY = dbKey;
+      DC_TABLE_OFFSET = 0;
+      document.getElementById('dcTableSearch').value = '';
+
+      document.querySelectorAll('#dcDbList .dc-db-card').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.dbkey === dbKey);
+      });
+
+      document.getElementById('dcDetailEmpty').style.display = 'none';
+      document.getElementById('dcDetailContent').style.display = 'block';
+      document.getElementById('dcSelTitle').textContent = `${db.order_code} · ${db.project_title}`;
+      document.getElementById('dcSelMeta').innerHTML = `
+        <span class="dc-chip ${trackClass(db.track)}">${escHtml(db.track_label)}</span>
+        <span class="dc-chip compliance">🛡️ ${escHtml(db.compliance_tag)}</span>
+        <span class="dc-chip ${db.is_wal ? 'wal' : 'mode'}">Journal: ${escHtml((db.journal_mode || 'delete').toUpperCase())}</span>
+        <span class="dc-mono">${escHtml(db.db_rel_path)}</span>
+        <span>${escHtml(db.size_human)}</span>
+        <span>更新：${escHtml(fmtShortTime(db.updated_at))}</span>
+      `;
+      const dlBtn = document.getElementById('dcDownloadDbBtn');
+      dlBtn.href = `/api/data/db/${encodeURIComponent(db.key)}/download`;
+      dlBtn.setAttribute('download', `${db.key}.db`);
+
+      const tables = db.tables || [];
+      const pillsEl = document.getElementById('dcTablePills');
+      if (!tables.length) {
+        DC_SELECTED_TABLE = '';
+        pillsEl.innerHTML = '<span style="font-size:12px;color:#94a3b8;">该数据库暂无用户数据表</span>';
+        document.getElementById('dcTableWrap').innerHTML = '<div class="dc-empty">当前数据库没有可浏览的数据表。</div>';
+        document.getElementById('dcPagerInfo').textContent = '共 0 条记录';
+        return;
+      }
+
+      const businessTables = tables.filter(t => !/^migrations?$/i.test(t.name));
+      const pool = businessTables.length ? businessTables : tables;
+      const defaultTable = [...pool].sort((a, b) => (b.rows || 0) - (a.rows || 0))[0].name;
+      DC_SELECTED_TABLE = defaultTable;
+      renderDcTablePills(tables);
+      fetchDcTableRows(0);
+    }
+
+    function renderDcTablePills(tables) {
+      document.getElementById('dcTablePills').innerHTML = tables.map(t => `
+        <button class="dc-tpill ${DC_SELECTED_TABLE === t.name ? 'active' : ''}" onclick="selectDcTable('${escHtml(t.name)}')">
+          <span>${escHtml(t.name)}</span>
+          <span class="rcnt">${fmtNum(t.rows)}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectDcTable(tableName) {
+      DC_SELECTED_TABLE = tableName;
+      DC_TABLE_OFFSET = 0;
+      document.getElementById('dcTableSearch').value = '';
+      const db = ((DC_OVERVIEW && DC_OVERVIEW.databases) || []).find(d => d.key === DC_SELECTED_DB_KEY);
+      if (db) renderDcTablePills(db.tables || []);
+      fetchDcTableRows(0);
+    }
+
+    function onDcTableSearchInput() {
+      clearTimeout(DC_SEARCH_TIMER);
+      DC_SEARCH_TIMER = setTimeout(() => fetchDcTableRows(0), 260);
+    }
+
+    function updateExportLinks() {
+      const csvBtn = document.getElementById('dcExportCsvBtn');
+      const jsonBtn = document.getElementById('dcExportJsonBtn');
+      if (!DC_SELECTED_DB_KEY || !DC_SELECTED_TABLE) {
+        csvBtn.href = '#';
+        jsonBtn.href = '#';
+        return;
+      }
+      const base = `/api/data/db/${encodeURIComponent(DC_SELECTED_DB_KEY)}/export?table=${encodeURIComponent(DC_SELECTED_TABLE)}`;
+      csvBtn.href = `${base}&format=csv`;
+      csvBtn.setAttribute('download', `${DC_SELECTED_DB_KEY}__${DC_SELECTED_TABLE}.csv`);
+      jsonBtn.href = `${base}&format=json`;
+      jsonBtn.setAttribute('download', `${DC_SELECTED_DB_KEY}__${DC_SELECTED_TABLE}.json`);
+    }
+
+    async function fetchDcTableRows(offset = 0) {
+      if (!DC_SELECTED_DB_KEY || !DC_SELECTED_TABLE) return;
+      clearTimeout(DC_SEARCH_TIMER);
+      const reqSeq = ++DC_FETCH_SEQ;
+      DC_TABLE_OFFSET = Math.max(0, offset);
+      updateExportLinks();
+      const limit = parseInt(document.getElementById('dcPageSize').value || '50', 10);
+      const q = (document.getElementById('dcTableSearch').value || '').trim();
+      const wrap = document.getElementById('dcTableWrap');
+      wrap.innerHTML = '<div class="dc-empty">正在读取数据表记录…</div>';
+      try {
+        const url = `/api/data/db/${encodeURIComponent(DC_SELECTED_DB_KEY)}/table/${encodeURIComponent(DC_SELECTED_TABLE)}?q=${encodeURIComponent(q)}&limit=${limit}&offset=${DC_TABLE_OFFSET}`;
+        const r = await fetch(url);
+        const d = await r.json();
+        if (reqSeq !== DC_FETCH_SEQ) return;
+        if (!r.ok) {
+          wrap.innerHTML = `<div class="dc-empty" style="color:#fca5a5;">读取失败：${escHtml(d.detail || r.status)}</div>`;
+          return;
+        }
+        DC_TABLE_TOTAL = d.total_rows || 0;
+        DC_TABLE_FILTERED = d.filtered_rows || 0;
+        DC_LAST_ROWS = d.rows || [];
+        renderDcTable(d);
+      } catch (err) {
+        if (reqSeq !== DC_FETCH_SEQ) return;
+        wrap.innerHTML = `<div class="dc-empty" style="color:#fca5a5;">请求异常：${escHtml(err.message || err)}</div>`;
+      }
+    }
+
+    function renderDcTable(d) {
+      const wrap = document.getElementById('dcTableWrap');
+      const cols = d.columns || [];
+      const rows = d.rows || [];
+      const limit = d.limit || 50;
+      const offset = d.offset || 0;
+      const filtered = d.filtered_rows || 0;
+      const total = d.total_rows || 0;
+
+      const curPage = Math.floor(offset / limit) + 1;
+      const totalPages = Math.max(1, Math.ceil(filtered / limit));
+      const startIdx = filtered ? offset + 1 : 0;
+      const endIdx = Math.min(filtered, offset + rows.length);
+
+      document.getElementById('dcPagerInfo').textContent = d.q
+        ? `搜索命中 ${fmtNum(filtered)} 条（全表 ${fmtNum(total)} 条）· 当前第 ${startIdx}–${endIdx} 条`
+        : `第 ${startIdx}–${endIdx} 条 / 共 ${fmtNum(total)} 条记录`;
+      document.getElementById('dcPageIndicator').textContent = `${curPage} / ${totalPages}`;
+      document.getElementById('dcPrevBtn').disabled = offset <= 0;
+      document.getElementById('dcNextBtn').disabled = offset + limit >= filtered;
+
+      if (!rows.length) {
+        wrap.innerHTML = `<div class="dc-empty">${d.q ? '未找到匹配该关键词的记录。' : '当前数据表暂无记录（0 行）。'}</div>`;
+        return;
+      }
+
+      const ths = cols.map(c => `
+        <th>
+          ${c.pk ? '🔑 ' : ''}${escHtml(c.name)}
+          <span class="dc-col-type">${escHtml(c.type || 'ANY')}</span>
+        </th>
+      `).join('');
+
+      const trs = rows.map((row, rIdx) => {
+        const tds = cols.map(c => {
+          const val = row[c.name];
+          if (val === null || val === undefined) {
+            return `<td><span class="dc-cell-null">NULL</span></td>`;
+          }
+          const str = String(val);
+          if (/^\[二进制/.test(str)) {
+            return `<td><span class="dc-cell-blob">🖼️ ${escHtml(str)}</span></td>`;
+          }
+          if (str.length <= 24 && !/\s/.test(str)) {
+            return `<td><span class="dc-cell-short" title="点击查看完整内容" style="cursor:pointer;" onclick="inspectDcCell(${rIdx}, '${escHtml(c.name)}')">${escHtml(str)}</span></td>`;
+          }
+          return `<td><div class="dc-cell-text" title="点击查看完整内容" onclick="inspectDcCell(${rIdx}, '${escHtml(c.name)}')">${escHtml(str)}</div></td>`;
+        }).join('');
+        return `<tr>${tds}</tr>`;
+      }).join('');
+
+      wrap.innerHTML = `
+        <table class="dc-table">
+          <thead><tr>${ths}</tr></thead>
+          <tbody>${trs}</tbody>
+        </table>
+      `;
+    }
+
+    function inspectDcCell(rowIdx, colName) {
+      const row = DC_LAST_ROWS[rowIdx];
+      if (!row) return;
+      const val = row[colName];
+      let text = val === null || val === undefined ? 'NULL' : String(val);
+      try {
+        if ((text.startsWith('{') && text.endsWith('}')) || (text.startsWith('[') && text.endsWith(']'))) {
+          text = JSON.stringify(JSON.parse(text), null, 2);
+        }
+      } catch (e) {}
+      document.getElementById('modalTitle').textContent = `${DC_SELECTED_TABLE}.${colName} · 字段完整内容`;
+      document.getElementById('modalBody').textContent = text;
+      document.getElementById('modal').classList.add('open');
+    }
+
+    function dcPageStep(delta) {
+      const limit = parseInt(document.getElementById('dcPageSize').value || '50', 10);
+      const next = DC_TABLE_OFFSET + delta * limit;
+      if (next < 0 || next >= DC_TABLE_FILTERED) return;
+      fetchDcTableRows(next);
+    }
+
+    function onDcFileSearchInput() {
+      clearTimeout(DC_FILE_TIMER);
+      DC_FILE_TIMER = setTimeout(() => loadDcFiles(), 260);
+    }
+
+    async function loadDcFiles() {
+      const wrap = document.getElementById('dcFilesWrap');
+      wrap.innerHTML = '<div class="dc-empty">正在聚合全站文件资产台账…</div>';
+      const q = (document.getElementById('dcFileSearch')?.value || '').trim();
+      const catSel = document.getElementById('dcFileCatFilter');
+      const cat = catSel ? catSel.value : '';
+      const trackParam = DC_TRACK === 'ALL' ? '' : DC_TRACK;
+      try {
+        const url = `/api/data/files?track=${encodeURIComponent(trackParam)}&category=${encodeURIComponent(cat)}&q=${encodeURIComponent(q)}&limit=200`;
+        const r = await fetch(url);
+        const d = await r.json();
+        document.getElementById('dcFilesSummary').textContent = `共 ${fmtNum(d.total)} 个已登记资产 · 总计 ${d.total_size_human || '0 B'}`;
+        if (catSel && d.categories) {
+          const prev = catSel.value;
+          catSel.innerHTML = `<option value="">全部类别</option>` + d.categories.map(c =>
+            `<option value="${escHtml(c.name)}" ${prev === c.name ? 'selected' : ''}>${escHtml(c.name)} (${c.count})</option>`
+          ).join('');
+        }
+        const items = d.items || [];
+        if (!items.length) {
+          wrap.innerHTML = `<div class="dc-empty">当前筛选条件下暂无已登记的 <code>file_assets</code> 文件资产。执行「全站一键热备份」或项目生成交付件后将自动汇总于此。</div>`;
+          return;
+        }
+        wrap.innerHTML = `
+          <table class="dc-table">
+            <thead>
+              <tr>
+                <th>赛道 / 单号</th>
+                <th>所属项目</th>
+                <th>类别</th>
+                <th>文件名</th>
+                <th>相对路径</th>
+                <th>SHA-256 (前12位)</th>
+                <th>体积</th>
+                <th>MIME</th>
+                <th>更新时间</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${items.map(it => `
+                <tr>
+                  <td style="white-space:nowrap;">
+                    <span class="dc-chip ${trackClass(it.track)}">${escHtml(it.track)}</span>
+                    <span class="dc-chip">${escHtml(it.order_code)}</span>
+                  </td>
+                  <td><div class="dc-cell-text">${escHtml(it.project_title)}</div></td>
+                  <td><span class="dc-chip">${escHtml(it.category)}</span></td>
+                  <td style="font-weight:600;color:#f8fafc;">${escHtml(it.filename)}</td>
+                  <td class="dc-mono" style="color:#94a3b8;word-break:break-all;">${escHtml(it.rel_path)}</td>
+                  <td class="dc-mono" style="color:#7dd3fc;">${escHtml(it.sha256_short)}</td>
+                  <td class="dc-mono" style="white-space:nowrap;">${escHtml(it.size_human)}</td>
+                  <td class="dc-mono" style="color:#94a3b8;white-space:nowrap;">${escHtml(it.mime_type)}</td>
+                  <td style="white-space:nowrap;color:#94a3b8;">${escHtml(fmtShortTime(it.updated_at))}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `;
+      } catch (err) {
+        wrap.innerHTML = `<div class="dc-empty" style="color:#fca5a5;">加载文件资产失败：${escHtml(err.message || err)}</div>`;
+      }
+    }
+
+    async function loadDcBackups() {
+      const wrap = document.getElementById('dcBackupsWrap');
+      wrap.innerHTML = '<div class="dc-empty">正在读取热备份历史…</div>';
+      try {
+        const r = await fetch('/api/data/backups');
+        const d = await r.json();
+        DC_BACKUPS_CACHE = d.items || [];
+        document.getElementById('dcSubCntBackups').textContent = fmtNum(d.total || 0);
+        if (d.backups_dir) {
+          document.getElementById('dcBackupsDirHint').textContent = `落盘目录：${d.backups_dir} · 每份 ZIP 均经 SQLite .backup() 事务一致快照并附 backup_manifest.json`;
+        }
+        if (!DC_BACKUPS_CACHE.length) {
+          wrap.innerHTML = `<div class="dc-empty">尚未执行过全站热备份。点击右上角「📦 全站一键热备份 (ZIP)」即可生成首份全站数据库快照！</div>`;
+          return;
+        }
+        wrap.innerHTML = `
+          <table class="dc-table">
+            <thead>
+              <tr>
+                <th>备份时间</th>
+                <th>归档文件名</th>
+                <th>覆盖规模</th>
+                <th>体积</th>
+                <th>SHA-256 (前12位)</th>
+                <th>状态</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${DC_BACKUPS_CACHE.map((b, idx) => `
+                <tr>
+                  <td style="white-space:nowrap;">${escHtml(fmtShortTime(b.created_at))}</td>
+                  <td class="dc-mono" style="color:#f8fafc;font-weight:600;">${escHtml(b.filename)}</td>
+                  <td style="white-space:nowrap;">${b.db_count} 库 · ${b.total_tables} 表 · ${fmtNum(b.total_rows)} 行 · ${fmtNum(b.file_asset_count)} 资产</td>
+                  <td class="dc-mono" style="color:#7dd3fc;white-space:nowrap;">${escHtml(b.size_human)}</td>
+                  <td class="dc-mono" style="color:#94a3b8;">${escHtml(b.sha256_short)}</td>
+                  <td style="white-space:nowrap;">
+                    ${b.exists_on_disk
+                      ? `<span class="dc-chip wal">✅ ${escHtml(b.status)}</span>`
+                      : `<span class="dc-chip">⚠️ 磁盘已移除</span>`}
+                  </td>
+                  <td style="white-space:nowrap;">
+                    <div style="display:flex;gap:6px;">
+                      ${b.exists_on_disk ? `<a class="btn primary" style="flex:0 0 auto;padding:5px 10px;font-size:12px;" href="${escHtml(b.download_url)}" download="${escHtml(b.filename)}">⬇️ 下载 ZIP</a>` : ''}
+                      <button class="btn" style="flex:0 0 auto;padding:5px 10px;font-size:12px;" onclick="openBackupManifest(${idx})">📋 清单</button>
+                    </div>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `;
+      } catch (err) {
+        wrap.innerHTML = `<div class="dc-empty" style="color:#fca5a5;">加载备份历史失败：${escHtml(err.message || err)}</div>`;
+      }
+    }
+
+    function openBackupManifest(idx) {
+      const b = DC_BACKUPS_CACHE[idx];
+      if (!b) return;
+      document.getElementById('modalTitle').textContent = `${b.filename} · backup_manifest.json`;
+      document.getElementById('modalBody').textContent = JSON.stringify(b.manifest || b, null, 2);
+      document.getElementById('modal').classList.add('open');
+    }
+
+    async function runBackupAll() {
+      const btn = document.getElementById('dcBackupBtn');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = '⏳ 正在执行全站热备份…';
+      }
+      try {
+        const r = await fetch('/api/data/backup-all', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ note: '总控门户一键全站 SQLite 事务一致热备份' }),
+        });
+        const d = await r.json();
+        if (!r.ok || !d.ok) {
+          showDcBanner(`热备份失败：${escHtml(d.detail || '未知错误')}`, { error: true });
+          return;
+        }
+        showDcBanner(
+          `✅ 全站热备份完成！已一致快照 <strong>${d.db_count}</strong> 个数据库（${d.total_tables} 表 / ${fmtNum(d.total_rows)} 行），归档 <code>${escHtml(d.filename)}</code>（${escHtml(d.size_human)} · SHA256: <code>${escHtml(d.sha256_short)}</code>）`,
+          { downloadUrl: d.download_url, filename: d.filename }
+        );
+        await loadDataCenter(false);
+        if (DC_SUBTAB === 'backups') await loadDcBackups();
+        if (DC_SUBTAB === 'files') await loadDcFiles();
+      } catch (err) {
+        showDcBanner(`热备份请求异常：${escHtml(err.message || err)}`, { error: true });
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = '📦 全站一键热备份 (ZIP)';
+        }
+      }
+    }
+
+    function syncHashView() {
+      if (location.hash === '#data-center') {
+        switchPortalView('data-center', true);
+      } else {
+        switchPortalView('overview', true);
+      }
+    }
+    window.addEventListener('hashchange', syncHashView);
+
+    prefetchDataCenterBadge();
+    syncHashView();
+    setInterval(() => {
+      if (PORTAL_VIEW === 'overview') load();
+    }, 4000);
+  </script>
+<!-- SAIG_GLOBAL_PROGRESS_HUD -->
+<script>
+(function(){
+  if (window.__saigProgressInstalled) return;
+  window.__saigProgressInstalled = true;
+
+  const style = document.createElement('style');
+  style.textContent = `
+    #saig-top-bar{position:fixed;top:0;left:0;height:4px;width:0%;z-index:2147483647;background:linear-gradient(90deg,#06b6d4,#3b82f6,#f59e0b);box-shadow:0 0 12px rgba(56,189,248,.75);transition:width .25s ease,opacity .35s ease;opacity:0;pointer-events:none;}
+    #saig-hud{position:fixed;right:20px;bottom:20px;z-index:2147483646;min-width:300px;max-width:420px;background:rgba(15,23,42,.95);color:#f8fafc;border:1px solid rgba(56,189,248,.45);border-radius:14px;padding:13px 16px;box-shadow:0 16px 38px rgba(2,6,23,.45);font:13px/1.45 "Microsoft YaHei",system-ui,sans-serif;backdrop-filter:blur(10px);display:none;}
+    #saig-hud.show{display:block;animation:saigPop .18s ease;}
+    @keyframes saigPop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    #saig-hud .sh-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;}
+    #saig-hud .sh-title{font-weight:700;color:#e0f2fe;display:flex;align-items:center;gap:7px;}
+    #saig-hud .sh-spin{width:13px;height:13px;border:2px solid rgba(56,189,248,.3);border-top-color:#38bdf8;border-radius:50%;animation:saigSpin .75s linear infinite;display:inline-block;}
+    @keyframes saigSpin{to{transform:rotate(360deg)}}
+    #saig-hud .sh-pct{font:700 13px Consolas,monospace;color:#38bdf8;}
+    #saig-hud .sh-track{width:100%;height:7px;background:rgba(148,163,184,.2);border-radius:999px;overflow:hidden;margin-bottom:7px;}
+    #saig-hud .sh-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#0284c7,#38bdf8,#fbbf24);transition:width .25s ease;}
+    #saig-hud .sh-stage{font-size:12px;color:#cbd5e1;display:flex;justify-content:space-between;gap:8px;}
+  `;
+  document.head.appendChild(style);
+
+  const bar = document.createElement('div');
+  bar.id = 'saig-top-bar';
+  const hud = document.createElement('div');
+  hud.id = 'saig-hud';
+  hud.innerHTML = `<div class="sh-top"><span class="sh-title"><span class="sh-spin" id="saig-spin"></span><span id="saig-title">正在处理任务...</span></span><span class="sh-pct" id="saig-pct">0%</span></div><div class="sh-track"><div class="sh-fill" id="saig-fill"></div></div><div class="sh-stage"><span id="saig-stage">已提交请求，处理中...</span><span id="saig-time">0.0s</span></div>`;
+
+  function mount() {
+    if (!bar.parentNode && document.body) document.body.appendChild(bar);
+    if (!hud.parentNode && document.body) document.body.appendChild(hud);
+  }
+  if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
+
+  function getStages(url) {
+    const u = String(url || '').toLowerCase();
+    if (u.includes('web-audit')) return [
+      '1/4 Codex 6.3 视觉识图提取主题与画风词...',
+      '2/4 Tavily 中英双语全网实时搜图...',
+      '3/4 下载同类公开图并执行 OpenCV ORB 像素比对...',
+      '4/4 DeepSeek 1214 撰写版权核查结论...'
+    ];
+    if (u.includes('generate-single-ai') || u.includes('/api/media/image')) return [
+      '1/3 正在构建商业视觉提示词...',
+      '2/3 调用阿里云百炼 wan2.7-image 实时生图...',
+      '3/3 合成 300 DPI 出血、裁切线与成品印刷 PDF...'
+    ];
+    if (u.includes('/api/generate') && location.port === '8022') return [
+      '1/4 Tavily 全网抓取景点建筑资料与实景图...',
+      '2/4 DeepSeek 1214 提炼建筑构件与三套画风词...',
+      '3/4 百炼 wan2.7-image 并发绘制三种文创画风...',
+      '4/4 自动套明信片/帆布袋/冰箱贴并出 300 DPI PDF...'
+    ];
+    if (u.includes('/api/data/backup-all')) return [
+      '1/3 正在扫描全站 SQLite 数据库清单...',
+      '2/3 执行 SQLite .backup() 事务一致在线热快照...',
+      '3/3 打包全站 ZIP 归档并写入 portal_admin.db 审计记录...'
+    ];
+    if (u.includes('/api/media/tts')) return ['正在调用阿里云百炼 qwen3-tts-flash 合成语音...'];
+    if (u.includes('batch') || u.includes('generate') || u.includes('detect') || u.includes('analyze') || u.includes('audit') || u.includes('plan')) {
+      return ['1/3 正在校验输入数据与参数...', '2/3 AI 模型与引擎正在运算处理...', '3/3 正在封装可视化结果与交付文件...'];
+    }
+    return ['正在处理请求，请稍候...'];
+  }
+
+  let active = 0, pct = 0, t0 = 0, timer = null, hideTimer = null, stages = ['正在处理任务...'];
+
+  function updateUI(p, stageText, done, err) {
+    mount();
+    pct = p;
+    bar.style.opacity = '1';
+    bar.style.width = p + '%';
+    hud.classList.add('show');
+    document.getElementById('saig-fill').style.width = p + '%';
+    document.getElementById('saig-pct').textContent = Math.round(p) + '%';
+    document.getElementById('saig-stage').textContent = stageText;
+    const elapsed = ((Date.now() - t0) / 1000).toFixed(1) + 's';
+    document.getElementById('saig-time').textContent = elapsed;
+    const spin = document.getElementById('saig-spin');
+    const title = document.getElementById('saig-title');
+    if (done) {
+      spin.style.display = 'none';
+      title.textContent = err ? '处理结束（存在提示）' : '✓ 任务处理完成';
+      document.getElementById('saig-pct').style.color = err ? '#fbbf24' : '#34d399';
+    } else {
+      spin.style.display = 'inline-block';
+      title.textContent = 'AI 任务处理中';
+      document.getElementById('saig-pct').style.color = '#38bdf8';
+    }
+  }
+
+  function startTask(url) {
+    clearTimeout(hideTimer);
+    active++;
+    if (active === 1) {
+      t0 = Date.now();
+      stages = getStages(url);
+      pct = 8;
+      updateUI(pct, stages[0], false, false);
+      clearInterval(timer);
+      timer = setInterval(() => {
+        const sec = (Date.now() - t0) / 1000;
+        const target = Math.min(95, 10 + (1 - Math.exp(-sec / 12)) * 86);
+        const idx = Math.min(stages.length - 1, Math.floor((target / 96) * stages.length));
+        updateUI(target, stages[idx], false, false);
+      }, 180);
+    }
+  }
+
+  function endTask(ok) {
+    active = Math.max(0, active - 1);
+    if (active === 0) {
+      clearInterval(timer);
+      updateUI(100, ok ? '全部结果已就绪' : '请查看页面返回提示', true, !ok);
+      hideTimer = setTimeout(() => {
+        bar.style.opacity = '0';
+        hud.classList.remove('show');
+        setTimeout(() => { bar.style.width = '0%'; }, 350);
+      }, 1100);
+    }
+  }
+
+  const origFetch = window.fetch.bind(window);
+  window.fetch = async function(input, init) {
+    const url = typeof input === 'string' ? input : (input && input.url) || '';
+    const method = ((init && init.method) || (input && input.method) || 'GET').toUpperCase();
+    const isPolling = /\/api\/(orders|health|config\/status|tavily-status|sample|themes|corpus|stats|data\/overview|data\/files|data\/backups|data\/db\/[^/]+\/table\/)/i.test(url) && method === 'GET';
+    const track = !isPolling && (method !== 'GET' || /generate|detect|analyze|audit|export|download|search/i.test(url));
+    if (!track) return origFetch(input, init);
+    startTask(url);
+    try {
+      const resp = await origFetch(input, init);
+      endTask(resp.ok);
+      return resp;
+    } catch (e) {
+      endTask(false);
+      throw e;
+    }
+  };
+})();
+</script>
+
+  <script id="sagi-theme-inline">
+/* SAIG Universal Light / Dark Theme Switcher & Mobile Guard (100% Offline, Zero CDN) */
+(function () {
+  if (window.__SAGI_THEME_LOADED__) return;
+  window.__SAGI_THEME_LOADED__ = true;
+
+  const KEY = "sagi_theme_mode";
+
+  function detectNativeDark() {
+    try {
+      const bg = getComputedStyle(document.body).backgroundColor || "";
+      const m = bg.match(/\d+/g);
+      if (!m || m.length < 3) return false;
+      const lum = (0.299 * +m[0] + 0.587 * +m[1] + 0.114 * +m[2]) / 255;
+      return lum < 0.45;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function injectStyle() {
+    if (document.getElementById("sagi-theme-css")) return;
+    const s = document.createElement("style");
+    s.id = "sagi-theme-css";
+    s.textContent = `
+      html[data-sagi-invert="1"] {
+        filter: invert(0.92) hue-rotate(180deg) !important;
+        background: #111827 !important;
+      }
+      html[data-sagi-invert="1"] img,
+      html[data-sagi-invert="1"] video,
+      html[data-sagi-invert="1"] canvas,
+      html[data-sagi-invert="1"] iframe,
+      html[data-sagi-invert="1"] picture,
+      html[data-sagi-invert="1"] .no-theme-invert {
+        filter: invert(1) hue-rotate(180deg) !important;
+      }
+      #sagiThemeToggle {
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        z-index: 9985;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 13px;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.45);
+        background: rgba(15, 23, 42, 0.88);
+        color: #f8fafc;
+        font-family: system-ui, -apple-system, "Microsoft YaHei", sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+        backdrop-filter: blur(8px);
+        transition: transform 0.15s ease, background 0.15s ease;
+      }
+      #sagiThemeToggle:hover {
+        transform: translateY(-1px);
+      }
+      @media (max-width: 768px) {
+        html, body { max-width: 100vw; overflow-x: hidden; }
+        #sagiThemeToggle { right: 10px; bottom: 10px; padding: 6px 10px; font-size: 11.5px; }
+      }
+    `;
+    document.head.appendChild(s);
+  }
+
+  function init() {
+    injectStyle();
+    const nativeDark = detectNativeDark();
+    const nativeMode = nativeDark ? "dark" : "light";
+    let mode = localStorage.getItem(KEY) || nativeMode;
+    if (mode !== "light" && mode !== "dark") mode = nativeMode;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "sagiThemeToggle";
+    btn.className = "no-theme-invert";
+    btn.setAttribute("aria-label", "切换浅色/深色主题");
+
+    function apply(m) {
+      mode = m;
+      localStorage.setItem(KEY, m);
+      const shouldInvert = m !== nativeMode;
+      document.documentElement.setAttribute("data-theme", m);
+      document.documentElement.setAttribute("data-sagi-invert", shouldInvert ? "1" : "0");
+      btn.textContent = m === "dark" ? "🌙 深色模式 · 切浅色" : "☀️ 浅色模式 · 切深色";
+      btn.style.background = m === "dark" ? "rgba(15, 23, 42, 0.9)" : "rgba(255, 255, 255, 0.94)";
+      btn.style.color = m === "dark" ? "#f8fafc" : "#0f172a";
+      btn.style.borderColor = m === "dark" ? "rgba(148, 163, 184, 0.45)" : "rgba(15, 23, 42, 0.22)";
+    }
+
+    btn.onclick = () => apply(mode === "dark" ? "light" : "dark");
+    document.body.appendChild(btn);
+    apply(mode);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>

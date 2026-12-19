@@ -1,0 +1,112 @@
+[
+  {
+    "index": 1,
+    "file": "01_pos.jpg",
+    "expected": true,
+    "expected_label": "正例 · 应触发聚集提示",
+    "origin": "公网实拍",
+    "source_name": "web_05_gather.jpg",
+    "verified_hit": true,
+    "verified_match": true,
+    "summary": "检出 25 人 · 豁免 3 · 最大簇 18 人"
+  },
+  {
+    "index": 2,
+    "file": "02_pos.jpg",
+    "expected": true,
+    "expected_label": "正例 · 应触发聚集提示",
+    "origin": "街景实景",
+    "source_name": "test_05_tour_group_gather.png",
+    "verified_hit": true,
+    "verified_match": true,
+    "summary": "检出 13 人 · 豁免 0 · 最大簇 13 人"
+  },
+  {
+    "index": 3,
+    "file": "03_neg.jpg",
+    "expected": false,
+    "expected_label": "反例 · 常规通行/零误报",
+    "origin": "公网实拍",
+    "source_name": "fall_neg_02.jpg",
+    "verified_hit": false,
+    "verified_match": true,
+    "summary": "检出 5 人 · 豁免 0 · 最大簇 5 人"
+  },
+  {
+    "index": 4,
+    "file": "04_pos.jpg",
+    "expected": true,
+    "expected_label": "正例 · 应触发聚集提示",
+    "origin": "街景实景",
+    "source_name": "05_abnormal_gathering.png",
+    "verified_hit": true,
+    "verified_match": true,
+    "summary": "检出 17 人 · 豁免 1 · 最大簇 10 人"
+  },
+  {
+    "index": 5,
+    "file": "05_pos.jpg",
+    "expected": true,
+    "expected_label": "正例 · 应触发聚集提示",
+    "origin": "公网实拍",
+    "source_name": "crowd_pos_05.jpg",
+    "verified_hit": true,
+    "verified_match": true,
+    "summary": "检出 23 人 · 豁免 2 · 最大簇 20 人"
+  },
+  {
+    "index": 6,
+    "file": "06_neg.jpg",
+    "expected": false,
+    "expected_label": "反例 · 常规通行/零误报",
+    "origin": "公网实拍",
+    "source_name": "veh_neg_03.jpg",
+    "verified_hit": false,
+    "verified_match": true,
+    "summary": "检出 2 人 · 豁免 0 · 最大簇 1 人"
+  },
+  {
+    "index": 7,
+    "file": "07_pos.jpg",
+    "expected": true,
+    "expected_label": "正例 · 应触发聚集提示",
+    "origin": "公网实拍",
+    "source_name": "crowd_pos_02.jpg",
+    "verified_hit": true,
+    "verified_match": true,
+    "summary": "检出 33 人 · 豁免 6 · 最大簇 24 人"
+  },
+  {
+    "index": 8,
+    "file": "08_neg.jpg",
+    "expected": false,
+    "expected_label": "反例 · 常规通行/零误报",
+    "origin": "公网实拍",
+    "source_name": "veh_neg_05.jpg",
+    "verified_hit": false,
+    "verified_match": true,
+    "summary": "检出 3 人 · 豁免 2 · 最大簇 1 人"
+  },
+  {
+    "index": 9,
+    "file": "09_pos.jpg",
+    "expected": true,
+    "expected_label": "正例 · 应触发聚集提示",
+    "origin": "公网实拍",
+    "source_name": "crowd_pos_03.jpg",
+    "verified_hit": true,
+    "verified_match": true,
+    "summary": "检出 30 人 · 豁免 9 · 最大簇 19 人"
+  },
+  {
+    "index": 10,
+    "file": "10_neg.jpg",
+    "expected": false,
+    "expected_label": "反例 · 常规通行/零误报",
+    "origin": "公网实拍",
+    "source_name": "veh_neg_08.jpg",
+    "verified_hit": false,
+    "verified_match": true,
+    "summary": "检出 4 人 · 豁免 1 · 最大簇 2 人"
+  }
+]
