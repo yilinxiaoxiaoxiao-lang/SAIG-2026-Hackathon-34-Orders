@@ -260,6 +260,116 @@ def layout(plan_id:str, positions:list[Position]):
     db.record_plan_bundle(plan,out,source_kind="layout_revision",event_type="layout_updated")
     return dict(plan=plan,job=blender.render(out))
 
+class CadPointItem(e.Record):
+    point_id:str
+    name:str
+    x:float
+    y:float
+    width:float
+    depth:float
+    height_m:float=3.2
+    quantity:int=1
+    material:str="标准活动搭建物料"
+    unit_price:float=0.0
+    category:str="布置物料"
+    kind:str=""
+    rotation:float=0.0
+    required:bool=False
+
+@app.post("/api/plans/{plan_id}/cad-layout")
+def save_cad_layout(plan_id:str, items:list[CadPointItem]):
+    if not items:
+        raise HTTPException(422,"请至少保留 1 个有效点位")
+    src=folder(plan_id)
+    plan=e.read(src/"plan.json")
+    b=plan["brief"]
+    new_points=[]
+    new_lines=[]
+    pre_tax=0.0
+    for idx,item in enumerate(items,1):
+        w=round(max(0.4,float(item.width)),2)
+        d=round(max(0.4,float(item.depth)),2)
+        h=round(max(0.3,float(item.height_m)),2)
+        qty=max(1,int(item.quantity))
+        up=round(max(0.0,float(item.unit_price)),2)
+        sub=round(up*qty,2)
+        pre_tax+=sub
+        pid=item.point_id.strip() or f"P{idx:02d}"
+        new_points.append({
+            "point_id":pid,
+            "name":item.name.strip() or f"点位 {idx:02d}",
+            "x":round(float(item.x),2),
+            "y":round(float(item.y),2),
+            "width":w,
+            "depth":d,
+            "height_m":h,
+            "quantity":qty,
+            "material":item.material.strip() or "标准活动搭建物料",
+            "unit_price":up,
+            "subtotal":sub,
+            "category":item.category or "布置物料",
+            "kind":item.kind or "",
+            "rotation":round(float(item.rotation or 0.0),1),
+            "required":bool(item.required),
+        })
+        new_lines.append({
+            "point_id":pid,
+            "item_code":f"C{idx:02d}",
+            "name":item.name.strip() or f"点位 {idx:02d}",
+            "category":item.category or "布置物料",
+            "spec_size":f"{w:.2f}×{d:.2f}×{h:.2f} m",
+            "material":item.material.strip() or "标准活动搭建物料",
+            "unit":"套",
+            "quantity":qty,
+            "billable_qty":float(qty),
+            "remark":"蓝图点位属性自定义",
+            "unit_price":up,
+            "subtotal":sub,
+        })
+    tax_rate=float((plan.get("quotation") or {}).get("tax_rate",0.06))
+    pre_tax=round(pre_tax,2)
+    tax_amount=round(pre_tax*tax_rate,2)
+    grand_total=round(pre_tax+tax_amount,2)
+    ident=uuid.uuid4().hex
+    out=e.DATA/"plans"/ident
+    out.mkdir(parents=True,exist_ok=True)
+    plan["points"]=new_points
+    q=dict(plan.get("quotation") or {})
+    q.update(lines=new_lines,pre_tax_total=pre_tax,tax_rate=tax_rate,tax_amount=tax_amount,grand_total=grand_total)
+    plan["quotation"]=q
+    plan.update(plan_id=ident,version=plan.get("version",1)+1,rendered=False)
+    try:
+        plan["scene"]=e.art.scene(plan)
+    except Exception:
+        pass
+    plan["downloads"]={k:f"/api/plans/{ident}/download/{k}" for k in plan.get("downloads",{}) if k!="scene.glb"}
+    for name in ("venue.png","venue.jpg","concept_render.png","four_view.png","blender_render.png","bom.csv","quotation.csv","bom.json"):
+        if (src/name).is_file():
+            shutil.copyfile(src/name,out/name)
+    if (src/"site_photos").is_dir():
+        shutil.copytree(src/"site_photos",out/"site_photos",dirs_exist_ok=True)
+    if plan.get("site_photos"):
+        for r in plan["site_photos"]:
+            if r.get("filename"):
+                r["url"]=f"/api/plans/{ident}/site_photos/{r['filename']}"
+    if (src/"README_方案说明.md").is_file():
+        shutil.copyfile(src/"README_方案说明.md",out/"README_方案说明.md")
+    try:
+        e.art.floor(plan,out)
+    except Exception:
+        pass
+    try:
+        e.workbook(plan,out/"quotation.xlsx")
+    except Exception:
+        pass
+    e.dump(out/"plan.json",plan)
+    try:
+        e.package(out)
+    except Exception:
+        pass
+    db.record_plan_bundle(plan,out,source_kind="cad_blueprint_edit",event_type="cad_layout_saved")
+    return dict(ok=True,plan=plan)
+
 @app.post("/api/blender/render")
 def render(req:Request):
     path=folder(req.plan_id)

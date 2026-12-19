@@ -5,6 +5,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 48'%3E%3Cpath fill='%23f97316' d='M0 4 30 14 35 24 22 23Z M14 46 34 17 41 16 53 21 42 21 30 35 23 35Z'/%3E%3C/svg%3E">
 <title>蜂鸟创意 · 活动布置工作台</title>
 <link rel="stylesheet" href="/static/studio.css?v=wizard2">
+<link rel="stylesheet" href="/static/cad_blueprint.css?v=cad1">
 <!-- saig_voice_polyfill.js 由总控台提供 -->
 <script>const voiceScript=document.createElement('script');voiceScript.src=location.protocol+'//'+location.hostname+':8000/api/voice-polyfill.js?v=wizard2';document.head.append(voiceScript)</script>
 <body>
@@ -17,11 +18,206 @@
   <path fill="#bc430b" d="m22 33 9-6-5 8-12 11Z"/>
 </svg>
 <strong>蜂鸟创意</strong><span>空间布置</span></div>
-<nav><button id="toSite" aria-current="step"><i>1</i>传场地与需求</button><hr><button id="to3d"><i>2</i>看方案与微调</button><hr><button id="toSend"><i>3</i>送审与交付</button></nav>
+<nav><button id="toSite"><i>1</i>场地与需求</button><hr><button id="to3d" aria-current="step"><i>2</i>蓝图点位四视图</button><hr><button id="toSend"><i>3</i>送审与交付</button></nav>
 <details class="menu"><summary>切换 T05 工具 ▾</summary><div>
 <a data-port="8027">智能报价核价</a><a data-port="8028">现场施工打卡</a><a data-port="8029">设计稿印前出片</a><a data-port="8000">← 返回大赛总控台</a>
 </div></details></header>
 <main>
+<!-- ==================== MAIN CAD BLUEPRINT 4-VIEW & POINT PROPERTIES WORKSTATION ==================== -->
+<div id="step2" class="cad-shell">
+  <div class="cad-topbar">
+    <div class="cad-top-left">
+      <button type="button" class="cad-back-link" onclick="goStep(1)">← 场地资料与方案总览</button>
+      <div class="cad-title-row">
+        <h2>点位布置</h2>
+        <span id="cadMetaLine" class="cad-meta-line">载入方案中…</span>
+      </div>
+    </div>
+    <div class="cad-top-actions">
+      <button type="button" class="cad-btn" onclick="goStep(1)">📄 场地资料</button>
+      <button type="button" class="cad-btn" id="cadExportPng">⬇ 保存点位图</button>
+      <button type="button" class="cad-btn cad-btn-accent" id="cadSaveDb">💾 保存点位到库</button>
+      <button type="button" class="cad-btn cad-btn-light" id="cadPreviewRender">🖼️ 预览效果图</button>
+    </div>
+  </div>
+
+  <div class="cad-workspace">
+    <!-- LEFT: Interactive 4-View Engineering Blueprint Canvas -->
+    <section class="cad-canvas-panel">
+      <div class="cad-canvas-bar">
+        <div class="cad-view-tabs" role="tablist" aria-label="四视图切换">
+          <button type="button" class="cad-view-tab active" data-cad-view="plan">📐 平面图</button>
+          <button type="button" class="cad-view-tab" data-cad-view="front">🏛️ 正视图</button>
+          <button type="button" class="cad-view-tab" data-cad-view="side">📐 侧视图</button>
+          <button type="button" class="cad-view-tab" data-cad-view="iso">🧊 轴测图</button>
+          <button type="button" class="cad-view-tab" data-cad-view="quad">🗂️ 四视图同屏</button>
+          <button type="button" class="cad-view-tab" data-cad-view="render">🖼️ 实景效果图</button>
+          <button type="button" class="cad-view-tab" data-cad-view="three">🧭 3D 走场</button>
+        </div>
+        <div class="cad-bar-right">
+          <button type="button" class="cad-icon-btn" id="cadUndo" title="撤销" disabled>↶</button>
+          <button type="button" class="cad-icon-btn" id="cadRedo" title="重做" disabled>↷</button>
+          <button type="button" class="cad-btn cad-btn-light" id="cadAddPoint">＋ 新增点位</button>
+        </div>
+      </div>
+
+      <!-- Primary Interactive SVG Blueprint Viewport -->
+      <div id="cadViewport" class="cad-viewport"></div>
+
+      <!-- Secondary Host for Optional 3D Walkthrough & Concept Render (Preserves All Existing IDs) -->
+      <div id="cadAltStage" class="cad-alt-stage" hidden>
+        <div id="tabs" hidden><button class="on" data-v="0">3D</button><button data-v="1">实景</button><button data-v="4">PBR</button><button data-v="3">平面</button><button data-v="2">四视</button></div>
+        <div class="pro-toolbar" id="proBar">
+          <div id="layers"><button id="layerFire" aria-pressed="true">🔥 消防通道</button><button id="layerPower" aria-pressed="true">⚡ 强电走线</button><button id="layerFlow" aria-pressed="false">🚶 嘉宾动线</button><button id="layerScale" aria-pressed="true">🧍 1.7m 比例尺</button></div>
+          <div class="pro-divider"></div>
+          <div class="pro-actions"><button id="tour" aria-pressed="false">▶ 第一人称走场</button><button id="move">✋ 拖拽点位</button></div>
+          <div class="pro-divider"></div>
+          <div id="angles"><button>鸟瞰</button><button>正视</button><button>俯视</button><button>入口</button><button>重置</button></div>
+          <div class="pro-divider"></div>
+          <div class="pro-actions"><button id="model">⬇ .glb</button><button id="blend" hidden>Blender</button></div>
+        </div>
+        <div id="stage">
+          <div id="three"><canvas id="cv"></canvas><div id="pins"></div><output id="coords" hidden></output>
+          <details class="menu" id="pro" hidden><summary>专业视图</summary><div></div></details>
+          <button id="tourState" hidden onclick="stopTour()">正在第一人称走场 · 点击退出</button>
+          <div id="editing" hidden>拖拽模式 <span id="check"></span><button id="undo">撤销</button><button class="primary" id="sync">保存布局</button><button id="orbit">退出</button></div></div>
+          <img id="preview" alt="方案预览" hidden><p id="missing" hidden></p>
+          <div class="wm">示意 · 仅供参考，非现场实景</div>
+        </div>
+        <div id="subviews" class="row" hidden><button onclick="view(1)">实景效果图</button><button onclick="view(4)">PBR</button><button onclick="view(3)">平面尺寸图</button><button onclick="view(2)">同源四视图</button><button id="rebuild" onclick="$('blend').click()">重建</button><button id="complete" onclick="generate()">补生成效果图</button><a id="svgDL">下载 SVG</a><a id="imageDL" download>下载当前图</a></div>
+      </div>
+
+      <div class="cad-canvas-footer">
+        <div class="cad-zoom-group">
+          <div class="cad-zoom-pill">
+            <button type="button" id="cadZoomOut" title="缩小">−</button>
+            <span id="cadZoomVal">100%</span>
+            <button type="button" id="cadZoomIn" title="放大">＋</button>
+            <button type="button" id="cadZoomFit" title="适配画布">⛶</button>
+          </div>
+          <span>点击四视图任意物料即可编辑属性 · 平面图可直接拖拽点位</span>
+        </div>
+        <div class="cad-toggle-group">
+          <label><input type="checkbox" id="cadToggleNames" checked> 名称</label>
+          <label>底图 <input type="range" id="cadGridOpacity" min="0.1" max="1" step="0.05" value="0.72"></label>
+          <label><input type="checkbox" id="cadToggleSnap" checked> 吸附 0.1 m</label>
+        </div>
+        <div class="cad-hint-line">💡 拖动点位调整位置。左上角为原点，X 向右，Y 向下，四视图（平面/正视/侧视/轴测）实时同步渲染，无需等待 Blender 建模。</div>
+      </div>
+    </section>
+
+    <!-- RIGHT: Clickable 点位属性 Inspector (Exact Match to Reference Photo) -->
+    <aside class="cad-inspector" aria-label="点位属性面板">
+      <div class="cad-ins-head">
+        <h3>⚙️ 点位属性</h3>
+        <span id="cadInsCount" class="cad-ins-count">10 个点位 · 0 处约束</span>
+      </div>
+
+      <select id="cadPointSelect" class="cad-select" aria-label="选择点位"></select>
+
+      <div class="cad-field">
+        <label for="cadFName">点位名称</label>
+        <input id="cadFName" class="cad-input" type="text" placeholder="例如：开幕主舞台">
+      </div>
+
+      <div class="cad-field-row">
+        <div class="cad-field">
+          <label for="cadFX">X 坐标 (m)</label>
+          <input id="cadFX" class="cad-input" type="number" step="0.1">
+        </div>
+        <div class="cad-field">
+          <label for="cadFY">Y 坐标 (m)</label>
+          <input id="cadFY" class="cad-input" type="number" step="0.1">
+        </div>
+      </div>
+
+      <div class="cad-field-row">
+        <div class="cad-field">
+          <label for="cadFW">占地宽度 (m)</label>
+          <input id="cadFW" class="cad-input" type="number" min="0.4" step="0.1">
+        </div>
+        <div class="cad-field">
+          <label for="cadFD">占地进深 (m)</label>
+          <input id="cadFD" class="cad-input" type="number" min="0.4" step="0.1">
+        </div>
+      </div>
+
+      <div class="cad-field-row">
+        <div class="cad-field">
+          <label for="cadFH">总高度 (m)</label>
+          <input id="cadFH" class="cad-input" type="number" min="0.3" max="20" step="0.1">
+        </div>
+        <div class="cad-field">
+          <label for="cadFQty">数量 (套)</label>
+          <input id="cadFQty" class="cad-input" type="number" min="1" step="1">
+        </div>
+      </div>
+
+      <div class="cad-field">
+        <label for="cadFMat">材质与工艺说明</label>
+        <input id="cadFMat" class="cad-input" type="text" placeholder="例如：钢架台体、防滑面层、LED 主屏及基础灯光">
+      </div>
+
+      <div class="cad-field">
+        <label for="cadFPrice">点位单价 (元/套)</label>
+        <input id="cadFPrice" class="cad-input" type="number" min="0" step="100">
+      </div>
+
+      <div class="cad-subtotal-row">
+        <span>点位小计</span>
+        <strong id="cadFSubtotal">¥0.00</strong>
+      </div>
+
+      <div class="cad-ins-actions">
+        <button type="button" class="cad-btn" id="cadDuplicate">📋 复制</button>
+        <button type="button" class="cad-btn cad-btn-danger" id="cadDelete">🗑️ 删除</button>
+      </div>
+
+      <div id="cadAlertBox" class="cad-alert-box is-clean">
+        <div class="cad-alert-title">✅ 空间合规校验中…</div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Compact Live Quotation + AI Conversational Re-Layout Strip -->
+  <div class="cad-ai-strip">
+    <div class="cad-ai-price-box">
+      <small>方案含税总价（随蓝图点位实时重算）</small>
+      <strong id="total"></strong>
+      <div id="metrics"></div>
+      <div class="row" style="margin-top:4px;gap:6px;flex-wrap:wrap">
+        <button type="button" class="cad-btn" id="toPK" style="padding:5px 9px;font-size:11.5px">📋 BOM 明细</button>
+        <button type="button" class="cad-btn" id="editQuick" onclick="$('edit').click()" style="padding:5px 9px;font-size:11.5px">⚙️ 价格表</button>
+        <button type="button" class="cad-btn cad-btn-accent" onclick="goStep(3)" style="padding:5px 9px;font-size:11.5px">📄 送审/T05</button>
+      </div>
+    </div>
+    <section class="cad-ai-chat-wrap">
+      <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px">
+        <strong style="font-size:13px;color:#e2edff">🤖 AI 对话实时改方案</strong>
+        <div class="quick" style="margin:0"><button onclick="quickAgent('预算压到 60000 元以内')">预算压到 6 万</button><button onclick="quickAgent('人数增加到 220 人')">扩到 220 人</button><button onclick="quickAgent('把主舞台背景墙加宽到 10 米')">加宽主舞台</button></div>
+      </div>
+      <div id="agentLog" aria-live="polite"></div>
+      <form id="agentForm" onsubmit="runAgentChat(event)"><div class="speech"><input id="agentInput" maxlength="500" placeholder="输入调整要求（如：加 2 个互动打卡区、预算压到 5.5 万）…" aria-label="调整要求"><button type="button" class="mic" aria-label="语音输入" onclick="voiceAgent(this)"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-4 0h8"/></svg></button></div><button class="primary" id="agentBtn">发送</button></form>
+    </section>
+  </div>
+</div>
+
+<!-- Directly Visible Full 10-Point BOM, Quotation, Version PK & Execution Advice -->
+<section class="card bom-panel" id="quoteDialog">
+  <div class="row bom-head">
+    <div><h2>📋 施工点位物料 BOM 含税报价明细 &amp; 版本对比</h2><small>点击表格任意行可直接定位高亮上方蓝图四视图与点位属性 · 支持版本对比、回退与定稿锁定</small></div>
+    <div class="row push"><button id="lock26"></button></div>
+  </div>
+  <div id="pk26" class="row"><span id="version26"></span><select id="base26" aria-label="选择对比版本"></select><button id="back26">回退</button><button id="restore26" hidden>恢复上次改稿</button><div id="delta26"></div></div>
+  <details id="historyWrap"><summary>展开历史版本迭代记录</summary><div id="history26List"></div></details>
+  <div id="summary"></div>
+  <div class="bar"><a id="excel" class="bom-dl">📊 导出报价 Excel</a><a id="sheet26" class="bom-dl">📐 导出物料尺寸表</a><a id="flowPdf" class="bom-dl" target="_blank" rel="noopener">📄 预览 5 页送审 PDF</a><a id="csv" class="bom-dl push">↓ BOM CSV</a><a id="quoteCsv" class="bom-dl">↓ 报价 CSV</a></div>
+  <div id="details" class="bom-grid">
+    <section><div class="bar"><h3>十点位施工物料清单</h3><small id="selection">点击行定位蓝图点位</small></div><div class="scroll"><table><thead><tr><th>点位</th><th>物料编码 / 名称</th><th>类别 / 材质</th><th>长 × 宽 × 高</th><th>数量</th><th>计费量</th><th>单价</th><th>小计</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+    <section class="advice-box"><div class="bar"><h3>🧠 AI 动线分析与施工执行建议</h3><small id="source"></small></div><p id="advice"></p></section>
+  </div>
+</section>
+
 <div id="step1">
 <section class="hero">
 <svg class="blueprint" viewBox="0 0 540 200" aria-hidden="true">
@@ -52,8 +248,8 @@
  <use href="#bank" x="232" y="177"/><use href="#bank" x="252" y="185"/><use href="#bank" x="272" y="193"/>
  <use href="#bank" x="331" y="137"/><use href="#bank" x="351" y="145"/><use href="#bank" x="371" y="153"/>
 </svg>
-<h1>蜂鸟创意 · AI 活动空间布置全流程工作台</h1>
-<div class="benefits"><span>Three.js 3D 交互与拖拽排布</span><span>消防通道/强电/动线工程图层</span><span>第一人称走场 + Blender PBR</span><span>10 点位实时 BOM 含税报价</span><span>5 页甲方送审 PDF + T05 一键流转</span></div>
+<h1>场地资料与方案新建</h1>
+<div class="benefits"><span>工程蓝图四视图可点击</span><span>实时点位属性与冲突预警</span><span>拖拽 0.1m 精准吸附</span><span>10 点位实时 BOM 含税报价</span><span>5 页甲方送审 PDF + T05 流转</span></div>
 </section>
 <aside>
 <section class="card" id="survey">
@@ -80,55 +276,6 @@
 </form></details>
 <button class="primary full" id="go" form="brief" disabled>生成布置方案 →</button>
 </section></aside></div>
-<div id="step2">
-<section class="card studio">
-<div id="tabs"><button class="on" data-v="0">🧊 3D 交互预览</button><button data-v="1">🖼️ 实景效果图</button><button data-v="4">🎨 Blender PBR</button><button data-v="3">📐 平面尺寸图</button><button data-v="2">🗂️ 同源四视图</button></div>
-<div class="pro-toolbar" id="proBar">
-  <div id="layers"><button id="layerFire" aria-pressed="true">🔥 消防通道</button><button id="layerPower" aria-pressed="true">⚡ 强电走线</button><button id="layerFlow" aria-pressed="false">🚶 嘉宾动线</button><button id="layerScale" aria-pressed="true">🧍 1.7m 比例尺</button></div>
-  <div class="pro-divider"></div>
-  <div class="pro-actions"><button id="tour" aria-pressed="false">▶ 第一人称走场</button><button id="move">✋ 拖拽点位</button></div>
-  <div class="pro-divider"></div>
-  <div id="angles"><button>鸟瞰</button><button>正视</button><button>俯视</button><button>入口</button><button>重置</button></div>
-  <div class="pro-divider"></div>
-  <div class="pro-actions"><button id="model">⬇ .glb</button><button id="blend">🎨 Blender 重建</button></div>
-</div>
-<div id="stage">
-<div id="three"><canvas id="cv"></canvas><div id="pins"></div><output id="coords" hidden></output>
-<details class="menu" id="pro" hidden><summary>专业视图</summary><div></div></details>
-<button id="tourState" hidden onclick="stopTour()">正在第一人称走场 · 点击退出</button>
-<div id="editing" hidden>拖拽模式 <span id="check"></span><button id="undo">撤销</button><button class="primary" id="sync">保存布局</button><button id="orbit">退出</button></div></div>
-<img id="preview" alt="方案预览" hidden><p id="missing" hidden></p>
-<div class="wm">示意 · 仅供参考，非现场实景</div></div>
-<div id="subviews" class="row" hidden><button onclick="view(1)">实景效果图</button><button onclick="view(4)">Blender PBR</button><button onclick="view(3)">平面尺寸图</button><button onclick="view(2)">同源四视图</button><button id="rebuild" onclick="$('blend').click()">Blender 重建</button><button id="complete" onclick="generate()">补生成效果图</button><a id="svgDL">下载 SVG</a><a id="imageDL" download>下载当前图</a></div>
-</section>
-<div class="card side">
-<div class="price"><small>含税总价（实时随 3D 与点位重算）</small><strong id="total"></strong><div id="metrics"></div>
-<button class="link" id="toPK">↓ 查看下方 10 点位 BOM 报价与版本对比</button></div>
-<section class="chat"><h3>AI 对话实时改方案</h3>
-<div id="agentLog" aria-live="polite"></div>
-<div class="quick"><button onclick="quickAgent('预算压到 60000 元以内')">预算压到 6 万</button><button onclick="quickAgent('人数增加到 220 人')">扩到 220 人</button><button onclick="quickAgent('把主舞台背景墙加宽到 10 米')">加宽主舞台</button></div>
-<form id="agentForm" onsubmit="runAgentChat(event)"><div class="speech"><input id="agentInput" maxlength="500" placeholder="输入调整要求（如：加 2 个互动打卡区、预算压到 5.5 万）…" aria-label="调整要求"><button type="button" class="mic" aria-label="语音输入" onclick="voiceAgent(this)"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-4 0h8"/></svg></button></div><button class="primary" id="agentBtn">发送</button></form></section>
-<div class="side-actions">
-  <button class="primary full" onclick="goStep(3)">↓ 跳转送审 PDF 与 T05 流转</button>
-  <button class="full" id="editQuick" onclick="$('edit').click()">⚙️ 调整单价 / 税率价格表</button>
-</div>
-</div></div>
-
-<!-- Directly Visible Full 10-Point BOM, Quotation, Version PK & Execution Advice -->
-<section class="card bom-panel" id="quoteDialog">
-  <div class="row bom-head">
-    <div><h2>📋 10 点位物料 BOM 含税报价明细 &amp; 版本对比</h2><small>点击表格任意行可直接定位高亮上方 3D 对应点位 · 支持版本对比、回退与定稿锁定</small></div>
-    <div class="row push"><button id="lock26"></button></div>
-  </div>
-  <div id="pk26" class="row"><span id="version26"></span><select id="base26" aria-label="选择对比版本"></select><button id="back26">回退</button><button id="restore26" hidden>恢复上次改稿</button><div id="delta26"></div></div>
-  <details id="historyWrap"><summary>展开历史版本迭代记录</summary><div id="history26List"></div></details>
-  <div id="summary"></div>
-  <div class="bar"><a id="excel" class="bom-dl">📊 导出报价 Excel</a><a id="sheet26" class="bom-dl">📐 导出物料尺寸表</a><a id="flowPdf" class="bom-dl" target="_blank" rel="noopener">📄 预览 5 页送审 PDF</a><a id="csv" class="bom-dl push">↓ BOM CSV</a><a id="quoteCsv" class="bom-dl">↓ 报价 CSV</a></div>
-  <div id="details" class="bom-grid">
-    <section><div class="bar"><h3>十点位施工物料清单</h3><small id="selection">点击行定位 3D</small></div><div class="scroll"><table><thead><tr><th>点位</th><th>物料编码 / 名称</th><th>类别 / 材质</th><th>长 × 宽 × 高</th><th>数量</th><th>计费量</th><th>单价</th><th>小计</th></tr></thead><tbody id="rows"></tbody></table></div></section>
-    <section class="advice-box"><div class="bar"><h3>🧠 AI 动线分析与施工执行建议</h3><small id="source"></small></div><p id="advice"></p></section>
-  </div>
-</section>
 
 <div id="step3">
 <div class="row overview"><img id="siteThumb" alt="当前场地"><div><h2 id="title"></h2><p id="finalSummary"></p></div><div class="push"><small>含税总价</small><strong id="finalPrice"></strong></div><button class="link" onclick="goStep(2)">← 返回第 2 步继续微调</button></div>
@@ -152,6 +299,7 @@
 <dialog id="large"><button onclick="this.closest('dialog').close()">关闭</button><img alt="放大图"></dialog><div id="toast" hidden></div>
 <script src="/static/three.min.js?v=wizard2"></script>
 <script src="/static/venue.js?v=wizard2"></script>
+<script src="/static/cad_blueprint.js?v=cad1"></script>
 <script>
 const $=id=>document.getElementById(id), fmt=n=>'¥'+n.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2}), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 for(const link of document.querySelectorAll('[data-port]')){
@@ -210,6 +358,7 @@ function show(p,reset=false){
  $('rows').innerHTML=q.lines.map(r=>'<tr data-id="'+r.point_id+'">'+[r.point_id,r.item_code+' · '+r.name,r.category+' / '+r.material,r.spec_size,r.quantity,r.billable_qty+' '+r.unit,fmt(r.unit_price),fmt(r.subtotal)].map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')
  $('summary').innerHTML='未税 '+fmt(q.pre_tax_total)+'　税额 ('+ +(q.tax_rate*100).toFixed(4)+'%) '+fmt(q.tax_amount)+'　<b>含税 '+fmt(q.grand_total)+'</b><span class="uppercase">'+q.uppercase+'</span><span class="'+(b.budget<q.grand_total?'warning':'')+'">预算余量 '+fmt(b.budget-q.grand_total)+'</span>'
 
+ if(window.CadBlueprint)window.CadBlueprint.loadPlan(p)
  tab=0;setupVenue();select('');view(0);renderDelivery(p,reset||first)
  $('visit26').href=location.protocol+'//'+location.hostname+':8028/?from26='+p.plan_id
  $('partialZip').hidden=true
@@ -344,7 +493,7 @@ async function importFiles(files,start='main'){
  }catch(err){notice(err.message)}finally{uploading=false}
 }
 $('inputs').onchange=async e=>{await importFiles([...e.target.files]);e.target.value=''}
-const aside=document.querySelector('aside')
+const aside=document.querySelector('#step1 aside')
 aside.ondragover=e=>e.preventDefault()
 aside.ondrop=e=>{e.preventDefault();importFiles([...e.dataTransfer.files],e.dataTransfer.files.length===1?e.target.closest('.slot')?.dataset.angle:'main')}
 async function generate(reflow=false){
@@ -363,8 +512,9 @@ function select(id){
  $('selection').textContent=id?id+' · '+plan.points.find(x=>x.point_id===id).name:'点击行定位 3D'
  if(tab===0)draw()
 }
-$('rows').onclick=e=>{const tr=e.target.closest('tr');if(!tr)return;view(0);select(tr.dataset.id);$('stage').scrollIntoView({behavior:'smooth',block:'center'})}
+$('rows').onclick=e=>{const tr=e.target.closest('tr');if(!tr)return;select(tr.dataset.id);if(window.CadBlueprint){window.CadBlueprint.selectPoint(tr.dataset.id)}$('step2').scrollIntoView({behavior:'smooth',block:'start'})}
 initVenue()
+if(window.CadBlueprint)window.CadBlueprint.init()
 function rateRow(item){
  let tr=$('rates').insertRow()
  for(let key of ['item_code','point_id','name','unit','pricing_method','unit_price','quantity']){
