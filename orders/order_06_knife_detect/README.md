@@ -1,0 +1,61 @@
+# #06 · 疑似道具/刀具携带提示（YOLOv8s+3×局部放大）（A厅 · T01 公共安全视觉AI）
+
+> **在线访问（华为云服务器）**：http://150.40.181.51:8006/  
+> **GitHub 仓库子目录**：https://github.com/YOUR_GITHUB_USER/SAIG-2026-FullStack/tree/main/orders/order_06_knife_detect  
+> **独立演示视频**：`deliverables/videos/order_06_knife_detect_demo.mp4`  
+
+---
+
+## 一、 题目一一对应完成结果与红线自查
+
+| 题号 | 题目名称 | 难度与分值 | 完成情况 | 红线触发情况 |
+|---|---|---|---|---|
+| **#06** | 疑似道具/刀具携带提示（YOLOv8s+3×局部放大） | A · 80分 | ✅ 已完成前后端联调、真实 SQLite 持久化、手机端适配、明暗主题切换与云端部署 | **0 触发** |
+
+- **交付红线逐项核验**：
+  - ✅ **完整前后端与数据库仓库**：非单 HTML 静态预览，包含独立 Python 后端（`app.py`）、前端静态资源与真实 SQLite 持久化数据库；
+  - ✅ **真实数据库持久化**：所有业务记录、配置与文件资产均写入本地 SQLite WAL 数据库；
+  - ✅ **手机端响应式适配**：支持 `390×844` 移动端视口自适应排版；
+  - ✅ **明暗主题一键切换**：页面内置 `☀️ 浅色 / 🌙 深色` 切换开关（`sagi_theme.js`，状态持久化至 `localStorage`）；
+  - ✅ **隐私与合规红线**：零违禁词、无人脸识别/比对、无真实监控图源，全部公开真图人像面部已完成自动打码脱敏。
+
+---
+
+## 二、 前后端代码技术说明
+
+- **前端架构**：原生 HTML5 + CSS3（响应式 `@media` + `sagi_theme.js` 明暗主题引擎）+ 模块化 ES6 JavaScript，与后端通过 RESTful JSON API 解耦通信。
+- **后端架构**：Python 3.11+ / FastAPI + Uvicorn（或轻量 stdlib HTTPServer），提供健康检查、业务 CRUD、AI 推理与静态资源服务。
+- **真实数据库与持久化设计（SQLite WAL）**：
+- `data/video_jobs.db`：1 张表，当前持久化 **0** 条记录（核心表：`video_jobs`）
+- `reviews.sqlite3`：1 张表，当前持久化 **151** 条记录（核心表：`reviews`）
+
+---
+
+## 三、 模型来源、引用说明与许可证
+
+| 模型 / 数据集 | 来源与许可证 | 官方引用链接 | 用途说明 |
+|---|---|---|---|
+| **Ultralytics YOLOv11n / YOLOv8s / YOLOv8n-pose** | Ultralytics · **AGPL-3.0** | https://github.com/ultralytics/ultralytics | 本地 ONNX 离线目标检测与 17 点人体姿态估计 |
+| **YOLOv11-CrowdHuman 密集人群权重** | CrowdHuman 公开学术数据集（非商业评测） | https://www.crowdhuman.org/ | 高密度人群计数与空间聚簇检测（无人脸识别） |
+| **ONNX Runtime / OpenCV** | Microsoft (**MIT**) / OpenCV (**Apache-2.0**) | https://onnxruntime.ai/ ｜ https://opencv.org/ | 100% 本地离线推理与图像处理 |
+| **Wikimedia Commons 公共街景图集** | **CC0 / CC-BY-SA 4.0** + AIGC 原创实景图 | https://commons.wikimedia.org/ | 非监控公开图源，全部人像面部已完成本地自动高斯打码 |
+| **开源视频测试集（扩展动态追踪）** | Intel IoT DevKit / OpenCV `vtest` (**Apache-2.0**) / Roboflow (**MIT**) | https://github.com/intel-iot-devkit/sample-videos | 扩展视频动态轨迹追踪演示（主评测严守图片处理） |
+
+---
+
+## 四、 一键启动、云端部署与运行日志（LOG）
+
+### 1. 本地一键启动
+- **Windows**：双击运行 `start.bat`（或在终端执行 `.\start.bat`）
+- **Linux / macOS**：执行 `bash start.sh`
+- 启动后访问：`http://127.0.0.1:8006/`
+- 本地启动与核验日志已保存在：`logs/local_run.log`
+
+### 2. 云端部署（华为云 2 核 2G · `150.40.181.51`）
+- 已通过 `systemd`（`saig-full.service`）+ `saig_full_manager.py` 托管部署，端口 `:8006` 公网独立可达；
+- 独立访问地址：http://150.40.181.51:8006/
+- 总控门户与全局数据管理中心：http://150.40.181.51:8000/
+
+### 3. 项目管理说明
+- 使用 Git 进行多阶段版本管理，保留真实功能迭代、红线整改、数据库持久化与云端部署提交记录；
+- 每个项目目录内均附带 `README.md`、`ONE_PAGER.md`、`start.bat`、`start.sh`、`logs/local_run.log` 与 `screenshots/` 最新实机截图。

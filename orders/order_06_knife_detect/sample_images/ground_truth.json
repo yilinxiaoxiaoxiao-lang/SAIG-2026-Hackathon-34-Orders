@@ -1,0 +1,152 @@
+{
+  "scene_01.jpg": {
+    "positive": true,
+    "kind": "prop",
+    "bbox": [
+      342,
+      175,
+      334,
+      176
+    ]
+  },
+  "scene_02.jpg": {
+    "positive": false,
+    "kind": "umbrella",
+    "bbox": null
+  },
+  "scene_03.jpg": {
+    "positive": true,
+    "kind": "prop",
+    "bbox": [
+      251,
+      209,
+      389,
+      99
+    ]
+  },
+  "scene_04.jpg": {
+    "positive": false,
+    "kind": "stick",
+    "bbox": null
+  },
+  "scene_05.jpg": {
+    "positive": true,
+    "kind": "prop",
+    "bbox": [
+      363,
+      130,
+      297,
+      260
+    ]
+  },
+  "scene_06.jpg": {
+    "positive": false,
+    "kind": "bread",
+    "bbox": null
+  },
+  "scene_07.jpg": {
+    "positive": true,
+    "kind": "prop",
+    "bbox": [
+      420,
+      104,
+      161,
+      294
+    ]
+  },
+  "scene_08.jpg": {
+    "positive": false,
+    "kind": "fan",
+    "bbox": null
+  },
+  "scene_09.jpg": {
+    "positive": true,
+    "kind": "prop",
+    "bbox": [
+      247,
+      174,
+      403,
+      137
+    ]
+  },
+  "scene_10.jpg": {
+    "positive": false,
+    "kind": "umbrella",
+    "bbox": null
+  },
+  "scene_11.jpg": {
+    "positive": true,
+    "kind": "prop",
+    "bbox": [
+      350,
+      163,
+      325,
+      203
+    ]
+  },
+  "scene_12.jpg": {
+    "positive": false,
+    "kind": "stick",
+    "bbox": null
+  },
+  "scene_13.jpg": {
+    "positive": true,
+    "kind": "prop",
+    "bbox": [
+      351,
+      219,
+      326,
+      70
+    ]
+  },
+  "scene_14.jpg": {
+    "positive": false,
+    "kind": "bread",
+    "bbox": null
+  },
+  "scene_15.jpg": {
+    "positive": true,
+    "kind": "prop",
+    "bbox": [
+      323,
+      149,
+      244,
+      231
+    ]
+  },
+  "scene_16.jpg": {
+    "positive": false,
+    "kind": "fan",
+    "bbox": null
+  },
+  "scene_17.jpg": {
+    "positive": true,
+    "kind": "prop",
+    "bbox": [
+      314,
+      190,
+      399,
+      157
+    ]
+  },
+  "scene_18.jpg": {
+    "positive": false,
+    "kind": "umbrella",
+    "bbox": null
+  },
+  "scene_19.jpg": {
+    "positive": true,
+    "kind": "prop",
+    "bbox": [
+      443,
+      101,
+      123,
+      306
+    ]
+  },
+  "scene_20.jpg": {
+    "positive": false,
+    "kind": "stick",
+    "bbox": null
+  }
+}

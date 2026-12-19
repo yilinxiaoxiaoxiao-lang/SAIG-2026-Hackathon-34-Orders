@@ -1,0 +1,537 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>江岸 · 异常聚集监测</title><link rel="icon" type="image/png" href="data:image/png;base64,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">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#061222;color:#ecf5ff;font:14px "Microsoft YaHei",sans-serif;--cyan:#4ce6d9;--muted:#99b2cc;--edge:#203954}header,.row,.bar,.title{display:flex;align-items:center;gap:12px}header{padding:18px 4%;background:#0b1c32;border-bottom:1px solid var(--edge)}b{font-size:17px}header b{font-size:21px;letter-spacing:1px}small,.muted{color:var(--muted);font-size:13px}.right{margin-left:auto}.green{color:var(--cyan)}main{max-width:1480px;margin:auto;padding:22px 4%}.bar{margin-bottom:18px;flex-wrap:wrap}button,select,input[type=time]{font:inherit;cursor:pointer;color:#d5e7ff;background:#112944;border:1px solid #304e70;padding:8px 13px;border-radius:6px;color-scheme:dark}button:hover,select:hover{border-color:var(--cyan)}.primary{background:#41d7cc;color:#062532;border-color:transparent;font-weight:bold}.grid{display:grid;grid-template-columns:minmax(0,1fr) 354px;gap:18px}section{background:#0c1e35;border:1px solid var(--edge);border-radius:12px;overflow:hidden;margin-bottom:16px}.title{padding:16px 18px;border-bottom:1px solid var(--edge)}.title:before{content:"";width:4px;height:17px;background:var(--cyan);border-radius:4px}.screen{position:relative;aspect-ratio:16/9;background:#091727;touch-action:none}.screen img,#mask{width:100%;height:100%;position:absolute}#mask{inset:0}#zone{position:absolute;border:2px dashed #ffce73;background:#ffbe371c;color:#ffe2a9}#zone span,.stamp{position:absolute;padding:5px 9px;background:#061324de;font:13px Consolas,"Microsoft YaHei";border-radius:4px;white-space:nowrap}.stamp{left:15px;top:15px}.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:15px 0}.stats div{text-align:center;border-right:1px solid var(--edge)}strong{display:block;font: bold 29px Consolas;margin-top:4px}.pad{padding:0 18px 16px}.setting{display:flex;justify-content:space-between;align-items:center;margin:16px 0}input[type=checkbox].right{margin-left:auto}input[type=checkbox]{appearance:none;width:38px;height:21px;border-radius:12px;background:#3a536e;cursor:pointer;margin:0}input:checked{background:#20b8aa}input[type=checkbox]:before{content:"";display:block;background:white;width:15px;height:15px;border-radius:50%;margin:3px}input:checked:before{transform:translateX(17px)}input:disabled{opacity:.45}input[type=time]{width:46%;padding:6px}p{line-height:1.75;margin:10px 0 0}.event{padding:14px 0;border-bottom:1px solid var(--edge)}.event img{width:112px;border-radius:5px;cursor:zoom-in}.amber{color:#ffbf68}#feed{max-height:430px;overflow:auto}#empty{padding:34px 0;text-align:center}canvas{display:block;width:100%;height:137px}dialog{background:#0c1e35;color:white;width:min(940px,95%);border:1px solid #375472;border-radius:12px}dialog img{width:100%;margin:12px 0}dialog::backdrop{background:#000b}#status{min-height:20px}button:disabled{opacity:.5}@media(max-width:1050px){header .pill{display:none}}
+@media(max-width:970px){.grid{grid-template-columns:1fr}header small{display:none}header b{font-size:16px}.bar{gap:6px}main{padding:12px}.title{padding:12px}.stats small{font-size:11px}}
+[hidden],body.photo .dynamic,body:not(.photo) .still{display:none!important}
+body{background:#09111f;--edge:rgba(56,189,248,.16);--cyan:#22d3ee;--muted:#9bb2cd}
+section,header{background:#0f1b2e}header{height:52px;padding:0 1.7%;gap:10px;white-space:nowrap}header b{font-size:17px}header svg{width:26px}
+.pill,header small{font-size:12px;padding:4px 10px;border-radius:18px;background:#103047;color:var(--cyan)}
+header small{background:#132238;color:#b2c6dc;margin:auto}a{color:#8bdcff;text-decoration:none;border:1px solid #246288;border-radius:6px;padding:6px 10px}
+main{padding:0 2%;max-width:1640px}.grid{grid-template-columns:minmax(0,1fr) 378px;gap:16px}
+nav{height:68px;display:flex;align-items:center;gap:8px}button{background:#132238;border-color:#284362}
+nav button{background:none;border:none;font-weight:bold;font-size:16px;color:var(--muted);border-radius:0;padding:12px 16px;border-bottom:2px solid transparent}
+.photo #photos,body:not(.photo) #sim{color:var(--cyan);border-color:currentColor}
+.primary{background:var(--cyan);color:#062333}#upload{border-radius:7px;font-size:14px;padding:9px 17px}
+.title{padding:14px 18px}.title b{font-size:16px}.title:before{height:15px}.title button{padding:5px 10px;font-size:13px}
+.legend{padding:14px 18px;gap:22px;font-size:13px;color:#b5c8dd;flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:11px;border:2px solid var(--cyan);margin-right:7px}.legend .ex{border:dashed 2px #42eb87}.legend .red{border-color:#ef4444}
+#zone{border-color:#42eb87;background:#42eb8712;color:#79ffa7;pointer-events:none}#zone span{top:0;left:0;background:#0a372ce6;font-size:12px}
+.photo #zone{border-color:transparent;background:none}.photo .editing #zone{border-color:#ffce55;background:#ffc63730}.photo #zone span{color:#ffdc80;background:#382905ed;transform:translate(-2px,-100%)}.photo #mask{cursor:crosshair}.stamp{pointer-events:none}#source{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:45%}.title button{flex-shrink:0}.grid>div{min-width:0}.photo .screen{margin:auto;max-height:75vh}#shot{max-height:75vh;object-fit:contain}@media(max-width:650px){.title{flex-wrap:wrap}#size{display:none}}
+#gallery{display:flex;align-items:center;gap:14px;padding:12px 16px;flex-wrap:wrap}
+#gallery button{display:flex;align-items:center;gap:12px;padding:4px 14px 4px 4px}
+#gallery img{width:84px;border-radius:4px}#gallery button.active{border-color:var(--cyan);color:var(--cyan);background:#0c3145}
+#verdict{padding:12px 14px;border-radius:7px;background:#123435;color:#60e6ad;margin:16px 0;font-size:16px;font-weight:bold}
+#verdict.warn{background:#39232e;color:#ff8585}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px}.metrics div{background:#132238;padding:10px 13px;border-radius:7px;color:var(--muted);font-size:13px}
+.metrics strong{font-size:28px;color:#eef7ff}.metrics div:nth-child(2) strong{color:#54e79a}.metrics div:nth-child(3) strong{color:var(--cyan)}.metrics .hot strong{color:#ff7979}
+#copy{width:100%;margin-top:13px;color:var(--cyan);border-color:#216183}
+.setting{margin:13px 0}#status{font-size:13px}#mask{overflow:hidden}
+#health{font-size:12px;color:#55df99}time{font:14px Consolas}
+header select{padding:6px 10px}
+@media(max-width:1430px){header small{display:none}header select{margin-left:auto}}
+@media(max-width:1250px){.grid{grid-template-columns:minmax(0,1fr) 335px}}
+@media(max-width:1050px){header .pill{display:none}}
+@media(max-width:970px){.grid{grid-template-columns:1fr}header,nav{flex-wrap:wrap;height:auto;padding:10px}nav small,.pill,time{display:none}nav button{font-size:14px;padding:8px}.legend{gap:8px}header{white-space:normal}header b{font-size:14px}header select{margin-left:0}}
+#verify{padding:12px;background:linear-gradient(115deg,#102741,#0c192c)}
+#verify .row{flex-wrap:wrap;gap:8px}
+#verify b{font-size:15px}
+#score{font-size:12px;color:var(--cyan);background:#10354c;border-radius:14px;padding:4px 9px}
+#controls{display:flex;gap:6px;margin-left:auto}
+#controls button{font-size:13px;padding:6px 10px}
+#strip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:10px 0}
+#strip button{position:relative;padding:0;overflow:hidden;aspect-ratio:1.5;min-width:0;border:2px solid transparent}
+#strip button:is(:hover,[aria-current=true]){border-color:var(--cyan)}
+#strip img{width:100%;height:100%;object-fit:cover;display:block}
+#strip span,#strip em{position:absolute;background:#061324eb;font:12px/18px "Microsoft YaHei";padding:0 4px;border-radius:3px}
+#strip span{bottom:0;left:0;color:white}
+#strip em{right:0;top:0;color:#59f7ae;font-weight:bold}
+#compare{color:#bdd3eb;font-size:13px;line-height:1.65}
+#compare strong{display:inline;font:inherit;color:#59f7ae}
+#verify .miss{color:#ff9393}
+@media(max-width:1150px){
+ #strip{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #controls{width:100%}#controls button{flex:auto}
+}
+@media(max-width:540px){
+ .photo .grid{grid-template-columns:minmax(0,1fr)}
+ .photo .title.still{flex-wrap:wrap;gap:6px;padding:10px}
+ #verify{padding:9px}#verify b{font-size:14px}
+ #score{padding:4px 6px}
+ #compare span{display:block}
+}
+</style><body class="photo">
+<header><svg width="34" height="38" viewBox="0 0 34 38" fill="none" stroke="#50e5dc" stroke-width="2"><path d="M17 2 32 8v11Q31 29 17 36 3 29 2 19V8Z"/><circle cx="17" cy="17" r="5"/><path d="M7 17h5m10 0h5M17 7v5m0 10v5"/></svg><b>江岸区公共安全视觉 AI · #05 异常聚集滞留监测</b><span class="pill">YOLO11n 聚类 · 离线</span><small>AI 风险提示 · 仅供值班人员人工复核 · 100% 本地离线 · 无人脸识别</small><select id="modules" aria-label="T01 专项切换"><option value="">T01 专项切换</option></select><a id="board">← #10 指挥舱</a><span id="health">连接中</span><time id="clock"></time></header>
+<main><nav><button id="photos">▣　实景照片聚集研判</button><button id="sim">▶　连续动态广场模拟</button><small class="right still">拖放图片到页面　/　Ctrl + V 粘贴</small><button class="still primary" id="upload">＋ 上传照片</button><input type="file" hidden accept="image/*" id="photoFile"></nav>
+<div class="bar dynamic"><select id="scene"><option value="rush">模拟广场 · 人数突增</option><option value="stay">模拟广场 · 持续滞留</option><option value="queue">模拟广场 · 排队区</option><option value="normal">模拟广场 · 正常通行</option><option value="video" hidden>本机视频 · HOG</option></select><input hidden id="file" type="file" accept="video/*"><button id="openFile">＋ 本机视频</button><button id="pause">暂停</button><button id="restart">重播</button><select id="rate"><option selected value="1">1×</option><option value="3">3×</option><option value="8">8×</option></select><small class="right">仅作 AI 风险提示，须人工复核</small></div>
+<div class="grid"><div>
+<section id="verify" class="still" hidden>
+ <div class="row"><b>🎬 10图真图轮播验真</b><small>6 正例 + 4 反例</small><output id="score"></output>
+ <div id="controls"><button id="prevPhoto">◀ 上一张</button><button class="primary" id="autoPhoto">▶ 自动轮播</button><button id="nextPhoto">下一张 ▶</button></div></div>
+ <div id="strip"></div>
+ <div id="compare" role="status"></div>
+</section>
+<section><div class="title still"><b id="source">模拟实景</b><small id="size"></small><button class="right" id="original">查看原图</button><button id="selectBox">⌗ 框选白名单</button></div>
+<div class="screen"><img id="view" alt=""><div id="mask"><div id="zone" hidden><span>排队 / 表演白名单</span></div></div><div class="stamp dynamic" id="stamp"></div></div>
+<div class="legend row still"><span><i></i>参与研判</span><span><i class="ex"></i>白名单豁免</span><span><i class="red"></i>聚集簇 ≥ 6 人</span><small id="engine" class="right"></small></div>
+<div class="stats dynamic"><div><small>画面总人数</small><strong id="total">–</strong></div><div><small>参与研判</small><strong class="green" id="count">–</strong></div><div><small>10 秒内增量</small><strong id="delta">–</strong></div><div><small>围聚时长</small><strong id="age">–</strong></div></div></section>
+<section id="gallery" class="still"><b>模拟实景图库</b></section>
+<section class="dynamic"><div class="title"><b>人数变化</b><small class="right">● 总人数　<span class="green">● 研判人数</span>　近 60 秒</small></div><canvas id="chart"></canvas></section></div>
+<div><section class="still"><div class="title"><b>聚集研判结果</b><small class="right" id="elapsed"></small></div>
+<div class="pad"><div id="verdict" role="status">正在加载实景…</div>
+<div class="metrics"><div>检出总人数<strong id="total_persons">–</strong></div><div>白名单豁免<strong id="exempt_count">–</strong></div><div>参与研判<strong id="active_count">–</strong></div><div>最大聚集簇<strong id="max_cluster">–</strong></div></div>
+<p class="muted">相邻行人连通达到 6 人时提示聚集。单张照片无法确认滞留时长，请结合连续画面复核。</p>
+<button id="copy" disabled>复制聚集研判摘要</button></div></section>
+<section><div class="title"><b>白名单管理</b><input aria-label="白名单总开关" class="right" id="enabled" type="checkbox"></div><div class="pad"><label class="setting">区域豁免<input type="checkbox" id="area"></label><div class="row"><button id="draw">框选区域</button><button id="defaultRect">恢复默认区域</button></div><label class="setting">活动时段 · 全画面<input type="checkbox" id="period"></label><div class="row"><input type="time" id="start">至<input type="time" id="end"></div><p class="muted">按本机时间，可跨午夜。起止相同为全天。<br>修改自动保存，重新累计研判时长。</p><p class="green" id="status"></p></div></section>
+<section class="dynamic"><div class="title"><b>AI 风险提示</b><small class="right" id="pending"></small></div><div class="pad" id="feed"><div id="empty" class="muted">暂无待复核事件</div></div></section>
+<section class="dynamic"><div class="title"><b>当前判定条件</b></div><div class="pad"><p class="muted">突增　10 秒内增加 ≥ 6 人，总数 ≥ 8 人，连续两次满足。<br>滞留　邻近的 6 人及以上停留 ≥ 30 秒。<br>同类提示冷却 60 秒。灰圈为豁免人员。<br>模拟用轮廓计数，本机视频需全身清晰可见。</p></div></section></div></div>
+<video hidden muted id="movie"></video><dialog id="detail"><button onclick="this.parentNode.close()">关闭</button>　<span id="caption"></span><img id="shot"><canvas id="past"></canvas></dialog></main>
+<script>
+const $=id=>document.getElementById(id), video=$('movie'), buf=document.createElement('canvas')
+buf.width=960;buf.height=540
+let t=0,run=false,session=crypto.randomUUID(),hist=[],rules,drawing=false,origin,revision=0,busy=false,saving=false,last=-1
+async function api(url,body){
+ const r=await fetch('/api/'+url,body===undefined?{}:{method:'POST',headers:{'X-Local':'1','Content-Type':body instanceof Blob?body.type:'application/json'},body})
+ if(!r.ok)throw Error('请求失败 '+r.status)
+ return r.json()
+}
+function plot(el,h){
+ const w=el.clientWidth,z=el.getContext('2d'),max=Math.max(10,Math.ceil(Math.max(...h.map(d=>d.total))/5)*5)
+ el.width=w*2;el.height=274;z.scale(2,2);z.font='12px Consolas';z.fillStyle='#91abc7'
+ for(let i=0;i<=2;i++){let y=18+45*i;z.fillText(max*(2-i)/2,10,y+4);z.fillRect(40,y,w-60,.35)}
+ for(let i=0;i<60;i+=15)z.fillText('-'+(60-i)+'s',40+(w-60)*i/60,128)
+ z.fillText('当前',w-41,128)
+ for(const key of ['total','count']){
+ z.strokeStyle=key=='count'?'#4ce6d9':'#91abc7';z.lineWidth=key=='count'?2:4;z.beginPath()
+ h.forEach((d,i)=>z.lineTo(w-20-(h.length-1-i)*(w-60)/60,108-90*d[key]/max));z.stroke()}
+}
+function showRules(r){
+ rules=r
+ for(const k of ['enabled','period','area'])$(k).checked=k=='area'?r.zone:r[k]
+ for(const k of ['start','end'])$(k).value=r[k]
+ box(r.rect);$('zone').hidden=!(r.enabled&&r.zone)
+}
+function box([x,y,u,v]){Object.assign($('zone').style,{left:x*100+'%',top:y*100+'%',width:(u-x)*100+'%',height:(v-y)*100+'%'})}
+function play(v){run=v;$('pause').textContent=v?'暂停':'播放'}
+function reset(){cancelDraw();next=0;revision++;session=crypto.randomUUID();hist=[];t=0;last=-1;play(true);tick()}
+async function save(rect=rules.rect){
+ if(saving||!rules)return
+ stopAuto();saving=true;revision++;if(drawing)cancelDraw(false);lockRules(true)
+ try{
+ const d=await api('config',JSON.stringify({enabled:$('enabled').checked,zone:$('area').checked,period:$('period').checked,start:$('start').value,end:$('end').value,rect}))
+ checks.clear();renderChecks();showRules(d);hist=[];t=Math.max(0,last);$('status').textContent='规则已保存'
+ }catch{showRules(rules);$('status').textContent='保存失败，请检查时段'}
+ finally{saving=false;lockRules(false);if(photoMode)analyzePhoto();else tick(true)}
+}
+for(const k of ['enabled','area','period','start','end'])$(k).onchange=()=>save()
+$('defaultRect').onclick=()=>save([.64,.26,.91,.67])
+$('draw').onclick=()=>{if(!rules||saving)return;stopAuto();drawing=true;mask.classList.add('editing');$('mask').style.cursor='crosshair';$('status').textContent='请在画面上拖动框选'}
+const mask=$('mask')
+function pos(e){const b=mask.getBoundingClientRect();return [(e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height].map(x=>Math.max(0,Math.min(1,x)))}
+function rect(e){const [x,y]=pos(e),[u,v]=origin;return [Math.min(x,u),Math.min(y,v),Math.max(x,u),Math.max(y,v)]}
+mask.onpointerdown=e=>{if(!e.isPrimary||e.button!==0||saving)return;if(photoMode&&result&&!drawing)$('draw').click();if(drawing){origin=pos(e);mask.setPointerCapture(e.pointerId);$('zone').hidden=false}}
+mask.onpointermove=e=>{if(origin)box(rect(e))}
+mask.onpointerup=e=>{if(!origin)return;let r=rect(e);origin=null;drawing=false;mask.classList.remove('editing');mask.style.cursor='';if(r[2]-r[0]<.02||r[3]-r[1]<.02){showRules(rules);$('status').textContent='框选范围太小';return}
+$('enabled').checked=$('area').checked=true;save(r)}
+function pending(){$('pending').textContent=document.querySelectorAll('.event button:not(:disabled)').length+' 待复核'}
+function eventCard(kind,d){
+ const h=hist.slice(),title=kind+' · '+d.count+' 人',meta=$('scene').selectedOptions[0].text+'　+'+t+'s　'+d.clock
+ const el=document.createElement('div');el.className='event'
+ el.innerHTML='<div class="row"><img><b class="amber"></b></div><p class="muted"></p><p><button>标记已复核</button></p>'
+ el.querySelector('b').textContent=title;el.querySelector('p').textContent=meta
+ const im=el.querySelector('img');im.src=d.image;im.onclick=()=>{past.hidden=false;$('shot').src=d.image;$('caption').textContent=title+'　'+meta;$('detail').showModal();plot($('past'),h)}
+ el.querySelector('button').onclick=function(){this.disabled=true;this.textContent='已复核';pending()}
+ $('empty').hidden=true;$('feed').prepend(el);pending()
+}
+let next=0,refresh=false
+async function tick(force=false){
+ if(force)refresh=true
+ if(photoMode||!rules||busy||saving||(!refresh&&(!run||Date.now()<next)))return
+ refresh=false;busy=true
+ const rev=revision,s=$('scene').value
+ try{
+ let body=''
+ if(s=='video'){
+ if(!video.duration||t>=video.duration){play(false);return}
+ if(video.seeking||video.currentTime!==t)await new Promise((ok,no)=>{video.onseeked=ok;video.currentTime=t;setTimeout(no,4000)})
+ buf.getContext('2d').drawImage(video,0,0,960,540);body=await new Promise(ok=>buf.toBlob(ok,'image/jpeg',.92))
+ }
+ if(rev!==revision)return
+ const d=await api('frame?scene='+s+'&session='+session+'&t='+t,body)
+ if(rev!==revision)return
+ $('health').textContent='● 本机在线';$('view').src=d.image
+ if(!drawing){showRules(d.rules);$('status').textContent=d.timed?'活动时段内 · 全画面豁免':rules.enabled&&rules.zone?'区域生效 · 当前豁免 '+(d.total-d.count)+' 人':rules.enabled&&rules.period?'当前不在活动时段':'当前无豁免'}
+ $('stamp').textContent=(s=='video'?'本机视频':'模拟画面')+'　+'+t+' s'
+ for(const k of ['total','count','delta','age'])$(k).textContent=(k=='delta'?'+':'')+d[k]+(k=='age'?' s':'')
+ hist.push({total:d.total,count:d.count});if(hist.length>60)hist.shift();plot($('chart'),hist)
+ d.events.forEach(k=>eventCard(k,d));last=t++;if(t>=(s=='video'?video.duration:60))play(false)
+ next=Date.now()+1000/Number($('rate').value)
+ }catch{if(rev===revision){play(false);$('health').textContent='读取失败，请重播或检查服务'}}
+ finally{busy=false}
+}
+$('pause').onclick=()=>{if(!run&&t>=($('scene').value=='video'?video.duration:60))reset();else play(!run)}
+$('restart').onclick=$('scene').onchange=reset
+$('openFile').onclick=()=>$('file').click()
+$('file').onchange=()=>{let f=$('file').files[0];if(!f)return;file.value='';play(false);revision++;if(video.src)URL.revokeObjectURL(video.src);video.onloadeddata=()=>{if(photoMode)return;$('scene').value='video';reset()};video.onerror=()=>{$('status').textContent='视频解码失败，请使用浏览器支持的 MP4'};video.src=URL.createObjectURL(f)}
+
+let photoMode=true, result=null, photo=null
+const screenBox=mask.parentElement
+const metrics=['total_persons','exempt_count','active_count','max_cluster']
+const localPort=port=>location.protocol+'//'+location.hostname+':'+port+'/'
+$('board').href=localPort(8010)
+const modules=$('modules')
+const moduleNames=['人群风险','交通流量','跌倒检测','肢体冲突','异常聚集','刀具检测','跨镜追踪','遮面与包裹','以文搜图','指挥舱']
+moduleNames.forEach((label,i)=>{
+ const port=8001+i
+ const option=new Option('#'+String(i+1).padStart(2,'0')+' '+label,port)
+ option.disabled=port===8005
+ modules.add(option)
+})
+modules.onchange=()=>{
+ const port=modules.value
+ modules.selectedIndex=0
+ if(port) location.href=localPort(port)
+}
+function clock(){
+ $('clock').textContent=new Date().toLocaleTimeString('zh-CN',{hour12:false})
+}
+clock()
+setInterval(clock,1000)
+async function health(){
+ try{await api('health');$('health').textContent='● 本机在线'}
+ catch{$('health').textContent='● 本机离线'}
+}
+health()
+setInterval(health,30000)
+
+function lockRules(locked){
+ for(const id of ['enabled','area','period','start','end','draw','defaultRect','selectBox'])$(id).disabled=locked
+}
+function cancelDraw(restore=true){
+ origin=null;drawing=false;mask.classList.remove('editing')
+ mask.style.cursor=''
+ if(restore&&rules)showRules(rules)
+}
+mask.onpointercancel=cancelDraw
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cancelDraw()})
+function fitPhoto(){
+ const ratio=result.width/result.height
+ screenBox.style.aspectRatio=ratio
+ screenBox.style.width='min(100%, '+75*ratio+'vh)'
+}
+function clearPhoto(){
+ result=null
+ $('copy').disabled=$('original').disabled=true
+ $('view').removeAttribute('src')
+ $('zone').hidden=true
+ for(const id of metrics)$(id).textContent='–'
+ for(const id of ['size','elapsed','engine','status'])$(id).textContent=''
+ $('max_cluster').parentElement.classList.remove('hot')
+ $('verdict').classList.remove('warn')
+ $('verdict').textContent='正在分析照片…'
+}
+let pack=[], cursor=-1, auto=false, timer, analyzing=false
+const checks=new Map()
+const hint='选择缩略图或自动轮播，按当前白名单逐张实测。'
+function stopAuto(){
+ auto=false
+ clearTimeout(timer)
+ $('autoPhoto').textContent='▶ 自动轮播'
+}
+function renderChecks(){
+ const count=checks.size, correct=[...checks.values()].filter(Boolean).length
+ const rate=count?Math.round(100*correct/count)+'%':'—'
+ $('score').textContent='已验 '+count+'/'+pack.length+' · 视觉准确率 '+rate
+ pack.forEach((item,i)=>{
+  const button=$('strip').children[i], mark=button.querySelector('em')
+  button.setAttribute('aria-current',String(photo?.sample===item))
+  const ok=checks.get(item)
+  mark.textContent=ok===undefined?'':ok?'✓':'✕'
+  mark.classList.toggle('miss',ok===false)
+ })
+}
+function selectSample(i,manual=true){
+ if(saving||!pack.length)return
+ if(manual)stopAuto()
+ cursor=(i+pack.length)%pack.length
+ const sample=pack[cursor]
+ photo={sample,title:'验真 '+sample.label,request:fetch(sample.url).then(r=>{
+  if(!r.ok)throw Error()
+  return r.blob()
+ })}
+ if(!photoMode)switchMode(true)
+ else analyzePhoto()
+}
+async function loadPack(){
+ try{
+  pack=await api('verify-pack')
+  pack.forEach((item,i)=>{
+   item.label=String(item.index).padStart(2,'0')+(item.expected?' 正':' 反')
+   const button=document.createElement('button'),img=new Image(),tag=document.createElement('span')
+   img.src=item.url;img.alt=''
+   tag.textContent=item.label
+   button.title=item.expected_label
+   button.append(img,tag,document.createElement('em'))
+   button.onclick=()=>selectSample(i)
+   $('strip').append(button)
+  })
+  renderChecks()
+  $('compare').textContent=hint
+ }catch{
+  $('controls').hidden=true
+  $('compare').textContent='验真图库加载失败，请刷新重试。'
+ }
+ $('verify').hidden=false
+}
+$('prevPhoto').onclick=()=>selectSample(cursor<0?-1:cursor-1)
+$('nextPhoto').onclick=()=>selectSample(cursor+1)
+$('autoPhoto').onclick=()=>{
+ if(auto)return stopAuto()
+ if(saving)return
+ auto=true
+ $('autoPhoto').textContent='⏸ 暂停'
+ if(!analyzing)selectSample(cursor+1,false)
+}
+async function analyzePhoto(){
+ if(!photoMode||!photo||saving)return
+ const rev=++revision, current=photo
+ analyzing=true
+ const sample=current.sample
+ const expectation=sample?'预期：'+(sample.expected?'最大聚集簇 ≥6 人':'常规通行零误报'):''
+ renderChecks()
+ if(pack.length)$('compare').textContent=sample?expectation+' ｜ 实测中…':hint
+ cancelDraw()
+ clearPhoto()
+ $('source').textContent=current.title
+ for(const button of $('gallery').querySelectorAll('button'))button.classList.toggle('active',button.dataset.name===current.name)
+ try{
+  if(!current.blob)current.blob=await current.request
+  if(rev!==revision)return
+  const d=await api('analyze-photo',current.blob)
+  if(rev!==revision)return
+  result=d
+  fitPhoto()
+  $('view').src=d.image
+  showRules(d.rules)
+  $('size').textContent=d.width+' × '+d.height
+  $('engine').textContent='YOLO11n · ONNX Runtime CPU'
+  $('elapsed').textContent=d.ms+' ms'
+  $('verdict').textContent=d.status
+  $('verdict').classList.toggle('warn',d.max_cluster>=6)
+  $('max_cluster').parentElement.classList.toggle('hot',d.max_cluster>=6)
+  for(const id of metrics)$(id).textContent=d[id]
+  $('status').textContent=d.timed?'活动时段内 · 全画面豁免':rules.enabled&&rules.zone?'区域生效 · 当前豁免 '+d.exempt_count+' 人':rules.enabled&&rules.period?'当前不在活动时段':'当前无豁免'
+  $('copy').disabled=$('original').disabled=false
+  analyzing=false
+  if(sample){
+   const ok=(d.max_cluster>=6)===sample.expected
+   checks.set(sample,ok)
+   renderChecks()
+   const measured=document.createElement('span'), verdict=document.createElement('strong')
+   measured.textContent='实测：检出 '+d.total_persons+' 人 · 豁免 '+d.exempt_count+' · 最大簇 '+d.max_cluster+' 人 → '
+   verdict.textContent=ok?'✓ 判定一致':'✕ 判定不一致'
+   verdict.classList.toggle('miss',!ok)
+   measured.append(verdict)
+   $('compare').replaceChildren(expectation+' ｜ ',measured)
+  }
+  if(auto)timer=setTimeout(()=>selectSample(cursor+1,false),2800)
+ }catch{
+  if(rev!==revision)return
+  analyzing=false
+  stopAuto()
+  if(sample)$('compare').textContent=expectation+' ｜ 实测失败，请点击重试'
+  $('verdict').textContent='照片分析失败，请检查图片格式或本机服务'
+  health()
+ }
+}
+function choosePhoto(item){
+ stopAuto()
+ cursor=-1
+ photo=item
+ analyzePhoto()
+}
+$('original').onclick=()=>{
+ if(!result)return
+ const url=URL.createObjectURL(photo.blob)
+ $('shot').src=url
+ $('caption').textContent=photo.title+' · 原图'
+ $('past').hidden=true
+ $('detail').onclose=()=>{URL.revokeObjectURL(url);$('detail').onclose=null}
+ $('detail').showModal()
+}
+$('selectBox').onclick=()=>$('draw').click()
+$('upload').onclick=()=>$('photoFile').click()
+function upload(file){
+ if(!photoMode||!file)return
+ if(!file.type.startsWith('image/')||file.size>16000000){
+  $('status').textContent='请选择不超过 16 MB 的图片'
+  return
+ }
+ choosePhoto({title:file.name||'粘贴照片',blob:file})
+}
+$('photoFile').onchange=e=>{upload(e.target.files[0]);e.target.value=''}
+document.ondragover=e=>e.preventDefault()
+document.ondrop=e=>{e.preventDefault();upload(e.dataTransfer.files[0])}
+document.onpaste=e=>upload([...e.clipboardData.files].find(f=>f.type.startsWith('image/')))
+$('copy').onclick=async()=>{
+ const d=result
+ if(!d)return
+ const summary=['江岸 #05 · '+photo.title+' · '+d.clock,d.status,
+  '检出 '+d.total_persons+' 人，白名单豁免 '+d.exempt_count+' 人，参与研判 '+d.active_count+' 人，最大聚集簇 '+d.max_cluster+' 人。',
+  '单张照片无法确认滞留时长，仅供人工复核。'].join('\n')
+ try{await navigator.clipboard.writeText(summary);$('status').textContent='研判摘要已复制'}
+ catch{window.prompt('请手动复制研判摘要',summary)}
+}
+function switchMode(still){
+ if(photoMode===still)return
+ if(!still)stopAuto()
+ photoMode=still
+ revision++
+ play(false)
+ cancelDraw()
+ document.body.classList.toggle('photo',still)
+ document.querySelector('.pill').textContent=still?'YOLO11n 聚类 · 离线':'轮廓计数 / HOG · 离线'
+ screenBox.style.width=screenBox.style.aspectRatio=''
+ $('view').removeAttribute('src')
+ if(still)analyzePhoto()
+ else{pending();reset()}
+}
+$('sim').onclick=()=>switchMode(false)
+$('photos').onclick=()=>switchMode(true)
+$('rate').onchange=()=>{next=0}
+setInterval(()=>{if(!photoMode&&(run||refresh))tick()},40)
+async function init(){
+ lockRules(true)
+ clearPhoto()
+ try{
+  showRules(await api('config'))
+  lockRules(false)
+  if(!photoMode)tick()
+  loadPack()
+  const samples=await api('real-samples')
+  for(const item of samples){
+   const button=document.createElement('button'),img=new Image()
+   img.alt=''
+   item.request=fetch(item.url).then(response=>{if(!response.ok)throw Error();return response.blob()})
+   item.request.then(blob=>{
+
+    item.blob=blob
+    img.src=URL.createObjectURL(item.blob)
+   }).catch(()=>{})
+   button.dataset.name=item.name
+   button.append(img,item.title)
+   button.onclick=()=>choosePhoto(item)
+   $('gallery').append(button)
+  }
+  if(!photo)choosePhoto(samples.find(s=>s.name==='real_gather.png')||samples[0])
+ }catch{$('verdict').textContent='初始化失败，请检查本机服务后刷新'}
+}
+init()
+</script>  <script src="/api/video/widget.js" defer></script>
+  <script id="sagi-theme-inline">
+/* SAIG Universal Light / Dark Theme Switcher & Mobile Guard (100% Offline, Zero CDN) */
+(function () {
+  if (window.__SAGI_THEME_LOADED__) return;
+  window.__SAGI_THEME_LOADED__ = true;
+
+  const KEY = "sagi_theme_mode";
+
+  function detectNativeDark() {
+    try {
+      const bg = getComputedStyle(document.body).backgroundColor || "";
+      const m = bg.match(/\d+/g);
+      if (!m || m.length < 3) return false;
+      const lum = (0.299 * +m[0] + 0.587 * +m[1] + 0.114 * +m[2]) / 255;
+      return lum < 0.45;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function injectStyle() {
+    if (document.getElementById("sagi-theme-css")) return;
+    const s = document.createElement("style");
+    s.id = "sagi-theme-css";
+    s.textContent = `
+      html[data-sagi-invert="1"] {
+        filter: invert(0.92) hue-rotate(180deg) !important;
+        background: #111827 !important;
+      }
+      html[data-sagi-invert="1"] img,
+      html[data-sagi-invert="1"] video,
+      html[data-sagi-invert="1"] canvas,
+      html[data-sagi-invert="1"] iframe,
+      html[data-sagi-invert="1"] picture,
+      html[data-sagi-invert="1"] .no-theme-invert {
+        filter: invert(1) hue-rotate(180deg) !important;
+      }
+      #sagiThemeToggle {
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        z-index: 9985;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 13px;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.45);
+        background: rgba(15, 23, 42, 0.88);
+        color: #f8fafc;
+        font-family: system-ui, -apple-system, "Microsoft YaHei", sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+        backdrop-filter: blur(8px);
+        transition: transform 0.15s ease, background 0.15s ease;
+      }
+      #sagiThemeToggle:hover {
+        transform: translateY(-1px);
+      }
+      @media (max-width: 768px) {
+        html, body { max-width: 100vw; overflow-x: hidden; }
+        #sagiThemeToggle { right: 10px; bottom: 10px; padding: 6px 10px; font-size: 11.5px; }
+      }
+    `;
+    document.head.appendChild(s);
+  }
+
+  function init() {
+    injectStyle();
+    const nativeDark = detectNativeDark();
+    const nativeMode = nativeDark ? "dark" : "light";
+    let mode = localStorage.getItem(KEY) || nativeMode;
+    if (mode !== "light" && mode !== "dark") mode = nativeMode;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "sagiThemeToggle";
+    btn.className = "no-theme-invert";
+    btn.setAttribute("aria-label", "切换浅色/深色主题");
+
+    function apply(m) {
+      mode = m;
+      localStorage.setItem(KEY, m);
+      const shouldInvert = m !== nativeMode;
+      document.documentElement.setAttribute("data-theme", m);
+      document.documentElement.setAttribute("data-sagi-invert", shouldInvert ? "1" : "0");
+      btn.textContent = m === "dark" ? "🌙 深色模式 · 切浅色" : "☀️ 浅色模式 · 切深色";
+      btn.style.background = m === "dark" ? "rgba(15, 23, 42, 0.9)" : "rgba(255, 255, 255, 0.94)";
+      btn.style.color = m === "dark" ? "#f8fafc" : "#0f172a";
+      btn.style.borderColor = m === "dark" ? "rgba(148, 163, 184, 0.45)" : "rgba(15, 23, 42, 0.22)";
+    }
+
+    btn.onclick = () => apply(mode === "dark" ? "light" : "dark");
+    document.body.appendChild(btn);
+    apply(mode);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body></html>

@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#08 特殊装束与遮面复核台</title><link rel="icon" type="image/png" href="/favicon.ico">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09111f;color:#eaf3ff;font:14px/1.55 "Microsoft YaHei",sans-serif;color-scheme:dark;--line:#20374e;--cyan:#22d3ee;--dim:#9cb0c8}
+header,.row,nav,.tools,.sample,.numbers{display:flex;align-items:center;gap:12px}header,.row{justify-content:space-between}
+header{padding:0 2%;height:52px;background:#0f1b2e;border-bottom:1px solid var(--line);white-space:nowrap}
+nav{font-weight:bold;font-size:16px}svg{color:var(--cyan)}small,footer,p,time{font-size:12px;color:var(--dim)}time,strong,#latency{font-family:Consolas,monospace}
+.badge,a{font-size:12px;color:#75e6fb;background:#103143;padding:5px 10px;border-radius:6px;text-decoration:none;font-weight:500}
+a{border:1px solid #26738b}header small{border:1px solid var(--line);border-radius:20px;padding:4px 12px}
+main{max-width:1460px;width:95%;margin:20px auto}article{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(375px,1fr);gap:18px}
+section{background:#0f1b2e;border:1px solid rgba(56,189,248,.16);border-radius:12px;padding:18px;min-width:0}
+aside{display:flex;flex-direction:column;gap:16px}aside section+section{flex:1}
+h2,h3,p{margin:0}h2{font-size:17px}h3{font-size:14px}h2:before{content:'';display:inline-block;width:3px;height:15px;margin-right:9px;background:var(--cyan);vertical-align:-1px}
+button,input,.file{font:inherit;border:1px solid #2b4762;color:inherit;background:#13263d;border-radius:7px;padding:7px 12px;cursor:pointer}
+button:hover,.file:hover,button.selected{border-color:var(--cyan);color:var(--cyan);background:#103042}button:disabled{opacity:.48;cursor:default}
+.tools{gap:5px}.tools button,.file{font-size:13px;padding:5px 12px}
+#screen{position:relative;background:#050d16;aspect-ratio:16/9;margin:14px 0 10px;overflow:hidden;border-radius:8px}
+#preview,canvas{position:absolute;width:100%;height:100%;object-fit:contain}#screen.drag{outline:3px dashed var(--cyan)}
+#tag{position:absolute;left:14px;bottom:14px;border-radius:5px;background:#06111ee6;padding:5px 10px;font-size:12px}
+#legend{color:#a9bfd5;font-size:12px}.gallery{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+#photos,#list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.sample{text-align:left;padding:7px;border-radius:9px}.sample img{width:30%;aspect-ratio:16/9;object-fit:cover;border-radius:5px}
+.sample small{display:block;margin-top:4px}#list{grid-template-columns:repeat(4,1fr);gap:6px}#list button{font-size:12px;padding:6px}
+[hidden]{display:none!important}#toggle{width:42px;padding:3px;border:none;border-radius:20px;background:#425977}#toggle:after{content:'';display:block;width:17px;height:17px;border-radius:50%;background:white}#toggle.on{background:#089eb2}#toggle.on:after{margin-left:auto}
+#state,.active{color:var(--cyan)}#demo,#run,#copy{width:100%;font-weight:bold;margin-top:12px;padding:9px}
+#demo{background:#103143;border-color:#22657c;color:#73eaff}#run{background:var(--cyan);color:#041926;border:none}
+details{margin-top:12px;font-size:13px;color:#bad0e3}summary{cursor:pointer}input[type=datetime-local]{width:100%;margin:5px 0}
+#result{background:#102e30;color:#65e0ae;border-radius:8px;padding:12px;margin:16px 0;font-weight:bold}
+#result.idle{background:#16283e;color:#b4c8de}#result.review{background:#37291b;color:#ffc36a}
+.numbers{background:#0a1626;border-radius:8px;padding:12px 0;margin-bottom:15px}.numbers div{flex:1;text-align:center;border-right:1px solid var(--line)}.numbers div:last-child{border:0}strong{display:block;font-size:24px}
+#basis{font-size:13px;color:#c1d3e8;line-height:1.95;margin:8px 0}#basis div{display:flex;justify-content:space-between;gap:8px}#basis span{color:#94acc5}
+.check{display:block;border-top:1px solid var(--line);padding-top:14px;margin-top:14px;cursor:pointer}.check small{display:block;margin:4px 0 0 25px}input[type=checkbox]{accent-color:var(--cyan);vertical-align:-2px;width:16px;height:16px}
+footer{margin:12px 0}#err{color:#ffc36a}#err:not(:empty){margin-top:8px}
+@media(max-width:1250px){header small,.badge{display:none}article{grid-template-columns:minmax(0,1fr) 355px}.sample small{display:none}}
+@media(max-width:950px){article{grid-template-columns:1fr}header,nav,.row{flex-wrap:wrap;height:auto}header{padding:10px}nav{font-size:14px}section{padding:12px}#photos,#list{grid-template-columns:1fr 1fr}.sample{font-size:12px;gap:5px}time{display:none}}
+#switcher{width:122px;padding:6px 8px;border:1px solid #26738b;border-radius:6px;background:#103143;color:#75e6fb;font:500 12px "Microsoft YaHei",sans-serif;cursor:pointer}
+@media(max-width:1350px){header small{display:none}}
+#verify{margin-bottom:14px;padding:12px 16px;background:#0d1e33}
+#verify .row{flex-wrap:wrap;gap:8px}
+#score{color:#80e8fa;background:#103749;border-radius:6px;padding:3px 9px;font-size:12px}
+#cards{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px;margin:9px 0 5px}
+#cards button{position:relative;min-width:0;padding:0 0 4px;overflow:hidden;font-size:12px}
+#cards img{display:block;width:100%;height:58px;object-fit:cover;margin-bottom:4px}
+#cards span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 3px}
+#cards b,#cards i{position:absolute;top:3px;left:3px;background:#061629ed;color:#91dff4;border-radius:4px;padding:0 4px;font: bold 12px/19px sans-serif}
+#cards b.pos{color:#ffcb80}#cards i{left:auto;right:3px;color:#64efba}#cards i:empty{display:none}#cards i.miss{color:#ff9b88}
+#notice{color:#b7cfe6}#auto{color:var(--cyan);min-width:99px}
+@media(max-width:1050px){#cards{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:600px){#verify{padding:10px}#verify h2{font-size:15px}#cards{gap:4px}#cards img{height:51px}#cards b,#cards i{font-size:10px;padding:0 3px}#verify .tools{width:100%}#verify button{flex:1;padding:6px 2px}#tag{left:5px;bottom:5px;right:5px}}
+</style>
+<header><nav><svg width="28" height="32" viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 2 30 7v10q0 10-14 17Q2 27 2 17V7Z"/><path d="M9 14v-4h5m4 0h5v4m0 5v4h-5m-4 0H9v-4"/><circle cx="16" cy="16.5" r="2"/></svg>江岸区公共安全视觉 AI · #08 特殊装束与遮面复核台 <span class="badge">YOLOv8s + 规则豁免 · 离线</span></nav>
+<small>AI 风险提示 · 仅供值班人员人工复核 · 100% 本地离线 · 无人脸识别</small>
+<nav><select id="switcher" aria-label="T01 专项切换"><option value="">T01 专项切换</option></select><a id="board">← #10 指挥舱</a><time id="clock"></time></nav></header>
+<main>
+<section id="verify">
+<div class="row"><div class="row"><h2>🎬 10组正反例轮播验真</h2><small>3正例 + 7反例</small><strong id="score">待授权时段</strong></div>
+<div class="tools"><button id="prev">◀ 上一组</button><button id="auto">▶ 自动轮播</button><button id="next">下一组 ▶</button></div></div>
+<div id="cards"></div><p id="notice" role="status">正在读取验真素材…</p>
+</section>
+<article><section>
+<div class="row"><h2>画面研判</h2><div class="tools"><button id="raw">原图</button><button id="boxes" class="selected">标注图</button><label class="file">↑ 上传图片<input hidden type="file" id="upload" accept="image/png,image/jpeg,image/gif,image/webp,image/bmp"></label></div></div>
+<div id="screen"><img id="preview" alt="当前复核画面"><canvas id="overlay"></canvas><span id="tag"></span></div>
+<div class="row"><div id="legend"><span class="active">□ 行人</span>　<span style="color:#ffbf50">□ 箱包</span></div><small>拖入图片或 Ctrl+V 粘贴　·　最大 8 MB</small></div>
+<div class="row gallery"><div class="tools"><button id="realTab" class="selected">模拟实景图库</button><button id="clipTab">合成片段 · 12</button></div><small>选择样本即可预览</small></div>
+<div id="photos"></div><div id="list" hidden></div>
+</section><aside><section>
+<div class="row"><h2>值班时段</h2><div class="tools"><small id="state">正在连接</small><button role="switch" aria-label="开启提示" aria-checked="false" id="toggle"></button></div></div>
+<button id="demo">⚡ 一键开启当前 1 小时演示时段</button>
+<details><summary id="period">自定义时段</summary><label>开始<input type="datetime-local" id="start"></label><label>结束<input type="datetime-local" id="end"></label><button id="save">保存时段</button></details><p role="alert" id="err"></p></section>
+<section><div class="row"><h2>人工复核</h2><small id="latency"></small></div>
+<div id="result" class="idle" aria-live="polite">等待开启</div><div class="numbers" id="numbers"></div>
+<h3>判断依据</h3><div id="basis"></div>
+<label class="check"><input id="exclude" type="checkbox"> 属于排除情形，跳过分析<small>汉服 / cosplay / 街拍遮阳 / 普通帽子或口罩</small></label>
+<button id="run" disabled>分析当前画面</button><button id="copy" disabled>📋 复制复核豁免摘要</button>
+</section></aside></article>
+<footer class="row"><span>江岸区公安分局　/　T01 专项复核　·　仅本机处理，不保存上传画面</span><span>单帧无法判定持续停留或伴随移动，所有提示须人工核实。</span></footer></main>
+<script>
+const $=id=>document.getElementById(id)
+const moduleUrl=port=>location.protocol + '//' + location.hostname + ':' + port + '/'
+$('board').href=moduleUrl(8010)
+const modules=['人群风险','交通流量','跌倒检测','冲突检测','异常聚集','刀具提示','跨镜追踪','特殊装束与遮面提示','抓拍检索','指挥舱']
+modules.forEach((name,i)=>$('switcher').add(new Option('#'+String(i+1).padStart(2,'0')+' '+name,8001+i)))
+$('switcher').onchange=event=>{
+ const port=event.target.value
+ event.target.value=''
+ if(port)location.href=moduleUrl(port)
+}
+let config,source,title,seq=0,last,marked=true,record=''
+async function api(path,body,skip=false){
+ const res=await fetch('/api/'+path,body?{method:'POST',headers:{'X-Local':'1','X-Exclude':skip?'1':'0'},body}:{})
+ const d=await res.json()
+ if(!res.ok)throw Error(d.error)
+ return d
+}
+function draw(){
+ const c=$('overlay'),ctx=c.getContext('2d')
+ c.width=last?.width||1;c.height=last?.height||1
+ if(!marked||!last?.detections||last.frames>1)return
+ const scale=c.width/900
+ ctx.scale(scale,scale);ctx.font='bold 12px Microsoft YaHei';ctx.lineWidth=1.6
+ for(const d of last.detections){
+  const [x,y,r,b]=d.bbox.map(n=>n/scale),color=d.class_id?'#ffbd44':'#22e6f5'
+  ctx.strokeStyle=color;ctx.strokeRect(x,y,r-x,b-y)
+  if(!d.class_id&&d.height<last.height*.22)continue
+  const label=d.label_zh+' '+Math.round(d.confidence*100)+'%',w=ctx.measureText(label).width+10
+  const left=Math.min(x,900-w),top=Math.max(0,y-20)
+  ctx.fillStyle=color;ctx.fillRect(left,top,w,20);ctx.fillStyle='#041622';ctx.fillText(label,left+5,top+14)
+ }
+}
+function display(message,style='idle'){
+ $('result').className=style;$('result').textContent=message
+ $('run').disabled=!source||!config?.active||$('exclude').checked
+ $('copy').disabled=!record
+ $('copy').textContent='📋 复制复核豁免摘要'
+ draw()
+}
+function reset(){
+ seq++;last=null;record='';$('latency').textContent=''
+ $('basis').textContent='仅在授权时段内分析。可先勾选排除情形。'
+ metrics(['行人','箱包','帧数'],['—','—','—'])
+ display(config?.active?'等待分析':'提示已关闭 · 仅预览')
+}
+function metrics(labels,values){
+ $('numbers').innerHTML=labels.map((s,i)=>'<div><small>'+s+'</small><strong>'+values[i]+'</strong></div>').join('')
+}
+function explain(d){
+ const rows=[]
+ if(d.detections){
+  $('latency').textContent=d.model.split('.')[0]+' · '+d.elapsed_ms+' ms'
+  metrics(['行人','箱包','帧数'],[d.people,d.bags,d.frames])
+  const head=d.detections.find(o=>o.head)?.head
+  if(head){
+   rows.push(['首个可测头区','暗色 '+Math.round(head.dark*100)+'% · 单色 '+Math.round(head.uniform*100)+'%'])
+   rows.push(['形态参考',head.brim?'疑似宽帽檐，排除遮挡提示':head.candidate?'疑似包覆，需核实停留':'未见连续包覆'])
+  }
+  for(const o of d.detections.filter(o=>o.relation).slice(0,4))
+   rows.push([o.label_zh+(o.ratio==null?'':' · 身高比 '+Math.round(o.ratio*100)+'%'),o.relation])
+  if(!d.bags)rows.push(['大件携行','未检出箱包'])
+ }else metrics(['停留 / 秒','同移 / 身高','帧数'],[d.dwell??'—',d.movement??'—',d.frames])
+ if(d.frames>1&&d.detections)rows.push(['目标计数','末帧统计 · 动图仅预览原图'])
+ if(d.frames>1)rows.push(['连续画面','停留 '+d.dwell+' 秒 · 同移 '+d.movement+' 身高'])
+ else rows.push(['时序证据','单帧，无法确认停留或同移'])
+ $('basis').innerHTML=rows.map(([a,b])=>'<div><span>'+a+'</span>'+b+'</div>').join('')
+ return rows.map(r=>r.join(' ')).join('，')
+}
+let pack=[],current=-1,playing=false,timer
+const results=new Map()
+function pause(){
+ playing=false;clearTimeout(timer);$('auto').textContent='▶ 自动轮播'
+}
+function score(){
+ const n=results.size,correct=[...results.values()].filter(Boolean).length
+ $('score').textContent=config?.active?'已验 '+n+'/'+pack.length+' · 视觉准确率 '+(n?Math.round(correct*100/n)+'%':'—'):'待授权时段'
+}
+function locked(){
+ pause()
+ const position=matchMedia('(max-width:950px)').matches?'下方「值班时段」中的':'右上角'
+ $('notice').textContent=!config?'连接中断 · 验真已暂停':config.enabled?'当前不在授权时段内 · 请等待时段开始或一键开启 1 小时授权时段后再验真':'当前默认关闭（未开启时段）· 请先点'+position+'一键开启 1 小时授权时段后再验真'
+}
+function resetPack(){
+ pause();results.clear();score()
+ for(const mark of $('cards').querySelectorAll('i'))mark.textContent=''
+ if(config?.active)$('notice').textContent='选择任一组或自动轮播 · 同一组重复验真仅计一次'
+ else locked()
+}
+function verify(i){
+ if(!pack.length)return
+ if(!config?.active)return locked()
+ current=(i+pack.length)%pack.length
+ const item=pack[current]
+ $('notice').textContent=item.title+' · 正在验真…'
+ select(item.url,item.title,$('cards').children[current],item)
+}
+function step(delta){
+ pause();verify(current<0?(delta<0?pack.length-1:0):current+delta)
+}
+$('prev').onclick=()=>step(-1)
+$('next').onclick=()=>step(1)
+$('auto').onclick=()=>{
+ if(playing)return pause()
+ if(!pack.length)return
+ playing=true;$('auto').textContent='⏸ 暂停'
+ verify(current+1)
+}
+async function loadPack(){
+ pack=await api('verify-pack')
+ const shortNames=['全脸遮挡','大件移动','汉服游客','短时对照','全脸面罩','医用口罩','角色扮演','戴帽行人','街景游客','静态行李']
+ for(const [i,item] of pack.entries()){
+  const b=document.createElement('button'),img=document.createElement('img'),label=document.createElement('b'),name=document.createElement('span')
+  img.src=item.url;img.alt=''
+  label.textContent=String(item.index).padStart(2,'0')+(item.expected?' 正':' 反')
+  if(item.expected)label.className='pos'
+  name.textContent=shortNames[item.index-1]||item.title.split('（')[0]
+  b.title=item.title;b.setAttribute('aria-label',label.textContent+' '+item.title)
+  b.append(img,label,name,document.createElement('i'))
+  b.onclick=()=>{pause();verify(i)}
+  $('cards').append(b)
+ }
+ score()
+}
+async function run(item){
+ if(!source||!config?.active)return
+ const skip=$('exclude').checked,prior=last,token=++seq
+ record=''
+ if(!skip){
+  last=null;$('basis').textContent='正在检查当前画面…';$('latency').textContent=''
+  metrics(['行人','箱包','帧数'],['—','—','—'])
+ }
+ display(skip?'正在登记排除…':'本机分析中…');$('run').disabled=true
+ try{
+  let blob=skip?'skip':source
+  if(!skip&&typeof source==='string'){
+   const response=await fetch(source)
+   if(!response.ok)throw new Error('素材读取失败')
+   blob=await response.blob()
+  }
+  if(token!==seq)return
+  const d=await api('analyze',blob,skip)
+  if(token!==seq)return
+  if(d.status==='inactive'){pause();reset();await refresh();locked();return}
+  let info='',msg
+  if(d.status==='excluded'){
+   last=prior;msg='已人工豁免 · 不触发提示'
+   info='值班人员勾选排除情形，已跳过本次分析'
+   if(!prior)$('basis').textContent=info
+   else info+='。豁免前参考数据，'+explain(prior)
+  }else{
+   last=d;info=explain(d)
+   msg=d.status==='review'?d.reasons.join('、')+' · 请人工复核':d.status==='unknown'?'证据不足 · 请人工检查':'未触发提示'
+  }
+  record=['#08 特殊装束与遮面提示',new Date().toLocaleString(),source instanceof File?'本地导入':title,msg,info,'仅供人工复核'].join(' ｜ ')
+  display(msg,d.status)
+  if(item&&!skip){
+   const hit=!!(d.reasons&&d.reasons.length>0),match=hit===item.expected
+   results.set(item.file,match);score()
+   const mark=$('cards').children[current].querySelector('i')
+   mark.textContent=match?'✓':'✕';mark.className=match?'':'miss'
+   $('notice').textContent=item.title+' · '+(match?'符合预期':'与预期不符')+' · '+msg
+   if(playing)timer=setTimeout(()=>verify(current+1),1600)
+  }
+ }catch(e){if(token===seq){display(e.message);if(item){pause();$('notice').textContent=e.message+' · 验真已暂停'}}}
+}
+function select(src,name,b,item){
+ if(!item){pause();current=-1;if(config?.active)$('notice').textContent='选择任一组或自动轮播'}
+ if(source instanceof File)URL.revokeObjectURL($('preview').src)
+ source=src;title=name;$('tag').textContent=name
+ $('preview').src=src instanceof File?URL.createObjectURL(src):src
+ document.querySelectorAll('#photos button,#list button,#cards button').forEach(el=>el.classList.toggle('selected',el===b))
+ $('exclude').checked=false;reset();run(item)
+}
+function upload(f){
+ if(!f)return
+ if(!f.type.startsWith('image/')||f.size>8388608){$('err').textContent='请选择 8 MB 以内的图片';return}
+ $('err').textContent='';select(f,'本地导入')
+}
+$('upload').onchange=e=>{upload(e.target.files[0]);e.target.value=''}
+document.onpaste=e=>upload(e.clipboardData.files[0])
+document.ondragover=e=>{e.preventDefault();$('screen').classList.add('drag')}
+document.ondragleave=()=>$('screen').classList.remove('drag')
+document.ondrop=e=>{e.preventDefault();document.ondragleave();upload(e.dataTransfer.files[0])}
+$('exclude').onchange=()=>{pause();if(config?.active)run();else display($('exclude').checked?'已选排除 · 未开启分析':'提示已关闭 · 仅预览')}
+$('run').onclick=()=>{pause();run(pack[current])}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(record);$('copy').textContent='✓ 已复制到剪贴板'}catch{prompt('请手动复制',record)}}
+for(const id of ['raw','boxes'])$(id).onclick=()=>{
+ marked=id==='boxes';$('boxes').classList.toggle('selected',marked);$('raw').classList.toggle('selected',!marked);draw()
+}
+for(const id of ['realTab','clipTab'])$(id).onclick=()=>{
+ const real=id==='realTab';$('photos').hidden=!real;$('list').hidden=real
+ $('realTab').classList.toggle('selected',real);$('clipTab').classList.toggle('selected',!real)
+}
+function render(c,fill=false){
+ const changed=!config||config.active!==c.active||config.enabled!==c.enabled||c.enabled&&(config.start!==c.start||config.end!==c.end)
+ config=c
+ if(changed||fill){
+  $('start').value=c.start;$('end').value=c.end
+  $('period').textContent=c.start.replace('T',' ')+' — '+(c.end.slice(0,10)===c.start.slice(0,10)?c.end.slice(11):c.end.replace('T',' '))+'　修改'
+  $('state').textContent=c.active?'● 已开启':c.enabled?'等待时段':'已关闭'
+  $('toggle').className=c.enabled?'on':'';$('toggle').setAttribute('aria-checked',c.enabled)
+  resetPack();reset();if(c.active&&current<0)run()
+ }
+}
+let version=0
+async function refresh(){
+ const v=version
+ try{const c=await api('settings');if(v===version)render(c)}
+ catch{config=null;resetPack();reset();$('state').textContent='离线断开'}
+}
+async function save(enabled,start,end){
+ version++
+ try{const c=await api('settings',JSON.stringify({enabled,start,end}));version++;render(c,true);$('err').textContent=''}
+ catch(e){$('err').textContent=e.message}
+}
+$('toggle').onclick=()=>config&& (config.enabled?save(false,config.start,config.end):save(true,$('start').value,$('end').value))
+$('save').onclick=()=>save(config.enabled,$('start').value,$('end').value)
+$('demo').onclick=()=>{
+ const now=Date.now()-new Date().getTimezoneOffset()*60000
+ const fmt=t=>new Date(t).toISOString().slice(0,16)
+ save(true,fmt(now),fmt(now+3600000))
+}
+async function init(){
+ await refresh()
+ try{await loadPack()}catch{$('notice').textContent='验真素材不可用，请检查本地素材包'}
+ for(const real of [true,false]){
+  for(const [key,name] of Object.entries(await api(real?'real-samples':'samples'))){
+   const b=document.createElement('button'),src=real?'/api/real-samples/'+key:'/samples/'+key+'.gif'
+   if(real){
+    b.className='sample'
+    b.innerHTML='<img alt="" src="'+src+'"><div><b>'+name+'</b><small>'+(key==='real_attire.png'?'街拍遮阳 · 人工豁免':'静置与随身携行对照')+'</small></div>'
+   }else b.textContent=name
+   b.onclick=()=>select(src,name,b);$(real?'photos':'list').append(b)
+   if(!source)b.click()
+  }
+ }
+ setInterval(refresh,3000)
+}
+setInterval(()=>$('clock').textContent=(config?'🟢 ':'')+new Date().toLocaleTimeString('zh-CN',{hour12:false}),1000)
+init()
+</script>  <script src="/api/video/widget.js" defer></script>
+  <script id="sagi-theme-inline">
+/* SAIG Universal Light / Dark Theme Switcher & Mobile Guard (100% Offline, Zero CDN) */
+(function () {
+  if (window.__SAGI_THEME_LOADED__) return;
+  window.__SAGI_THEME_LOADED__ = true;
+
+  const KEY = "sagi_theme_mode";
+
+  function detectNativeDark() {
+    try {
+      const bg = getComputedStyle(document.body).backgroundColor || "";
+      const m = bg.match(/\d+/g);
+      if (!m || m.length < 3) return false;
+      const lum = (0.299 * +m[0] + 0.587 * +m[1] + 0.114 * +m[2]) / 255;
+      return lum < 0.45;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function injectStyle() {
+    if (document.getElementById("sagi-theme-css")) return;
+    const s = document.createElement("style");
+    s.id = "sagi-theme-css";
+    s.textContent = `
+      html[data-sagi-invert="1"] {
+        filter: invert(0.92) hue-rotate(180deg) !important;
+        background: #111827 !important;
+      }
+      html[data-sagi-invert="1"] img,
+      html[data-sagi-invert="1"] video,
+      html[data-sagi-invert="1"] canvas,
+      html[data-sagi-invert="1"] iframe,
+      html[data-sagi-invert="1"] picture,
+      html[data-sagi-invert="1"] .no-theme-invert {
+        filter: invert(1) hue-rotate(180deg) !important;
+      }
+      #sagiThemeToggle {
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        z-index: 9985;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 13px;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.45);
+        background: rgba(15, 23, 42, 0.88);
+        color: #f8fafc;
+        font-family: system-ui, -apple-system, "Microsoft YaHei", sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+        backdrop-filter: blur(8px);
+        transition: transform 0.15s ease, background 0.15s ease;
+      }
+      #sagiThemeToggle:hover {
+        transform: translateY(-1px);
+      }
+      @media (max-width: 768px) {
+        html, body { max-width: 100vw; overflow-x: hidden; }
+        #sagiThemeToggle { right: 10px; bottom: 10px; padding: 6px 10px; font-size: 11.5px; }
+      }
+    `;
+    document.head.appendChild(s);
+  }
+
+  function init() {
+    injectStyle();
+    const nativeDark = detectNativeDark();
+    const nativeMode = nativeDark ? "dark" : "light";
+    let mode = localStorage.getItem(KEY) || nativeMode;
+    if (mode !== "light" && mode !== "dark") mode = nativeMode;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "sagiThemeToggle";
+    btn.className = "no-theme-invert";
+    btn.setAttribute("aria-label", "切换浅色/深色主题");
+
+    function apply(m) {
+      mode = m;
+      localStorage.setItem(KEY, m);
+      const shouldInvert = m !== nativeMode;
+      document.documentElement.setAttribute("data-theme", m);
+      document.documentElement.setAttribute("data-sagi-invert", shouldInvert ? "1" : "0");
+      btn.textContent = m === "dark" ? "🌙 深色模式 · 切浅色" : "☀️ 浅色模式 · 切深色";
+      btn.style.background = m === "dark" ? "rgba(15, 23, 42, 0.9)" : "rgba(255, 255, 255, 0.94)";
+      btn.style.color = m === "dark" ? "#f8fafc" : "#0f172a";
+      btn.style.borderColor = m === "dark" ? "rgba(148, 163, 184, 0.45)" : "rgba(15, 23, 42, 0.22)";
+    }
+
+    btn.onclick = () => apply(mode === "dark" ? "light" : "dark");
+    document.body.appendChild(btn);
+    apply(mode);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</html>

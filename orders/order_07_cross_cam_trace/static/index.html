@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>江岸 · 跨镜轨迹溯源</title><link rel="icon" type="image/png" href="/favicon.ico">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#06111f;color:#edf6ff;font:14px "Microsoft YaHei",sans-serif;--line:#20364d;--a:#42ebd5;--muted:#95abc2}button,label{cursor:pointer}button{font:inherit;color:inherit;background:none;border:0}button:hover,label:hover{filter:brightness(1.22)}header,.row,.head,.between{display:flex;align-items:center;gap:10px}.between,header,.head{justify-content:space-between}header{padding:0 2.2vw;height:73px;border-bottom:1px solid var(--line);background:#0a192b}h1,h2,p{margin:0}h1{font-size:21px;letter-spacing:2px}h2{font-size:16px;letter-spacing:1px}small,.muted,footer{color:var(--muted);font-size:12px}.mono,time,big{font-family:Consolas,monospace}header small{letter-spacing:2px;font-size:10px}.safe{color:var(--a);padding:8px 14px;background:#0b333c;border:1px solid #175355;border-radius:6px;font-weight:bold}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--a);box-shadow:0 0 10px #41fcdc88;margin-right:6px}
+main{max-width:1750px;margin:auto;padding:20px 2.2vw;display:grid;grid-template-columns:clamp(282px,23vw,350px) 1fr;gap:18px}aside,section,dialog{background:#0c1c2f;border:1px solid var(--line);border-radius:12px;overflow:hidden}aside{padding:19px}.head{padding:16px 20px}h2:before{content:'';display:inline-block;width:3px;height:14px;background:var(--a);margin-right:9px;vertical-align:-1px;border-radius:4px}.cases{display:grid;gap:7px;margin:17px 0 12px}.cases button,.upload,.play{border:1px solid #28435d;border-radius:6px;padding:10px 12px;background:#11273f;text-align:left}.cases button:after{content:'›';float:right;color:#86a4c1}.cases button.on,.play{color:var(--a);background:#0a353e;border-color:#208b86}.cases span{color:#7295b9;margin-right:10px;font:13px Consolas}.upload{display:block;text-align:center;border-style:dashed;color:#b6cce1;background:#0a1828;font-size:13px}.preview{position:relative;margin:14px 0;border-radius:8px;overflow:hidden;background:#081526}.preview img{width:100%;display:block;max-height:224px;object-fit:contain}.tag,.stamp{position:absolute;top:8px;left:8px;background:#071627dc;padding:4px 8px;border-radius:4px;font-size:11px;color:#e1f4ff}.bar{display:flex;gap:2px;height:9px;border-radius:3px;overflow:hidden;background:#162d44;margin:7px 0 13px}.bar i{min-width:2px}hr{border:none;border-top:1px solid var(--line);margin:16px 0}#palette{margin-top:15px;font-size:13px}.hint{font-size:12px;color:var(--muted);line-height:1.8}.main{display:flex;flex-direction:column;gap:16px;min-width:0}.mapBox{display:flex;flex-direction:column;flex:1}.map{position:relative;overflow:hidden;background:#0e2438;min-height:333px;flex:1}.map svg{width:100%;height:100%;position:absolute;inset:0}.map text{font-family:"Microsoft YaHei",sans-serif}.node{cursor:pointer;outline:none}.node:focus circle,.node:hover circle{stroke:white}.tools{position:absolute;right:15px;bottom:15px;display:grid;gap:4px}.tools button,.play{padding:6px 10px}.tools button{background:#0a1b2d;border:1px solid #32526b;border-radius:5px;font-size:18px}.legend{position:absolute;left:14px;bottom:13px;background:#061829dc;border-radius:5px;padding:7px 12px;font-size:12px;color:#adc4d8}.a,big{color:var(--a)}.metrics{display:flex;gap:20px;align-items:center;color:#9bb2cb;font-size:12px}.metrics b{color:#edf6ff;font: bold 16px Consolas}.detail{padding:12px 19px;background:#10253b;line-height:1.8;display:flex;align-items:center;gap:15px;flex-wrap:wrap;font-size:13px}.detail strong{color:var(--a)}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:0 18px 17px}.card{border:1px solid #28435d;border-radius:8px;overflow:hidden;padding:0;text-align:left;background:#10253a}.card.on{border-color:var(--a);box-shadow:0 0 0 1px var(--a)}.pic{position:relative;background:#081829}.pic img{display:block;width:100%;height:clamp(99px,14vh,170px);object-fit:cover;object-position:50% 55%}.info{padding:10px;line-height:1.9}.info b{font-size:13px}.info time{font-size:15px}.stamp{font:12px Consolas}.card.on .stamp{background:var(--a);color:#04272d}.right{float:right}footer{text-align:center;padding:0 12px 15px}dialog{padding:18px;color:white;width:min(540px,94vw)}dialog img{width:100%;margin-top:12px}dialog::backdrop{background:#010812cb}#status{color:#ffc372;font-size:13px}#status:not(:empty){padding-top:10px}.map svg{touch-action:none}
+@media(max-width:1080px){main{grid-template-columns:265px 1fr;gap:10px;padding:12px}.cards{gap:6px;padding:0 10px 12px}.info{padding:6px}.info small{display:block;float:none}.metrics{gap:8px}.detail{gap:7px}aside{padding:13px}.head{padding:14px 10px}header .muted{display:none}}
+@media(max-width:850px){main{display:block}.main{margin-top:12px}.cards{grid-template-columns:1fr 1fr}header{height:auto;flex-wrap:wrap;padding:12px}.safe{font-size:12px}.head{flex-wrap:wrap}.map{min-height:250px}.preview img{height:165px}.legend{bottom:4px;font-size:10px}.tools{right:4px;bottom:5px}.tools button{font-size:13px}.pic img{height:145px}}
+
+body{background:#09111f;--a:#22d3ee;--line:rgba(56,189,248,.16)}
+header{height:52px;background:#0f1b2e}h1{font-size:16px;letter-spacing:.3px}header small,.safe,#board{font-size:12px;letter-spacing:0;padding:5px 10px;border-radius:6px}
+#board,.copy{background:#123452;border:1px solid #27658b;color:#9cdefe;text-decoration:none}#board:hover{color:white}.dot{background:#22c55e;margin:0}
+main{padding:16px 2vw 12px;grid-template-columns:clamp(300px,23vw,350px) minmax(0,1fr);gap:16px}
+aside,section,dialog{background:#0f1b2e}aside{padding:16px}.head{padding:13px 18px}.cases{margin:13px 0 10px;gap:6px}.cases button{padding:9px 10px;font-size:13px}.cases button.on,.play{background:#0b3345;border-color:#19859e}.cases button.on span{color:inherit}
+.upload{line-height:1.7;padding:8px}.upload.drag{border-color:var(--a);background:#113850}.preview img{height:160px}.preview{margin:12px 0}.hint{line-height:1.6}.bar{margin:5px 0 10px;height:8px}.bar i{min-width:0}hr{margin:13px 0}
+.map{min-height:320px}.detail{padding:10px 18px}.copy{border-radius:6px;padding:7px 10px;font-size:12px}.pic img{height:clamp(115px,16vh,185px)}.info{padding:8px 10px}.card.on{box-shadow:none}.card:hover{border-color:var(--a);filter:none}.stamp{font-size:11px}
+dialog{width:min(1080px,96vw);max-height:96vh;overflow:auto}dialog img{max-height:65vh;object-fit:contain;background:#09111f}#compare{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}#compare div{background:#132238;padding:10px;line-height:1.9}#compare i{display:inline-block;width:18px;height:12px;border:1px solid #ffffff55;margin:0 6px;vertical-align:middle}
+#rank{font-size:12px;color:#99b4ce;margin-top:10px;line-height:1.8}#rank:empty{display:none}
+@media(max-width:1150px){header small,#clock,.dot{display:none}.head,.detail{gap:6px;flex-wrap:wrap}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){main{display:block}header{height:auto;flex-wrap:wrap}.main{margin-top:12px}#compare{grid-template-columns:1fr 1fr}.map{min-height:250px}.safe{font-size:11px}.legend{font-size:10px}.head .row{flex-wrap:wrap}}
+#switch{font:13px/1.5 "Microsoft YaHei",sans-serif;color:#edf5ff;background:#13253c;border:1px solid #2b4864;border-radius:7px;padding:5px 9px;cursor:pointer}
+#switch:hover{border-color:var(--a)}
+@media(max-width:950px){header{height:auto;flex-wrap:wrap;padding:12px}header .row{flex-wrap:wrap}}
+#verify{padding:12px 16px;font-size:12px}
+#verify .between,.controls,#comparison{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#verify h2{font-size:15px}
+#accuracy{margin-right:auto;background:#093445;color:var(--a);border-radius:5px;padding:5px 9px;font-variant-numeric:tabular-nums}
+.controls button{padding:6px 10px;border:1px solid #30506e;border-radius:5px;background:#122941}
+#auto{color:var(--a);border-color:#19859e;min-width:94px}
+#strip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:10px 0}
+#strip button{position:relative;padding:0;border-radius:5px;overflow:hidden;border:1px solid #34516a}
+#strip button[aria-current=true]{outline:2px solid var(--a);outline-offset:1px}
+#strip img{display:block;width:100%;height:58px;object-fit:cover}
+#strip span,#strip b{position:absolute;background:#051426eb;padding:2px 5px;font-size:11px}
+#strip span{bottom:0;left:0;border-radius:0 4px 0 0;color:#9eeaff}
+#strip .negative{color:#ffd189}
+#strip b{right:0;top:0;border-radius:0 0 0 4px}
+#strip b:empty{display:none}
+#comparison{color:#b4cbe1;line-height:1.6}
+#actual{border-left:1px solid #36526d;padding-left:10px;color:#edf6ff}
+.pass{color:#55e8c1}.fail{color:#ff9789}
+@media(min-width:1151px){.map{min-height:275px}.pic img{height:clamp(100px,13vh,160px)}}
+@media(max-width:1150px){#strip{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:600px){#verify{padding:12px 10px}.controls{width:100%}.controls button{flex:1;padding:9px 4px}#accuracy{margin:0}#comparison{display:grid;gap:3px}#actual{border:0;padding:0}}
+</style>
+<header><div class="row"><svg width="28" height="32" viewBox="0 0 40 44" fill="none" stroke="#22d3ee" stroke-width="2.5"><path d="M20 2L37 9V22Q36 34 20 42Q4 34 3 22V9Z"/><path d="M11 27L19 16L29 22"/><circle cx="19" cy="16" r="3"/></svg>
+<h1>江岸区公共安全视觉 AI　<span class="a">#07</span> 跨镜轨迹关联</h1><small>OpenCV · 本地离线</small></div>
+<div class="safe">仅外观特征比对 · 零人脸识别 · 仅供人工复核</div>
+<div class="row"><select id="switch" aria-label="T01 专项切换"><option value="">T01 专项切换</option></select>
+<a id="board">← #10 指挥舱</a><i class="dot"></i><time id="clock"></time></div></header>
+<main>
+<aside><div class="between"><h2>目标检索</h2><small>选择案例即检索</small></div>
+<div class="cases"><button><span>00</span>模拟实景 · 红衣黄包四镜跨镜追踪</button><button><span>01</span>走失红衣背黄包儿童示意</button><button><span>02</span>遗落蓝色行李箱</button><button><span>03</span>白色折叠电动车</button></div>
+<label class="upload">↑　上传真实街景目标截图<br><small>拖拽图片到此处　/　Ctrl+V 粘贴</small><input type="file" hidden accept="image/png,image/jpeg,image/webp,image/bmp,.webp,.bmp" id="file"></label>
+<div id="status" role="status"></div>
+<div class="preview"><img id="target" alt="目标图"><div class="tag">查询图</div></div>
+<p class="hint">建议裁至单个目标居中 · 图片 ≤ 5 MB<br>JPG / PNG / WebP / BMP · 仅在本机内存处理</p>
+<hr><div class="between"><h2>外观特征</h2><small>区域主色占比</small></div><div id="palette"></div><div id="rank"></div>
+</aside>
+<div class="main"><section class="mapBox"><div class="head"><h2>江岸街区轨迹</h2><div id="metrics" class="metrics"></div></div>
+<div class="map"><svg viewBox="0 0 960 390" id="map" aria-label="江岸街区示意图">
+<defs>
+<pattern id="blocks" width="152" height="102" patternUnits="userSpaceOnUse" patternTransform="rotate(-23)">
+<rect width="152" height="102" fill="#1d354b"/><rect x="4" y="4" width="144" height="94" rx="6" fill="#10263b" stroke="#294359"/>
+<path d="M13 13h54v31H13zM77 13h23v31H77zM109 13h29v76h-29zM13 52h30v37H13zM51 52h50v37H51z" fill="#19334a" stroke="#223e56"/>
+</pattern>
+<pattern id="water" width="60" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(-51)"><path d="M0 0h33" stroke="#206088" stroke-width="2"/></pattern>
+<path id="river" d="M924 -30Q846 175 746 257L575 430H990V-30Z"/>
+<marker id="arrow" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0 0L6 3L0 6L1.5 3Z" fill="#48f6db"/></marker>
+</defs>
+<g id="scene"><rect x="-1000" y="-700" width="3000" height="1900" fill="url(#blocks)"/>
+<g stroke="#304c64" fill="none" stroke-width="12"><path d="M-60 251L620 -40M-60 404L920 -12M130 450L970 93M60 -30L275 450M323 -30L537 450M565 -30L776 450"/></g>
+<path d="M878 -40Q802 157 704 232L515 430H980V-40Z" fill="#134348"/><use href="#river" fill="#103c60" stroke="#287291" stroke-width="4"/><use href="#river" fill="url(#water)"/>
+<g fill="#87a3ba" font-size="14" letter-spacing="4"><text transform="translate(94 171) rotate(-23)">黎黄陂路</text><text transform="translate(484 312) rotate(-23)">鄱阳街</text><text transform="translate(401 68) rotate(66)">洞庭街</text><text transform="translate(645 341) rotate(-45)">沿江大道</text><text transform="translate(818 303) rotate(-50)" fill="#6db2d1" font-size="21">长　江</text></g>
+<g id="route"></g></g>
+<g transform="translate(30 25)" fill="#c5dce9"><text x="-5">N</text><path d="M0 6L-7 28L0 23L7 28Z"/></g></svg>
+<div class="legend"><span class="a">━➤</span>　推测路径　 ·　示意图，非实测路线</div><div class="tools"><button title="放大">+</button><button title="缩小">−</button><button title="复位">⌂</button></div></div>
+<div class="detail" id="detail"></div></section>
+<section><div class="head"><h2>抓拍时间线</h2><div class="row"><small>点击抓拍放大复核</small><button class="copy" disabled>复制跨镜轨迹研判摘要</button><small></small><button class="play" id="play">▷　轨迹回放</button></div></div><div class="cards" id="cards"></div></section>
+<section id="verify" aria-label="10图跨镜轮播验真（6正例 + 4反例）">
+<div class="between"><h2>🎬 10图轮播验真</h2><small>6 正例 · 4 反例</small>
+<strong id="accuracy" role="status">已验 0/10 · 视觉准确率 —</strong>
+<div class="controls"><button id="prev" disabled>◀ 上一张</button><button id="auto" disabled>▶ 自动轮播</button><button id="next" disabled>下一张 ▶</button></div></div>
+<div id="strip"></div>
+<div id="comparison" role="status"><span id="expected">正在加载验证图…</span><span id="actual" hidden></span><strong id="verdict"></strong></div>
+</section></div>
+</main><footer>SAIG　/　T01　江岸区公安分局　·　内置抓拍与停留时长均为模拟数据　·　相似度仅描述外观接近程度</footer>
+<dialog><div class="between"><b id="caption"></b><button onclick="this.closest('dialog').close()">关闭 ✕</button></div><img id="large" alt="抓拍大图"><div id="compare"></div><button class="copy">复制跨镜轨迹研判摘要</button></dialog>
+<script>
+const $=id=>document.getElementById(id), cases=[...document.querySelectorAll('.cases button')], coords=[[134,284],[339,198],[551,244],[766,115]]
+$('board').href=location.protocol + '//' + location.hostname + ':8010/'
+for(let i=1;i<=9;i++)if(i!==7)$('switch').add(new Option('T01 · #0'+i,8000+i))
+$('switch').onchange=e=>{
+ const port=e.target.value
+ if(port)location.href=location.protocol + '//' + location.hostname + ':' + port + '/'
+}
+function tick(){$('clock').textContent=new Date().toTimeString().slice(0,8)}
+tick();setInterval(tick,1000)
+const copies=[...document.querySelectorAll('.copy')]
+let queryPalette=[]
+function describe(p){return p.map((x,i)=>labels[i]+' '+x[0].color+' ('+x[0].percent+'%)').join('，')}
+copies.forEach(b=>b.onclick=async()=>{
+ const text=['江岸 #07 · 模拟图库跨镜复核','仅外观特征比对 · 零人脸识别 · 仅供人工复核',describe(queryPalette),...rows.map(r=>r.time+' '+r.cam+' '+r.place+' 停留 '+r.dwell+' 秒，外观相似度 '+r.score+'%'),'点位连线为示意，不确认身份或实际路线。'].join('\n')
+ try{await navigator.clipboard.writeText(text);b.textContent='已复制'}catch{window.prompt('请手动复制摘要',text)}
+ setTimeout(()=>b.textContent='复制跨镜轨迹研判摘要',1600)
+})
+let rows=[],selected=0,labels=[],timer,seq=0,url,zoom=1,dx=0,dy=0
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▷　轨迹回放'}
+function transform(){ $('scene').setAttribute('transform',`translate(${480+dx} ${195+dy}) scale(${zoom}) translate(-480 -195)`) }
+function reset(){zoom=1;dx=dy=0;transform()}
+document.querySelectorAll('.tools button').forEach((b,i)=>b.onclick=()=>{if(i===2)return reset();zoom=Math.max(1,Math.min(3,zoom+(i?-.5:.5)));if(zoom===1)reset();else transform()})
+let drag
+$('map').onpointerdown=e=>{if(zoom>1&&!e.target.closest('.node')){drag=[e.clientX,e.clientY,dx,dy];$('map').setPointerCapture(e.pointerId)}}
+$('map').onpointermove=e=>{if(!drag)return;let s=$('map').getScreenCTM().a;dx=drag[2]+(e.clientX-drag[0])/s;dy=drag[3]+(e.clientY-drag[1])/s;transform()}
+$('map').onpointerup=$('map').onpointercancel=()=>drag=null
+function point(r){return coords[Number(r.cam.slice(-1))-1]}
+function select(i){
+ selected=i
+ const r=rows[i]
+ if(!r){$('detail').textContent='未找到相似度达到 75% 的候选图';$('route').innerHTML='';return}
+ if(zoom>1){const [x,y]=point(r);dx=(480-x)*zoom;dy=(195-y)*zoom;transform()}
+ document.querySelectorAll('.card').forEach((b,n)=>b.classList.toggle('on',i===n))
+ $('detail').innerHTML=`<strong>${r.cam}　${r.score.toFixed(1)}%</strong><span>LAB + HSV ${r.histogram}% · 空间 ${r.spatial}%</span><small>${r.regions.map((s,n)=>labels[n]+' '+s+'%').join('　')}</small>`
+ let lines='',nodes=''
+ rows.forEach((m,n)=>{
+ const [x,y]=point(m),c=i===n?'#ffbd58':'#48f6db',ty=n===2?30:-85
+ if(n){const [a,b]=point(rows[n-1]),mx=(a+x)/2,my=(b+y)/2;lines+=`<path d="M${a} ${b}L${mx} ${my}L${x} ${y}" fill="none" stroke="#48f6db" stroke-width="4" marker-mid="url(#arrow)"/>`}
+ nodes+=`<g class="node" role="button" tabindex="0" transform="translate(${x} ${y})"><circle r="27" fill="${c}" opacity=".18"/><circle r="18" fill="${c}" stroke="#092137" stroke-width="3"/><text text-anchor="middle" y="6" font-size="18" font-weight="bold" fill="#071727">${n+1}</text><g transform="translate(-87 ${ty})"><rect width="174" height="55" rx="7" fill="#06182a" stroke="${c}"/><text x="10" y="21" font-size="15" fill="white">${m.place}</text><text x="10" y="43" fill="${c}" font-size="14">${m.time} · 停留 ${m.dwell}s</text></g></g>`
+ })
+ $('route').innerHTML=lines+nodes
+ document.querySelectorAll('.node').forEach((b,n)=>{b.onclick=()=>{stop();select(n)};b.onkeydown=e=>{if(e.key==='Enter')b.onclick()}})
+}
+$('play').onclick=()=>{if(timer)return stop();let i=0;select(i);$('play').textContent='Ⅱ　暂停回放';timer=setInterval(()=>{if(++i>=rows.length)return stop();select(i)},1500)}
+let pack=[],current=-1,playing=false,pending=false,advance
+const results=new Map()
+function autoplay(on){
+ clearTimeout(advance)
+ playing=on
+ $('auto').textContent=on?'⏸ 暂停':'▶ 自动轮播'
+ if(on&&!pending)step(1)
+}
+function comparison(expected,actual='',verdict='',style=''){
+ $('expected').textContent=expected
+ $('actual').hidden=!actual
+ $('actual').textContent=actual
+ $('verdict').textContent=verdict
+ $('verdict').className=style
+}
+function step(direction){
+ const n=current<0?(direction>0?0:pack.length-1):(current+direction+pack.length)%pack.length
+ run(-1,null,n)
+}
+function record(n,matches){
+ const hit=matches.length>=2 && matches[0].score>=75
+ const ok=hit===pack[n].expected
+ results.set(n,ok)
+ const mark=ok?'✓':'✕',style=ok?'pass':'fail'
+ const badge=$('strip').children[n].querySelector('b')
+ badge.textContent=mark
+ badge.className=style
+ const correct=[...results.values()].filter(Boolean).length
+ $('accuracy').textContent='已验 '+results.size+'/'+pack.length+' · 视觉准确率 '+Math.round(100*correct/results.size)+'%'
+ const score=Math.max(0,...matches.map(m=>m.score))
+ comparison($('expected').textContent,'实测：关联 '+matches.length+' 路 · 最高相似度 '+score.toFixed(1)+'%','→ '+mark+(ok?' 判定一致':' 判定不一致'),style)
+}
+async function loadPack(){
+ try{
+  const response=await fetch('/api/verify-pack')
+  if(!response.ok)throw Error()
+  pack=await response.json()
+  pack.forEach((item,n)=>{
+   const button=document.createElement('button'),image=new Image(),label=document.createElement('span')
+   image.src=item.url
+   image.alt=''
+   label.textContent=String(item.index).padStart(2,'0')+(item.expected?' 正':' 反')
+   if(!item.expected)label.className='negative'
+   button.append(image,label,document.createElement('b'))
+   button.onclick=()=>run(-1,null,n)
+   $('strip').append(button)
+  })
+  $('prev').onclick=()=>step(-1)
+  $('next').onclick=()=>step(1)
+  $('auto').onclick=()=>autoplay(!playing)
+  for(const id of ['prev','auto','next'])$(id).disabled=false
+  comparison('选择缩略图或启动自动轮播，逐张检验跨镜关联结果')
+ }catch{comparison('验证图加载失败，请刷新重试')}
+}
+async function run(i,f,n=-1){
+ clearTimeout(advance)
+ current=n
+ pending=n>=0
+ const item=pack[n]
+ if(!item)autoplay(false)
+ if(pack.length)comparison(item?'预期：'+(item.expected?'关联多路镜头（≥75%）':'无关目标不误关'):'选择缩略图或启动自动轮播，逐张检验跨镜关联结果',item?'检索中…':'')
+ Array.from($('strip').children).forEach((b,j)=>b.setAttribute('aria-current',String(j===n)))
+ const token=++seq;stop();reset();rows=[];$('play').disabled=true
+ for(const id of ['rank','palette','cards','route','metrics','detail'])$(id).innerHTML=''
+ cases.forEach((b,n)=>b.classList.toggle('on',i===n))
+ copies.forEach(b=>b.disabled=true)
+ $('status').textContent='正在本地检索…'
+ try{
+ if(item){
+  $('target').removeAttribute('src')
+  const image=await fetch(item.url)
+  if(!image.ok)throw Error('验证图读取失败')
+  f=await image.blob()
+  if(token!==seq)return
+ }
+ if(url)URL.revokeObjectURL(url)
+ $('target').src=f?(url=URL.createObjectURL(f)):i===0?'/api/real-images/plaza.png':'/images/query'+(i-1)+'.jpg'
+ const res=await(f?fetch('/api/search',{method:'POST',body:f}):i===0?fetch('/api/real-demo'):fetch('/api/demo/'+(i-1))),data=await res.json()
+ if(token!==seq)return
+ if(!res.ok)throw Error(data.detail)
+ $('status').textContent=''
+ rows=data.matches
+ queryPalette=data.palette
+ copies.forEach(b=>b.disabled=!rows.length)
+ if(f)$('rank').textContent='相似度排序 · '+data.ranking.map(r=>r.cam+' '+r.score+'%').join('　')
+ labels=i===0||i===1||f?['上衣 / 上部','下装 / 下部','随身物 / 中心','整体']:['上部','下部','中心','整体']
+ $('palette').innerHTML=data.palette.map((p,j)=>`<div class="between">${labels[j]}<small class="mono">${p[0].color.toUpperCase()}　${p[0].percent}%</small></div><div class="bar">${p.map(k=>`<i style="width:${k.percent}%;background:${k.color}" title="${k.color} · ${k.percent}%"></i>`).join('')}</div>`).join('')
+ $('metrics').innerHTML=`<span>图库 <b>${data.count}</b> 张</span><span>命中 <b>${rows.length}</b> / 4 镜</span><span>检索 <b>${data.ms}</b> ms</span>`
+ $('cards').innerHTML=rows.map((m,n)=>`<button class="card"><div class="pic"><img src="${m.file.endsWith('.png')?'/api/real-images/':'/images/'}${m.file}" alt="${m.place}"><span class="stamp">0${n+1}　${m.cam}</span></div><div class="info"><time>${m.time}</time><span class="right a">${m.score.toFixed(1)}%</span><br><b>${m.place}</b><small class="right">停留 ${m.dwell}s</small></div></button>`).join('')
+ document.querySelectorAll('.card').forEach((b,n)=>b.onclick=()=>{stop();select(n)
+ const swatch=p=>`<i style="background:${p.color}"></i>${p.color}　${p.percent}%`
+ $('compare').innerHTML=rows[n].palette.map((p,j)=>`<div>${labels[j]}　<span class="a">${rows[n].regions[j]}%</span><br>查询${swatch(queryPalette[j][0])}<br>抓拍${swatch(p[0])}</div>`).join('')
+ $('large').src=b.querySelector('img').src;$('caption').textContent=rows[n].place+'　'+rows[n].time;document.querySelector('dialog').showModal()})
+ $('play').disabled=!rows.length;select(0)
+ if(item)record(n,rows)
+ }catch(e){
+  if(token!==seq)return
+  $('status').textContent=e.message
+  if(item){autoplay(false);comparison($('expected').textContent,'检索失败，请重试')}
+ }finally{
+  if(token===seq){
+   pending=false
+   if(playing)advance=setTimeout(()=>step(1),2800)
+  }
+ }
+}
+cases.forEach((b,i)=>b.onclick=()=>run(i))
+$('file').onchange=e=>{const f=e.target.files[0];if(f)run(-1,f);e.target.value=''}
+const drop=document.querySelector('.upload')
+document.ondragover=e=>{e.preventDefault();drop.classList.add('drag')}
+document.ondragleave=()=>drop.classList.remove('drag')
+document.ondrop=e=>{e.preventDefault();drop.classList.remove('drag');const f=e.dataTransfer.files[0];if(f)run(-1,f)}
+document.onpaste=e=>{const f=[...e.clipboardData.files].find(f=>f.type.startsWith('image/'));if(f){e.preventDefault();run(-1,f)}}
+run(0)
+loadPack()
+</script>
+  <script src="/api/video/widget.js" defer></script>
+  <script src="/static/sagi_theme.js" defer></script>
+</html>

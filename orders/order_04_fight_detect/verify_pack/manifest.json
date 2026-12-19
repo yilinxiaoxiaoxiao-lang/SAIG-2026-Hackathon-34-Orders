@@ -1,0 +1,112 @@
+[
+  {
+    "index": 1,
+    "file": "01_pos.jpg",
+    "expected": true,
+    "expected_label": "正例 · 应触发肢体冲突提示",
+    "origin": "公网实拍",
+    "source_name": "web_04_fight.jpg",
+    "verified_hit": true,
+    "verified_match": true,
+    "summary": "检出 2 人 · 接触 1 对 · 抬臂 0.694"
+  },
+  {
+    "index": 2,
+    "file": "02_pos.jpg",
+    "expected": true,
+    "expected_label": "正例 · 应触发肢体冲突提示",
+    "origin": "公网实拍",
+    "source_name": "fight_pos_01.jpg",
+    "verified_hit": true,
+    "verified_match": true,
+    "summary": "检出 5 人 · 接触 1 对 · 抬臂 0.949"
+  },
+  {
+    "index": 3,
+    "file": "03_neg.jpg",
+    "expected": false,
+    "expected_label": "反例 · 正常行人/对话零误报",
+    "origin": "公网实拍",
+    "source_name": "fight_neg_04.jpg",
+    "verified_hit": false,
+    "verified_match": true,
+    "summary": "检出 2 人 · 接触 0 对 · 抬臂 0.288"
+  },
+  {
+    "index": 4,
+    "file": "04_pos.jpg",
+    "expected": true,
+    "expected_label": "正例 · 应触发肢体冲突提示",
+    "origin": "公网实拍",
+    "source_name": "fight_pos_03.jpg",
+    "verified_hit": true,
+    "verified_match": true,
+    "summary": "检出 4 人 · 接触 1 对 · 抬臂 0.71"
+  },
+  {
+    "index": 5,
+    "file": "05_pos.jpg",
+    "expected": true,
+    "expected_label": "正例 · 应触发肢体冲突提示",
+    "origin": "公网实拍",
+    "source_name": "fight_pos_05.jpg",
+    "verified_hit": true,
+    "verified_match": true,
+    "summary": "检出 3 人 · 接触 1 对 · 抬臂 0.991"
+  },
+  {
+    "index": 6,
+    "file": "06_neg.jpg",
+    "expected": false,
+    "expected_label": "反例 · 正常行人/对话零误报",
+    "origin": "公网实拍",
+    "source_name": "fight_neg_07.jpg",
+    "verified_hit": false,
+    "verified_match": true,
+    "summary": "检出 3 人 · 接触 0 对 · 抬臂 0.238"
+  },
+  {
+    "index": 7,
+    "file": "07_pos.jpg",
+    "expected": true,
+    "expected_label": "正例 · 应触发肢体冲突提示",
+    "origin": "街景实景",
+    "source_name": "test_04_dispute_street.png",
+    "verified_hit": true,
+    "verified_match": true,
+    "summary": "检出 9 人 · 接触 1 对 · 抬臂 0.874"
+  },
+  {
+    "index": 8,
+    "file": "08_neg.jpg",
+    "expected": false,
+    "expected_label": "反例 · 正常行人/对话零误报",
+    "origin": "公网实拍",
+    "source_name": "fall_neg_01.jpg",
+    "verified_hit": false,
+    "verified_match": true,
+    "summary": "检出 2 人 · 接触 0 对 · 抬臂 0.078"
+  },
+  {
+    "index": 9,
+    "file": "09_pos.jpg",
+    "expected": true,
+    "expected_label": "正例 · 应触发肢体冲突提示",
+    "origin": "街景实景",
+    "source_name": "04_physical_conflict.png",
+    "verified_hit": true,
+    "verified_match": true,
+    "summary": "检出 8 人 · 接触 1 对 · 抬臂 0.568"
+  },
+  {
+    "index": 10,
+    "file": "10_neg.jpg",
+    "expected": false,
+    "expected_label": "反例 · 正常行人/对话零误报",
+    "origin": "公网实拍",
+    "source_name": "veh_neg_02.jpg",
+    "verified_hit": false,
+    "verified_match": true,
+    "summary": "检出 3 人 · 接触 0 对 · 抬臂 0.76"
+  }
+]

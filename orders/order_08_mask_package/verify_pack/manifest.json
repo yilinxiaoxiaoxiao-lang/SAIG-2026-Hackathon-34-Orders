@@ -1,0 +1,122 @@
+[
+  {
+    "index": 1,
+    "file": "01_pos.gif",
+    "title": "全脸遮挡持续停留（正例）",
+    "expected": true,
+    "expected_label": "正例 · 授权时段内应提示",
+    "origin": "动图时序",
+    "source_name": "hood.gif",
+    "verified_hit": true,
+    "verified_match": true,
+    "summary": "全脸遮挡持续停留"
+  },
+  {
+    "index": 2,
+    "file": "02_pos.gif",
+    "title": "携带超大件包裹移动（正例）",
+    "expected": true,
+    "expected_label": "正例 · 授权时段内应提示",
+    "origin": "动图时序",
+    "source_name": "parcel.gif",
+    "verified_hit": true,
+    "verified_match": true,
+    "summary": "疑似携带超大件包裹"
+  },
+  {
+    "index": 3,
+    "file": "03_neg.jpg",
+    "title": "汉服游客实拍（反例·排除）",
+    "expected": false,
+    "expected_label": "反例 · 应排除/不误报",
+    "origin": "公网实拍",
+    "source_name": "mask_neg_01.jpg",
+    "verified_hit": false,
+    "verified_match": true,
+    "summary": "常规装束/合规排除（无提示）"
+  },
+  {
+    "index": 4,
+    "file": "04_pos.gif",
+    "title": "短时复合边界对照（反例·未满时长不误报）",
+    "expected": false,
+    "expected_label": "反例 · 应排除/不误报",
+    "origin": "动图时序",
+    "source_name": "both.gif",
+    "verified_hit": false,
+    "verified_match": true,
+    "summary": "常规装束/合规排除（无提示）"
+  },
+  {
+    "index": 5,
+    "file": "05_pos.gif",
+    "title": "全脸面罩持续停留（正例）",
+    "expected": true,
+    "expected_label": "正例 · 授权时段内应提示",
+    "origin": "动图时序",
+    "source_name": "shield.gif",
+    "verified_hit": true,
+    "verified_match": true,
+    "summary": "全脸遮挡持续停留"
+  },
+  {
+    "index": 6,
+    "file": "06_neg.gif",
+    "title": "日常医用口罩（反例·放行）",
+    "expected": false,
+    "expected_label": "反例 · 应排除/不误报",
+    "origin": "动图时序",
+    "source_name": "medical.gif",
+    "verified_hit": false,
+    "verified_match": true,
+    "summary": "常规装束/合规排除（无提示）"
+  },
+  {
+    "index": 7,
+    "file": "07_neg.gif",
+    "title": "街拍cosplay服饰（反例·放行）",
+    "expected": false,
+    "expected_label": "反例 · 应排除/不误报",
+    "origin": "动图时序",
+    "source_name": "costume.gif",
+    "verified_hit": false,
+    "verified_match": true,
+    "summary": "常规装束/合规排除（无提示）"
+  },
+  {
+    "index": 8,
+    "file": "08_neg.gif",
+    "title": "戴帽普通行人（反例·放行）",
+    "expected": false,
+    "expected_label": "反例 · 应排除/不误报",
+    "origin": "动图时序",
+    "source_name": "hat.gif",
+    "verified_hit": false,
+    "verified_match": true,
+    "summary": "常规装束/合规排除（无提示）"
+  },
+  {
+    "index": 9,
+    "file": "09_neg.jpg",
+    "title": "普通街景游客实拍（反例·放行）",
+    "expected": false,
+    "expected_label": "反例 · 应排除/不误报",
+    "origin": "公网实拍",
+    "source_name": "mask_neg_02.jpg",
+    "verified_hit": false,
+    "verified_match": true,
+    "summary": "常规装束/合规排除（无提示）"
+  },
+  {
+    "index": 10,
+    "file": "10_neg.jpg",
+    "title": "单帧路边静态行李箱（反例·无移动不误报）",
+    "expected": false,
+    "expected_label": "反例 · 应排除/不误报",
+    "origin": "街景实景",
+    "source_name": "real_luggage.png",
+    "verified_hit": false,
+    "verified_match": true,
+    "summary": "常规装束/合规排除（无提示）"
+  }
+]

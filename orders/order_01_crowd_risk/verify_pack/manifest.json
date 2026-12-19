@@ -1,0 +1,112 @@
+[
+  {
+    "index": 1,
+    "file": "01_pos.jpg",
+    "expected": true,
+    "expected_label": "正例 · 应检出提示",
+    "origin": "公网实拍",
+    "source_name": "crowd_pos_02.jpg",
+    "verified_hit": true,
+    "verified_match": true,
+    "summary": "检出 45 人 (437.24ms)"
+  },
+  {
+    "index": 2,
+    "file": "02_pos.jpg",
+    "expected": true,
+    "expected_label": "正例 · 应检出提示",
+    "origin": "公网实拍",
+    "source_name": "crowd_pos_03.jpg",
+    "verified_hit": true,
+    "verified_match": true,
+    "summary": "检出 38 人 (431.24ms)"
+  },
+  {
+    "index": 3,
+    "file": "03_neg.jpg",
+    "expected": false,
+    "expected_label": "反例 · 应排除/常规",
+    "origin": "公网实拍",
+    "source_name": "veh_neg_03.jpg",
+    "verified_hit": false,
+    "verified_match": true,
+    "summary": "检出 2 人 (451.84ms)"
+  },
+  {
+    "index": 4,
+    "file": "04_pos.jpg",
+    "expected": true,
+    "expected_label": "正例 · 应检出提示",
+    "origin": "公网实拍",
+    "source_name": "crowd_pos_04.jpg",
+    "verified_hit": true,
+    "verified_match": true,
+    "summary": "检出 30 人 (426.67ms)"
+  },
+  {
+    "index": 5,
+    "file": "05_pos.jpg",
+    "expected": true,
+    "expected_label": "正例 · 应检出提示",
+    "origin": "公网实拍",
+    "source_name": "crowd_pos_05.jpg",
+    "verified_hit": true,
+    "verified_match": true,
+    "summary": "检出 35 人 (428.49ms)"
+  },
+  {
+    "index": 6,
+    "file": "06_neg.jpg",
+    "expected": false,
+    "expected_label": "反例 · 应排除/常规",
+    "origin": "公网实拍",
+    "source_name": "veh_neg_05.jpg",
+    "verified_hit": false,
+    "verified_match": true,
+    "summary": "检出 3 人 (443.77ms)"
+  },
+  {
+    "index": 7,
+    "file": "07_pos.jpg",
+    "expected": true,
+    "expected_label": "正例 · 应检出提示",
+    "origin": "公网实拍",
+    "source_name": "crowd_pos_06.jpg",
+    "verified_hit": true,
+    "verified_match": true,
+    "summary": "检出 35 人 (424.35ms)"
+  },
+  {
+    "index": 8,
+    "file": "08_neg.jpg",
+    "expected": false,
+    "expected_label": "反例 · 应排除/常规",
+    "origin": "公网实拍",
+    "source_name": "veh_neg_08.jpg",
+    "verified_hit": false,
+    "verified_match": true,
+    "summary": "检出 4 人 (437.58ms)"
+  },
+  {
+    "index": 9,
+    "file": "09_pos.jpg",
+    "expected": true,
+    "expected_label": "正例 · 应检出提示",
+    "origin": "公网实拍",
+    "source_name": "crowd_pos_07.jpg",
+    "verified_hit": true,
+    "verified_match": true,
+    "summary": "检出 28 人 (414.22ms)"
+  },
+  {
+    "index": 10,
+    "file": "10_neg.jpg",
+    "expected": false,
+    "expected_label": "反例 · 应排除/常规",
+    "origin": "公网实拍",
+    "source_name": "fall_neg_01.jpg",
+    "verified_hit": false,
+    "verified_match": true,
+    "summary": "检出 6 人 (423.32ms)"
+  }
+]

@@ -1,0 +1,102 @@
+[
+  {
+    "index": 1,
+    "file": "01_pos.png",
+    "title": "#01 大客流正例",
+    "expected": true,
+    "target_engine": "#01",
+    "expected_label": "正例 · 预期命中 #01",
+    "elapsed_ms": 1340,
+    "summary": "检出 45 人 · 密度 0.514 人/万像素 · 黄色预警"
+  },
+  {
+    "index": 2,
+    "file": "02_pos.png",
+    "title": "#02 车辆穿行正例",
+    "expected": true,
+    "target_engine": "#02",
+    "expected_label": "正例 · 预期命中 #02",
+    "elapsed_ms": 1600,
+    "summary": "机动车 4 · 非机动车 6 · 行人 15 · 待复核 6"
+  },
+  {
+    "index": 3,
+    "file": "03_neg.png",
+    "title": "常规街景反例 A",
+    "expected": false,
+    "target_engine": "NONE",
+    "expected_label": "反例 · 预期六路常规/零误报",
+    "elapsed_ms": 1619,
+    "summary": "#01:检出 10 人 · 密度 0.163 人/万像素 · 蓝色预警 | #02:机动车 0 · 非机动车 0 · 行人 6 · 待复核 0"
+  },
+  {
+    "index": 4,
+    "file": "04_pos.png",
+    "title": "#03 倒地姿态正例",
+    "expected": true,
+    "target_engine": "#03",
+    "expected_label": "正例 · 预期命中 #03",
+    "elapsed_ms": 2008,
+    "summary": "检出 5 人 · 低姿态 1 人 · 最大倾角 88.5° · 最大宽高比 3.343"
+  },
+  {
+    "index": 5,
+    "file": "05_pos.png",
+    "title": "#04 肢体冲突正例",
+    "expected": true,
+    "target_engine": "#04",
+    "expected_label": "正例 · 预期命中 #04",
+    "elapsed_ms": 1537,
+    "summary": "检出 2 人 · 近距离接触 1 对 · 最大抬臂强度 0.694"
+  },
+  {
+    "index": 6,
+    "file": "06_neg.png",
+    "title": "常规行人反例 B",
+    "expected": false,
+    "target_engine": "NONE",
+    "expected_label": "反例 · 预期六路常规/零误报",
+    "elapsed_ms": 1544,
+    "summary": "#01:检出 5 人 · 密度 0.081 人/万像素 · 蓝色预警 | #02:机动车 0 · 非机动车 0 · 行人 2 · 待复核 0"
+  },
+  {
+    "index": 7,
+    "file": "07_pos.png",
+    "title": "#05 异常聚集正例",
+    "expected": true,
+    "target_engine": "#05",
+    "expected_label": "正例 · 预期命中 #05",
+    "elapsed_ms": 2100,
+    "summary": "检出 25 人 · 白名单豁免 3 人 · 最大聚集簇 18 人"
+  },
+  {
+    "index": 8,
+    "file": "08_neg.png",
+    "title": "日常物品反例 C",
+    "expected": false,
+    "target_engine": "NONE",
+    "expected_label": "反例 · 预期六路常规/零误报",
+    "elapsed_ms": 1607,
+    "summary": "#01:检出 0 人 · 密度 0.000 人/万像素 · 蓝色预警 | #02:机动车 0 · 非机动车 0 · 行人 0 · 待复核 0"
+  },
+  {
+    "index": 9,
+    "file": "09_pos.png",
+    "title": "#06 刀具/剪刀正例",
+    "expected": true,
+    "target_engine": "#06",
+    "expected_label": "正例 · 预期命中 #06",
+    "elapsed_ms": 1817,
+    "summary": "yolov8s · 疑似剪刀 · 置信度 90.1% · 放大 3×"
+  },
+  {
+    "index": 10,
+    "file": "10_neg.png",
+    "title": "常规通行反例 D",
+    "expected": false,
+    "target_engine": "NONE",
+    "expected_label": "反例 · 预期六路常规/零误报",
+    "elapsed_ms": 1592,
+    "summary": "#01:检出 2 人 · 密度 0.026 人/万像素 · 蓝色预警 | #02:机动车 0 · 非机动车 0 · 行人 1 · 待复核 0"
+  }
+]

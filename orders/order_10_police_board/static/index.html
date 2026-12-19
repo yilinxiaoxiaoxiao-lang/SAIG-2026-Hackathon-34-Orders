@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>江岸区 · 多路视觉 AI 联动指挥舱</title><link rel="stylesheet" href="/static/styles.css?v=hub7">
+<link rel="icon" href="/static/board.png">
+<body>
+<header>
+<svg width="44" height="48" viewBox="0 0 44 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L41 9V22Q40 36 22 46Q4 36 3 22V9Z" fill="#0c354a"/><circle cx="22" cy="22" r="11"/><path d="M22 7v8m0 14v8M7 22h8m14 0h8M22 22l8-8"/><circle cx="22" cy="22" r="3" fill="currentColor"/></svg>
+<div><h1>江岸区多路视觉 AI 联动指挥舱</h1><small>JIANG’AN　 /　 PUBLIC SAFETY　 ·　 NOC 10</small></div>
+<div id="notice">AI 风险提示 · 仅供值班人员人工复核 ｜ 100% 本地离线运行 · 不做人脸识别与身份比对 · 不自动定性处置</div>
+<a id="portal">⊞ 总控门户 (:8000)</a><time id="clock"></time></header>
+<section class="toolbar"><div id="metrics"></div><div id="drills"><b>联动演练</b>
+<button title="黎黄陂路客流与跌倒救助">演练 A</button><button title="巴公房子车辆与道具排查">演练 B</button><button title="遗留包与跨镜衣着寻踪">演练 C</button></div>
+<button id="quick">📷 实图协同快检</button><button id="reset">↺ 重置演练</button><button id="report">↓ 交班日报</button></section>
+<nav><button>提示队列</button><button>联动态势</button><button>人工复核</button></nav>
+<main>
+<article class="show"><h2>风险提示队列 <small id="count"></small></h2>
+<div id="filters"><input id="q" type="search" placeholder="搜索衣着、物品或点位…" aria-label="一句话查图"><button id="clear">清空</button>
+<select id="category" aria-label="类别"><option value="">全部类别</option></select>
+<select id="level" aria-label="等级"><option value="">全部等级</option><option value="high">高风险</option><option value="medium">中风险</option><option value="low">低风险</option></select>
+<select id="status" aria-label="状态"><option value="">全部状态</option></select>
+<select id="camera_id" aria-label="点位"><option value="">全部点位</option></select></div>
+<div id="list"></div></article>
+<article id="stage"><div id="modes"><button class="active">街区战术地图</button><button>九路 AI 矩阵</button><small>模拟实景 · 09 路</small></div>
+<div id="map"><svg viewBox="0 0 700 540" width="100%" height="100%" aria-label="江岸区街区示意图">
+<defs><pattern id="grid" width="35" height="35" patternUnits="userSpaceOnUse"><path d="M35 0H0V35" fill="none" stroke="#50bfea" opacity=".09"/></pattern>
+<pattern id="city" width="204" height="146" patternUnits="userSpaceOnUse" patternTransform="rotate(-21)"><g id="blocks"></g></pattern>
+<pattern id="waves" width="20" height="14" patternUnits="userSpaceOnUse"><path d="M0 7q5 -4 10 0t10 0" stroke="#1a516d" fill="none"/></pattern>
+<g id="roads"><path d="M-80 451L785 119M-50 267L724 -30M-30 615L780 304M-20 -55L220 590M190 -60L450 610M400 -30L637 580M-40 93L740 480M345 -25L35 565"/></g>
+<g id="camera"><rect x="-10" y="-6" width="14" height="12" rx="2" fill="currentColor"/><path d="M6 -3L12 -7V7L6 3Z" fill="currentColor"/></g></defs>
+<rect x="-400" y="-300" width="1500" height="1140" fill="url(#city)"/>
+<g fill="none" stroke-linejoin="round"><use href="#roads" stroke="#345570" stroke-width="19"/><use href="#roads" stroke="#142e46" stroke-width="16"/><use href="#roads" stroke="#53728b" stroke-dasharray="7 6"/></g>
+<path d="M765 -40L569 580H1200V-50" fill="#0d354f" stroke="#247a96" stroke-width="6"/><path d="M765 -40L569 580H1200V-50" fill="url(#waves)"/>
+<rect x="-400" y="-300" width="1500" height="1140" fill="url(#grid)"/>
+<g class="labels"><text transform="translate(160 365) rotate(-21)">黎 黄 陂 路 步 行 街</text>
+<text transform="translate(466 103) rotate(69)">鄱 阳 街</text><text transform="translate(47 127) rotate(69)">洞 庭 街</text>
+<text transform="translate(462 420) rotate(-21)">兰 陵 路</text><text transform="translate(280 515) rotate(-21)">胜 利 街</text>
+<text transform="translate(654 400) rotate(107)">长　江</text></g>
+<g fill="#14445a" stroke="#49c8d6" stroke-width="2"><path d="M141 113L224 81L237 111L183 132L172 162Z"/><path d="M379 71l68 -26 9 23 -68 26Z"/></g>
+<g class="land"><text x="133" y="80">巴公房子</text><text x="350" y="39">街头博物馆</text></g>
+<g id="route"></g><g id="pins"></g></svg>
+<strong class="north">N<br>▲</strong><div id="zoom"><button>＋</button><button>−</button><button>复位</button></div>
+<div class="legend"><b>●</b> 高风险　<i>●</i> 中风险　<span>●</span> 其他　·　街区示意</div></div>
+<div id="matrix" hidden></div><div id="steps"></div></article>
+<article><h2>人工复核 <small id="number"></small><button id="logs">全量流水 ↗</button></h2><div id="detail"></div></article>
+</main>
+<dialog><button id="close">关闭 ×</button><div id="content"></div></dialog><div id="toast" role="status"></div>
+<script src="/static/app.js?v=hub7"></script>  <script src="/api/video/widget.js" defer></script>
+  <script src="/static/sagi_theme.js" defer></script>
+</body></html>
+

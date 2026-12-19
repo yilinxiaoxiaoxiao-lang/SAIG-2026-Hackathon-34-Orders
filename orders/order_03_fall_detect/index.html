@@ -1,0 +1,592 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>江岸 · 倒地风险监测</title><link rel="icon" type="image/png" href="data:image/png;base64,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">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#061323;color:#ecf5ff;font:14px/1.6 "Microsoft YaHei",sans-serif;--line:#203951;--mint:#48e2cc;--muted:#95acc4}
+header,section,.row,.head,footer{display:flex;align-items:center;gap:14px}header{padding:17px 4%;background:#091b30;border-bottom:1px solid var(--line)}
+svg{width:40px;color:var(--mint)}strong{font-size:19px;letter-spacing:1px}small,label,footer,.muted{color:var(--muted)}small{display:block;font-size:12px}
+.push{margin-left:auto}.online{color:var(--mint);font-size:13px}main{width:92%;max-width:1440px;margin:24px auto}
+section{align-items:stretch;gap:20px}article,aside{background:#0c2036;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+article{flex:1;min-width:0}aside{width:326px;padding:20px}.head{padding:14px 20px;border-bottom:1px solid var(--line)}
+h2{margin:0;font-size:16px}h2:before{content:"";display:inline-block;height:14px;border-left:3px solid #41cbd2;margin-right:10px;vertical-align:-1px}
+canvas{width:100%;display:block;background:#091626}.video{position:relative}.tag{position:absolute;top:14px;left:16px;background:#041323db;font:13px monospace;padding:7px 12px;border-radius:5px}
+#state{left:auto;right:16px;color:var(--mint)}.warn{color:#ffbd61!important}.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:16px 0}
+.stats div{padding-left:18%;border-right:1px solid var(--line)}b,time{font:20px/1.6 Consolas,monospace}time{font-size:15px}
+input,button,select{width:100%;background:#07182b;border:1px solid #2a4662;color:inherit;padding:10px;border-radius:6px;font:inherit}
+label{display:block;margin:14px 0 6px}button{cursor:pointer;color:#79e6df;background:#113247}button:hover{filter:brightness(1.25)}button:disabled{opacity:.5;cursor:default}
+.primary{background:#49ddca;color:#042338;font-weight:bold;border:0}progress{width:100%;height:8px;accent-color:var(--mint);margin:10px 0 18px}
+#log{margin-top:20px}.event{display:flex;gap:18px;align-items:center;padding:16px 20px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.event img{width:150px;border-radius:6px;cursor:zoom-in}.event button,.head button{width:auto;white-space:nowrap;padding:6px 14px}
+#empty{padding:25px;text-align:center;color:var(--muted)}footer{justify-content:space-between;font-size:12px;margin:16px 0}
+dialog{width:min(560px,95vw);border:1px solid #355670;border-radius:12px;background:#0c2036;color:white}dialog::backdrop{background:#010713ca}
+#shot{width:100%;margin:12px 0}#detail{white-space:pre-wrap;overflow-wrap:anywhere}#err{color:#ffc267}#reviewForm .row{margin-top:15px}
+@media(max-width:900px){section{display:block}aside{width:100%;margin-top:16px}.stats div{padding-left:10px}time,header small{display:none}.event{flex-wrap:wrap}strong{font-size:16px}header{gap:8px}main{width:96%}}
+[hidden]{display:none!important}
+body{background:#09111f;--mint:#22d3ee;--line:rgba(56,189,248,.16);font-size:13px;color:#e6f1ff}
+header{min-height:52px;padding:0 2%;gap:12px;background:#0f1b2e;flex-wrap:wrap}
+header svg{width:27px}strong{font-size:16px;letter-spacing:0}
+header a,.badge{color:var(--mint);border:1px solid #205269;border-radius:20px;background:#103045;padding:4px 10px;font-size:12px;text-decoration:none}
+header a{border-radius:6px;color:#c1eaff;font-weight:bold}header select{width:auto;padding:4px;font-size:12px}
+#health{color:#43df91;font-size:12px}header small{margin:auto;color:#b2c5db}
+main{width:95%;max-width:1510px;margin:0 auto}
+nav{display:flex;gap:26px;margin:0 0 16px;border-bottom:1px solid var(--line);align-items:center}
+nav button{width:auto;padding:17px 4px 14px;font-size:15px;color:#99acc5;border:0;background:none;border-radius:0;border-bottom:3px solid transparent;font-weight:bold}
+nav button.active{color:var(--mint);border-color:var(--mint)}
+section{gap:16px}article,aside,dialog{background:#0f1b2e}
+.head{padding:12px 18px;gap:12px;min-height:54px}h2{font-size:15px}
+aside{width:31%;padding:18px 20px}
+button{background:#132a42;color:#a6dcff;border-color:#264968}
+.primary{background:#22d3ee;color:#042232}
+#picture{display:block;width:100%;height:100%;object-fit:contain}
+#stage{aspect-ratio:16/9;background:#050d18;overflow:hidden;position:relative}
+#stage.zoom img{transform:scale(2.4);cursor:crosshair}
+#stage img{cursor:zoom-in}
+#views{display:flex;gap:2px;padding:3px;border-radius:7px;background:#081323}
+#views button{font-size:12px;padding:3px 12px;background:none;border:0;color:#9db1ca}
+#views button.active{background:#1d405a;color:#6de6fc}
+.legend{display:flex;align-items:center;gap:22px;padding:13px 18px;color:#a7bfd9;font-size:12px}
+.legend i{display:inline-block;width:10px;height:10px;border:2px solid var(--mint);margin-right:6px;border-radius:2px}
+.legend i.red{border-color:#ff545d}
+#result{color:#ff8389;background:#351e2b;padding:4px 10px;border-radius:5px;font-weight:bold}
+#result.safe{background:#103530;color:#67e5b2}
+#metrics{display:flex;justify-content:space-between;padding:13px 0}
+#metrics b{font-size:26px;line-height:1.4;color:#f1f7ff}#metrics b:last-child{font-weight:bold}
+#metrics #lows{color:#ff686e}#metrics #cost{color:var(--mint)}
+table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12px;background:#152841;color:#9db6d0;font-weight:normal;position:sticky;top:0}
+th:first-child,td:first-child{text-align:left}
+td:last-child{color:#51dccc}tr.low{background:#321f2d}tr.low td{color:#ff8589}
+#targets{max-height:216px;overflow:auto;border-radius:6px}
+#samples{display:flex;gap:10px;margin:11px 0}
+#samples button{padding:0;overflow:hidden;line-height:30px;color:#d0dff2;background:#132238;font-size:12px}
+#samples button.active{border-color:var(--mint);color:var(--mint)}
+#samples img{display:block;width:100%;height:64px;object-fit:cover}
+#upload{border:1px dashed #3881a6;padding:11px 3px;color:var(--mint);background:#0d273d;font-weight:bold}
+#upload small{font-weight:normal}
+#point{min-width:0;padding:8px}#save{width:auto;white-space:nowrap;padding:9px 15px}
+#photos aside{display:flex;flex-direction:column;gap:0}
+#photos aside .bottom{margin-top:auto;padding-top:12px}
+#log{margin-top:16px}.event{padding:12px 18px}.event img{width:112px}
+#notice{color:#ffcb77}#batch{width:auto;max-width:180px;padding:5px}
+@media(max-width:1100px){header{padding:8px 2%}aside{width:36%}.legend{flex-wrap:wrap;gap:10px}.head{flex-wrap:wrap}}
+@media(max-width:900px){aside{width:100%}nav{gap:10px;flex-wrap:wrap}nav button{font-size:13px}header small{display:block}#samples img{height:90px}.event{gap:8px}}
+#notice,#locationText,.event>div{min-width:0;overflow-wrap:anywhere}
+@media(max-width:480px){
+ header{gap:6px 10px}header strong{font-size:14px}header small{width:100%}
+ nav{gap:0}nav button{padding:10px 3px;font-size:12px}
+ .head,aside,.event{padding:12px}th,td{padding:6px 4px}
+ .event>div{flex:1 1 185px}.event button{margin-left:0;flex:auto}
+ .stats b{font-size:15px}.stats div{padding-left:4px}
+ .tag{font-size:11px;padding:5px;left:6px}#state{right:6px}
+}
+#verify{border-top:1px solid var(--line);padding:12px 16px;background:#0b1d33}
+#verify .row{flex-wrap:wrap;gap:6px 10px}
+#verifyControls{display:flex;gap:5px;margin-left:auto}
+#verifyControls button{width:auto;padding:5px 10px;white-space:nowrap}
+#strip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:10px 0}
+#strip button{position:relative;padding:0;overflow:hidden;height:58px;color:white}
+#strip img{width:100%;height:100%;object-fit:cover;display:block}
+#strip span,#strip em{position:absolute;background:#041326e6;padding:1px 5px;font: bold 12px/18px sans-serif}
+#strip span{bottom:0;left:0;border-radius:0 5px 0 0}
+#strip em{top:0;right:0;border-radius:0 0 0 5px}
+#strip em:empty{display:none}
+#strip [aria-current=true]{outline:2px solid var(--mint);outline-offset:0}
+#compare{display:flex;flex-wrap:wrap;gap:3px 14px;color:#bfd5eb;font-variant-numeric:tabular-nums}
+#verify .pass{color:#53e5ad}#verify .fail{color:#ff8291}
+@media(max-width:1150px){
+ #verify{padding:10px}#strip{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #verifyControls{width:100%}#verifyControls button{flex:1;padding:6px 2px}
+ #strip button{height:50px}#verify .row{gap:5px 8px}#verify .badge{padding:2px 6px}
+}
+</style>
+
+<header><svg viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 2L37 9V21Q36 34 20 42Q4 34 3 21V9Z"/><path d="M7 22H14L18 13L23 29L27 22H33"/></svg>
+<strong>江岸区公共安全视觉 AI · #03 晕倒/跌倒风险监测</strong>
+<span class="badge">YOLOv8n-Pose 17点骨架 · 离线</span>
+<small>AI 风险提示 · 仅供值班人员人工复核 · 100% 本地离线 · 无人脸识别</small>
+<select id="switch" aria-label="T01 专项切换"><option value="">T01 专项切换</option></select>
+<a id="board">← #10 指挥舱</a><span id="health">连接中</span><time id="clock"></time></header>
+<main>
+<nav><button id="photoTab" class="active">实景上传 &amp; 17点骨架实测</button><button id="seqTab">▶　连续帧序列防抖演示（36组基准）</button><span class="push" role="status" id="notice"></span></nav>
+<section id="photos">
+<article>
+<div class="head"><h2 id="title">路口疑似倒地</h2><small id="kind">模拟实景</small><select id="batch" hidden aria-label="批量结果"></select>
+<div class="push" id="views"><button id="overlay" class="active">骨架标注</button><button id="original">原图</button></div></div>
+<div id="stage"><img id="picture" alt="正在加载本地画面"></div>
+<div class="legend"><span><i class="red"></i>疑似倒地</span><span><i></i>其他姿态</span><span>点击画面局部放大</span><span class="push" id="size"></span></div>
+<div id="verify" hidden>
+ <div class="row">
+  <h2>🎬 10图真图轮播验真</h2><small>4正例 + 6反例</small>
+  <span class="badge" id="accuracy">已验 0/10 · 视觉准确率 —</span>
+  <div id="verifyControls"><button id="prev">◀ 上一张</button><button class="primary" id="auto">▶ 自动轮播</button><button id="next">下一张 ▶</button></div>
+ </div>
+ <div id="strip"></div>
+ <div id="compare" role="status"><span id="expected">选择图片或启动轮播，逐张比对本机推理结果</span><span id="actual"></span><strong id="verdict"></strong></div>
+</div>
+</article>
+<aside>
+<div class="row"><h2>姿态分析</h2><span class="push" id="result">正在分析</span></div>
+<div id="metrics"><div><small>检出人数</small><b id="people">—</b></div><div><small>低姿态人数</small><b id="lows">—</b></div><div><small>模型推理 / ms</small><b id="cost">—</b></div></div>
+<div id="targets"><table><thead><tr><th>目标</th><th>躯干倾角</th><th>宽高比</th><th>姿态提示</th></tr></thead><tbody id="poses"></tbody></table></div>
+<small style="margin:9px 0 12px">单帧仅提示低姿态，请结合前后画面人工复核。</small>
+<div class="row"><input id="point" aria-label="拍摄点位" placeholder="填写拍摄点位" maxlength="80"><button id="save" class="primary" disabled>加入人工复核</button></div>
+<div class="bottom"><h2>实景样本</h2><div id="samples"></div>
+<input type="file" accept="image/*" multiple hidden id="files">
+<button id="upload">↑　上传照片或拖拽到此处<small>支持多张图片　·　Ctrl+V 粘贴截图</small></button></div>
+</aside></section>
+<section id="sequence" hidden>
+<article><div class="head"><h2>监测画面</h2><span class="push muted" id="locationText"></span></div>
+<div class="video"><canvas id="screen" width="960" height="540"></canvas><span class="tag" id="stamp"></span><span class="tag" id="state">待启动</span></div>
+<div class="stats"><div><small>姿态宽高比</small><b id="ratio">—</b></div><div><small>相对质心高度</small><b id="height">—</b></div><div><small>连续低姿态</small><b id="duration">0 s</b></div><div><small>单帧推理</small><b id="ms">—</b></div></div></article>
+<aside><h2>检测设置</h2>
+<label for="source">连续帧序列</label><select id="source"><option value="local">选择本地视频…</option></select>
+<input id="file" type="file" accept="video/*" hidden><video hidden muted id="video"></video>
+<label for="camera">摄像头位置</label><input id="camera" maxlength="80" value="江岸区 · 演示广场东门 CAM-03">
+<label for="limit">持续时间阈值（秒）</label><input id="limit" type="number" min="1" max="60" value="10">
+<progress id="bar" max="10" value="0"></progress>
+<div class="row"><button class="primary" id="play">▶　开始检测</button><button id="stop" disabled>停止</button></div>
+<p id="err" role="alert"></p><small id="hint">合成序列每秒 4 帧，时长 16 秒。持续低姿态超过阈值后生成抓拍。</small>
+<hr style="border:0;border-top:1px solid #28445c;margin:18px 0"><small class="online">仅限本机处理 · 无人脸识别</small>
+<small>AI 风险提示仅供值班人员人工复核。</small></aside></section>
+<article id="log"><div class="head"><h2>AI 风险提示与人工复核</h2><span id="count" class="warn"></span><button class="push" id="refresh">刷新记录</button></div>
+<div id="events"></div></article><footer>江岸区 · 本地离线演示环境<span>事件抓拍与复核记录保存在本机</span></footer></main>
+<dialog id="modal"><div class="head"><h2>人工复核</h2><button class="push" id="close">关闭</button></div><img id="shot" alt="触发帧"><div id="detail"></div>
+<form id="reviewForm"><label>复核岗位或代号<input id="reviewer" required maxlength="40"></label><label>备注<input id="note" maxlength="300"></label>
+<div class="row"><button value="排除风险">排除误报</button><button class="primary" value="确认风险">确认需救助</button></div></form><div id="reviewError"></div></dialog>
+<script>
+const $=id=>document.getElementById(id),ctx=$('screen').getContext('2d'),video=$('video'),source=$('source')
+let running=false, token=0, selected, cases=[]
+async function api(path,data){
+ const res=await fetch('/api/'+path,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{})
+ const r=await res.json()
+ if(!res.ok)throw Error(r.error||'本机请求失败')
+ return r
+}
+function show(e){$('notice').textContent=e.message;$('err').textContent=e.message}
+async function refresh(){
+ const list=await api('events')
+ $('count').textContent=list.filter(e=>!e.decision).length+' 条待复核'
+ $('events').replaceChildren()
+ if(!list.length)$('events').innerHTML='<div id="empty">暂无风险提示</div>'
+ for(const e of list){
+ const row=document.createElement('div')
+ row.className='event'
+ row.innerHTML='<img loading="lazy" alt="事件抓拍"><div><span></span><small></small><small></small></div><button class="push"></button>'
+ const [img,div,btn]=row.children
+ img.src='/api/shot/'+e.id
+ div.children[0].textContent='#'+e.id+'　'+e.camera
+ div.children[1].textContent=e.created+'　'+e.source
+ const metric=e.duration==null?'单图提示':('连续低姿态 '+e.duration+' 秒')
+ const outcome=({'确认风险':'确认需救助','排除风险':'排除误报'})[e.decision]||'待人工复核'
+ const copy=document.createElement('button')
+ copy.textContent='复制救助联动摘要'
+ copy.onclick=async()=>{
+ try{
+ await navigator.clipboard.writeText(['救助联动复核摘要 #'+e.id,e.camera,e.created,e.source,metric,outcome,'AI 提示仅供人工复核'].join(' ｜ '))
+ copy.textContent='已复制'
+ }catch{copy.textContent='剪贴板不可用'}
+ }
+ row.append(copy)
+ div.children[2].textContent=metric+'　·　'+(e.decision?outcome+' / '+e.reviewer:'待复核')
+ btn.textContent=e.decision?'查看记录':'人工复核'
+ btn.onclick=img.onclick=()=>{
+ selected=e.id
+ $('shot').src=img.src
+ $('detail').textContent=div.innerText+(e.stamp==null?'':'\n视频时间 '+e.stamp+' 秒　阈值 '+e.threshold+' 秒')+(e.decision?'\n'+e.reviewed+'　'+e.note:'')
+ $('reviewForm').hidden=!!e.decision
+ $('reviewForm').reset()
+ $('reviewError').textContent=''
+ $('modal').showModal()
+ }
+ $('events').append(row)
+ }
+}
+$('reviewForm').onsubmit=async e=>{
+ e.preventDefault()
+ try{await api('review',{id:selected,reviewer:$('reviewer').value,note:$('note').value,decision:e.submitter.value})
+ $('modal').close();await refresh()}catch(err){$('reviewError').textContent=err.message}
+}
+$('close').onclick=()=>$('modal').close()
+$('refresh').onclick=()=>refresh().catch(show)
+function controls(on){
+ running=on
+ for(const id of ['source','file','camera','limit','play'])$(id).disabled=on
+ $('stop').disabled=!on
+}
+function state(s,w=false){$('state').textContent=s;$('state').classList.toggle('warn',w)}
+function waitMedia(evt){
+ return new Promise((resolve,reject)=>{
+ const finish=()=>{clearTimeout(timer);video.removeEventListener(evt,ok);video.removeEventListener('error',bad)}
+ const ok=()=>{finish();resolve()},bad=()=>{finish();reject(Error('视频读取失败，请使用浏览器支持的本地视频'))}
+ const timer=setTimeout(bad,6000)
+ video.addEventListener(evt,ok);video.addEventListener('error',bad)
+ })
+}
+async function run(preview=false){
+ const n=++token,key=source.value,local=key==='local',limit=Number($('limit').value)
+ $('err').textContent=''
+ try{
+ if(!preview)controls(true)
+ $('locationText').textContent=$('camera').value
+ $('bar').max=limit
+ const {sid}=await api('start',{key,camera:$('camera').value,threshold:limit})
+ let frames=cases.find(s=>s.id===key)?.frames
+ if(local){
+ if(!$('file').files.length)throw Error('请先选择视频')
+ if(video.src)URL.revokeObjectURL(video.src)
+ video.src=URL.createObjectURL($('file').files[0])
+ await waitMedia('loadeddata')
+ frames=Math.ceil(video.duration*4)
+ if(!Number.isFinite(frames)||frames<2)throw Error('视频时长无效')
+ }
+ const start=performance.now()
+ for(let i=0;i<frames&&token===n;i++){
+ const d={sid}
+ if(local){
+ if(i){video.currentTime=i/4;await waitMedia('seeked')}
+ ctx.drawImage(video,0,0,960,540)
+ d.stamp=i/4;d.image=$('screen').toDataURL('image/jpeg',.9).split(',')[1]
+ }
+ if(token!==n)return
+ const r=await api('frame',d)
+ if(r.alert)await refresh()
+ const img=new Image()
+ img.src='data:image/jpeg;base64,'+r.image
+ await img.decode()
+ if(token!==n)return
+ ctx.drawImage(img,0,0)
+ if(r.box){
+ ctx.lineWidth=3;ctx.strokeStyle=r.low?'#ffb540':'#21f1cf';ctx.strokeRect(...r.box)
+ }
+ $('stamp').textContent=(local?'本地视频':'合成演示')+'　'+r.stamp.toFixed(2)+' s'
+ $('ratio').textContent=r.box?r.ratio:'—';$('height').textContent=r.box?r.height:'—'
+ $('ms').textContent=r.ms+' ms';$('duration').textContent=r.duration+' s';$('bar').value=r.duration
+ state(preview?'待启动':r.fired?'AI 风险提示 · 请复核':r.low?'疑似倒地 · 计时中':r.box?'未见倒地姿态':'监测中',r.low)
+ if(preview&&i===1)return
+ if(i===frames-1){if(!r.fired)state('检测结束');break}
+ if(!preview)await new Promise(ok=>setTimeout(ok,Math.max(0,start+250*(i+1)-performance.now())))
+ }
+ }catch(e){if(n===token){state('检测未完成',true);show(e)}}finally{if(n===token)controls(false)}
+}
+$('stop').onclick=()=>{token++;controls(false);state('已停止')}
+$('play').onclick=()=>run()
+source.onchange=()=>{
+ token++
+ const local=source.value==='local'
+ $('file').hidden=!local
+ $('hint').textContent=local?'请选用固定机位、首帧空景的 16:9 单人视频。以每秒 4 帧在本机处理。':'合成序列每秒 4 帧，时长 16 秒。持续低姿态超过阈值后生成抓拍。'
+ if(!local)run(true)
+ else{ctx.clearRect(0,0,960,540);state('选择本地视频');$('stamp').textContent='本地视频'}
+}
+setInterval(()=>$('clock').textContent=new Date().toLocaleTimeString('zh-CN',{hour12:false}),1000)
+async function init(){
+ await api('health');$('health').textContent='● 本机在线'
+ cases=await api('samples')
+ for(const s of cases)source.add(new Option(s.label+'　/　样本 '+s.variant,s.id))
+ source.value=cases[0].id
+ await Promise.all([setupPhotos(),refresh(),setupVerify()])
+}
+const localPort=n=>location.protocol+'//'+location.hostname+':'+(8000+n)+'/'
+$('board').href=localPort(10)
+for(let i=1;i<=10;i++)if(i!==3)$('switch').add(new Option('T01 · #'+String(i).padStart(2,'0'),i))
+$('switch').onchange=e=>{if(e.target.value)location.href=localPort(Number(e.target.value))}
+function mode(photo){
+ if(!photo)pauseVerify()
+ $('sequence').hidden=photo
+ $('photos').hidden=!photo
+ $('photoTab').classList.toggle('active',photo)
+ $('seqTab').classList.toggle('active',!photo)
+ if(photo){token++;controls(false)}
+ else if(!running)source.onchange()
+}
+$('photoTab').onclick=()=>mode(true)
+$('seqTab').onclick=()=>mode(false)
+let items=[], current, generation=0, originalURL
+function view(original){
+ $('stage').classList.remove('zoom')
+ $('original').classList.toggle('active',original)
+ $('overlay').classList.toggle('active',!original)
+ $('picture').src=original?originalURL:'data:image/jpeg;base64,'+current.result.annotated_base64
+}
+$('original').onclick=()=>current&&view(true)
+$('overlay').onclick=()=>current&&view(false)
+function focusPoint(e){
+ const box=$('stage').getBoundingClientRect()
+ $('picture').style.transformOrigin=((e.clientX-box.left)/box.width*100)+'% '+((e.clientY-box.top)/box.height*100)+'%'
+}
+$('stage').onmousemove=focusPoint
+$('stage').onclick=e=>{focusPoint(e);$('stage').classList.toggle('zoom')}
+$('stage').onmouseleave=()=>$('stage').classList.remove('zoom')
+function renderPhoto(index){
+ current=items[index]
+ const {file,result:r,label,sample}=current
+ if(originalURL)URL.revokeObjectURL(originalURL)
+ originalURL=URL.createObjectURL(file)
+ view(false)
+ $('picture').alt=label
+ $('title').textContent=label
+ $('point').value=current.point
+ $('kind').textContent=current.origin||(sample?'模拟实景':'本机上传')
+ $('size').textContent=r.width+' × '+r.height+'　 /　COCO 17 点'
+ $('people').textContent=r.count
+ $('lows').textContent=r.low_posture_count
+ $('cost').textContent=r.ms.toFixed(1)
+ $('result').textContent=r.low_posture_count?'疑似倒地 · 请复核':r.count?'未见低姿态':'未检出行人'
+ $('result').classList.toggle('safe',!r.low_posture_count)
+ $('poses').replaceChildren()
+ r.poses.forEach((p,i)=>{
+ const row=$('poses').insertRow()
+ if(p.low_posture)row.className='low'
+ for(const value of [String(i+1).padStart(2,'0'),p.torso_angle_deg==null?'—':p.torso_angle_deg.toFixed(1)+'°',p.aspect_wh.toFixed(3),p.low_posture?'疑似倒地':'非低姿态'])row.insertCell().textContent=value
+ })
+ $('targets').scrollTop=0
+ $('save').disabled=!r.low_posture_count||!!r.event||current.saving
+ $('save').textContent=r.event?'已加入 #'+r.event:'加入人工复核'
+ for(const btn of $('samples').children)btn.classList.toggle('active',btn.dataset.name===sample)
+}
+$('point').oninput=()=>{if(current)current.point=$('point').value}
+$('batch').onchange=()=>renderPhoto(+$('batch').value)
+async function analyze(files,camera){
+ const body=new FormData()
+ for(const file of files)body.append('file',file,file.name||'frame.png')
+ if(camera){body.append('camera',camera);body.append('save','1')}
+ const res=await fetch('/api/analyze-photo',{method:'POST',body})
+ const data=await res.json()
+ if(!res.ok)throw Error(data.error||'图片分析失败')
+ return data
+}
+let pack=[], cursor=-1, playing=false, timer, verifying=false
+const scores=new Map()
+function pauseVerify(){
+ clearTimeout(timer)
+ playing=false
+ $('auto').textContent='▶ 自动轮播'
+}
+function selectVerify(i){
+ cursor=i
+ for(const [j,btn] of [...$('strip').children].entries())btn.setAttribute('aria-current',j===i)
+ $('actual').textContent=''
+ $('verdict').textContent=''
+ $('expected').textContent=i<0?'选择图片或启动轮播，逐张比对本机推理结果':
+  '预期：'+(pack[i].expected?'应检出低姿态提示':'正常行走不误报')
+}
+function scoreVerify(r){
+ const match=(r.low_posture_count>=1)===pack[cursor].expected
+ scores.set(cursor,match)
+ const correct=[...scores.values()].filter(Boolean).length
+ $('accuracy').textContent='已验 '+scores.size+'/'+pack.length+' · 视觉准确率 '+Math.round(100*correct/scores.size)+'%'
+ const mark=$('strip').children[cursor].querySelector('em')
+ mark.textContent=match?'✓':'✕'
+ mark.className=$('verdict').className=match?'pass':'fail'
+ $('actual').textContent='实测：检出 '+r.count+' 人 · 低姿态 '+r.low_posture_count+' 人 ('+r.ms.toFixed(1)+' ms)'
+ $('verdict').textContent=match?'→ ✓ 判定一致':'→ ✕ 判定不一致'
+}
+function verifyAt(i){
+ clearTimeout(timer)
+ selectVerify((i+pack.length)%pack.length)
+ $('actual').textContent='正在本机推理…'
+ loadPhotos([],pack[cursor])
+}
+async function setupVerify(){
+ pack=await api('verify-pack')
+ pack.forEach((row,i)=>{
+  const btn=document.createElement('button'),img=new Image(),label=document.createElement('span')
+  label.textContent=String(row.index).padStart(2,'0')+(row.expected?' 正':' 反')
+  row.label='验真 '+label.textContent+'例'
+  img.src=row.url
+  img.alt=''
+  btn.title=row.expected_label
+  btn.append(img,label,document.createElement('em'))
+  btn.onclick=()=>verifyAt(i)
+  $('strip').append(btn)
+ })
+ $('prev').onclick=()=>verifyAt(cursor<0?-1:cursor-1)
+ $('next').onclick=()=>verifyAt(cursor+1)
+ $('auto').onclick=()=>{
+  if(playing)return pauseVerify()
+  playing=true
+  $('auto').textContent='⏸ 暂停'
+  if(!verifying)verifyAt(cursor+1)
+ }
+ $('verify').hidden=false
+}
+async function loadPhotos(files,sample){
+ const n=++generation
+ verifying=!!sample?.file
+ if(!verifying){pauseVerify();selectVerify(-1)}
+ mode(true)
+ $('notice').textContent='正在本机分析…'
+ $('save').disabled=true
+ $('batch').hidden=true
+ try{
+ if(sample){
+  const res=await fetch(sample.url)
+  if(!res.ok)throw Error('样本读取失败')
+  const blob=await res.blob()
+  files=[new File([blob],sample.file||sample.name,{type:blob.type})]
+ }
+ if(n!==generation)return
+ if(!files.length||files.length>8||files.reduce((s,f)=>s+f.size,0)>=32*1024*1024)throw Error('请选择 1–8 张照片，总计小于 32 MiB')
+ const data=await analyze(files)
+ if(n!==generation)return
+ items=(data.results||[data]).map((result,i)=>({result,file:files[i],sample:sample?.name,origin:sample?.origin,label:sample?.label||'上传照片 '+(i+1),point:sample?.name?'模拟路口 · CAM-03':''}))
+ $('batch').replaceChildren(...items.map((v,i)=>new Option((i+1)+' / '+items.length+' · '+v.result.low_posture_count+' 个低姿态',i)))
+ $('batch').hidden=items.length<2
+ renderPhoto(0)
+ $('notice').textContent=''
+ if(verifying){
+  scoreVerify(current.result)
+  if(playing)timer=setTimeout(()=>verifyAt(cursor+1),2800)
+ }
+ }catch(e){
+  if(n!==generation)return
+  show(e)
+  if(verifying){pauseVerify();$('actual').textContent='本次验真失败，请重试'}
+  if(current){renderPhoto(items.indexOf(current));$('batch').hidden=items.length<2}
+ }finally{if(n===generation)verifying=false}
+}
+$('save').onclick=async()=>{
+ const item=current, camera=item.point.trim()
+ if(!camera){$('point').focus();$('notice').textContent='请填写拍摄点位';return}
+ item.saving=true
+ $('save').disabled=true
+ try{
+ const r=await analyze([item.file],camera)
+ if(!r.event)throw Error('复测未检出低姿态，未加入复核')
+ item.result=r
+ await refresh()
+ $('notice').textContent='已加入复核记录 #'+r.event
+ }catch(e){show(e)}finally{item.saving=false;if(current===item)renderPhoto(items.indexOf(item))}
+}
+$('upload').onclick=()=>$('files').click()
+$('files').onchange=e=>{if(e.target.files.length)loadPhotos([...e.target.files]);e.target.value=''}
+document.ondragover=e=>e.preventDefault()
+document.ondrop=e=>{e.preventDefault();loadPhotos([...e.dataTransfer.files])}
+document.onpaste=e=>{
+ const files=[...e.clipboardData.files].filter(f=>f.type.startsWith('image/'))
+ if(files.length){e.preventDefault();loadPhotos(files)}
+}
+async function setupPhotos(){
+ const samples=await api('real-samples')
+ for(const sample of samples){
+ const btn=document.createElement('button'),img=new Image()
+ img.src=sample.url
+ img.alt=''
+ btn.dataset.name=sample.name
+ btn.append(img,sample.label)
+ btn.onclick=()=>loadPhotos([],sample)
+ $('samples').append(btn)
+ }
+ if(!generation)await loadPhotos([],samples[0])
+}
+init().catch(show)
+</script>  <script src="/api/video/widget.js" defer></script>
+  <script id="sagi-theme-inline">
+/* SAIG Universal Light / Dark Theme Switcher & Mobile Guard (100% Offline, Zero CDN) */
+(function () {
+  if (window.__SAGI_THEME_LOADED__) return;
+  window.__SAGI_THEME_LOADED__ = true;
+
+  const KEY = "sagi_theme_mode";
+
+  function detectNativeDark() {
+    try {
+      const bg = getComputedStyle(document.body).backgroundColor || "";
+      const m = bg.match(/\d+/g);
+      if (!m || m.length < 3) return false;
+      const lum = (0.299 * +m[0] + 0.587 * +m[1] + 0.114 * +m[2]) / 255;
+      return lum < 0.45;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function injectStyle() {
+    if (document.getElementById("sagi-theme-css")) return;
+    const s = document.createElement("style");
+    s.id = "sagi-theme-css";
+    s.textContent = `
+      html[data-sagi-invert="1"] {
+        filter: invert(0.92) hue-rotate(180deg) !important;
+        background: #111827 !important;
+      }
+      html[data-sagi-invert="1"] img,
+      html[data-sagi-invert="1"] video,
+      html[data-sagi-invert="1"] canvas,
+      html[data-sagi-invert="1"] iframe,
+      html[data-sagi-invert="1"] picture,
+      html[data-sagi-invert="1"] .no-theme-invert {
+        filter: invert(1) hue-rotate(180deg) !important;
+      }
+      #sagiThemeToggle {
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        z-index: 9985;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 13px;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.45);
+        background: rgba(15, 23, 42, 0.88);
+        color: #f8fafc;
+        font-family: system-ui, -apple-system, "Microsoft YaHei", sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+        backdrop-filter: blur(8px);
+        transition: transform 0.15s ease, background 0.15s ease;
+      }
+      #sagiThemeToggle:hover {
+        transform: translateY(-1px);
+      }
+      @media (max-width: 768px) {
+        html, body { max-width: 100vw; overflow-x: hidden; }
+        #sagiThemeToggle { right: 10px; bottom: 10px; padding: 6px 10px; font-size: 11.5px; }
+      }
+    `;
+    document.head.appendChild(s);
+  }
+
+  function init() {
+    injectStyle();
+    const nativeDark = detectNativeDark();
+    const nativeMode = nativeDark ? "dark" : "light";
+    let mode = localStorage.getItem(KEY) || nativeMode;
+    if (mode !== "light" && mode !== "dark") mode = nativeMode;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "sagiThemeToggle";
+    btn.className = "no-theme-invert";
+    btn.setAttribute("aria-label", "切换浅色/深色主题");
+
+    function apply(m) {
+      mode = m;
+      localStorage.setItem(KEY, m);
+      const shouldInvert = m !== nativeMode;
+      document.documentElement.setAttribute("data-theme", m);
+      document.documentElement.setAttribute("data-sagi-invert", shouldInvert ? "1" : "0");
+      btn.textContent = m === "dark" ? "🌙 深色模式 · 切浅色" : "☀️ 浅色模式 · 切深色";
+      btn.style.background = m === "dark" ? "rgba(15, 23, 42, 0.9)" : "rgba(255, 255, 255, 0.94)";
+      btn.style.color = m === "dark" ? "#f8fafc" : "#0f172a";
+      btn.style.borderColor = m === "dark" ? "rgba(148, 163, 184, 0.45)" : "rgba(15, 23, 42, 0.22)";
+    }
+
+    btn.onclick = () => apply(mode === "dark" ? "light" : "dark");
+    document.body.appendChild(btn);
+    apply(mode);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</html>

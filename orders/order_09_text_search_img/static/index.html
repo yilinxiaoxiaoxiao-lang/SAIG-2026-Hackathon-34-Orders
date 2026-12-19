@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#09 一句话抓拍图像检索 · 江岸区</title>
+<link rel="icon" href="/api/image/1">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09111f;color:#e6f0fc;font:14px/1.5 "Microsoft YaHei",sans-serif;color-scheme:dark;--line:rgba(56,189,248,.16);--cyan:#22d3ee;--sub:#96adc8}
+header,.row,.tools,.search,nav,label,.actions{display:flex;align-items:center;gap:10px}
+header{height:52px;padding:0 2%;background:#0f1b2e;border-bottom:1px solid var(--line);white-space:nowrap;font-size:12px}
+svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex-shrink:0}
+header>svg{width:30px;height:32px;color:var(--cyan)}header strong{font-size:16px}em{font-style:normal;color:var(--cyan)}
+.grow{flex:1;min-width:0}.engine,.match,.badge{background:#103448;color:#61e2f5;border-radius:5px;padding:4px 8px;font-size:12px}
+.guard{margin:0 auto;color:#f9c576;border:1px solid #644525;background:#2b2521;padding:4px 10px;border-radius:20px}
+time,.num{font-family:Consolas,monospace;font-variant-numeric:tabular-nums}
+time:before{content:'';display:inline-block;background:#22c55e;width:7px;height:7px;border-radius:100%;margin-right:7px}
+button,input,a,select{font:inherit;color:inherit;border-radius:7px;background:#132238;border:1px solid #2a435e;padding:7px 12px;text-decoration:none;min-width:0}
+button,a,select,label{cursor:pointer}button:hover:not(:disabled),a:hover,select:hover,.active{color:#69e8ff;border-color:#38bdf8;background:#12324a}
+button:disabled{opacity:.45;cursor:default}button svg,a svg{margin-right:5px}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #38bdf8}
+#switcher{width:121px}nav a,#zip{background:#103956;border-color:#22668a;color:#8beaff}nav>*{padding:6px 8px}
+main{width:min(96%,1600px);margin:20px auto}
+.panel,article,dialog{background:#0f1b2e;border:1px solid var(--line);border-radius:12px}
+.search{padding:12px 14px 12px 20px;gap:14px}.search>svg{width:24px;height:24px;color:var(--cyan)}
+.search:focus-within{border-color:#2988b7}#q{background:none;border:none;outline:none;padding:7px 0;font-size:17px}
+#submit{padding:10px 30px;background:#22d3ee;color:#062431;font-weight:bold;border:0;font-size:16px}#submit:hover{background:#67e8f9}
+small,.muted,.tools label{color:var(--sub);font-size:13px}
+.layout{display:grid;grid-template-columns:264px 1fr;gap:22px;margin-top:18px}
+aside{display:flex;flex-direction:column;gap:16px}aside section{padding:17px}h2,p,h3{margin:0}h2{font-size:17px}h3{font-size:15px}h3 svg,.group svg,.tools h2 svg{color:var(--cyan);margin-right:7px}
+.plain{border:0;background:none;padding:3px;color:#63cfff;font-size:13px}
+.group{margin-top:16px;color:#a6bcd4;font-size:13px}.chips,#cams,#parsed,.tags{display:flex;gap:7px;flex-wrap:wrap}
+.chips,#cams{margin-top:9px}.chips button{border-radius:20px;padding:5px 11px;font-size:13px}
+#cams{display:grid;grid-template-columns:1fr 1fr;gap:10px 4px}label{gap:6px;font-size:13px}
+input[type=checkbox]{width:16px;height:16px;margin:0;accent-color:#22d3ee;cursor:pointer}
+.dates{gap:5px;margin-top:8px}.dates input{padding:5px;background:#091525;width:46%;font-size:13px}
+details{border-top:1px solid var(--line);padding-top:12px;margin-top:16px}summary{cursor:pointer;color:#69c9f8;font-size:13px}
+details button{display:block;width:100%;margin-top:6px;text-align:left;font-size:12px}
+.tools{min-height:40px;gap:14px}.tools button{font-size:13px}.tools h2 span{color:var(--cyan);margin-left:5px}
+#parsed{align-items:center;color:var(--sub);font-size:13px;margin:10px 0 14px;min-height:26px}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+article{position:relative;overflow:hidden}article:hover{border-color:#3282ab}article:has(:checked){border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan)}
+.preview{display:block;width:100%;padding:0;border:none;border-radius:0;cursor:zoom-in}
+img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain}
+.pick{position:absolute;right:9px;top:9px;background:#061225c9;padding:6px;border-radius:6px}
+.info{padding:12px 14px}.info b{font-size:16px}.info .num{font-size:17px}
+.badge{font:12px Consolas;color:#b1c8e2;background:#20334b;padding:3px 6px}
+.tags{margin:10px 0;gap:5px}.tags span{padding:3px 7px;font-size:12px;border-radius:5px}
+.attr{color:#aec2db;background:#192b43}.actions{font-size:12px;color:var(--sub);border-top:1px solid var(--line);padding-top:9px}
+.actions strong{color:#58e5d0;font: bold 15px Consolas}.actions svg{width:15px;height:15px}
+#empty{text-align:center;padding:70px 15px;color:var(--sub)}dialog{width:min(1080px,95vw);padding:17px;color:inherit}dialog::backdrop{background:#020812e3}
+dialog img{max-height:60vh;background:#060e1b;margin:12px 0}#metrics{display:flex;gap:10px;margin:12px 0;flex-wrap:wrap}#metrics div{background:#132a42;padding:10px;border-radius:7px;flex:1}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#12334b;padding:10px 20px;border:1px solid #38bdf8;border-radius:8px}#toast:empty{display:none}
+@media(max-width:1430px){.engine{display:none}}@media(max-width:1210px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tools,header{flex-wrap:wrap}header{height:auto;padding:9px 2%}.guard{order:4;width:100%;text-align:center}nav{margin-left:auto}.layout{gap:14px}}
+@media(max-width:820px){.layout{display:flex;flex-direction:column}aside{display:grid;grid-template-columns:1fr 1fr}.search small,.brand{display:none}.tools{gap:8px}.search{padding:10px;gap:6px}#submit{padding:9px 13px}.row{flex-wrap:wrap}}
+@media(max-width:580px){#grid,aside{grid-template-columns:1fr}.guard{white-space:normal;font-size:11px}main{margin:12px auto;width:94%}header{gap:5px}nav{margin-left:0}#q{font-size:14px}.search>svg{display:none}.tools h2{width:100%}aside{gap:8px}aside section{padding:12px}.group{margin-top:9px}}
+
+.verify{margin-top:12px;padding:12px 15px;background:linear-gradient(115deg,#102641,#0c192c)}
+.verify .row{flex-wrap:wrap;gap:8px}
+#accuracy{color:#86efff;background:#10384c;font-size:12px;border-radius:18px;padding:4px 10px;font-variant-numeric:tabular-nums}
+.verify-controls{display:flex;gap:6px;margin-left:auto}
+.verify-controls button{font-size:13px;padding:6px 12px}
+#play{background:#11516b;color:#b7f5ff;border-color:#268aaa;min-width:100px}
+#cases{display:grid;grid-template-columns:repeat(10,minmax(112px,1fr));overflow-x:auto;gap:8px;scrollbar-width:thin;scrollbar-color:#296180 transparent;padding:4px 2px;margin:6px -2px 3px}
+.case{padding:0 0 5px;position:relative;overflow:hidden;font-size:12px;white-space:nowrap;color:#c9d9ed}
+.case[aria-current=true]{border-color:#53e4ff;box-shadow:0 0 0 1px #53e4ff;color:#8deeff;background:#123550}
+.case img,.excluded{height:52px;margin-bottom:5px;object-fit:cover}
+.excluded{display:grid;place-items:center;background:repeating-linear-gradient(135deg,#102c38 0 7px,#113340 7px 8px);color:#68d8bb;font-size:24px}
+.case b,.case i{position:absolute;top:3px;font: bold 11px/19px "Microsoft YaHei",sans-serif;border-radius:4px}
+.case b{left:3px;padding:0 5px;color:#291800;background:#ffca70}
+.case.negative b{background:#64e2b8;color:#063b31}
+.case i{right:3px;width:19px;background:#082835;font-size:14px}
+.case i:empty{display:none}
+.pass{color:#63e8bb}.fail{color:#ff9999}
+#comparison{font-size:13px;min-height:20px}
+@media(max-width:820px){
+ .verify{padding:10px}.verify-controls{width:100%}.verify-controls button{flex:1;padding:8px 2px}
+ .layout>aside{order:1}
+ #cases{grid-template-columns:repeat(10,116px)}
+}
+</style>
+<header>
+<svg viewBox="0 0 32 32"><path d="M16 2 29 7v9Q28 25 16 30 4 25 3 16V7Z"/><circle cx="15" cy="14" r="5"/><path d="m19 18 5 5"/></svg>
+<strong><span class="brand">江岸区公共安全视觉 AI · </span><em>#09</em> 一句话抓拍图像检索</strong>
+<span class="engine">本地语义 + 非生物外观索引 · 离线</span>
+<span class="guard">AI 风险提示 · 仅供值班人员人工复核 · 100% 本地离线 · 无人脸识别</span>
+<nav><select id="switcher" aria-label="T01 专项切换"><option value="">T01 专项切换</option></select><a id="board">← 返回 #10 统一指挥舱</a></nav><time></time>
+</header>
+<main>
+<form id="form" class="search panel">
+<svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input type="search" class="grow" id="q" maxlength="160" placeholder="描述时间、地点、衣着或随身物品，例如「下午三点后穿红袄背黑书包」" aria-label="检索描述" autocomplete="off">
+<small>2026-10-16　·　32 张合成抓拍</small><button id="submit">检索</button>
+</form>
+<section class="panel verify" aria-labelledby="verify-title">
+<div class="row">
+<h3 id="verify-title">🎬 10组检索轮播验真（6正例 + 4反例）</h3>
+<span id="accuracy">已验 0/10 · 视觉检索准确率 —</span>
+<div class="verify-controls">
+<button id="backCase">◀ 上一组</button><button id="play" aria-pressed="false">▶ 自动轮播</button><button id="nextCase">下一组 ▶</button>
+</div></div>
+<div id="cases"></div>
+<p id="comparison" class="muted" role="status">点击卡片或自动轮播，核对首图与预期。命中阈值 ≥ 80%</p>
+</section>
+<div class="layout">
+<aside>
+<section class="panel">
+<div class="row"><h3 class="grow"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18M8 4v4m8 2v4M9 16v4"/></svg>组合筛选</h3><button class="plain" id="reset">重置全部</button></div>
+<div class="group">抓拍时段</div>
+<div class="row dates"><input type="time" aria-label="开始时间" id="start">–<input type="time" aria-label="结束时间" id="end"></div>
+<div class="group">摄像头点位 · 可多选</div><div id="cams"></div>
+</section>
+<section class="panel">
+<h3><svg viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7Z"/></svg>快速查询</h3>
+<div id="quick"></div>
+<details><summary>查看全部 10 条评测例句</summary><div id="examples"></div></details>
+</section>
+</aside>
+<section style="min-width:0">
+<div class="tools"><h2>候选图片 <span id="count"></span></h2><small class="grow" id="speed" aria-live="polite"></small>
+<label><input id="all" type="checkbox">全选</label><small id="selected"></small>
+<button id="copy" disabled><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>复制线索摘要</button>
+<button id="zip" disabled><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>打包导出 ZIP</button></div>
+<div id="parsed"></div><div id="empty" hidden></div><div id="grid"></div>
+</section></div>
+<dialog id="detail"><div class="row"><h2 class="grow" id="title"></h2><button id="prev">← 上一张</button><span id="position"></span><button id="next">下一张 →</button><button id="close">关闭</button></div>
+<img id="large" alt="合成抓拍原图"><div class="row"><p class="grow" id="reason"></p><a id="download">下载原图</a></div><div id="metrics"></div>
+<small>像素验证按标注区域内的颜色吻合率计算。色彩置信度取指定颜色区域的均值，未指定颜色时取三区均值。仅供人工复核。</small></dialog>
+<div role="status" id="toast"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const board=location.protocol + '//' + location.hostname + ':8010/'
+$('board').href=board
+const modules=['人群风险','交通流量','跌倒检测','冲突检测','异常聚集','刀具提示','跨镜追踪','特殊装束与遮面提示','抓拍检索']
+modules.forEach((name,i)=>$('switcher').add(new Option('#0'+(i+1)+' '+name,8001+i)))
+$('switcher').onchange=e=>{if(e.target.value)location.href=location.protocol+'//'+location.hostname+':'+e.target.value+'/'}
+function tick(){document.querySelector('time').textContent=new Date().toTimeString().slice(0,8)}
+tick();setInterval(tick,1000)
+let rows=[],seq=0,current=0,query='',filters=[],timer
+const selected=new Set()
+function toast(text){
+ clearTimeout(timer)
+ $('toast').textContent=text
+ timer=setTimeout(()=>$('toast').textContent='',2600)
+}
+async function api(url,opt){
+ const r=await fetch(url,opt)
+ if(!r.ok)throw Error(r.status===422?'请检查时间或筛选条件':'本地请求失败，请检查服务状态')
+ return r
+}
+function sync(){
+ const n=selected.size
+ $('all').checked=n>0&&n===rows.length
+ $('all').indeterminate=n>0&&n<rows.length
+ $('all').disabled=!rows.length
+ $('selected').textContent='已选 '+n+' 张'
+ $('zip').disabled=!n
+ $('copy').disabled=!rows.length
+ $('copy').title=n?'复制已选图片的线索':'复制全部候选的线索'
+}
+function review(i){
+ pause()
+ current=(i+rows.length)%rows.length
+ const a=rows[current]
+ $('title').textContent='人工复核　'+a.location+' · CAM 0'+a.camera+'　'+a.time
+ $('position').textContent=(current+1)+' / '+rows.length
+ $('prev').disabled=$('next').disabled=rows.length===1
+ $('large').src='/api/image/'+a.id
+ $('download').href=$('large').src+'?download=true'
+ $('reason').textContent='命中依据　'+(a.reasons.join(' · ')||'全库浏览')+'　｜　色彩置信度 '+a.confidence+'%'
+ $('metrics').innerHTML=Object.entries(a.checks).map(([k,v],j)=>`<div>${a.tags[j]}　<em>${v}%</em><br><small>${k}区域 · 像素吻合率</small></div>`).join('')
+ if(!$('detail').open)$('detail').showModal()
+}
+$('prev').onclick=()=>review(current-1)
+$('next').onclick=()=>review(current+1)
+$('detail').onkeydown=e=>{
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();review(current+(e.key==='ArrowLeft'?-1:1))}
+}
+$('close').onclick=()=>$('detail').close()
+function card(a,i){
+ const labels=[...new Set([...a.reasons,...a.tags])]
+ return `<article>
+ <button class="preview" data-i="${i}"><img decoding="async" src="/api/image/${a.id}" alt="复核 ${a.location} ${a.time}"></button>
+ <label class="pick"><input type="checkbox" value="${a.id}" aria-label="勾选图片 ${a.id}"></label>
+ <div class="info"><div class="row"><b>${a.location}</b><span class="badge">CAM 0${a.camera}</span><span class="grow"></span><span class="num">${a.time}</span></div>
+ <div class="tags">${labels.map(t=>a.reasons.includes(t)?`<span class="match">✓ ${t}</span>`:`<span class="attr">${t}</span>`).join('')}</div>
+ <div class="actions"><span>色彩置信度</span><strong class="grow">${a.confidence}%</strong><a class="plain" href="/api/image/${a.id}?download=true"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>下载原图</a></div></div></article>`
+}
+
+const cases=[
+ {"q": "下午3点后穿红外套、背黑色双肩包的人", "label": "时段+红衣+黑包", "target": 1},
+ {"q": "中午白上衣蓝裤子拖蓝色拉杆箱", "label": "中午+白衣+蓝箱", "target": 9},
+ {"q": "凌晨2点在黎黄陂路穿红外套打紫伞的人", "label": "库外时段组合", "target": 0},
+ {"q": "拉红色行李箱的游客", "label": "红行李箱命中", "target": 3},
+ {"q": "早上在江汉路打黄伞的蓝衣行人", "label": "早间+黄伞+蓝衣", "target": 4},
+ {"q": "晚上11点在汉口江滩骑紫色单车穿白衣", "label": "无匹配组合", "target": 0},
+ {"q": "上午10点到12点在江滩骑黄色单车", "label": "时段+黄单车", "target": 6},
+ {"q": "早上6点在巴公房子拉绿色行李箱打黑伞", "label": "冲突多属性", "target": 0},
+ {"q": "17:00至18:00江滩撑蓝伞穿粉色外套", "label": "傍晚+蓝伞+粉衣", "target": 10},
+ {"q": "上午8点在江汉路穿黑衣骑红色电动车提白袋", "label": "库外多条件", "target": 0}
+]
+const scores=new Map()
+const pad=n=>String(n).padStart(2,'0')
+let activeCase=-1,cycle
+cases.forEach(({q,label,target},i)=>{
+ const button=document.createElement('button')
+ button.className=target?'case':'case negative'
+ button.title=q
+ button.innerHTML=(target?`<img src="/api/image/${target}" alt="">`:'<span class="excluded" aria-hidden="true">∅</span>')+
+  `<b>${pad(i+1)} ${target?'正':'反'}</b><i></i>${label}`
+ button.onclick=()=>choose(i)
+ $('cases').append(button)
+})
+function pause(){
+ clearInterval(cycle)
+ cycle=null
+ $('play').textContent='▶ 自动轮播'
+ $('play').setAttribute('aria-pressed','false')
+}
+function choose(i){
+ pause()
+ verifyCase(i)
+}
+function verifyCase(i){
+ activeCase=(i+cases.length)%cases.length
+ const test=cases[activeCase]
+ const strip=$('cases'),button=strip.children[activeCase]
+ for(const b of strip.children)b.setAttribute('aria-current',String(b===button))
+ strip.scrollLeft+=button.getBoundingClientRect().left-strip.getBoundingClientRect().left-(strip.clientWidth-button.offsetWidth)/2
+ $('q').value=test.q
+ clearFilters()
+ $('comparison').className='muted'
+ $('comparison').textContent=pad(activeCase+1)+' · '+test.q+' · 检索中…'
+ run(activeCase)
+}
+function score(i){
+ const {target}=cases[i],top=rows[0]
+ const hit=rows.length>=1 && top.confidence>=80
+ const ok=hit===Boolean(target) && (target?top?.id===target:rows.length===0)
+ scores.set(i,ok)
+ const mark=$('cases').children[i].querySelector('i')
+ mark.textContent=ok?'✓':'✕'
+ mark.className=$('comparison').className=ok?'pass':'fail'
+ const expected=target?'首图 #'+pad(target):'0 条'
+ const actual=top?'首图 #'+pad(top.id)+' · '+top.confidence+'%':'0 条'
+ $('comparison').textContent=pad(i+1)+' · 预期 '+expected+'　实际 '+actual+'　'+(ok?'✓ 通过':'✕ 未通过')
+ const rate=Math.round([...scores.values()].filter(Boolean).length*100/scores.size)
+ $('accuracy').textContent='已验 '+scores.size+'/10 · 视觉检索准确率 '+rate+'%'
+}
+$('backCase').onclick=()=>choose(activeCase<0?cases.length-1:activeCase-1)
+$('nextCase').onclick=()=>choose(activeCase+1)
+$('play').onclick=()=>{
+ if(cycle)return pause()
+ $('play').textContent='⏸ 暂停'
+ $('play').setAttribute('aria-pressed','true')
+ const advance=()=>verifyCase(activeCase+1)
+ advance()
+ cycle=setInterval(advance,2800)
+}
+$('q').oninput=pause
+async function run(caseIndex=null){
+ if(caseIndex===null){
+  pause()
+  if(activeCase>=0){
+   $('cases').children[activeCase].removeAttribute('aria-current')
+   activeCase=-1
+   $('comparison').className='muted'
+   $('comparison').textContent='手动检索不计入验真成绩 · 点击卡片继续验真'
+  }
+ }
+
+ const id=++seq,p=new URLSearchParams()
+ for(const k of ['q','start','end'])if($(k).value)p.set(k,$(k).value)
+ document.querySelectorAll('#cams input:checked').forEach(c=>p.append('camera',c.value))
+ $('detail').close()
+ selected.clear();rows=[];sync()
+ $('grid').replaceChildren();$('parsed').replaceChildren();$('empty').hidden=true
+ $('count').textContent='';$('speed').textContent='检索中…'
+ document.querySelectorAll('#quick button').forEach(b=>b.classList.toggle('active',b.textContent===p.get('q')))
+ try{
+  const t=performance.now(),data=await (await api('/api/search?'+p)).json()
+  if(id!==seq)return
+  rows=data.items;query=p.get('q')||'';filters=data.filters
+  $('count').textContent=rows.length+' 张'
+  $('speed').textContent='耗时 '+Math.round(performance.now()-t)+' ms'
+  $('parsed').innerHTML=(filters.length?'解析条件 '+filters.map(x=>`<span class="match">${x}</span>`).join(''):data.warning?'未识别条件':'全部点位 · 全天')+'<span class="grow"></span><small>按色彩置信度排序 ↓</small>'
+  $('empty').hidden=!!rows.length
+  $('empty').textContent=data.warning||'暂无匹配图片，请放宽时段、点位或描述条件。'
+  $('grid').innerHTML=rows.map(card).join('')
+  sync()
+  if(caseIndex!==null)score(caseIndex)
+ }catch(e){
+  if(id!==seq)return
+  $('speed').textContent=e.message
+  if(caseIndex!==null){
+   pause()
+   $('comparison').textContent='本次检索失败，未更新成绩，请重试'
+  }
+ }
+}
+$('grid').onclick=e=>{const b=e.target.closest('button');if(b)review(Number(b.dataset.i))}
+$('grid').onchange=e=>{
+ const id=Number(e.target.value)
+ if(e.target.checked)selected.add(id);else selected.delete(id)
+ sync()
+}
+$('all').onchange=()=>{
+ selected.clear()
+ document.querySelectorAll('.pick input').forEach(c=>{
+  c.checked=$('all').checked
+  if(c.checked)selected.add(Number(c.value))
+ })
+ sync()
+}
+$('form').onsubmit=e=>{e.preventDefault();run()}
+for(const k of ['start','end','cams'])$(k).onchange=()=>run()
+function clearFilters(){
+ $('start').value=$('end').value=''
+ document.querySelectorAll('#cams input').forEach(c=>c.checked=false)
+}
+$('reset').onclick=()=>{
+ $('q').value=''
+ clearFilters()
+ run()
+}
+$('zip').onclick=async()=>{
+ const ids=[...selected]
+ $('zip').disabled=true
+ try{
+  const r=await api('/api/export',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(ids)})
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(await r.blob());a.download='captures.zip';a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+  toast('已打包 '+ids.length+' 张合成抓拍')
+ }catch(e){toast(e.message)}finally{sync()}
+}
+$('copy').onclick=async()=>{
+ const list=rows.filter(a=>!selected.size||selected.has(a.id))
+ const text=['江岸区 #09 · 2026-10-16 合成图库 · 仅供人工复核',
+ '描述：'+(query||'未指定')+'　条件：'+(filters.join('、')||'全库'),
+ ...list.map(a=>`#${a.id} CAM 0${a.camera} ${a.location} ${a.time} ｜ ${a.tags.join('、')} ｜ 色彩置信度 ${a.confidence}%`)].join('\n')
+ try{await navigator.clipboard.writeText(text);toast('已复制 '+list.length+' 张候选图的线索摘要')}
+ catch{window.prompt('请手动复制检索线索摘要',text)}
+}
+function example(parent,text){
+ const b=document.createElement('button')
+ b.textContent=text;b.onclick=()=>{$('q').value=text;run()};parent.append(b)
+}
+async function init(){
+ const o=await (await api('/api/options')).json()
+ $('cams').innerHTML=o.sites.map((s,i)=>`<label><input type="checkbox" value="${i+1}">0${i+1} ${s}</label>`).join('')
+ for(const [group,words] of Object.entries({'衣着特征':['红色外套','蓝衣黑裤','白上衣','黄袄'],'随身物品':['双肩包','行李箱','手提袋','雨伞'],'车辆与点位':['电驴','自行车','黎黄陂路','汉口江滩','巴公房子']})){
+  const h=document.createElement('div'),box=document.createElement('div')
+  h.className='group';h.textContent=group;box.className='chips'
+  $('quick').append(h,box);words.forEach(q=>example(box,q))
+ }
+ o.examples.forEach(q=>example($('examples'),q))
+ run()
+}
+init().catch(e=>$('speed').textContent=e.message)
+</script>  <script src="/api/video/widget.js" defer></script>
+  <script src="/static/sagi_theme.js" defer></script>
+</html>

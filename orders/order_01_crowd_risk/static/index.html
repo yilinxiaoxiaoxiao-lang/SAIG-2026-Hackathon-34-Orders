@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1526">
+  <title>平安街区 · 客流风险预警</title>
+  <link rel="icon" href="/static/badge.svg">
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/dashboard.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap mast">
+      <div class="brand"><img src="/static/badge.svg" alt="" width="40" height="44"><h1>江岸区公共安全视觉 AI · #01 客流预警</h1><strong id="engine">YOLO11n ONNX · 离线</strong></div>
+      <div class="notice"><i data-icon="shield"></i><span>AI 客流风险提示 · 仅供值班人员人工复核 · 本地离线运行 · 无人脸识别</span></div>
+      <div class="health">
+        <select id="switch" aria-label="T01 专项切换"><option value="">T01 专项切换</option></select>
+        <a id="board">← #10 指挥舱</a><span id="health">连接中</span><time id="clock"></time>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="tools">
+      <div class="location"><i data-icon="pin"></i><h2 id="site">黎黄陂路广场</h2><span id="tag">模拟场景</span></div>
+      <div class="actions">
+        <button id="guide" class="quiet" aria-label="使用说明" title="使用说明"><i data-icon="help"></i></button>
+        <button id="logs"><i data-icon="history"></i>复核记录<span id="logCount" hidden></span></button>
+        <button class="primary" id="import"><i data-icon="upload"></i>导入图片</button>
+      </div>
+    </div>
+    <div class="grid">
+      <section class="card viewer" id="viewer" aria-label="客流图像与绘制工具">
+        <div class="paneltop">
+          <h3><i data-icon="focus"></i>区域监测</h3>
+          <div class="edit">
+            <button id="draw" title="重绘选中区域"><i data-icon="polygon"></i>划定区域</button>
+            <button id="gate" title="点击两个端点，箭头指向进入侧"><i data-icon="line"></i>计数线</button>
+            <button id="reset" class="icon" title="还原区域与计数线" aria-label="还原区域与计数线"><i data-icon="reset"></i></button>
+            <span class="sep"></span>
+            <button id="expand" class="icon" title="切换全屏" aria-label="切换全屏"><i data-icon="expand"></i></button>
+          </div>
+        </div>
+        <div id="stage">
+          <canvas tabindex="0" id="scene" aria-label="人群分布图，可在划定区域或计数线模式下点击标记，方向键移动、空格落点、回车完成"></canvas>
+          <div class="timechip"><i data-icon="bolt"></i><span id="speed">分析中</span></div>
+          <div class="scale" id="key">低<span></span>高</div>
+          <div id="busy" role="status">正在本地分析…</div>
+          <div class="drawing" id="drawing" hidden>
+            <span id="instruction"></span>
+            <button id="undo">撤销</button><button id="cancel">取消</button><button id="finish" class="primary">完成</button>
+          </div>
+        </div>
+        <div class="layers">
+          <button class="quiet" id="original" aria-pressed="false">原图</button>
+          <label><input type="checkbox" id="heat" checked><span class="toggle"></span>密度热力图</label>
+          <div class="alpha"><label for="opacity">透明度</label><input id="opacity" type="range" min="0" max="100" value="66"><output id="alpha">66%</output></div>
+          <span class="sep"></span>
+          <label><input type="checkbox" id="dots"><span class="toggle"></span>目标点位</label>
+          <label title="仅模糊画面顶部四分之一，不能保证完整脱敏"><input type="checkbox" id="privacy"><span class="toggle"></span>顶部虚化</label>
+          <label id="crossLayer" title="只标记最后两帧，青色进入，蓝色离开" hidden><input type="checkbox" id="cross"><span class="toggle"></span>末帧过线</label>
+          <button id="reverse" class="quiet" title="反向后进出计数互换"><i data-icon="reverse"></i>反转方向</button>
+        </div>
+        <div class="dropHint">支持拖入真实照片或 Ctrl+V 粘贴截图离线研判</div>
+      </section>
+      <aside>
+        <section class="card overview">
+          <div class="paneltop">
+            <h3><i data-icon="pulse"></i>风险提示</h3>
+            <button id="settings" class="quiet"><i data-icon="sliders"></i>阈值设置</button>
+          </div>
+          <div id="tabs" hidden></div>
+          <div class="metrics">
+            <div><div class="dim">区域人数</div><strong id="count">—</strong><span>人</span></div>
+            <div><div class="dim">区域密度</div><strong id="density">—</strong><span id="unit">人/㎡</span></div>
+            <div class="risk" id="risk"><i data-icon="alert"></i><span>分析中</span></div>
+          </div>
+          <div class="meter" aria-label="四级预警阈值">
+            <div class="bar"><b></b><b></b><b></b><b></b><span id="pointer"></span></div>
+            <div class="ticks"><span>0</span><span></span><span></span><span></span><span>+</span></div>
+          </div>
+          <div class="flux">
+            <span><i data-icon="in"></i>进入 <b id="enter">—</b> 人</span>
+            <span><i data-icon="out"></i>离开 <b id="exit">—</b> 人</span>
+            <small id="flowHint"></small>
+          </div>
+          <button class="primary wide" id="review"><i data-icon="user"></i>进入人工复核</button>
+        </section>
+        <section class="card chart">
+          <div class="paneltop"><h3><i data-icon="trend"></i>客流趋势</h3><span class="dim">未来 10 分钟</span></div>
+          <div class="legend"><span id="past">历史人数</span><span id="predicted">预测人数</span><small>单位 · 人</small></div>
+          <div class="plot"><svg id="plot" role="img" aria-label="人数趋势折线图"></svg><output id="tooltip" hidden></output></div>
+          <p id="eta"></p>
+        </section>
+      </aside>
+      <section class="card verify" aria-labelledby="verifyTitle">
+        <div class="verifyHead">
+          <h3 id="verifyTitle">🎬 10图真图轮播验真（6正例 + 4反例）</h3>
+          <output id="score">待验 0/10</output>
+          <div class="verifyControls">
+            <button id="prev" disabled>◀ 上一张</button>
+            <button id="play" class="primary" aria-pressed="false" disabled>▶ 自动轮播</button>
+            <button id="next" disabled>下一张 ▶</button>
+          </div>
+        </div>
+        <div id="strip"></div>
+        <p id="compare" role="status">选择图片或自动轮播，实测全图人数</p>
+      </section>
+    </div>
+    <section class="samples" aria-label="模拟场景">
+      <div class="traytitle"><button id="realTab" aria-pressed="true"><i data-icon="layers"></i>模拟实景图 · YOLO11n 实测</button><button id="baseTab" aria-pressed="false">6 组标准基准图</button></div>
+      <div id="samples"></div>
+    </section>
+  </main>
+  <dialog id="modal"><div class="paneltop"><h3 id="modalTitle"></h3><button class="icon" id="close" aria-label="关闭"><i data-icon="x"></i></button></div><div id="body"></div></dialog>
+  <div role="status" id="toast" hidden></div>
+  <template id="importTpl">
+    <p>请选择获授权的街景照片或截图，仅在本机处理。</p>
+    <label id="drop"><i data-icon="upload"></i><b>选择或拖入本地图片</b><span>JPG、PNG、WebP、BMP · 每张不超过 12 MB</span>
+      <input type="file" id="files" multiple accept="image/jpeg,image/png,image/webp,image/bmp"></label>
+    <p id="filenames">可选择 1–12 张图片。序列须为同一机位、相同尺寸，按文件名自然顺序排列，最后一张为当前画面。</p>
+    <div class="fields"><label>整幅面积（㎡，选填）<input type="number" id="uploadArea" min="0.01" step="any" placeholder="未标定时按万像素"></label>
+    <label>帧间隔（分钟）<input type="number" id="interval" min=".01" max="120" step="any" value="2"></label></div>
+    <p>单张图仅统计人数和密度。序列可划计数线估计进出量，间隔过大容易错配。图片只在本机处理。</p>
+    <button class="primary wide" id="run" disabled>开始本地分析</button>
+  </template>
+  <template id="settingsTpl">
+    <p id="rangeInfo"></p>
+    <div id="bounds"></div>
+    <div id="calibration"><label>整幅图片对应面积（㎡）<input type="number" id="area" min=".01" max="1000000" step="any" placeholder="未标定 · 按万像素"></label><small>按选区占比估算面积，未校正透视。请按当前单位设置阈值。</small></div>
+    <p id="preview" role="status"></p>
+    <div class="end"><button id="defaults">恢复默认</button><button class="primary" id="done">完成</button></div>
+  </template>
+  <template id="reviewTpl">
+    <div id="snapshot"></div>
+    <label>人工复核意见<select id="decision"><option value="">请选择复核意见</option><option>画面与提示相符</option><option>疑似误报</option><option>需继续观察</option></select></label>
+    <label>已完成人工操作<select id="action"><option value="">请选择实际操作</option><option>已人工核对</option><option>已记录待复查</option><option>已另行线下反馈</option></select></label>
+    <p>仅在本机保存本次复核记录，不保存图片，不发送通知，不自动执行处置。</p>
+    <div class="handoff"><button id="copySummary">复制警情摘要</button><a id="handoff" target="_blank" rel="noopener noreferrer">携带摘要前往 #10 指挥舱 ↗</a></div>
+    <small>摘要随链接打开，请在指挥舱人工录入。不会自动上报。</small>
+    <button class="primary wide" id="save" disabled>保存复核记录</button>
+  </template>
+  <template id="guideTpl">
+    <h4>划定监测区域</h4>
+    <p>在画面上依次点选至少 3 个顶点，点击首点或“完成”闭合。可拖动顶点微调，按 Esc 取消。双区域样本可切换 A / B 区分别重绘。边界上的检测点计入区域。</p>
+    <h4>估计进出人数</h4>
+    <p>使用出入口样本或导入同一机位的连续图片。依次点击两个端点画线，黄色箭头指向进入侧。进出量统计整条线上的累计跨越次数，与选区内人数变化分开计算。打开“末帧过线”，可核对最后两帧间的跨线方向，青色为进入，蓝色为离开。</p>
+    <h4>理解提示与预测</h4>
+    <p>四级提示按区域平均密度计算。热力图反映全图局部聚集程度。模拟场景含模拟历史，改变区域后只用实际可重算的图帧。单张图无历史时显示持平基线。</p>
+    <p>请仅使用获授权的图片。顶部虚化仅遮盖画面上方四分之一。遮挡、阴影、视角与跨帧位移会影响估计，结果须由值班人员人工复核。</p>
+  </template>
+  <script src="/api/video/widget.js" defer></script>
+  <script src="/static/sagi_theme.js" defer></script>
+</body>
+</html>

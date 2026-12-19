@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; media-src 'self' blob:; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'">
+<title>江岸区公共安全视觉 AI · 车辆穿行步行区研判</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09111f;color:#edf5ff;font:14px/1.5 "Microsoft YaHei",sans-serif;--line:#1d3852;--cyan:#22d3ee;--muted:#9bb1cc}
+header,nav,.row,.stat,section{display:flex;align-items:center;gap:10px}header{background:#0f1b2e;height:52px;padding:0 1.7%;border-bottom:1px solid var(--line);font-size:13px}
+h1,h2,p{margin:0}h1,h2{font-size:16px}h1 span,.cyan{color:var(--cyan)}small,footer,#timing,.muted{color:var(--muted);font-size:13px}
+.push{margin-left:auto}.badge,.policy,#pending{border-radius:30px;padding:4px 10px;background:#113149;color:#6deaff;font-size:12px;white-space:nowrap}
+.policy{margin:auto;color:#b4c9de;background:#16263b}time,b{font-family:Consolas,monospace}time:before{content:'●';color:#22c55e;margin-right:7px}
+main{width:96%;max-width:1540px;margin:18px auto}button,select,a,input{font:inherit;color:inherit;border:1px solid #2b4864;border-radius:7px;background:#13253c;padding:7px 13px;cursor:pointer;text-decoration:none}
+button:hover,a:hover,select:hover{border-color:var(--cyan)}.primary{background:#22d3ee;color:#062035;font-weight:bold;border-color:transparent}button:disabled{opacity:.5;cursor:default}
+a,header select{padding:5px 9px}a,button[aria-pressed=true]{color:#62e5ff;border-color:#24708c;background:#11344a}
+section{gap:14px;margin:15px 0}.stat,article,aside{background:#0f1b2e;border:1px solid var(--line);border-radius:12px;min-width:0}
+.stat{flex:1;height:78px;padding:0 20px;color:#bed0e5;gap:14px}.stat b{font-size:32px;color:#f3f8ff;margin-left:auto}.stat svg{color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent);padding:9px;border-radius:10px;width:42px;height:42px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 365px;gap:16px}article,aside{padding:15px 16px}article .row button,aside button{padding:5px 10px;font-size:13px}
+h2:before{content:'';display:inline-block;width:3px;height:15px;vertical-align:-2px;margin-right:9px;background:var(--cyan);border-radius:2px}
+#view{display:block;width:100%;border-radius:7px;margin:13px 0;background:#09111f;max-height:calc(100vh - 346px);object-fit:fill}
+#legend{gap:20px;font-size:12px}#legend i{display:inline-block;width:12px;height:10px;margin-right:6px;border:2px solid #ff5757}#legend i.zone{border:1px dashed #ffc342;background:#ffbf3430}
+aside{display:flex;flex-direction:column}#pending{background:#42252e;color:#ff9898}#queue{overflow:auto;flex:1 1 0;min-height:300px;scrollbar-width:thin;scrollbar-color:#2e4b67 transparent}
+.alert{margin-top:12px;padding:13px;background:#132238;border:1px solid #263d57;border-radius:9px;cursor:pointer}.alert:hover,.alert.active{border-color:#38bdf8}.alert p{color:#ffb866;margin:6px 0;font-size:13px}.alert strong span{color:#ff8b89;margin-right:9px}.alert canvas{width:86px;height:67px;object-fit:cover;border-radius:5px}.alert .row{gap:12px}.actions{margin-top:11px;display:flex;gap:9px}.actions button{flex:1}.actions button:first-child{color:#ffaca7;background:#392530;border-color:#73404b}
+#zoom{width:100%;height:auto;margin-top:10px;border-radius:5px}.totals{padding-top:12px;margin-top:10px;border-top:1px solid var(--line);font-size:13px;color:#b7cbe1}.totals b{font-size:17px;color:white}footer{margin-top:12px;font-size:12px}
+#msg{color:#ffca73}#msg:not(:empty){padding:8px}dialog{background:#102139;color:white;border:1px solid #2b4864;border-radius:12px}dialog::backdrop{background:#030918aa}dialog label{display:block;margin:14px 0}input[type=number]{width:92px}body.drag article{outline:2px dashed var(--cyan)}[hidden]{display:none!important}
+@media(max-width:1270px){header,nav,.row{flex-wrap:wrap}header{height:auto;padding:8px}.policy{order:9}.grid{grid-template-columns:minmax(0,1fr) 335px}#view{max-height:none}}
+@media(max-width:950px){.grid{grid-template-columns:1fr}section{flex-wrap:wrap}.stat{flex:1 1 42%;padding:8px}.policy{white-space:normal}#queue{flex:auto}.stat svg{width:34px;height:34px;padding:5px}}
+#verify{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:10px}
+#verify .row{flex-wrap:wrap;gap:7px}
+#verify h2{font-size:15px}
+#strip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:9px 0}
+#strip button{position:relative;padding:0;overflow:hidden;height:58px;background:#071522}
+#strip img{width:100%;height:100%;object-fit:cover}
+#strip span,#strip b{position:absolute;left:0;bottom:0;background:#041122d9;color:#fff;font-size:12px;padding:0 5px;border-radius:0 5px 0 0}
+#strip b{inset:0 0 auto auto;border-radius:0 0 0 5px}
+#strip [aria-current=true]{outline:2px solid var(--cyan);outline-offset:0}
+#verify .pass{color:#52ebbb}#verify .fail{color:#ff8989}
+#compare{font-size:13px;color:#bdd2e8;display:flex;flex-wrap:wrap;gap:3px 14px}
+#compare strong{margin-left:auto}
+@media(max-width:700px){
+ #strip{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #strip button{height:49px}
+ #verify .push{margin:0;width:100%}
+ #verify .push button{flex:1;padding:6px 2px}
+ #verify .badge{margin-right:auto}
+ #metrics{gap:6px;margin:9px 0}.stat{height:50px;gap:6px}.stat b{font-size:25px}
+ article{padding:10px}header{gap:6px}nav{gap:6px}main{margin:8px auto}
+}
+</style></head><body>
+<header>
+<svg width="27" height="31" viewBox="0 0 28 32" fill="#123e58" stroke="#22d3ee" stroke-width="1.8"><path d="M14 2 26 6V15Q25 24 14 30Q3 24 2 15V6Z"/><path d="M8 15l4 4 8-9" fill="none" stroke-width="2.6"/></svg>
+<h1>江岸区公共安全视觉 AI <span>· #02</span> 车辆穿行步行区研判</h1><span class="badge" id="engine">离线引擎</span>
+<span class="policy">AI 风险提示 · 仅供值班人员人工复核 · 100% 本地离线 · 无人脸识别</span>
+<select id="switch" aria-label="T01 专项切换"><option value="">T01 专项切换</option></select>
+<a id="board">← #10 指挥舱</a><time id="clock"></time></header>
+<main>
+<nav><select id="sample" aria-label="选择抓拍样本"><option value="real_02">📷 实景演示 · 红砖街区人车交汇</option><option value="real_01">📷 实景演示 · 黎黄陂路电动车</option></select>
+<button id="next">下一组 →</button><button class="primary" id="upload">↑ 上传真实街景图片</button><input type="file" accept="image/png,image/jpeg,image/webp,image/bmp" id="file" hidden>
+<button id="pair">双帧估速</button><small>支持拖拽或 Ctrl+V 粘贴</small><span class="push" id="timing"></span></nav>
+<p role="status" id="msg"></p>
+<section id="metrics"></section>
+<div class="grid"><article>
+<div id="verify" hidden>
+ <div class="row"><h2>🎬 10图真图轮播验真</h2><small>6正例 + 4反例</small>
+ <span class="badge" id="accuracy" aria-live="polite">已验 0/10 · 视觉准确率 —</span>
+ <div class="row push"><button id="back">◀ 上一张</button><button id="play" class="primary">▶ 自动轮播</button><button id="forward">下一张 ▶</button></div></div>
+ <div id="strip"></div>
+ <div id="compare" role="status"><span id="expected">选择图片或自动轮播，验证画面中是否有车</span><span id="measured"></span><strong id="verdict"></strong></div>
+</div>
+<div class="row"><h2>现场画面</h2><small id="source"></small>
+<button class="push" id="original">原图</button><button id="boxes" aria-pressed="true">标注框</button><button id="zone" aria-pressed="true">禁行区</button>
+<button id="draw">绘制禁行区</button><button id="reset">恢复默认</button></div>
+<canvas width="1000" height="600" id="view"></canvas>
+<div id="edit" hidden class="row"><span id="tip"></span><button id="undo">撤销一点</button><button id="cancel">取消</button><button class="primary" id="save">保存并重算</button></div>
+<div class="row muted" id="legend"><span><i class="zone"></i>禁行区</span><span id="riskKey"><i></i>待复核目标</span><span id="verifyKey" hidden><i></i>机动车　<i style="border-color:#ff982e"></i>非机动车　<i style="border-color:#22d3ee"></i>行人</span><span>以目标中心点判定占区</span><span class="push" id="mode"></span></div>
+</article>
+<aside><div class="row"><h2>AI 风险提示</h2><span id="pending"></span><button class="push" id="copy">复制复核摘要</button></div><div id="queue"></div>
+<div class="row totals"><span>确认风险 <b id="yes">0</b></span><span>排除误报 <b id="no">0</b></span><small class="push">最近 500 条</small></div></aside></div>
+<footer>仅统计当前帧，模拟实景为演练素材。单帧不能判断行驶方向，双帧估速需同机位标定。点击风险卡片查看局部放大，复核记录仅保存在本机。</footer>
+</main>
+<dialog id="dialog"><h2>同机位双帧估速</h2><label>当前帧　<input type="file" id="current" accept="image/*"></label><label>前一帧　<input type="file" id="prev" accept="image/*"></label>
+<label>间隔（秒） <input type="number" id="dt" value="0.5" step=".1">　米 / 像素 <input type="number" id="scale" value="0.05" step=".01"></label>
+<small>请先校准比例，两帧尺寸须一致，每张不超过 10 MB。</small><p id="pairError"></p><div class="row"><button class="push" onclick="this.closest('dialog').close()">取消</button><button class="primary" id="run">本地分析</button></div></dialog>
+<script>
+const $=id=>document.getElementById(id),canvas=$('view'),ctx=canvas.getContext('2d')
+const labels={motor:'机动车',bike:'非机动车',person:'行人'},colors={motor:'#38bdf8',bike:'#2ce5b6',person:'#c8a6ff'}
+const base=location.protocol+'//'+location.hostname
+$('board').href=base+':8010/'
+for(let i=1;i<=9;i++)if(i!==2)$('switch').add(new Option('T01 · #0'+i,i))
+$('switch').onchange=e=>{if(e.target.value)location.href=base+':800'+e.target.value+'/'}
+function tick(){$('clock').textContent=new Date().toTimeString().slice(0,8)}
+tick();setInterval(tick,1000)
+let result,photo,draft=null,frames,defaults,busy=false,selected=null
+async function api(url,options){
+ const r=await fetch(url,options),data=await r.json()
+ if(!r.ok)throw Error(typeof data.detail==='string'?data.detail:'请检查多边形、图片和测速参数')
+ if(url==='/api/analyze')$('engine').textContent=r.headers.get('X-Engine').replace(/^(YOLO.*)$/,'$1 ONNX')+' · 离线'
+ return data
+}
+function action(fn){return async()=>{
+ if(busy)return
+ busy=true;$('msg').textContent='';$('sample').disabled=true
+ try{await fn()}catch(e){
+  $($('dialog').open?'pairError':'msg').textContent=e.message
+  if(frames)$('sample').value=frames.key
+ }finally{busy=false;$('sample').disabled=!!draft;syncControls()}
+}}
+const enabled=id=>$(id).getAttribute('aria-pressed')==='true'
+function layers(boxes,zone){
+ for(const [id,value] of Object.entries({boxes,zone,original:!boxes&&!zone}))$(id).setAttribute('aria-pressed',value)
+ paint()
+}
+$('original').onclick=()=>layers(false,false)
+$('boxes').onclick=()=>layers(!enabled('boxes'),enabled('zone'))
+$('zone').onclick=()=>layers(enabled('boxes'),!enabled('zone'))
+function paint(){
+ if(!result)return
+ ctx.setTransform(canvas.width/1000,0,0,canvas.height/600,0,0)
+ ctx.drawImage(photo,0,0,1000,600)
+ if(draft||enabled('zone')){
+  ctx.beginPath()
+  for(const [x,y] of draft??result.points)ctx.lineTo(x*1000,y*600)
+  ctx.closePath();ctx.fillStyle='#ffc64e22';ctx.fill();ctx.setLineDash([10,6]);ctx.strokeStyle='#ffcf60';ctx.lineWidth=3;ctx.stroke();ctx.setLineDash([])
+  if(draft){ctx.fillStyle='#ffdb78';for(const [x,y] of draft)ctx.fillRect(x*1000-5,y*600-5,10,10);return}
+ }
+ if(!enabled('boxes'))return
+ for(const o of [...result.objects].sort((a,b)=>a.reasons.length-b.reasons.length)){
+  const [x,y,r,b]=o.box,c=o.done?'#b5c5d2':frames.key==='verify'?verifyColors[o.kind]:o.num?'#ff4949':colors[o.kind]
+  if(selected===o){ctx.strokeStyle='white';ctx.lineWidth=3;ctx.strokeRect(x-5,y-5,r-x+10,b-y+10)}
+  ctx.lineWidth=o.num?3:1.7;ctx.strokeStyle=c;ctx.strokeRect(x,y,r-x,b-y)
+  if(o.kind==='person'&&result.engine!=='OpenCV')continue
+  const label=(o.num?'#0'+o.num+' ':'')+labels[o.kind]+(o.speed!=null?' '+o.speed+' km/h':'')
+  ctx.font='bold 14px Microsoft YaHei'
+  const w=ctx.measureText(label).width+12,l=Math.max(0,Math.min(x,1000-w)),t=y<24?y:y-23
+  ctx.fillStyle=o.num&&!o.done?'#d72f3c':'#061728ed';ctx.fillRect(l,t,w,23);ctx.fillStyle=o.num?'white':c;ctx.fillText(label,l+6,t+17)
+ }
+}
+function crop(el,o){
+ const [x,y,r,b]=o.box,sx=photo.width/1000,sy=photo.height/600
+ const w=Math.max((r-x)*sx,(b-y)*sy*el.width/el.height)*1.35,h=w*el.height/el.width
+ el.getContext('2d').drawImage(photo,(x+r)*sx/2-w/2,(y+b)*sy/2-h/2,w,h,0,0,el.width,el.height)
+}
+const icon=document.createElement('link')
+icon.rel='icon'
+icon.href=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(document.querySelector('header svg'))],{type:'image/svg+xml'}))
+document.head.append(icon)
+const sample=$('sample')
+for(let n=1;n<=10;n++){
+ const id=String(n).padStart(2,'0')
+ sample.add(new Option('模拟抓拍 · 第 '+id+' 组（双帧）',id))
+}
+const kinds=Object.keys(labels)
+const icons={
+ motor:'M3 11l3-7h12l3 7v8h-3v-2H6v2H3z M3 11h18 M6 14h2m8 0h2',
+ bike:'M9 16a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M23 16a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M5 16l5-8 3 8H5m8 0 4-8H9M7 5h4m8 11-3-12h-3',
+ person:'M15 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0 M5 21v-3a7 7 0 0 1 14 0v3z',
+ total:'M3 6h18M3 12h18M3 18h18M8 3 5 21M19 3l-3 18'
+}
+for(const [key,path] of Object.entries(icons)){
+ $('metrics').insertAdjacentHTML('beforeend',`<div class="stat" style="--c:${colors[key]||'#ffc45c'}"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="${path}"/></svg>${labels[key]||'车辆合计'}<b id="${key}">—</b></div>`)
+}
+const risks=()=>result.objects.filter(o=>o.num)
+const post=(url,data)=>api(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+async function totals(){
+ const counts=await api('/api/review-counts')
+ $('yes').textContent=counts['确认风险']
+ $('no').textContent=counts['排除误报']
+}
+function showQueue(){
+ const queue=$('queue'),items=risks()
+ queue.replaceChildren()
+ $('pending').textContent=items.filter(o=>!o.done).length+' 待复核'
+ if(!items.length)queue.textContent='当前帧未触发风险规则'
+ for(const o of items){
+  const card=document.createElement('div')
+  card.className='alert'+(selected===o?' active':'')
+  card.tabIndex=0
+  card.innerHTML=`<div class="row"><canvas width="172" height="134"></canvas><div><strong><span>#0${o.num}</span>${labels[o.kind]}</strong><p></p><small></small></div></div>`
+  crop(card.querySelector('canvas'),o)
+  card.querySelector('p').textContent=o.reasons.join(' · ')
+  card.querySelector('small').textContent='附近 '+o.nearby+' 人 · '+(o.speed==null?'未估速':o.speed+' km/h')
+  if(selected===o){
+   const zoom=document.createElement('canvas')
+   zoom.id='zoom';zoom.width=600;zoom.height=390
+   crop(zoom,o);card.append(zoom)
+  }
+  const actions=document.createElement('div')
+  actions.className='actions'
+  if(o.done)actions.textContent='已复核 · '+o.done
+  else for(const decision of ['确认风险','排除误报']){
+   const btn=document.createElement('button')
+   btn.textContent=decision
+   const review=action(async()=>{
+    if(draft||o.done)return
+    await post('/api/review',{decision,reasons:o.reasons,box:o.box})
+    o.done=decision;selected=null;paint();showQueue()
+    await totals()
+   })
+   btn.onclick=e=>{e.stopPropagation();review()}
+   actions.append(btn)
+  }
+  card.append(actions);queue.append(card)
+  card.onclick=()=>{
+   if(busy||draft)return
+   selected=selected===o?null:o
+   if(selected)layers(true,enabled('zone'))
+   else paint()
+   showQueue()
+   queue.querySelector('.active')?.scrollIntoView({block:'nearest'})
+  }
+  card.onkeydown=e=>{if(e.target===card&&e.key==='Enter')card.click()}
+ }
+}
+function edit(points){
+ draft=points
+ $('edit').hidden=!draft
+ $('legend').hidden=!!draft
+ canvas.style.cursor=draft?'crosshair':''
+ for(const id of ['sample','next','upload','pair','draw','reset','original','boxes','zone'])$(id).disabled=!!draft
+ $('queue').inert=!!draft
+ if(draft){
+  $('tip').textContent='依次点击 3–64 个顶点 · 已选 '+draft.length+' 点'
+  $('undo').disabled=!draft.length
+  $('save').disabled=draft.length<3
+ }
+ paint()
+}
+async function analyze(f){
+ if(!f.image||[f.image,f.previous].some(file=>file&&(!file.size||file.size>10000000)))throw Error('请选择有效图片，每张不超过 10 MB')
+ const body=new FormData()
+ body.append('image',f.image)
+ if(f.previous){
+  body.append('previous',f.previous)
+  body.append('dt',f.dt);body.append('mpp',f.mpp)
+ }
+ const data=await api('/api/analyze',{method:'POST',body})
+ const img=new Image(),url=URL.createObjectURL(f.image)
+ try{img.src=url;await img.decode()}finally{URL.revokeObjectURL(url)}
+ data.engine=$('engine').textContent.split(' ')[0]
+ let num=0
+ for(const o of data.objects){
+  o.kind=kinds.find(k=>k===o.kind||labels[k]===o.kind)
+  if(o.reasons.length)o.num=++num
+ }
+ frames=f;result=data;photo=img;selected=null
+ $('riskKey').hidden=f.key==='verify'
+ $('verifyKey').hidden=f.key!=='verify'
+ canvas.width=img.width;canvas.height=img.height
+ for(const k of kinds)$(k).textContent=data.counts[k]??data.counts[labels[k]]
+ $('total').textContent=Number($('motor').textContent)+Number($('bike').textContent)
+ $('source').textContent=f.name
+ $('source').title=f.name
+ $('source').style.cssText='max-width:24%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis'
+ $('mode').textContent=f.previous?'双帧估速 · '+f.dt+' 秒 · '+f.mpp+' 米/像素':'单帧分析'
+ $('timing').textContent=img.width+' × '+img.height+' · '+data.ms+' ms'
+ sample.querySelector('[value="local"],[value="verify"]')?.remove()
+ if(f.key==='verify'){
+  sample.add(new Option('轮播验真 · '+f.name,'verify'))
+  recordVerification(f.item,data.counts)
+ }else if(current>=0){
+  current=-1
+  highlight()
+  compare('选择图片或自动轮播，验证画面中是否有车')
+ }
+ if(f.key==='local')sample.add(new Option('本地导入 · '+(f.previous?'双帧':'单帧'),'local'))
+ sample.value=f.key
+ edit(null);layers(true,true);showQueue();$('queue').scrollTop=0
+}
+async function imageFile(path){
+ const res=await fetch(path)
+ if(!res.ok)throw Error('样本读取失败')
+ return res.blob()
+}
+async function loadSample(key){
+ pausePack()
+ const real=key.startsWith('real_')
+ const name=Array.from(sample.options).find(o=>o.value===key).text.split(' · ')[1]
+ const image=await imageFile(real?'/api/real-samples/'+key+'.png':'/samples/'+key+'.jpg')
+ const previous=real?null:await imageFile('/samples/previous/'+key+'.jpg')
+ await analyze({key,name,image,previous,dt:.5,mpp:.05})
+}
+sample.onchange=action(()=>loadSample(sample.value))
+$('next').onclick=action(()=>{
+ const next=sample.options[sample.selectedIndex+1]
+ return loadSample(next && !['local','verify'].includes(next.value)?next.value:'real_02')
+})
+function importImage(image){
+ if(!image||draft||$('dialog').open)return
+ if(!busy)pausePack()
+ action(()=>analyze({key:'local',image,name:image.name||'粘贴图片'}))()
+}
+$('upload').onclick=()=>{if(!busy){pausePack();$('file').click()}}
+$('file').onchange=e=>{importImage(e.target.files[0]);e.target.value=''}
+document.ondragover=e=>{e.preventDefault();if(!draft)document.body.classList.add('drag')}
+document.ondragleave=e=>{if(!e.relatedTarget)document.body.classList.remove('drag')}
+document.ondrop=e=>{e.preventDefault();document.body.classList.remove('drag');importImage(e.dataTransfer.files[0])}
+document.onpaste=e=>{
+ const file=Array.from(e.clipboardData.files).find(f=>f.type.startsWith('image/'))
+ if(file){e.preventDefault();importImage(file)}
+}
+$('pair').onclick=()=>{if(!busy){pausePack();$('pairError').textContent='';$('dialog').showModal()}}
+$('run').onclick=action(async()=>{
+ $('pairError').textContent=''
+ const image=$('current').files[0],previous=$('prev').files[0]
+ const dt=$('dt').valueAsNumber,mpp=$('scale').valueAsNumber
+ if(!image||!previous)throw Error('请选择当前帧和前一帧')
+ if(!(dt>0&&dt<=60&&mpp>0&&mpp<=10))throw Error('间隔须大于 0 且不超过 60 秒，比例须大于 0 且不超过 10')
+ await analyze({key:'local',image,previous,dt,mpp,name:image.name})
+ $('dialog').close()
+})
+$('draw').onclick=()=>{if(!busy&&result){pausePack();edit([]);syncControls()}}
+canvas.onclick=e=>{
+ if(!draft||busy||draft.length>=64)return
+ const rect=canvas.getBoundingClientRect()
+ edit([...draft,[(e.clientX-rect.left)/rect.width,(e.clientY-rect.top)/rect.height]])
+}
+$('undo').onclick=()=>{if(!busy)edit(draft.slice(0,-1))}
+$('cancel').onclick=()=>{if(!busy){$('msg').textContent='';edit(null);syncControls()}}
+async function updateZone(points){
+ pausePack()
+ await post('/api/zone',{points})
+ await analyze(frames)
+}
+$('save').onclick=action(()=>updateZone(draft))
+$('reset').onclick=action(async()=>{if(frames)await updateZone(defaults??(await api('/api/zone')).default)})
+$('copy').onclick=action(async()=>{
+ if(!result)return
+ const lines=[frames.name+' · '+$('mode').textContent+' · '+$('engine').textContent,
+ kinds.map(k=>labels[k]+' '+$(k).textContent).join('，')+'，车辆合计 '+$('total').textContent,
+ $('pending').textContent,...risks().map(o=>'#0'+o.num+' '+labels[o.kind]+' · '+o.reasons.join('、')+' · '+(o.done||'待复核'))]
+ await navigator.clipboard.writeText(lines.join('\n'))
+ $('msg').textContent='复核摘要已复制'
+})
+const verifyColors={motor:'#ff4949',bike:'#ff982e',person:'#22d3ee'}
+const scores=new Map()
+let pack=[],current=-1,playing=false,timer
+function syncControls(){
+ $('verify').inert=!!draft
+ $('strip').inert=busy
+ $('back').disabled=$('forward').disabled=busy
+ $('play').disabled=busy&&!playing
+}
+function pausePack(){
+ clearTimeout(timer)
+ playing=false
+ $('play').textContent='▶ 自动轮播'
+}
+function highlight(){
+ Array.from($('strip').children).forEach((btn,i)=>btn.setAttribute('aria-current',i===current))
+}
+function compare(expected,measured='',verdict='',style=''){
+ $('expected').textContent=expected
+ $('measured').textContent=measured
+ $('verdict').textContent=verdict
+ $('verdict').className=style
+}
+function recordVerification(item,counts){
+ const motor=counts['机动车'],bike=counts['非机动车'],people=counts['行人']
+ const match=(motor+bike>=1)===item.expected
+ scores.set(item.file,match)
+ const correct=[...scores.values()].filter(Boolean).length
+ $('accuracy').textContent='已验 '+scores.size+'/'+pack.length+' · 视觉准确率 '+Math.round(100*correct/scores.size)+'%'
+ const mark=$('strip').children[current].querySelector('b')
+ mark.className=match?'pass':'fail'
+ mark.textContent=match?'✓':'✕'
+ compare('预期：'+(item.expected?'检出机动车/非机动车':'纯行人无车'),
+  '实测：机动车 '+motor+' · 非机动车 '+bike+' · 行人 '+people,
+  match?'✓ 判定一致':'✕ 判定不一致',mark.className)
+}
+function verifyAt(index){
+ if(busy||draft)return
+ action(async()=>{
+  syncControls()
+  current=(index+pack.length)%pack.length
+  const item=pack[current],name=item.file.slice(0,2)+(item.expected?' 正例':' 反例')
+  highlight()
+  compare(name+' · 正在分析…')
+  try{
+   const image=await imageFile(item.url)
+   await analyze({key:'verify',item,name,image})
+   if(playing)timer=setTimeout(advancePack,2800)
+  }catch(error){
+   pausePack()
+   current=frames?.key==='verify'?pack.indexOf(frames.item):-1
+   highlight()
+   compare(name+' 分析失败，保留上一帧，请重试')
+   throw error
+  }
+ })()
+}
+function advancePack(){
+ if(!playing)return
+ if(busy){timer=setTimeout(advancePack,150);return}
+ verifyAt(current+1)
+}
+function manual(index){pausePack();verifyAt(index)}
+$('back').onclick=()=>manual(current<0?pack.length-1:current-1)
+$('forward').onclick=()=>manual(current+1)
+$('play').onclick=()=>{
+ if(playing){pausePack();syncControls();return}
+ playing=true
+ $('play').textContent='⏸ 暂停'
+ advancePack()
+}
+async function initPack(){
+ pack=await api('/api/verify-pack')
+ pack.forEach((item,i)=>{
+  const btn=document.createElement('button'),img=new Image(),tag=document.createElement('span')
+  img.src=item.url;img.alt=''
+  tag.textContent=item.file.slice(0,2)+(item.expected?' 正':' 反')
+  btn.append(img,tag,document.createElement('b'))
+  btn.onclick=()=>manual(i)
+  $('strip').append(btn)
+ })
+ syncControls()
+ $('verify').hidden=false
+}
+action(async()=>{
+ await initPack().catch(()=>{$('msg').textContent='验真清单读取失败'})
+ defaults=(await api('/api/zone')).default
+ await loadSample('real_02')
+ await totals()
+})()
+</script>  <script src="/api/video/widget.js" defer></script>
+  <script src="/static/sagi_theme.js" defer></script>
+</body></html>

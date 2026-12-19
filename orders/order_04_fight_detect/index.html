@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>江岸区公共安全视觉 AI · #04 肢体冲突复核台</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--a:#22d3ee;--b:rgba(56,189,248,.16);--soft:#98afc7;--blue:#38bdf8}
+body{margin:0;background:#09111f;color:#edf6ff;font:14px/1.5 "Microsoft YaHei",sans-serif}
+[hidden]{display:none!important}
+.row,header,nav,footer,.modes,.tools{display:flex;align-items:center;gap:12px}
+.end{margin-left:auto}
+header{min-height:52px;padding:0 2.5%;background:#0f1b2e;border-bottom:1px solid var(--b);gap:10px;flex-wrap:wrap}
+header strong{font-size:17px}
+.pill{font-size:12px;border:1px solid var(--b);border-radius:20px;padding:4px 10px;color:var(--a);background:#102b40}
+.notice{margin:auto;background:#132238;color:#bbcee0}
+button,input,select,.upload,a{font:inherit;border:1px solid #294461;color:#c6daeb;background:#132238;border-radius:7px;padding:8px 14px;text-decoration:none}
+button,select,.upload,a{cursor:pointer}
+button:hover,.upload:hover,button.on,a:hover,.drop.drag{color:var(--a);border-color:var(--a);background:#103244}
+button:disabled{opacity:.55;cursor:wait}
+select,a{font-size:13px;padding:6px 9px}
+a{color:var(--a);border-color:#19778e;background:#0d3143}
+time,.num,#tag{font-family:Consolas,monospace}
+#online{width:7px;height:7px;border-radius:50%;background:#f59e0b}
+#online.live{background:#22c55e;box-shadow:0 0 8px #22c55e88}
+main{width:min(95%,1550px);margin:auto}
+.modes{height:62px;gap:26px}
+.modes button{background:none;border:none;border-radius:0;padding:9px 0;border-bottom:2px solid transparent;color:var(--soft)}
+.modes .on{border-color:var(--a);color:var(--a);font-weight:bold}
+svg{vertical-align:middle;flex:none}
+.modes svg{margin-right:7px}
+.grid{display:grid;grid-template-columns:minmax(0,2.32fr) minmax(375px,1fr);gap:16px}
+section,aside{border:1px solid var(--b);background:#0f1b2e;border-radius:12px;overflow:hidden}
+.tools,.controls{padding:0 16px;height:52px}
+.tools strong,.strip strong,.heading{font-size:16px}
+.tools strong:before,.heading:before{content:"";display:inline-block;width:3px;height:15px;margin-right:9px;border-radius:2px;background:var(--a);vertical-align:-2px}
+small,footer,label,p{font-size:13px;color:var(--soft)}
+.switch{display:flex;background:#091421;padding:3px;border-radius:8px}
+.switch button{font-size:13px;padding:4px 14px;background:none;border-color:transparent}
+.switch .on{color:#061826;background:var(--a);font-weight:bold}
+.screen{position:relative;background:#030912;aspect-ratio:16/9}
+.screen img{display:block;width:100%;height:100%;object-fit:contain;position:absolute}
+.legend{padding:0 16px;height:40px;font-size:12px;color:#b8cde2;gap:18px}
+.legend i{display:inline-block;border:2px solid var(--a);width:10px;height:10px;margin-right:6px}
+.legend .red{border-color:#ff4b28}
+.legend .joint{border-radius:50%;background:#ffe91e;border:none;width:7px;height:7px}
+aside{padding:18px}
+#panel{display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.signal{border:1px solid #245446;background:#102d31;padding:12px 15px;border-radius:9px;color:#59e4af}
+.signal.hot{background:linear-gradient(105deg,#392721,#241f27);border-color:#75422d;color:#ffb55f}
+.signal .row{font-size:13px;gap:7px}
+h2{font-size:21px;margin:5px 0 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stats div{background:#132238;border-radius:8px;padding:9px 14px}
+.num{display:block;font-size:25px;line-height:1.25;margin-top:3px}
+.num small{margin-left:6px;font-weight:normal}
+#pairs,.warn,#msg{color:#ffb363}
+#duration,.good,b{color:var(--a)}
+.compare,.actions,.samples{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+figure{margin:0;position:relative}
+canvas{width:100%;aspect-ratio:1.42;display:block;border-radius:7px;background:#08131f}
+figcaption,.tag{position:absolute;font-size:12px;left:6px;bottom:6px;background:#061222dd;border-radius:4px;padding:2px 7px}
+#focus{color:#ffac78;font: bold 15px Consolas}
+#focus select{max-width:160px}
+#empty{padding:30px 0;text-align:center;background:#132238;border-radius:7px}
+#check{color:#ffbb77;background:#342820;border-color:#935933}
+#exclude{color:#65e7c1;border-color:#25675f;background:#103232}
+#copy{width:100%;margin-top:9px;color:var(--a);background:#103048;border-color:#225c79}
+#saved{font-size:12px}
+.samples{grid-template-columns:1fr 1fr 2fr;gap:14px;margin-top:16px}
+.sample,.drop{display:flex;align-items:center;text-align:left;gap:14px;padding:10px;border-radius:12px;background:#0f1b2e}
+.sample img{width:36%;aspect-ratio:1.65;object-fit:cover;border-radius:7px}
+.sample strong,.drop strong{font-size:16px;display:block;margin-top:3px}
+.drop{justify-content:center;border:1px dashed #337797;color:var(--a);text-align:center}
+footer{margin:14px 0;font-size:12px}
+#photoMsg{overflow-wrap:anywhere;color:#ffbc72}
+#nav{margin-bottom:12px;flex-wrap:wrap}
+input{width:70px;padding:7px}
+.tag{bottom:auto;top:12px;left:12px;padding:6px 10px}
+#box{position:absolute;border:2px solid #ffb363}
+.metric{margin:12px 0}
+.bar{background:#203f59;height:4px;margin-top:7px}.bar div{height:100%;background:var(--blue)}
+hr{border:0;border-top:1px solid var(--b);margin:16px 0}
+.strip{padding:15px;margin-top:14px}
+#frames{display:grid;grid-template-columns:repeat(11,1fr);gap:7px;margin-top:10px;overflow:auto}
+#frames button{min-width:65px;padding:3px;font:12px/1.8 Consolas}
+#frames img{display:block;width:100%}#frames .center{color:#ffbd71}
+@media(max-width:1300px){header{padding:8px 2.5%}.notice{order:2;width:100%;text-align:center}header select{margin-left:auto}.grid section{align-self:start}}
+@media(max-width:960px){.grid{grid-template-columns:1fr}.samples{grid-template-columns:1fr 1fr}.drop{grid-column:1/-1}.modes,footer,.tools,.controls,.legend,.strip .row{height:auto;padding:10px;flex-wrap:wrap;gap:8px}.sample{flex-wrap:wrap}.sample img{width:100%}.modes button{font-size:13px}.notice{border-radius:8px}header select{margin:0}.actions button{padding:8px}header strong{font-size:15px}}
+#verify{padding:10px 14px;margin-bottom:12px;background:linear-gradient(110deg,#102741,#0d1a2f)}
+#verify .row{flex-wrap:wrap;gap:8px}
+#verify nav{gap:6px}
+#verify nav button{font-size:13px;padding:5px 12px}
+#autoVerify{color:var(--a);background:#103849;min-width:100px}
+#thumbs{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px;margin:8px 0}
+#thumbs button{position:relative;padding:0;overflow:hidden;height:clamp(54px,4.6vw,74px)}
+#thumbs button.on{outline:2px solid var(--a);outline-offset:1px}
+#thumbs img{display:block;width:100%;height:100%;object-fit:cover}
+#thumbs span,#thumbs b{position:absolute;background:#041326eb;border-radius:4px;padding:1px 5px;font-size:12px}
+#thumbs span{bottom:2px;left:2px;color:#a6e9ff}
+#thumbs .positive{color:#ffc184}
+#thumbs b{top:2px;right:2px}
+#thumbs b:empty{display:none}
+#verify [data-match=true]{color:#68edbd}
+#verify [data-match=false]{color:#ff967c}
+#verdict{font-size:13px;color:#c2d7ed;font-variant-numeric:tabular-nums}
+#actual{border-left:1px solid #365675;padding-left:10px}
+@media(max-width:760px){
+ #verify{padding:10px}
+ #thumbs{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+ #verify nav{width:100%}
+ #verify nav button{flex:1;padding:7px 2px}
+ #verify .row{gap:5px}
+ #score{padding:3px 6px;margin-left:auto}
+ #actual{width:100%;border:0;padding:0}
+ #source{display:none}
+}
+</style>
+<header>
+<svg width="28" height="32" viewBox="0 0 32 36" fill="#123953" stroke="#22d3ee" stroke-width="2"><path d="M16 2 30 7V18Q29 27 16 34Q3 27 2 18V7Z"/><path d="M6 18H12L15 11 19 24 22 18H26"/></svg>
+<strong>江岸区公共安全视觉 AI · #04 肢体冲突复核台</strong>
+<span class="pill">YOLOv8n-Pose 17点骨骼 · 离线</span>
+<span class="pill notice">AI 风险提示 · 仅供值班人员人工复核 · 100% 本地离线 · 无人脸识别</span>
+<select id="modules" aria-label="T01 专项切换"><option value="">T01 专项切换</option></select>
+<a id="board">← #10 指挥舱</a><i id="online"></i><time id="now"></time>
+</header>
+<main>
+<div class="modes">
+<button id="photoTab" class="on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7H7L9 4H15L17 7H22V20H2Z"/><circle cx="12" cy="13" r="4"/></svg>实景单图骨骼研判</button>
+<button id="seqTab">▶　连续帧冲突序列（6 组正负对照 + 前后 5 帧时间轴）</button>
+</div>
+<div id="photos">
+<section id="verify" aria-label="10图真图轮播验真" hidden>
+ <div class="row">
+  <strong>🎬 10图真图轮播验真</strong><small>6 正例 + 4 反例</small>
+  <span class="pill" id="score"></span>
+  <nav class="end"><button id="prevVerify">◀ 上一张</button><button id="autoVerify">▶ 自动轮播</button><button id="nextVerify">下一张 ▶</button></nav>
+ </div>
+ <div id="thumbs"></div>
+ <div class="row" id="verdict" role="status"><span id="expected">选择缩略图或启动自动轮播</span><span id="actual" hidden></span><strong id="match"></strong></div>
+</section>
+<div id="photoMsg" role="status"></div>
+<div class="grid">
+<section>
+<div class="tools"><strong>实景画面</strong><small id="source"></small>
+<div class="end switch"><button id="marked" class="on">骨骼标注图</button><button id="raw">原图</button></div></div>
+<div class="screen"><img id="scene" alt="街景复核画面" hidden></div>
+<div class="legend row"><span><i></i>人体框</span><span><i class="joint"></i>骨骼关键点</span><span><i class="red"></i>疑似接触目标</span><span class="end" id="dimensions"></span></div>
+</section>
+<aside id="panel">
+<div class="signal" id="signal"><div class="row"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 2 19 18H1Z M10 7V12 M10 14V16"/></svg>AI 风险提示</div><h2 id="cue">等待研判</h2></div>
+<div class="stats">
+<div><small>检出人数</small><strong class="num" id="people">—</strong></div>
+<div><small>接触对数</small><strong class="num" id="pairs">—</strong></div>
+<div><small>最大抬臂强度</small><strong class="num" id="lift">—</strong></div>
+<div><small>推理耗时</small><strong class="num" id="duration">—</strong></div>
+</div>
+<div><div class="row"><strong class="heading">接触目标局部放大</strong><span class="end" id="focus"></span></div>
+<div class="compare" id="comparison" hidden><figure><canvas id="before"></canvas><figcaption>原图</figcaption></figure><figure><canvas id="after"></canvas><figcaption>骨骼标注</figcaption></figure></div>
+<p id="empty">暂无接触对</p></div>
+<div><div class="row"><strong class="heading">人工复核</strong><small class="end" id="saved" role="status"></small></div>
+<div class="actions"><button id="check">需进一步核查</button><button id="exclude">正常互动排除</button></div>
+<button id="copy">📋 复制复核摘要</button></div>
+</aside></div>
+<div class="samples">
+<button class="sample" data-name="real_conflict.png"><img src="/api/real-samples/real_conflict.png" alt=""><span><small>模拟实景　01</small><strong>近距离拉扯</strong></span></button>
+<button class="sample" data-name="real_normal.png"><img src="/api/real-samples/real_normal.png" alt=""><span><small>模拟实景　02</small><strong>围观站立</strong></span></button>
+<button class="drop" id="drop"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 16V3M5 10L12 3L19 10M3 15V21H21V15"/></svg><span><strong>上传真实街景照片</strong><small>拖拽图片至页面或 Ctrl+V 粘贴截图 · 最大 20 MB</small></span></button>
+<input hidden id="photoFile" type="file" accept="image/jpeg,image/png,image/webp,image/bmp">
+</div></div>
+<div id="sequence" hidden>
+<nav id="nav"><label class="end">帧率 <input type="number" id="fps" min="1" max="120" value="10"></label><label class="upload">＋ 导入序列<input hidden multiple type="file" accept="image/png,image/jpeg,image/webp,image/bmp,.webp,.bmp" id="files"></label></nav>
+<div id="msg" role="alert"></div>
+<div class="grid"><section><div class="screen"><img id="view" alt="复核画面"><div id="box" hidden></div><span class="tag" id="tag"></span></div>
+<div class="controls row"><button id="play">▶ 回放</button><button id="prev">‹ 上一帧</button><button id="next">下一帧 ›</button><small class="end" id="clock"></small></div></section>
+<aside><small>AI 风险提示　/　待人工复核</small><h2 id="state">分析中</h2><p id="reason"></p><div id="metrics"></div><hr><div class="row"><small id="cost"></small></div><hr>
+<div class="row"><button id="escalate">需进一步核查</button><button id="clear">正常互动</button></div><p id="review">复核标记仅在本次查看期间有效</p></aside></div>
+<section class="strip"><div class="row"><strong>关键帧时间轴</strong><small>前 5 帧　/　候选峰值　/　后 5 帧</small><small class="end">点击查看 · ← → 逐帧切换</small></div><div id="frames"></div></section>
+</div><footer>仅作 AI 风险提示，须由值班员人工复核。无提示也不能排除风险。<span class="end">本机处理　·　不识别人脸或身份　·　不上传云端</span></footer></main>
+<script>
+const $=id=>document.getElementById(id), cases={pair:'双人冲突',group:'多人冲突',play:'朋友打闹',hug:'拥抱',dance:'跳舞',show:'街头表演'};
+let data,pos=5,timer,seq=0,source;
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ 回放'}
+function show(i){
+ if(!data)return;
+ pos=Math.max(0,Math.min(i,10));let t=data.timeline[pos];
+ $('view').src='data:image/jpeg;base64,'+t.image;
+ $('tag').textContent=source+'  /  FRAME '+String(t.index+1).padStart(3,'0');
+ $('clock').textContent=(t.index/data.fps).toFixed(2)+' s　·　第 '+(t.index+1)+' / '+data.count+' 帧';
+ [...$('frames').children].forEach((b,j)=>b.classList.toggle('on',pos===j));
+ $('box').hidden=!(data.alert&&pos===5&&data.box);
+ if(!$('box').hidden){let [l,t,r,b]=data.box;$('box').style.inset=[t/1.8,(320-r)/3.2,(180-b)/1.8,l/3.2].join('% ')+'%'}
+}
+async function load(k,files){
+ const id=++seq;stop();$('msg').textContent='本机分析中…';
+ try{
+ let url='/api/demo/'+k,opts={};
+ if(files){const body=new FormData();files.forEach(f=>body.append('files',f));opts={method:'POST',body};url='/api/analyze?fps='+Number($('fps').value)}
+ const res=await fetch(url,opts),d=await res.json();if(id!==seq)return;
+ if(!res.ok)throw Error(typeof d.detail==='string'?d.detail:'请检查输入序列和帧率');
+ data=d;source=files?'本地序列':'合成 · '+cases[k];
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+ $('msg').textContent='';$('state').textContent=d.alert?'疑似激烈肢体冲突':'未触发冲突提示';$('state').className=d.alert?'warn':'good';
+ $('reason').textContent=d.alert?'近距离区域多次出现强动作，请结合前后帧核查。':'未满足重复强动作与接触条件，请结合现场判断。';
+ $('metrics').innerHTML=[['运动能量',d.energy,1],['接触带覆盖率',d.contact,1],['肢体边缘方向变化',d.swing,90]].map(([s,n,m])=>'<div class="metric"><div class="row">'+s+'<b class="end">'+(m===1?(n*100).toFixed(1)+'%':n+'°')+'</b></div><div class="bar"><div style="width:'+Math.min(100,n/m*100)+'%"></div></div></div>').join('');
+ $('cost').textContent='最慢单帧 '+d.max_ms+' ms　·　整组 '+d.total_ms+' ms';
+ $('review').textContent='复核标记仅在本次查看期间有效';
+ $('frames').replaceChildren(...d.timeline.map((t,i)=>{let b=document.createElement('button');b.innerHTML='<img alt="" src="data:image/jpeg;base64,'+t.image+'">'+(i===5?'峰值':(i>5?'+':'')+(i-5));if(i===5)b.className='center';b.onclick=()=>{stop();show(i)};return b}));show(5)
+ }catch(e){if(id===seq)$('msg').textContent='分析失败，未切换画面。'+e.message}
+}
+for(let [k,s] of Object.entries(cases).reverse()){let b=document.createElement('button');b.textContent=s;b.dataset.k=k;b.onclick=()=>load(k);$('nav').prepend(b)}
+$('files').onchange=e=>{let f=[...e.target.files].sort((a,b)=>a.name.localeCompare(b.name,'zh',{numeric:true}));if(f.length)load(null,f);e.target.value=''};
+$('play').onclick=()=>{if(timer)return stop();if(!data)return;show(0);$('play').textContent='Ⅱ 暂停';timer=setInterval(()=>{show(pos+1);if(pos===10)stop()},Math.max(1000/data.fps,100))};
+$('prev').onclick=()=>{stop();show(pos-1)};$('next').onclick=()=>{stop();show(pos+1)};
+onkeydown=e=>{if(!$('sequence').hidden&&!['INPUT','SELECT'].includes(e.target.tagName)&&['ArrowLeft','ArrowRight'].includes(e.key)){stop();show(pos+(e.key==='ArrowLeft'?-1:1))}};
+for(const id of ['clear','escalate'])$(id).onclick=()=>{if(data)$('review').textContent='人工标记 · '+$(id).textContent+'（未保存）'};
+
+const localPort=port=>location.protocol+'//'+location.hostname+':'+port+'/';
+$('board').href=localPort(8010);
+['人群风险','交通流量','跌倒检测','肢体冲突','异常聚集','刀具检测','跨镜追踪','遮面与包裹','以文搜图','指挥舱'].forEach((label,i)=>{
+ const option=new Option('#'+String(i+1).padStart(2,'0')+' '+label,8001+i);
+ option.disabled=i===3;
+ $('modules').add(option);
+});
+$('modules').onchange=e=>{
+ const port=e.target.value;
+ e.target.selectedIndex=0;
+ if(port)location.assign(localPort(port));
+};
+function tick(){$('now').textContent=new Date().toTimeString().slice(0,8)}
+tick();setInterval(tick,1000);
+async function heartbeat(){
+ let ok=false;
+ try{ok=(await fetch('/api/health')).ok}catch{}
+ $('online').classList.toggle('live',ok);
+ $('online').title=ok?'本机在线':'本机连接异常';
+}
+heartbeat();setInterval(heartbeat,30000);
+function mode(photo){
+ $('photos').hidden=!photo;
+ $('sequence').hidden=photo;
+ $('photoTab').classList.toggle('on',photo);
+ $('seqTab').classList.toggle('on',!photo);
+ if(photo)stop();
+ else {pauseVerify();if(!data)load('pair')}
+}
+$('photoTab').onclick=()=>mode(true);
+$('seqTab').onclick=()=>mode(false);
+
+let current,requestId=0;
+const samples=[...document.querySelectorAll('.sample')];
+const person=id=>'P'+String(id).padStart(2,'0');
+const pairLabel=pair=>pair.ids.map(person).join(' ↔ ');
+function displayPhoto(marked){
+ if(!current)return;
+ $('scene').src=marked?current.overlay.src:current.original.src;
+ $('scene').hidden=false;
+ $('marked').classList.toggle('on',marked);
+ $('raw').classList.toggle('on',!marked);
+}
+$('marked').onclick=()=>displayPhoto(true);
+$('raw').onclick=()=>displayPhoto(false);
+
+// Both crops share a source rectangle in the model's pixel coordinates.
+function magnify(pair){
+ const {result,original,overlay}=current;
+ const [a,b]=pair.ids.map(id=>result.poses.find(p=>p.id===id).bbox);
+ const left=Math.min(a[0],b[0]),top=Math.min(a[1],b[1]);
+ const right=Math.max(a[2],b[2]),bottom=Math.max(a[3],b[3]);
+ const h=Math.max(bottom-top,(right-left)/1.42)*1.24,w=h*1.42;
+ const x=(left+right-w)/2,y=(top+bottom-h)/2;
+ for(const [id,img] of [['before',original],['after',overlay]]){
+  const canvas=$(id);
+  canvas.width=426;canvas.height=300;
+  canvas.getContext('2d').drawImage(img,x,y,w,h,0,0,426,300);
+ }
+}
+function renderPhoto(){
+ const {result:d,contacts,sample}=current;
+ samples.forEach(b=>b.classList.toggle('on',b===sample));
+ $('source').textContent=sample?'模拟实景 · '+sample.querySelector('strong').textContent:'本地图片';
+ $('dimensions').textContent=d.width+' × '+d.height+' px';
+ $('signal').classList.toggle('hot',d.alert);
+ $('cue').textContent=d.cue;
+ $('people').textContent=d.poses_count;
+ $('pairs').textContent=d.contact_pairs;
+ $('lift').textContent=d.max_arm_intensity.toFixed(3);
+ $('duration').textContent=d.elapsed_ms+' ms';
+ $('saved').textContent='待复核';
+ $('focus').replaceChildren();
+ $('comparison').hidden=!contacts.length;
+ $('empty').hidden=!!contacts.length;
+ if(contacts.length){
+  if(contacts.length===1)$('focus').textContent=pairLabel(contacts[0]);
+  else{
+   const select=document.createElement('select');
+   select.setAttribute('aria-label','选择接触对');
+   contacts.forEach((p,i)=>select.add(new Option(pairLabel(p),i)));
+   select.onchange=()=>magnify(contacts[select.value]);
+   $('focus').append(select);
+  }
+  magnify(contacts[0]);
+ }
+ displayPhoto(true);
+}
+function lockPhoto(busy){
+ for(const id of ['check','exclude','copy','raw','marked'])$(id).disabled=busy||!current;
+}
+async function post(url,options){
+ const response=await fetch(url,{method:'POST',...options});
+ const d=await response.json();
+ if(!response.ok)throw Error(typeof d.detail==='string'?d.detail:'请求失败，请检查输入');
+ return d;
+}
+async function inspectPhoto(file,sample,item){
+ if(!item){pauseVerify();pendingVerify=null;selectVerify(-1)}
+ const id=++requestId;
+ let url;
+ lockPhoto(true);
+ $('photoMsg').textContent=item?'':'正在本机分析图片…';
+ try{
+  if(sample||item){
+   const res=await fetch(item?.url||sample.querySelector('img').src);
+   if(!res.ok)throw Error('样本读取失败');
+   file=await res.blob();
+  }
+  if(id!==requestId)return;
+  if(file.size>20000000)throw Error('图片超过 20 MB');
+  const body=new FormData();
+  body.append('file',file,item?.file||sample?.dataset.name||file.name||'photo');
+  const result=await post('/api/analyze-photo',{body});
+  if(id!==requestId)return;
+  const original=new Image(),overlay=new Image();
+  original.src=url=URL.createObjectURL(file);
+  overlay.src='data:image/jpeg;base64,'+result.annotated_image;
+  await Promise.all([original.decode(),overlay.decode()]);
+  if(id!==requestId)return;
+  if(current)URL.revokeObjectURL(current.original.src);
+  current={original,overlay,result,sample,contacts:result.pairs.filter(p=>p.contact)};
+  url=null;
+  renderPhoto();
+  if(item)$('source').textContent='验真 '+label(item)+' · '+item.origin;
+  $('photoMsg').textContent='';
+  return result;
+ }catch(e){
+  if(id===requestId)$('photoMsg').textContent='分析失败，画面未切换。'+e.message;
+ }finally{
+  if(url)URL.revokeObjectURL(url);
+  if(id===requestId)lockPhoto(false);
+ }
+}
+let pack=[],selected=-1,playing=false,verifyTimer,pendingVerify;
+const results=new Map();
+const label=item=>String(item.index).padStart(2,'0')+(item.expected?' 正':' 反');
+function updateScore(){
+ const n=results.size,correct=[...results.values()].filter(Boolean).length;
+ $('score').textContent=`已验 ${n}/${pack.length} · 视觉准确率 ${n?Math.round(correct*100/n)+'%':'—'}`;
+}
+function selectVerify(i){
+ selected=i;
+ const item=pack[i];
+ [...$('thumbs').children].forEach((b,j)=>b.classList.toggle('on',j===i));
+ $('expected').textContent=item?'预期：'+(item.expected?'应触发肢体冲突提示':'正常行人零误报'):'选择缩略图或启动自动轮播';
+ $('actual').hidden=!item;
+ $('actual').textContent=item?'实测：正在分析 '+label(item)+'…':'';
+ $('match').textContent='';
+}
+function pauseVerify(){
+ playing=false;
+ clearTimeout(verifyTimer);
+ $('autoVerify').textContent='▶ 自动轮播';
+}
+async function verifyAt(i,automatic=false){
+ if(!automatic)pauseVerify();
+ selectVerify(i);
+ const item=pack[i],request=inspectPhoto(null,null,item);
+ pendingVerify=request;
+ const data=await request;
+ if(pendingVerify!==request)return;
+ pendingVerify=null;
+ if(!data){
+  pauseVerify();
+  $('actual').textContent='实测失败，请重试';
+  return;
+ }
+ const hit=Boolean(data.alert),ok=hit===item.expected;
+ results.set(item.file,ok);
+ updateScore();
+ const mark=$('thumbs').children[i].querySelector('b');
+ mark.textContent=ok?'✓':'✕';
+ mark.dataset.match=$('match').dataset.match=String(ok);
+ $('actual').textContent=`实测：检出 ${data.poses_count} 人 · 接触 ${data.contact_pairs} 对 · 抬臂强度 ${data.max_arm_intensity.toFixed(3)}`;
+ $('match').textContent=ok?'→ ✓ 判定一致':'→ ✕ 判定不一致';
+ if(playing)verifyTimer=setTimeout(()=>verifyAt((i+1)%pack.length,true),2800);
+}
+async function initVerify(){
+ try{
+  const res=await fetch('/api/verify-pack');
+  if(!res.ok)throw Error();
+  pack=await res.json();
+  $('thumbs').replaceChildren(...pack.map((item,i)=>{
+   const b=document.createElement('button'),img=new Image(),tag=document.createElement('span');
+   img.src=item.url;img.alt='';
+   tag.textContent=label(item);
+   if(item.expected)tag.className='positive';
+   b.append(img,tag,document.createElement('b'));
+   b.onclick=()=>verifyAt(i);
+   return b;
+  }));
+  updateScore();
+  $('prevVerify').onclick=()=>verifyAt(selected<=0?pack.length-1:selected-1);
+  $('nextVerify').onclick=()=>verifyAt((selected+1)%pack.length);
+  $('autoVerify').onclick=()=>{
+   if(playing)return pauseVerify();
+   playing=true;
+   $('autoVerify').textContent='⏸ 暂停';
+   if(!pendingVerify)verifyAt((selected+1)%pack.length,true);
+  };
+ }catch{
+  $('verify').textContent='验真样本加载失败，请刷新重试';
+ }
+ $('verify').hidden=false;
+}
+initVerify();
+samples.forEach(b=>b.onclick=()=>inspectPhoto(null,b));
+$('drop').onclick=()=>$('photoFile').click();
+$('photoFile').onchange=e=>{
+ const file=e.target.files[0];
+ if(file)inspectPhoto(file);
+ e.target.value='';
+};
+document.ondragover=e=>{
+ e.preventDefault();
+ if(!$('photos').hidden)$('drop').classList.add('drag');
+};
+document.ondragleave=()=>$('drop').classList.remove('drag');
+document.ondrop=e=>{
+ e.preventDefault();
+ $('drop').classList.remove('drag');
+ if(!$('photos').hidden&&e.dataTransfer.files.length)inspectPhoto(e.dataTransfer.files[0]);
+};
+document.onpaste=e=>{
+ const file=[...e.clipboardData.files].find(f=>f.type.startsWith('image/'));
+ if(file&&!$('photos').hidden){e.preventDefault();inspectPhoto(file)}
+};
+async function saveReview(decision){
+ const item=current,id=requestId;
+ lockPhoto(true);
+ $('saved').textContent='保存中…';
+ try{
+  const receipt=await post('/api/photo-review',{
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({photo_id:item.result.photo_id,decision})
+  });
+  if(!receipt.saved)throw Error();
+  item.decision=receipt.decision;
+  if(current===item)$('saved').textContent='已保存 · '+receipt.decision;
+ }catch{
+  if(current===item)$('saved').textContent='保存失败，请重试';
+ }finally{if(id===requestId)lockPhoto(false)}
+}
+for(const id of ['check','exclude'])$(id).onclick=()=>saveReview($(id).textContent);
+$('copy').onclick=async()=>{
+ const {result:d,contacts,decision}=current;
+ const summary=['江岸区公共安全视觉 AI · #04 肢体冲突复核台',new Date().toLocaleString('zh-CN'),
+ $('source').textContent+' · 图像编号 '+d.photo_id.slice(0,12),'AI 风险提示：'+d.cue,
+ '检出 '+d.poses_count+' 人，接触 '+d.contact_pairs+' 对 '+contacts.map(pairLabel).join('、'),
+ '最大抬臂强度 '+d.max_arm_intensity.toFixed(3)+'，推理耗时 '+d.elapsed_ms+' ms',
+ '本次人工复核：'+(decision||'待复核'),'仅供值班人员人工复核，需结合现场情况判断。'].join('\n');
+ try{
+  await navigator.clipboard.writeText(summary);
+  $('copy').textContent='✓ 已复制复核摘要';
+  setTimeout(()=>$('copy').textContent='📋 复制复核摘要',1600);
+ }catch{window.prompt('请手动复制复核摘要',summary)}
+};
+inspectPhoto(null,samples[0]);
+</script>
+  <script src="/api/video/widget.js" defer></script>
+  <script id="sagi-theme-inline">
+/* SAIG Universal Light / Dark Theme Switcher & Mobile Guard (100% Offline, Zero CDN) */
+(function () {
+  if (window.__SAGI_THEME_LOADED__) return;
+  window.__SAGI_THEME_LOADED__ = true;
+
+  const KEY = "sagi_theme_mode";
+
+  function detectNativeDark() {
+    try {
+      const bg = getComputedStyle(document.body).backgroundColor || "";
+      const m = bg.match(/\d+/g);
+      if (!m || m.length < 3) return false;
+      const lum = (0.299 * +m[0] + 0.587 * +m[1] + 0.114 * +m[2]) / 255;
+      return lum < 0.45;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function injectStyle() {
+    if (document.getElementById("sagi-theme-css")) return;
+    const s = document.createElement("style");
+    s.id = "sagi-theme-css";
+    s.textContent = `
+      html[data-sagi-invert="1"] {
+        filter: invert(0.92) hue-rotate(180deg) !important;
+        background: #111827 !important;
+      }
+      html[data-sagi-invert="1"] img,
+      html[data-sagi-invert="1"] video,
+      html[data-sagi-invert="1"] canvas,
+      html[data-sagi-invert="1"] iframe,
+      html[data-sagi-invert="1"] picture,
+      html[data-sagi-invert="1"] .no-theme-invert {
+        filter: invert(1) hue-rotate(180deg) !important;
+      }
+      #sagiThemeToggle {
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        z-index: 9985;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 13px;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.45);
+        background: rgba(15, 23, 42, 0.88);
+        color: #f8fafc;
+        font-family: system-ui, -apple-system, "Microsoft YaHei", sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+        backdrop-filter: blur(8px);
+        transition: transform 0.15s ease, background 0.15s ease;
+      }
+      #sagiThemeToggle:hover {
+        transform: translateY(-1px);
+      }
+      @media (max-width: 768px) {
+        html, body { max-width: 100vw; overflow-x: hidden; }
+        #sagiThemeToggle { right: 10px; bottom: 10px; padding: 6px 10px; font-size: 11.5px; }
+      }
+    `;
+    document.head.appendChild(s);
+  }
+
+  function init() {
+    injectStyle();
+    const nativeDark = detectNativeDark();
+    const nativeMode = nativeDark ? "dark" : "light";
+    let mode = localStorage.getItem(KEY) || nativeMode;
+    if (mode !== "light" && mode !== "dark") mode = nativeMode;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "sagiThemeToggle";
+    btn.className = "no-theme-invert";
+    btn.setAttribute("aria-label", "切换浅色/深色主题");
+
+    function apply(m) {
+      mode = m;
+      localStorage.setItem(KEY, m);
+      const shouldInvert = m !== nativeMode;
+      document.documentElement.setAttribute("data-theme", m);
+      document.documentElement.setAttribute("data-sagi-invert", shouldInvert ? "1" : "0");
+      btn.textContent = m === "dark" ? "🌙 深色模式 · 切浅色" : "☀️ 浅色模式 · 切深色";
+      btn.style.background = m === "dark" ? "rgba(15, 23, 42, 0.9)" : "rgba(255, 255, 255, 0.94)";
+      btn.style.color = m === "dark" ? "#f8fafc" : "#0f172a";
+      btn.style.borderColor = m === "dark" ? "rgba(148, 163, 184, 0.45)" : "rgba(15, 23, 42, 0.22)";
+    }
+
+    btn.onclick = () => apply(mode === "dark" ? "light" : "dark");
+    document.body.appendChild(btn);
+    apply(mode);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</html>
+
+

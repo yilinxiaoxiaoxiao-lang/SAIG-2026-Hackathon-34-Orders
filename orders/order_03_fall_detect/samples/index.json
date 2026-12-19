@@ -1,0 +1,290 @@
+[
+  {
+    "id": "0-0",
+    "label": "持续倒地",
+    "variant": 1,
+    "frames": 65,
+    "fps": 4,
+    "fall_frame": 9
+  },
+  {
+    "id": "0-1",
+    "label": "持续倒地",
+    "variant": 2,
+    "frames": 65,
+    "fps": 4,
+    "fall_frame": 9
+  },
+  {
+    "id": "0-2",
+    "label": "持续倒地",
+    "variant": 3,
+    "frames": 65,
+    "fps": 4,
+    "fall_frame": 9
+  },
+  {
+    "id": "0-3",
+    "label": "持续倒地",
+    "variant": 4,
+    "frames": 65,
+    "fps": 4,
+    "fall_frame": 9
+  },
+  {
+    "id": "0-4",
+    "label": "持续倒地",
+    "variant": 5,
+    "frames": 65,
+    "fps": 4,
+    "fall_frame": 9
+  },
+  {
+    "id": "0-5",
+    "label": "持续倒地",
+    "variant": 6,
+    "frames": 65,
+    "fps": 4,
+    "fall_frame": 9
+  },
+  {
+    "id": "1-0",
+    "label": "坐下",
+    "variant": 1,
+    "frames": 65,
+    "fps": 4,
+    "fall_frame": null
+  },
+  {
+    "id": "1-1",
+    "label": "坐下",
+    "variant": 2,
+    "frames": 65,
+    "fps": 4,
+    "fall_frame": null
+  },
+  {
+    "id": "1-2",
+    "label": "坐下",
+    "variant": 3,
+    "frames": 65,
+    "fps": 4,
+    "fall_frame": null
+  },
+  {
+    "id": "1-3",
+    "label": "坐下",
+    "variant": 4,
+    "frames": 65,
+    "fps": 4,
+    "fall_frame": null
+  },
+  {
+    "id": "1-4",
+    "label": "坐下",
+    "variant": 5,
+    "frames": 65,
+    "fps": 4,
+    "fall_frame": null
+  },
+  {
+    "id": "1-5",
+    "label": "坐下",
+    "variant": 6,
+    "frames": 65,
+    "fps": 4,
+    "fall_frame": null
+  },
+  {
+    "id": "2-0",
+    "label": "蹲下",
+    "variant": 1,
+    "frames": 65,
+    "fps": 4,
+    "fall_frame": null
+  },
+  {
+    "id": "2-1",
+    "label": "蹲下",
+    "variant": 2,
+    "frames": 65,
+    "fps": 4,
+    "fall_frame": null
+  },
+  {
+    "id": "2-2",
+    "label": "蹲下",
+    "variant": 3,
+    "frames": 65,
+    "fps": 4,
+    "fall_frame": null
+  },
+  {
+    "id": "2-3",
+    "label": "蹲下",
+    "variant": 4,
+    "frames": 65,
+    "fps": 4,
+    "fall_frame": null
+  },
+  {
+    "id": "2-4",
+    "label": "蹲下",
+    "variant": 5,
+    "frames": 65,
+    "fps": 4,
+    "fall_frame": null
+  },
+  {
+    "id": "2-5",
+    "label": "蹲下",
+    "variant": 6,
+    "frames": 65,
+    "fps": 4,
+    "fall_frame": null
+  },
+  {
+    "id": "3-0",
+    "label": "系鞋带",
+    "variant": 1,
+    "frames": 65,
+    "fps": 4,
+    "fall_frame": null
+  },
+  {
+    "id": "3-1",
+    "label": "系鞋带",
+    "variant": 2,
+    "frames": 65,
+    "fps": 4,
+    "fall_frame": null
+  },
+  {
+    "id": "3-2",
+    "label": "系鞋带",
+    "variant": 3,
+    "frames": 65,
+    "fps": 4,
+    "fall_frame": null
+  },
+  {
+    "id": "3-3",
+    "label": "系鞋带",
+    "variant": 4,
+    "frames": 65,
+    "fps": 4,
+    "fall_frame": null
+  },
+  {
+    "id": "3-4",
+    "label": "系鞋带",
+    "variant": 5,
+    "frames": 65,
+    "fps": 4,
+    "fall_frame": null
+  },
+  {
+    "id": "3-5",
+    "label": "系鞋带",
+    "variant": 6,
+    "frames": 65,
+    "fps": 4,
+    "fall_frame": null
+  },
+  {
+    "id": "4-0",
+    "label": "拍照下蹲",
+    "variant": 1,
+    "frames": 65,
+    "fps": 4,
+    "fall_frame": null
+  },
+  {
+    "id": "4-1",
+    "label": "拍照下蹲",
+    "variant": 2,
+    "frames": 65,
+    "fps": 4,
+    "fall_frame": null
+  },
+  {
+    "id": "4-2",
+    "label": "拍照下蹲",
+    "variant": 3,
+    "frames": 65,
+    "fps": 4,
+    "fall_frame": null
+  },
+  {
+    "id": "4-3",
+    "label": "拍照下蹲",
+    "variant": 4,
+    "frames": 65,
+    "fps": 4,
+    "fall_frame": null
+  },
+  {
+    "id": "4-4",
+    "label": "拍照下蹲",
+    "variant": 5,
+    "frames": 65,
+    "fps": 4,
+    "fall_frame": null
+  },
+  {
+    "id": "4-5",
+    "label": "拍照下蹲",
+    "variant": 6,
+    "frames": 65,
+    "fps": 4,
+    "fall_frame": null
+  },
+  {
+    "id": "5-0",
+    "label": "短暂倒地后起身",
+    "variant": 1,
+    "frames": 65,
+    "fps": 4,
+    "fall_frame": null
+  },
+  {
+    "id": "5-1",
+    "label": "短暂倒地后起身",
+    "variant": 2,
+    "frames": 65,
+    "fps": 4,
+    "fall_frame": null
+  },
+  {
+    "id": "5-2",
+    "label": "短暂倒地后起身",
+    "variant": 3,
+    "frames": 65,
+    "fps": 4,
+    "fall_frame": null
+  },
+  {
+    "id": "5-3",
+    "label": "短暂倒地后起身",
+    "variant": 4,
+    "frames": 65,
+    "fps": 4,
+    "fall_frame": null
+  },
+  {
+    "id": "5-4",
+    "label": "短暂倒地后起身",
+    "variant": 5,
+    "frames": 65,
+    "fps": 4,
+    "fall_frame": null
+  },
+  {
+    "id": "5-5",
+    "label": "短暂倒地后起身",
+    "variant": 6,
+    "frames": 65,
+    "fps": 4,
+    "fall_frame": null
+  }
+]

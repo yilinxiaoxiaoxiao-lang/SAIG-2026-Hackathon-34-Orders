@@ -1,0 +1,1518 @@
+{
+  "zone": [
+    [
+      240,
+      245
+    ],
+    [
+      760,
+      245
+    ],
+    [
+      760,
+      465
+    ],
+    [
+      240,
+      465
+    ]
+  ],
+  "interval_s": 0.5,
+  "meters_per_pixel": 0.05,
+  "frames": {
+    "01.jpg": [
+      {
+        "kind": "motor",
+        "box": [
+          57,
+          33,
+          154,
+          78
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "motor",
+        "box": [
+          375,
+          38,
+          470,
+          83
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "motor",
+        "box": [
+          772,
+          148,
+          867,
+          193
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "motor",
+        "box": [
+          254,
+          510,
+          367,
+          565
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "bike",
+        "box": [
+          595,
+          154,
+          648,
+          175
+        ],
+        "restricted": false,
+        "dx": 10
+      },
+      {
+        "kind": "bike",
+        "box": [
+          869,
+          521,
+          922,
+          542
+        ],
+        "restricted": false,
+        "dx": 15
+      },
+      {
+        "kind": "bike",
+        "box": [
+          469,
+          339,
+          526,
+          362
+        ],
+        "restricted": true,
+        "dx": 50
+      },
+      {
+        "kind": "motor",
+        "box": [
+          288,
+          279,
+          405,
+          334
+        ],
+        "restricted": true,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          542,
+          301,
+          567,
+          332
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          561,
+          380,
+          582,
+          405
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          618,
+          336,
+          639,
+          361
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          189,
+          402,
+          210,
+          429
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          705,
+          260,
+          726,
+          285
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          796,
+          386,
+          819,
+          415
+        ],
+        "restricted": false,
+        "dx": 0
+      }
+    ],
+    "02.jpg": [
+      {
+        "kind": "motor",
+        "box": [
+          38,
+          36,
+          159,
+          93
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "motor",
+        "box": [
+          364,
+          33,
+          469,
+          82
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "motor",
+        "box": [
+          761,
+          137,
+          884,
+          196
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "motor",
+        "box": [
+          267,
+          515,
+          366,
+          562
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "motor",
+        "box": [
+          632,
+          511,
+          737,
+          560
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "bike",
+        "box": [
+          586,
+          152,
+          639,
+          173
+        ],
+        "restricted": false,
+        "dx": 10
+      },
+      {
+        "kind": "bike",
+        "box": [
+          468,
+          338,
+          519,
+          359
+        ],
+        "restricted": true,
+        "dx": 50
+      },
+      {
+        "kind": "person",
+        "box": [
+          540,
+          300,
+          563,
+          329
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          551,
+          375,
+          572,
+          402
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          615,
+          340,
+          638,
+          371
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          193,
+          412,
+          214,
+          439
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          702,
+          254,
+          727,
+          287
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          796,
+          389,
+          817,
+          414
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          272,
+          390,
+          293,
+          417
+        ],
+        "restricted": false,
+        "dx": 0
+      }
+    ],
+    "03.jpg": [
+      {
+        "kind": "motor",
+        "box": [
+          47,
+          40,
+          150,
+          89
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "motor",
+        "box": [
+          362,
+          32,
+          473,
+          85
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "motor",
+        "box": [
+          769,
+          136,
+          876,
+          187
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "bike",
+        "box": [
+          593,
+          153,
+          642,
+          172
+        ],
+        "restricted": false,
+        "dx": 10
+      },
+      {
+        "kind": "bike",
+        "box": [
+          875,
+          524,
+          932,
+          547
+        ],
+        "restricted": false,
+        "dx": 15
+      },
+      {
+        "kind": "bike",
+        "box": [
+          467,
+          340,
+          522,
+          361
+        ],
+        "restricted": true,
+        "dx": 12
+      },
+      {
+        "kind": "person",
+        "box": [
+          541,
+          305,
+          562,
+          332
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          555,
+          372,
+          578,
+          401
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          616,
+          338,
+          641,
+          371
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          181,
+          405,
+          206,
+          438
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          707,
+          257,
+          730,
+          286
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          796,
+          386,
+          819,
+          415
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          268,
+          385,
+          293,
+          416
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          414,
+          269,
+          437,
+          298
+        ],
+        "restricted": false,
+        "dx": 0
+      }
+    ],
+    "04.jpg": [
+      {
+        "kind": "motor",
+        "box": [
+          40,
+          29,
+          157,
+          84
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "motor",
+        "box": [
+          359,
+          34,
+          476,
+          89
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "motor",
+        "box": [
+          769,
+          136,
+          888,
+          193
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "motor",
+        "box": [
+          253,
+          512,
+          368,
+          567
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "bike",
+        "box": [
+          584,
+          159,
+          647,
+          184
+        ],
+        "restricted": false,
+        "dx": 10
+      },
+      {
+        "kind": "bike",
+        "box": [
+          85,
+          336,
+          152,
+          361
+        ],
+        "restricted": false,
+        "dx": 50
+      },
+      {
+        "kind": "motor",
+        "box": [
+          293,
+          290,
+          392,
+          337
+        ],
+        "restricted": true,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          542,
+          295,
+          565,
+          324
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          559,
+          370,
+          584,
+          401
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          614,
+          335,
+          635,
+          362
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          191,
+          412,
+          212,
+          439
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          694,
+          256,
+          719,
+          287
+        ],
+        "restricted": false,
+        "dx": 0
+      }
+    ],
+    "05.jpg": [
+      {
+        "kind": "motor",
+        "box": [
+          50,
+          32,
+          165,
+          87
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "motor",
+        "box": [
+          365,
+          39,
+          472,
+          90
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "motor",
+        "box": [
+          769,
+          134,
+          884,
+          189
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "motor",
+        "box": [
+          263,
+          513,
+          366,
+          562
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "motor",
+        "box": [
+          625,
+          515,
+          728,
+          564
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "bike",
+        "box": [
+          592,
+          157,
+          649,
+          180
+        ],
+        "restricted": false,
+        "dx": 10
+      },
+      {
+        "kind": "bike",
+        "box": [
+          876,
+          521,
+          927,
+          540
+        ],
+        "restricted": false,
+        "dx": 15
+      },
+      {
+        "kind": "bike",
+        "box": [
+          467,
+          346,
+          518,
+          365
+        ],
+        "restricted": true,
+        "dx": 50
+      },
+      {
+        "kind": "person",
+        "box": [
+          545,
+          300,
+          568,
+          329
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          547,
+          377,
+          572,
+          410
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          613,
+          333,
+          636,
+          360
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          193,
+          410,
+          216,
+          439
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          697,
+          265,
+          716,
+          290
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          786,
+          390,
+          811,
+          421
+        ],
+        "restricted": false,
+        "dx": 0
+      }
+    ],
+    "06.jpg": [
+      {
+        "kind": "motor",
+        "box": [
+          46,
+          40,
+          151,
+          91
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "motor",
+        "box": [
+          358,
+          37,
+          475,
+          92
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "motor",
+        "box": [
+          762,
+          139,
+          877,
+          194
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "bike",
+        "box": [
+          585,
+          158,
+          638,
+          179
+        ],
+        "restricted": false,
+        "dx": 10
+      },
+      {
+        "kind": "bike",
+        "box": [
+          463,
+          334,
+          520,
+          357
+        ],
+        "restricted": true,
+        "dx": 12
+      },
+      {
+        "kind": "person",
+        "box": [
+          548,
+          294,
+          573,
+          327
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          548,
+          373,
+          571,
+          400
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          620,
+          332,
+          643,
+          361
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          190,
+          405,
+          211,
+          430
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          697,
+          265,
+          720,
+          294
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          790,
+          384,
+          813,
+          413
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          270,
+          387,
+          295,
+          420
+        ],
+        "restricted": false,
+        "dx": 0
+      }
+    ],
+    "07.jpg": [
+      {
+        "kind": "motor",
+        "box": [
+          48,
+          37,
+          165,
+          92
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "motor",
+        "box": [
+          356,
+          36,
+          475,
+          93
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "motor",
+        "box": [
+          771,
+          137,
+          880,
+          188
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "motor",
+        "box": [
+          266,
+          509,
+          359,
+          554
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "bike",
+        "box": [
+          584,
+          157,
+          645,
+          180
+        ],
+        "restricted": false,
+        "dx": 10
+      },
+      {
+        "kind": "bike",
+        "box": [
+          878,
+          524,
+          933,
+          545
+        ],
+        "restricted": false,
+        "dx": 15
+      },
+      {
+        "kind": "bike",
+        "box": [
+          458,
+          340,
+          523,
+          365
+        ],
+        "restricted": true,
+        "dx": 50
+      },
+      {
+        "kind": "motor",
+        "box": [
+          300,
+          283,
+          391,
+          326
+        ],
+        "restricted": true,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          546,
+          303,
+          567,
+          330
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          555,
+          376,
+          578,
+          403
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          611,
+          333,
+          634,
+          362
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          189,
+          408,
+          212,
+          435
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          705,
+          255,
+          728,
+          286
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          797,
+          387,
+          820,
+          414
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          277,
+          385,
+          298,
+          412
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          413,
+          263,
+          436,
+          292
+        ],
+        "restricted": false,
+        "dx": 0
+      }
+    ],
+    "08.jpg": [
+      {
+        "kind": "motor",
+        "box": [
+          41,
+          35,
+          156,
+          90
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "motor",
+        "box": [
+          362,
+          38,
+          477,
+          93
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "motor",
+        "box": [
+          769,
+          141,
+          884,
+          196
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "motor",
+        "box": [
+          266,
+          508,
+          365,
+          555
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "motor",
+        "box": [
+          625,
+          509,
+          744,
+          566
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "bike",
+        "box": [
+          588,
+          151,
+          653,
+          176
+        ],
+        "restricted": false,
+        "dx": 10
+      },
+      {
+        "kind": "bike",
+        "box": [
+          98,
+          341,
+          149,
+          362
+        ],
+        "restricted": false,
+        "dx": 50
+      },
+      {
+        "kind": "person",
+        "box": [
+          551,
+          300,
+          570,
+          325
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          551,
+          372,
+          572,
+          399
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          609,
+          340,
+          632,
+          369
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          182,
+          407,
+          205,
+          436
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          708,
+          256,
+          729,
+          283
+        ],
+        "restricted": false,
+        "dx": 0
+      }
+    ],
+    "09.jpg": [
+      {
+        "kind": "motor",
+        "box": [
+          56,
+          37,
+          147,
+          80
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "motor",
+        "box": [
+          365,
+          40,
+          466,
+          87
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "motor",
+        "box": [
+          771,
+          137,
+          872,
+          186
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "bike",
+        "box": [
+          590,
+          156,
+          649,
+          179
+        ],
+        "restricted": false,
+        "dx": 10
+      },
+      {
+        "kind": "bike",
+        "box": [
+          870,
+          518,
+          937,
+          545
+        ],
+        "restricted": false,
+        "dx": 15
+      },
+      {
+        "kind": "bike",
+        "box": [
+          463,
+          338,
+          528,
+          363
+        ],
+        "restricted": true,
+        "dx": 12
+      },
+      {
+        "kind": "person",
+        "box": [
+          551,
+          300,
+          574,
+          329
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          552,
+          369,
+          577,
+          400
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          616,
+          334,
+          641,
+          365
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          183,
+          407,
+          208,
+          438
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          694,
+          254,
+          719,
+          287
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          788,
+          383,
+          809,
+          410
+        ],
+        "restricted": false,
+        "dx": 0
+      }
+    ],
+    "10.jpg": [
+      {
+        "kind": "motor",
+        "box": [
+          43,
+          28,
+          162,
+          85
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "motor",
+        "box": [
+          368,
+          37,
+          465,
+          82
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "motor",
+        "box": [
+          772,
+          144,
+          867,
+          189
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "motor",
+        "box": [
+          255,
+          503,
+          366,
+          556
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "bike",
+        "box": [
+          585,
+          150,
+          648,
+          175
+        ],
+        "restricted": false,
+        "dx": 10
+      },
+      {
+        "kind": "bike",
+        "box": [
+          461,
+          336,
+          520,
+          359
+        ],
+        "restricted": true,
+        "dx": 50
+      },
+      {
+        "kind": "motor",
+        "box": [
+          292,
+          284,
+          383,
+          327
+        ],
+        "restricted": true,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          543,
+          297,
+          566,
+          324
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          552,
+          380,
+          571,
+          405
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          613,
+          332,
+          634,
+          359
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          185,
+          401,
+          210,
+          432
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          704,
+          259,
+          727,
+          288
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          788,
+          392,
+          809,
+          419
+        ],
+        "restricted": false,
+        "dx": 0
+      },
+      {
+        "kind": "person",
+        "box": [
+          269,
+          381,
+          292,
+          410
+        ],
+        "restricted": false,
+        "dx": 0
+      }
+    ]
+  }
+}
