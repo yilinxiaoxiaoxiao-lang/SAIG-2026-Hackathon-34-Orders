@@ -344,16 +344,32 @@ def _detect_frame(bgr: np.ndarray, mode: str, query: str = "") -> tuple[list[dic
         pose_res = vc.detect_poses(bgr, conf=0.22)
         poses = pose_res.get("poses", []) if isinstance(pose_res, dict) else pose_res
         boxes = [[round(v, 1) for v in p["bbox"]] for p in poses]
+        kps_list = [p.get("keypoints") or [] for p in poses]
         close_flags = [False] * len(boxes)
         pairs = 0
         for i in range(len(boxes)):
             for j in range(i + 1, len(boxes)):
+                hi = max(12.0, boxes[i][3] - boxes[i][1])
+                hj = max(12.0, boxes[j][3] - boxes[j][1])
+                max_h = max(hi, hj)
+                # Gate 1: Same depth plane (reject front-row vs back-row perspective overlap!)
+                if min(hi, hj) / max_h < 0.76:
+                    continue
+                if abs(boxes[i][3] - boxes[j][3]) > 0.24 * max_h:
+                    continue
+                # Gate 2: Real substantial overlap OR raised wrist keypoint intruding into other person's torso
                 ov = _iou(boxes[i], boxes[j])
-                c1 = ((boxes[i][0] + boxes[i][2]) * 0.5, (boxes[i][1] + boxes[i][3]) * 0.5)
-                c2 = ((boxes[j][0] + boxes[j][2]) * 0.5, (boxes[j][1] + boxes[j][3]) * 0.5)
-                avg_h = max(24.0, ((boxes[i][3] - boxes[i][1]) + (boxes[j][3] - boxes[j][1])) * 0.5)
-                ref = max(boxes[i][2] - boxes[i][0], boxes[j][2] - boxes[j][0], 24.0)
-                if abs(c1[1] - c2[1]) < 0.55 * avg_h and (ov > 0.08 or math.hypot(c1[0] - c2[0], c1[1] - c2[1]) < ref * 1.15):
+                wrist_hit = False
+                for a_idx, b_box in ((i, boxes[j]), (j, boxes[i])):
+                    kps = kps_list[a_idx]
+                    if len(kps) >= 11:
+                        for wk in (9, 10):
+                            wx, wy = float(kps[wk][0]), float(kps[wk][1])
+                            wconf = float(kps[wk][2]) if len(kps[wk]) > 2 else 1.0
+                            if wconf >= 0.35 and (b_box[0] <= wx <= b_box[2]) and (b_box[1] <= wy <= b_box[3]):
+                                wrist_hit = True
+                                break
+                if ov >= 0.22 or wrist_hit:
                     pairs += 1
                     close_flags[i] = True
                     close_flags[j] = True
@@ -362,7 +378,7 @@ def _detect_frame(bgr: np.ndarray, mode: str, query: str = "") -> tuple[list[dic
             dets.append({
                 "bbox": boxes[idx],
                 "kind": "person",
-                "label": "近距接触" if risk else "行人",
+                "label": "近距肢体接触" if risk else "行人",
                 "conf": round(float(p.get("confidence", p.get("conf", 0.0))), 3),
                 "risk": risk,
                 "color": "#ef4444" if risk else "#38bdf8",
