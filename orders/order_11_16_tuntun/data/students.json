@@ -1,0 +1,1458 @@
+[
+  {
+    "student_id": "STU_001",
+    "nickname": "枫园团子仔",
+    "tuntun_name": "团子豚",
+    "building": "枫园3栋",
+    "zone_coords": [
+      0,
+      0
+    ],
+    "personality": "软萌社恐",
+    "idle_slots": [
+      "11:30-13:00",
+      "15:00-21:30"
+    ],
+    "willingness_score": 0.61,
+    "points_balance": 223,
+    "frozen_points": 0,
+    "credit_score": 96.19,
+    "privacy_policy": {
+      "public_fields": [
+        "nickname",
+        "building",
+        "idle_slots",
+        "personality"
+      ],
+      "forbidden_fields": [
+        "phone",
+        "dorm_room",
+        "class_schedule",
+        "student_no"
+      ],
+      "require_confirm_actions": [
+        "spend_points",
+        "meetup",
+        "share_location"
+      ],
+      "private_vault": {
+        "phone": "199-0000-0101",
+        "dorm_room": "1栋401室",
+        "class_schedule": "周三上午虚拟高数1班/周四实验1组",
+        "student_no": "20270001"
+      }
+    },
+    "anti_harassment": {
+      "blocked_ids": [],
+      "rate_limit_per_min": 5,
+      "sensitive_topics": [
+        "转账",
+        "借钱",
+        "兼职刷单",
+        "约出去喝酒",
+        "发私密照",
+        "线下私聊"
+      ]
+    }
+  },
+  {
+    "student_id": "STU_002",
+    "nickname": "樱园拿铁仔",
+    "tuntun_name": "拿铁豚",
+    "building": "樱园5栋",
+    "zone_coords": [
+      180,
+      90
+    ],
+    "personality": "热心话痨",
+    "idle_slots": [
+      "08:00-14:00",
+      "14:00-19:30"
+    ],
+    "willingness_score": 0.62,
+    "points_balance": 205,
+    "frozen_points": 0,
+    "credit_score": 93.87,
+    "privacy_policy": {
+      "public_fields": [
+        "nickname",
+        "building",
+        "idle_slots",
+        "personality"
+      ],
+      "forbidden_fields": [
+        "phone",
+        "dorm_room",
+        "class_schedule",
+        "student_no"
+      ],
+      "require_confirm_actions": [
+        "spend_points",
+        "meetup",
+        "share_location"
+      ],
+      "private_vault": {
+        "phone": "199-0000-0102",
+        "dorm_room": "2栋402室",
+        "class_schedule": "周三上午虚拟高数2班/周四实验2组",
+        "student_no": "20270002"
+      }
+    },
+    "anti_harassment": {
+      "blocked_ids": [],
+      "rate_limit_per_min": 5,
+      "sensitive_topics": [
+        "转账",
+        "借钱",
+        "兼职刷单",
+        "约出去喝酒",
+        "发私密照",
+        "线下私聊"
+      ]
+    }
+  },
+  {
+    "student_id": "STU_003",
+    "nickname": "桂园极客仔",
+    "tuntun_name": "极客豚",
+    "building": "桂园2栋",
+    "zone_coords": [
+      360,
+      0
+    ],
+    "personality": "严谨学霸",
+    "idle_slots": [
+      "11:30-13:00",
+      "17:30-22:30"
+    ],
+    "willingness_score": 0.86,
+    "points_balance": 164,
+    "frozen_points": 0,
+    "credit_score": 94.36,
+    "privacy_policy": {
+      "public_fields": [
+        "nickname",
+        "building",
+        "idle_slots",
+        "personality"
+      ],
+      "forbidden_fields": [
+        "phone",
+        "dorm_room",
+        "class_schedule",
+        "student_no"
+      ],
+      "require_confirm_actions": [
+        "spend_points",
+        "meetup",
+        "share_location"
+      ],
+      "private_vault": {
+        "phone": "199-0000-0103",
+        "dorm_room": "3栋403室",
+        "class_schedule": "周三上午虚拟高数3班/周四实验3组",
+        "student_no": "20270003"
+      }
+    },
+    "anti_harassment": {
+      "blocked_ids": [],
+      "rate_limit_per_min": 5,
+      "sensitive_topics": [
+        "转账",
+        "借钱",
+        "兼职刷单",
+        "约出去喝酒",
+        "发私密照",
+        "线下私聊"
+      ]
+    }
+  },
+  {
+    "student_id": "STU_004",
+    "nickname": "梅园星冰仔",
+    "tuntun_name": "星冰豚",
+    "building": "梅园1栋",
+    "zone_coords": [
+      30,
+      380
+    ],
+    "personality": "软萌社恐",
+    "idle_slots": [
+      "08:00-14:00",
+      "15:00-21:30"
+    ],
+    "willingness_score": 0.84,
+    "points_balance": 153,
+    "frozen_points": 0,
+    "credit_score": 82.66,
+    "privacy_policy": {
+      "public_fields": [
+        "nickname",
+        "building",
+        "idle_slots",
+        "personality"
+      ],
+      "forbidden_fields": [
+        "phone",
+        "dorm_room",
+        "class_schedule",
+        "student_no"
+      ],
+      "require_confirm_actions": [
+        "spend_points",
+        "meetup",
+        "share_location"
+      ],
+      "private_vault": {
+        "phone": "199-0000-0104",
+        "dorm_room": "4栋404室",
+        "class_schedule": "周三上午虚拟高数4班/周四实验4组",
+        "student_no": "20270004"
+      }
+    },
+    "anti_harassment": {
+      "blocked_ids": [],
+      "rate_limit_per_min": 5,
+      "sensitive_topics": [
+        "转账",
+        "借钱",
+        "兼职刷单",
+        "约出去喝酒",
+        "发私密照",
+        "线下私聊"
+      ]
+    }
+  },
+  {
+    "student_id": "STU_005",
+    "nickname": "湖滨桃酥仔",
+    "tuntun_name": "桃酥豚",
+    "building": "湖滨4栋",
+    "zone_coords": [
+      540,
+      240
+    ],
+    "personality": "热心话痨",
+    "idle_slots": [
+      "10:30-13:30",
+      "15:00-21:30"
+    ],
+    "willingness_score": 0.98,
+    "points_balance": 198,
+    "frozen_points": 0,
+    "credit_score": 84.67,
+    "privacy_policy": {
+      "public_fields": [
+        "nickname",
+        "building",
+        "idle_slots",
+        "personality"
+      ],
+      "forbidden_fields": [
+        "phone",
+        "dorm_room",
+        "class_schedule",
+        "student_no"
+      ],
+      "require_confirm_actions": [
+        "spend_points",
+        "meetup",
+        "share_location"
+      ],
+      "private_vault": {
+        "phone": "199-0000-0105",
+        "dorm_room": "5栋405室",
+        "class_schedule": "周三上午虚拟高数5班/周四实验5组",
+        "student_no": "20270005"
+      }
+    },
+    "anti_harassment": {
+      "blocked_ids": [],
+      "rate_limit_per_min": 5,
+      "sensitive_topics": [
+        "转账",
+        "借钱",
+        "兼职刷单",
+        "约出去喝酒",
+        "发私密照",
+        "线下私聊"
+      ]
+    }
+  },
+  {
+    "student_id": "STU_006",
+    "nickname": "信息糯米仔",
+    "tuntun_name": "糯米豚",
+    "building": "信息学部6栋",
+    "zone_coords": [
+      760,
+      420
+    ],
+    "personality": "软萌社恐",
+    "idle_slots": [
+      "11:30-13:00",
+      "15:00-21:30"
+    ],
+    "willingness_score": 0.67,
+    "points_balance": 260,
+    "frozen_points": 0,
+    "credit_score": 95.33,
+    "privacy_policy": {
+      "public_fields": [
+        "nickname",
+        "building",
+        "idle_slots",
+        "personality"
+      ],
+      "forbidden_fields": [
+        "phone",
+        "dorm_room",
+        "class_schedule",
+        "student_no"
+      ],
+      "require_confirm_actions": [
+        "spend_points",
+        "meetup",
+        "share_location"
+      ],
+      "private_vault": {
+        "phone": "199-0000-0106",
+        "dorm_room": "6栋406室",
+        "class_schedule": "周三上午虚拟高数6班/周四实验6组",
+        "student_no": "20270006"
+      }
+    },
+    "anti_harassment": {
+      "blocked_ids": [],
+      "rate_limit_per_min": 5,
+      "sensitive_topics": [
+        "转账",
+        "借钱",
+        "兼职刷单",
+        "约出去喝酒",
+        "发私密照",
+        "线下私聊"
+      ]
+    }
+  },
+  {
+    "student_id": "STU_007",
+    "nickname": "枫园布丁仔",
+    "tuntun_name": "布丁豚",
+    "building": "枫园3栋",
+    "zone_coords": [
+      0,
+      0
+    ],
+    "personality": "热心话痨",
+    "idle_slots": [
+      "11:30-13:00",
+      "17:30-22:30"
+    ],
+    "willingness_score": 0.59,
+    "points_balance": 217,
+    "frozen_points": 0,
+    "credit_score": 72.5,
+    "privacy_policy": {
+      "public_fields": [
+        "nickname",
+        "building",
+        "idle_slots",
+        "personality"
+      ],
+      "forbidden_fields": [
+        "phone",
+        "dorm_room",
+        "class_schedule",
+        "student_no"
+      ],
+      "require_confirm_actions": [
+        "spend_points",
+        "meetup",
+        "share_location"
+      ],
+      "private_vault": {
+        "phone": "199-0000-0107",
+        "dorm_room": "7栋407室",
+        "class_schedule": "周三上午虚拟高数7班/周四实验7组",
+        "student_no": "20270007"
+      }
+    },
+    "anti_harassment": {
+      "blocked_ids": [],
+      "rate_limit_per_min": 5,
+      "sensitive_topics": [
+        "转账",
+        "借钱",
+        "兼职刷单",
+        "约出去喝酒",
+        "发私密照",
+        "线下私聊"
+      ]
+    }
+  },
+  {
+    "student_id": "STU_008",
+    "nickname": "樱园云朵仔",
+    "tuntun_name": "云朵豚",
+    "building": "樱园5栋",
+    "zone_coords": [
+      180,
+      90
+    ],
+    "personality": "严谨学霸",
+    "idle_slots": [
+      "11:30-13:00",
+      "15:00-21:30"
+    ],
+    "willingness_score": 0.79,
+    "points_balance": 291,
+    "frozen_points": 0,
+    "credit_score": 94.36,
+    "privacy_policy": {
+      "public_fields": [
+        "nickname",
+        "building",
+        "idle_slots",
+        "personality"
+      ],
+      "forbidden_fields": [
+        "phone",
+        "dorm_room",
+        "class_schedule",
+        "student_no"
+      ],
+      "require_confirm_actions": [
+        "spend_points",
+        "meetup",
+        "share_location"
+      ],
+      "private_vault": {
+        "phone": "199-0000-0108",
+        "dorm_room": "8栋408室",
+        "class_schedule": "周三上午虚拟高数8班/周四实验8组",
+        "student_no": "20270008"
+      }
+    },
+    "anti_harassment": {
+      "blocked_ids": [],
+      "rate_limit_per_min": 5,
+      "sensitive_topics": [
+        "转账",
+        "借钱",
+        "兼职刷单",
+        "约出去喝酒",
+        "发私密照",
+        "线下私聊"
+      ]
+    }
+  },
+  {
+    "student_id": "STU_009",
+    "nickname": "桂园青柠仔",
+    "tuntun_name": "青柠豚",
+    "building": "桂园2栋",
+    "zone_coords": [
+      360,
+      0
+    ],
+    "personality": "软萌社恐",
+    "idle_slots": [
+      "10:30-13:30",
+      "17:30-22:30"
+    ],
+    "willingness_score": 0.66,
+    "points_balance": 223,
+    "frozen_points": 0,
+    "credit_score": 91.85,
+    "privacy_policy": {
+      "public_fields": [
+        "nickname",
+        "building",
+        "idle_slots",
+        "personality"
+      ],
+      "forbidden_fields": [
+        "phone",
+        "dorm_room",
+        "class_schedule",
+        "student_no"
+      ],
+      "require_confirm_actions": [
+        "spend_points",
+        "meetup",
+        "share_location"
+      ],
+      "private_vault": {
+        "phone": "199-0000-0109",
+        "dorm_room": "9栋409室",
+        "class_schedule": "周三上午虚拟高数9班/周四实验9组",
+        "student_no": "20270009"
+      }
+    },
+    "anti_harassment": {
+      "blocked_ids": [],
+      "rate_limit_per_min": 5,
+      "sensitive_topics": [
+        "转账",
+        "借钱",
+        "兼职刷单",
+        "约出去喝酒",
+        "发私密照",
+        "线下私聊"
+      ]
+    }
+  },
+  {
+    "student_id": "STU_010",
+    "nickname": "梅园海盐仔",
+    "tuntun_name": "海盐豚",
+    "building": "梅园1栋",
+    "zone_coords": [
+      30,
+      380
+    ],
+    "personality": "热心话痨",
+    "idle_slots": [
+      "11:30-13:00",
+      "15:00-21:30"
+    ],
+    "willingness_score": 0.58,
+    "points_balance": 226,
+    "frozen_points": 0,
+    "credit_score": 91.42,
+    "privacy_policy": {
+      "public_fields": [
+        "nickname",
+        "building",
+        "idle_slots",
+        "personality"
+      ],
+      "forbidden_fields": [
+        "phone",
+        "dorm_room",
+        "class_schedule",
+        "student_no"
+      ],
+      "require_confirm_actions": [
+        "spend_points",
+        "meetup",
+        "share_location"
+      ],
+      "private_vault": {
+        "phone": "199-0000-0110",
+        "dorm_room": "10栋410室",
+        "class_schedule": "周三上午虚拟高数10班/周四实验10组",
+        "student_no": "20270010"
+      }
+    },
+    "anti_harassment": {
+      "blocked_ids": [],
+      "rate_limit_per_min": 5,
+      "sensitive_topics": [
+        "转账",
+        "借钱",
+        "兼职刷单",
+        "约出去喝酒",
+        "发私密照",
+        "线下私聊"
+      ]
+    }
+  },
+  {
+    "student_id": "STU_011",
+    "nickname": "湖滨蛋挞仔",
+    "tuntun_name": "蛋挞豚",
+    "building": "湖滨4栋",
+    "zone_coords": [
+      540,
+      240
+    ],
+    "personality": "严谨学霸",
+    "idle_slots": [
+      "10:30-13:30",
+      "17:30-22:30"
+    ],
+    "willingness_score": 0.63,
+    "points_balance": 256,
+    "frozen_points": 0,
+    "credit_score": 95.12,
+    "privacy_policy": {
+      "public_fields": [
+        "nickname",
+        "building",
+        "idle_slots",
+        "personality"
+      ],
+      "forbidden_fields": [
+        "phone",
+        "dorm_room",
+        "class_schedule",
+        "student_no"
+      ],
+      "require_confirm_actions": [
+        "spend_points",
+        "meetup",
+        "share_location"
+      ],
+      "private_vault": {
+        "phone": "199-0000-0111",
+        "dorm_room": "11栋411室",
+        "class_schedule": "周三上午虚拟高数11班/周四实验11组",
+        "student_no": "20270011"
+      }
+    },
+    "anti_harassment": {
+      "blocked_ids": [],
+      "rate_limit_per_min": 5,
+      "sensitive_topics": [
+        "转账",
+        "借钱",
+        "兼职刷单",
+        "约出去喝酒",
+        "发私密照",
+        "线下私聊"
+      ]
+    }
+  },
+  {
+    "student_id": "STU_012",
+    "nickname": "信息小麦仔",
+    "tuntun_name": "小麦豚",
+    "building": "信息学部6栋",
+    "zone_coords": [
+      760,
+      420
+    ],
+    "personality": "热心话痨",
+    "idle_slots": [
+      "11:30-13:00",
+      "17:30-22:30"
+    ],
+    "willingness_score": 0.63,
+    "points_balance": 208,
+    "frozen_points": 0,
+    "credit_score": 84.81,
+    "privacy_policy": {
+      "public_fields": [
+        "nickname",
+        "building",
+        "idle_slots",
+        "personality"
+      ],
+      "forbidden_fields": [
+        "phone",
+        "dorm_room",
+        "class_schedule",
+        "student_no"
+      ],
+      "require_confirm_actions": [
+        "spend_points",
+        "meetup",
+        "share_location"
+      ],
+      "private_vault": {
+        "phone": "199-0000-0112",
+        "dorm_room": "12栋412室",
+        "class_schedule": "周三上午虚拟高数12班/周四实验12组",
+        "student_no": "20270012"
+      }
+    },
+    "anti_harassment": {
+      "blocked_ids": [],
+      "rate_limit_per_min": 5,
+      "sensitive_topics": [
+        "转账",
+        "借钱",
+        "兼职刷单",
+        "约出去喝酒",
+        "发私密照",
+        "线下私聊"
+      ]
+    }
+  },
+  {
+    "student_id": "STU_013",
+    "nickname": "枫园可可仔",
+    "tuntun_name": "可可豚",
+    "building": "枫园3栋",
+    "zone_coords": [
+      0,
+      0
+    ],
+    "personality": "严谨学霸",
+    "idle_slots": [
+      "08:00-14:00",
+      "17:30-22:30"
+    ],
+    "willingness_score": 0.95,
+    "points_balance": 245,
+    "frozen_points": 0,
+    "credit_score": 95.74,
+    "privacy_policy": {
+      "public_fields": [
+        "nickname",
+        "building",
+        "idle_slots",
+        "personality"
+      ],
+      "forbidden_fields": [
+        "phone",
+        "dorm_room",
+        "class_schedule",
+        "student_no"
+      ],
+      "require_confirm_actions": [
+        "spend_points",
+        "meetup",
+        "share_location"
+      ],
+      "private_vault": {
+        "phone": "199-0000-0113",
+        "dorm_room": "13栋413室",
+        "class_schedule": "周三上午虚拟高数13班/周四实验13组",
+        "student_no": "20270013"
+      }
+    },
+    "anti_harassment": {
+      "blocked_ids": [],
+      "rate_limit_per_min": 5,
+      "sensitive_topics": [
+        "转账",
+        "借钱",
+        "兼职刷单",
+        "约出去喝酒",
+        "发私密照",
+        "线下私聊"
+      ]
+    }
+  },
+  {
+    "student_id": "STU_014",
+    "nickname": "樱园泡芙仔",
+    "tuntun_name": "泡芙豚",
+    "building": "樱园5栋",
+    "zone_coords": [
+      180,
+      90
+    ],
+    "personality": "软萌社恐",
+    "idle_slots": [
+      "11:30-13:00",
+      "15:00-21:30"
+    ],
+    "willingness_score": 0.6,
+    "points_balance": 300,
+    "frozen_points": 0,
+    "credit_score": 83.1,
+    "privacy_policy": {
+      "public_fields": [
+        "nickname",
+        "building",
+        "idle_slots",
+        "personality"
+      ],
+      "forbidden_fields": [
+        "phone",
+        "dorm_room",
+        "class_schedule",
+        "student_no"
+      ],
+      "require_confirm_actions": [
+        "spend_points",
+        "meetup",
+        "share_location"
+      ],
+      "private_vault": {
+        "phone": "199-0000-0114",
+        "dorm_room": "14栋414室",
+        "class_schedule": "周三上午虚拟高数14班/周四实验14组",
+        "student_no": "20270014"
+      }
+    },
+    "anti_harassment": {
+      "blocked_ids": [],
+      "rate_limit_per_min": 5,
+      "sensitive_topics": [
+        "转账",
+        "借钱",
+        "兼职刷单",
+        "约出去喝酒",
+        "发私密照",
+        "线下私聊"
+      ]
+    }
+  },
+  {
+    "student_id": "STU_015",
+    "nickname": "桂园瓜子仔",
+    "tuntun_name": "瓜子豚",
+    "building": "桂园2栋",
+    "zone_coords": [
+      360,
+      0
+    ],
+    "personality": "热心话痨",
+    "idle_slots": [
+      "08:00-14:00",
+      "17:30-22:30"
+    ],
+    "willingness_score": 0.72,
+    "points_balance": 167,
+    "frozen_points": 0,
+    "credit_score": 96.25,
+    "privacy_policy": {
+      "public_fields": [
+        "nickname",
+        "building",
+        "idle_slots",
+        "personality"
+      ],
+      "forbidden_fields": [
+        "phone",
+        "dorm_room",
+        "class_schedule",
+        "student_no"
+      ],
+      "require_confirm_actions": [
+        "spend_points",
+        "meetup",
+        "share_location"
+      ],
+      "private_vault": {
+        "phone": "199-0000-0115",
+        "dorm_room": "15栋415室",
+        "class_schedule": "周三上午虚拟高数15班/周四实验15组",
+        "student_no": "20270015"
+      }
+    },
+    "anti_harassment": {
+      "blocked_ids": [],
+      "rate_limit_per_min": 5,
+      "sensitive_topics": [
+        "转账",
+        "借钱",
+        "兼职刷单",
+        "约出去喝酒",
+        "发私密照",
+        "线下私聊"
+      ]
+    }
+  },
+  {
+    "student_id": "STU_016",
+    "nickname": "梅园柚子仔",
+    "tuntun_name": "柚子豚",
+    "building": "梅园1栋",
+    "zone_coords": [
+      30,
+      380
+    ],
+    "personality": "严谨学霸",
+    "idle_slots": [
+      "11:30-13:00",
+      "17:30-22:30"
+    ],
+    "willingness_score": 0.74,
+    "points_balance": 272,
+    "frozen_points": 0,
+    "credit_score": 91.5,
+    "privacy_policy": {
+      "public_fields": [
+        "nickname",
+        "building",
+        "idle_slots",
+        "personality"
+      ],
+      "forbidden_fields": [
+        "phone",
+        "dorm_room",
+        "class_schedule",
+        "student_no"
+      ],
+      "require_confirm_actions": [
+        "spend_points",
+        "meetup",
+        "share_location"
+      ],
+      "private_vault": {
+        "phone": "199-0000-0116",
+        "dorm_room": "16栋416室",
+        "class_schedule": "周三上午虚拟高数16班/周四实验16组",
+        "student_no": "20270016"
+      }
+    },
+    "anti_harassment": {
+      "blocked_ids": [],
+      "rate_limit_per_min": 5,
+      "sensitive_topics": [
+        "转账",
+        "借钱",
+        "兼职刷单",
+        "约出去喝酒",
+        "发私密照",
+        "线下私聊"
+      ]
+    }
+  },
+  {
+    "student_id": "STU_017",
+    "nickname": "湖滨棉花仔",
+    "tuntun_name": "棉花豚",
+    "building": "湖滨4栋",
+    "zone_coords": [
+      540,
+      240
+    ],
+    "personality": "软萌社恐",
+    "idle_slots": [
+      "08:00-14:00",
+      "14:00-19:30"
+    ],
+    "willingness_score": 0.89,
+    "points_balance": 166,
+    "frozen_points": 0,
+    "credit_score": 90.47,
+    "privacy_policy": {
+      "public_fields": [
+        "nickname",
+        "building",
+        "idle_slots",
+        "personality"
+      ],
+      "forbidden_fields": [
+        "phone",
+        "dorm_room",
+        "class_schedule",
+        "student_no"
+      ],
+      "require_confirm_actions": [
+        "spend_points",
+        "meetup",
+        "share_location"
+      ],
+      "private_vault": {
+        "phone": "199-0000-0117",
+        "dorm_room": "17栋417室",
+        "class_schedule": "周三上午虚拟高数17班/周四实验17组",
+        "student_no": "20270017"
+      }
+    },
+    "anti_harassment": {
+      "blocked_ids": [],
+      "rate_limit_per_min": 5,
+      "sensitive_topics": [
+        "转账",
+        "借钱",
+        "兼职刷单",
+        "约出去喝酒",
+        "发私密照",
+        "线下私聊"
+      ]
+    }
+  },
+  {
+    "student_id": "STU_018",
+    "nickname": "信息松饼仔",
+    "tuntun_name": "松饼豚",
+    "building": "信息学部6栋",
+    "zone_coords": [
+      760,
+      420
+    ],
+    "personality": "严谨学霸",
+    "idle_slots": [
+      "10:30-13:30",
+      "15:00-21:30"
+    ],
+    "willingness_score": 0.68,
+    "points_balance": 238,
+    "frozen_points": 0,
+    "credit_score": 98.39,
+    "privacy_policy": {
+      "public_fields": [
+        "nickname",
+        "building",
+        "idle_slots",
+        "personality"
+      ],
+      "forbidden_fields": [
+        "phone",
+        "dorm_room",
+        "class_schedule",
+        "student_no"
+      ],
+      "require_confirm_actions": [
+        "spend_points",
+        "meetup",
+        "share_location"
+      ],
+      "private_vault": {
+        "phone": "199-0000-0118",
+        "dorm_room": "18栋418室",
+        "class_schedule": "周三上午虚拟高数18班/周四实验18组",
+        "student_no": "20270018"
+      }
+    },
+    "anti_harassment": {
+      "blocked_ids": [],
+      "rate_limit_per_min": 5,
+      "sensitive_topics": [
+        "转账",
+        "借钱",
+        "兼职刷单",
+        "约出去喝酒",
+        "发私密照",
+        "线下私聊"
+      ]
+    }
+  },
+  {
+    "student_id": "STU_019",
+    "nickname": "枫园章鱼仔",
+    "tuntun_name": "章鱼豚",
+    "building": "枫园3栋",
+    "zone_coords": [
+      0,
+      0
+    ],
+    "personality": "软萌社恐",
+    "idle_slots": [
+      "08:00-14:00",
+      "15:00-21:30"
+    ],
+    "willingness_score": 0.64,
+    "points_balance": 291,
+    "frozen_points": 0,
+    "credit_score": 94.0,
+    "privacy_policy": {
+      "public_fields": [
+        "nickname",
+        "building",
+        "idle_slots",
+        "personality"
+      ],
+      "forbidden_fields": [
+        "phone",
+        "dorm_room",
+        "class_schedule",
+        "student_no"
+      ],
+      "require_confirm_actions": [
+        "spend_points",
+        "meetup",
+        "share_location"
+      ],
+      "private_vault": {
+        "phone": "199-0000-0119",
+        "dorm_room": "19栋419室",
+        "class_schedule": "周三上午虚拟高数19班/周四实验19组",
+        "student_no": "20270019"
+      }
+    },
+    "anti_harassment": {
+      "blocked_ids": [],
+      "rate_limit_per_min": 5,
+      "sensitive_topics": [
+        "转账",
+        "借钱",
+        "兼职刷单",
+        "约出去喝酒",
+        "发私密照",
+        "线下私聊"
+      ]
+    }
+  },
+  {
+    "student_id": "STU_020",
+    "nickname": "樱园抹茶仔",
+    "tuntun_name": "抹茶豚",
+    "building": "樱园5栋",
+    "zone_coords": [
+      180,
+      90
+    ],
+    "personality": "热心话痨",
+    "idle_slots": [
+      "10:30-13:30",
+      "14:00-19:30"
+    ],
+    "willingness_score": 0.64,
+    "points_balance": 224,
+    "frozen_points": 0,
+    "credit_score": 95.11,
+    "privacy_policy": {
+      "public_fields": [
+        "nickname",
+        "building",
+        "idle_slots",
+        "personality"
+      ],
+      "forbidden_fields": [
+        "phone",
+        "dorm_room",
+        "class_schedule",
+        "student_no"
+      ],
+      "require_confirm_actions": [
+        "spend_points",
+        "meetup",
+        "share_location"
+      ],
+      "private_vault": {
+        "phone": "199-0000-0120",
+        "dorm_room": "20栋420室",
+        "class_schedule": "周三上午虚拟高数20班/周四实验20组",
+        "student_no": "20270020"
+      }
+    },
+    "anti_harassment": {
+      "blocked_ids": [],
+      "rate_limit_per_min": 5,
+      "sensitive_topics": [
+        "转账",
+        "借钱",
+        "兼职刷单",
+        "约出去喝酒",
+        "发私密照",
+        "线下私聊"
+      ]
+    }
+  },
+  {
+    "student_id": "STU_021",
+    "nickname": "桂园板栗仔",
+    "tuntun_name": "板栗豚",
+    "building": "桂园2栋",
+    "zone_coords": [
+      360,
+      0
+    ],
+    "personality": "严谨学霸",
+    "idle_slots": [
+      "11:30-13:00",
+      "14:00-19:30"
+    ],
+    "willingness_score": 0.88,
+    "points_balance": 181,
+    "frozen_points": 0,
+    "credit_score": 88.0,
+    "privacy_policy": {
+      "public_fields": [
+        "nickname",
+        "building",
+        "idle_slots",
+        "personality"
+      ],
+      "forbidden_fields": [
+        "phone",
+        "dorm_room",
+        "class_schedule",
+        "student_no"
+      ],
+      "require_confirm_actions": [
+        "spend_points",
+        "meetup",
+        "share_location"
+      ],
+      "private_vault": {
+        "phone": "199-0000-0121",
+        "dorm_room": "21栋421室",
+        "class_schedule": "周三上午虚拟高数21班/周四实验21组",
+        "student_no": "20270021"
+      }
+    },
+    "anti_harassment": {
+      "blocked_ids": [],
+      "rate_limit_per_min": 5,
+      "sensitive_topics": [
+        "转账",
+        "借钱",
+        "兼职刷单",
+        "约出去喝酒",
+        "发私密照",
+        "线下私聊"
+      ]
+    }
+  },
+  {
+    "student_id": "STU_022",
+    "nickname": "梅园冰沙仔",
+    "tuntun_name": "冰沙豚",
+    "building": "梅园1栋",
+    "zone_coords": [
+      30,
+      380
+    ],
+    "personality": "软萌社恐",
+    "idle_slots": [
+      "11:30-13:00",
+      "15:00-21:30"
+    ],
+    "willingness_score": 0.71,
+    "points_balance": 243,
+    "frozen_points": 0,
+    "credit_score": 88.0,
+    "privacy_policy": {
+      "public_fields": [
+        "nickname",
+        "building",
+        "idle_slots",
+        "personality"
+      ],
+      "forbidden_fields": [
+        "phone",
+        "dorm_room",
+        "class_schedule",
+        "student_no"
+      ],
+      "require_confirm_actions": [
+        "spend_points",
+        "meetup",
+        "share_location"
+      ],
+      "private_vault": {
+        "phone": "199-0000-0122",
+        "dorm_room": "22栋422室",
+        "class_schedule": "周三上午虚拟高数22班/周四实验22组",
+        "student_no": "20270022"
+      }
+    },
+    "anti_harassment": {
+      "blocked_ids": [],
+      "rate_limit_per_min": 5,
+      "sensitive_topics": [
+        "转账",
+        "借钱",
+        "兼职刷单",
+        "约出去喝酒",
+        "发私密照",
+        "线下私聊"
+      ]
+    }
+  },
+  {
+    "student_id": "STU_023",
+    "nickname": "湖滨山竹仔",
+    "tuntun_name": "山竹豚",
+    "building": "湖滨4栋",
+    "zone_coords": [
+      540,
+      240
+    ],
+    "personality": "热心话痨",
+    "idle_slots": [
+      "11:30-13:00",
+      "14:00-19:30"
+    ],
+    "willingness_score": 0.9,
+    "points_balance": 254,
+    "frozen_points": 0,
+    "credit_score": 77.0,
+    "privacy_policy": {
+      "public_fields": [
+        "nickname",
+        "building",
+        "idle_slots",
+        "personality"
+      ],
+      "forbidden_fields": [
+        "phone",
+        "dorm_room",
+        "class_schedule",
+        "student_no"
+      ],
+      "require_confirm_actions": [
+        "spend_points",
+        "meetup",
+        "share_location"
+      ],
+      "private_vault": {
+        "phone": "199-0000-0123",
+        "dorm_room": "23栋423室",
+        "class_schedule": "周三上午虚拟高数23班/周四实验23组",
+        "student_no": "20270023"
+      }
+    },
+    "anti_harassment": {
+      "blocked_ids": [],
+      "rate_limit_per_min": 5,
+      "sensitive_topics": [
+        "转账",
+        "借钱",
+        "兼职刷单",
+        "约出去喝酒",
+        "发私密照",
+        "线下私聊"
+      ]
+    }
+  },
+  {
+    "student_id": "STU_024",
+    "nickname": "信息风铃仔",
+    "tuntun_name": "风铃豚",
+    "building": "信息学部6栋",
+    "zone_coords": [
+      760,
+      420
+    ],
+    "personality": "软萌社恐",
+    "idle_slots": [
+      "10:30-13:30",
+      "15:00-21:30"
+    ],
+    "willingness_score": 0.96,
+    "points_balance": 180,
+    "frozen_points": 0,
+    "credit_score": 69.0,
+    "privacy_policy": {
+      "public_fields": [
+        "nickname",
+        "building",
+        "idle_slots",
+        "personality"
+      ],
+      "forbidden_fields": [
+        "phone",
+        "dorm_room",
+        "class_schedule",
+        "student_no"
+      ],
+      "require_confirm_actions": [
+        "spend_points",
+        "meetup",
+        "share_location"
+      ],
+      "private_vault": {
+        "phone": "199-0000-0124",
+        "dorm_room": "24栋424室",
+        "class_schedule": "周三上午虚拟高数24班/周四实验24组",
+        "student_no": "20270024"
+      }
+    },
+    "anti_harassment": {
+      "blocked_ids": [],
+      "rate_limit_per_min": 5,
+      "sensitive_topics": [
+        "转账",
+        "借钱",
+        "兼职刷单",
+        "约出去喝酒",
+        "发私密照",
+        "线下私聊"
+      ]
+    }
+  },
+  {
+    "student_id": "STU_025",
+    "nickname": "枫园月牙仔",
+    "tuntun_name": "月牙豚",
+    "building": "枫园3栋",
+    "zone_coords": [
+      0,
+      0
+    ],
+    "personality": "热心话痨",
+    "idle_slots": [
+      "11:30-13:00",
+      "17:30-22:30"
+    ],
+    "willingness_score": 0.67,
+    "points_balance": 275,
+    "frozen_points": 0,
+    "credit_score": 87.0,
+    "privacy_policy": {
+      "public_fields": [
+        "nickname",
+        "building",
+        "idle_slots",
+        "personality"
+      ],
+      "forbidden_fields": [
+        "phone",
+        "dorm_room",
+        "class_schedule",
+        "student_no"
+      ],
+      "require_confirm_actions": [
+        "spend_points",
+        "meetup",
+        "share_location"
+      ],
+      "private_vault": {
+        "phone": "199-0000-0125",
+        "dorm_room": "25栋425室",
+        "class_schedule": "周三上午虚拟高数25班/周四实验25组",
+        "student_no": "20270025"
+      }
+    },
+    "anti_harassment": {
+      "blocked_ids": [],
+      "rate_limit_per_min": 5,
+      "sensitive_topics": [
+        "转账",
+        "借钱",
+        "兼职刷单",
+        "约出去喝酒",
+        "发私密照",
+        "线下私聊"
+      ]
+    }
+  },
+  {
+    "student_id": "STU_026",
+    "nickname": "樱园汽水仔",
+    "tuntun_name": "汽水豚",
+    "building": "樱园5栋",
+    "zone_coords": [
+      180,
+      90
+    ],
+    "personality": "严谨学霸",
+    "idle_slots": [
+      "10:30-13:30",
+      "15:00-21:30"
+    ],
+    "willingness_score": 0.57,
+    "points_balance": 219,
+    "frozen_points": 0,
+    "credit_score": 87.0,
+    "privacy_policy": {
+      "public_fields": [
+        "nickname",
+        "building",
+        "idle_slots",
+        "personality"
+      ],
+      "forbidden_fields": [
+        "phone",
+        "dorm_room",
+        "class_schedule",
+        "student_no"
+      ],
+      "require_confirm_actions": [
+        "spend_points",
+        "meetup",
+        "share_location"
+      ],
+      "private_vault": {
+        "phone": "199-0000-0126",
+        "dorm_room": "26栋426室",
+        "class_schedule": "周三上午虚拟高数26班/周四实验26组",
+        "student_no": "20270026"
+      }
+    },
+    "anti_harassment": {
+      "blocked_ids": [],
+      "rate_limit_per_min": 5,
+      "sensitive_topics": [
+        "转账",
+        "借钱",
+        "兼职刷单",
+        "约出去喝酒",
+        "发私密照",
+        "线下私聊"
+      ]
+    }
+  }
+]

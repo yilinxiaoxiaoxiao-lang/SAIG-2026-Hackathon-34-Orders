@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <link rel="icon" href="data:," /><title>豚豚互助 · 武汉青年卡</title
+  ><link rel="stylesheet" href="/static/site.css" />
+  <link rel="stylesheet" href="/static/tabs_pro.css" />
+  <link rel="stylesheet" href="/static/visual_guide.css" />
+  <header>
+    <div class="wrap row">
+      <div class="row">
+        <img class="face" width="44" height="44" src="/static/avatars/tuntun_default.png" alt="团子豚">
+        <div><strong>豚豚互助</strong><small>武汉青年卡 · A2A</small></div>
+      </div>
+      <nav aria-label="互助模块"></nav>
+      <label><input type="checkbox" id="ai" checked /> DeepSeek 增强</label
+      ><a id="home"><svg width="17" height="12" viewBox="0 0 17 12" aria-hidden="true"><path d="M16 6H2m5-5L2 6l5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg> 总控台</a>
+    </div>
+  </header>
+  <div class="wrap" id="campus" hidden></div>
+  <main class="wrap"></main>
+  <dialog id="editor"></dialog>
+  <button id="buddy" aria-label="随从身世档案与角色养成"></button>
+  <script src="/static/three.min.js"></script>
+  <link rel="stylesheet" href="/static/campus.css">
+  <script src="/static/story_sfx.js"></script>
+  <script src="/static/campus_game.js"></script>
+  <footer>
+    26 个虚拟账号　·　无真实支付，1 积分仅作 1 元参考值<br />信用分仅限本校园互助场景内使用，不对外提供、不接入外部征信　｜　豚豚形象仅用于本题演示，不作任何商业用途
+  </footer>
+  <div id="toast" role="status" hidden></div>
+  <script>
+    const initialTab = new URLSearchParams(location.search).get('tab');
+  </script>
+  <script src="/static/living.js"></script>
+  <script src="/static/tab_hub.js"></script>
+  <script src="/static/tab_privacy.js"></script>
+  <script src="/static/tab_escrow.js"></script>
+  <script src="/static/tab_credit.js"></script>
+  <script src="/static/tab_match.js"></script>
+  <script src="/static/tab_diary.js"></script>
+  <script src="/static/visual_guide.js"></script>
+  <script src="/static/main.js"></script>
+  <script src="/static/sagi_theme.js" defer></script>
+</html>
+

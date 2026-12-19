@@ -1,0 +1,42 @@
+{
+  "reconcile": {
+    "total_debit": 5,
+    "total_credit": 5,
+    "pool_balance": 5,
+    "expected_pool": 5,
+    "frozen_points": 5,
+    "initial_total_points": 5879,
+    "current_total_points": 5879,
+    "replay_ok": true,
+    "balanced": true
+  },
+  "config": {
+    "single_limit": 50,
+    "daily_limit": 200
+  },
+  "ledger": [
+    {
+      "entry_id": "bba3563cd5d74f82b8601fd78b394628",
+      "order_id": "3c04b62630f749cbae986a9a4c3837c6",
+      "debit_account": "STU_001",
+      "credit_account": "ESCROW",
+      "amount": 5,
+      "memo": "下单冻结",
+      "timestamp": "2026-12-19T00:12:54.282434+08:00"
+    }
+  ],
+  "orders": [
+    {
+      "requester_id": "STU_001",
+      "helper_id": "STU_013",
+      "points": 5,
+      "task_title": "帮忙 · 热干面",
+      "timeout_seconds": 900,
+      "order_id": "3c04b62630f749cbae986a9a4c3837c6",
+      "status": "ACCEPTED",
+      "session_id": "deee57aafc83444b9416439e72ea846e",
+      "created_at": "2026-12-19T00:12:54.281467+08:00",
+      "expires_at": "2026-12-19T00:27:54.281467+08:00"
+    }
+  ]
+}

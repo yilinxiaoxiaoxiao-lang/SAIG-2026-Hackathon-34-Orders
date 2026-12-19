@@ -1,0 +1,10 @@
+[2026-12-19 13:38:07] === SAIG 2026 本地启动与运行核验日志 (#11 / #12 / #13 / #14 / #15 / #16 · order_11_16_tuntun) ===
+[2026-12-19 13:38:07] Working Directory : g:\Workspace\SAGI大赛\orders\order_11_16_tuntun
+[2026-12-19 13:38:07] Launch Command    : python -m uvicorn app:app --host 127.0.0.1 --port 8011
+[2026-12-19 13:38:07] Frontend Entry    : static/index.html (含手机端响应式适配 + 浅色/深色主题切换)
+[2026-12-19 13:38:07] SQLite Databases  : 1 database(s) verified
+[2026-12-19 13:38:07]   DB -> data/tuntun.db | tables=15 | rows=793 | [file_assets, audit_events, persona_profiles, a2a_sessions, privacy_audits, privacy_policies, escrow_config, escrow_orders]
+[2026-12-19 13:38:07] Health Probe      : GET http://127.0.0.1:8011/api/health -> HTTP 200 | {"status":"ok"}
+[2026-12-19 13:38:07] Cloud Endpoint    : http://150.40.181.51:8011/ (HTTP 200 OK)
+[2026-12-19 13:38:07] Redline SelfCheck : PASS (真实后端+SQLite持久化 / 手机端适配 / 明暗主题切换 / 零违禁项)
+[2026-12-19 13:38:07] STATUS            : READY_FOR_DELIVERY

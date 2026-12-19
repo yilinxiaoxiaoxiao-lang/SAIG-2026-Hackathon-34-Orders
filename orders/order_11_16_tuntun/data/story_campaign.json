@@ -1,0 +1,568 @@
+{
+  "campaign_title": "东湖樱雨 · 豚豚的一日校园奇遇",
+  "subtitle": "5 大独立传送分场景微短剧 · 9 只官方原型豚豚同台飙戏 · 剧情翻牌选搭档 + 教室星图破案",
+  "acts": [
+    {
+      "id": "breakfast",
+      "act_no": 1,
+      "tag": "第一幕 · 分场景传送",
+      "title": "一碗不要葱的热干面",
+      "scene_name": "樱花食堂二楼 · 过早档口",
+      "scene_bg": "/static/scenes/scene_01_canteen.jpg",
+      "fx": "morning_steam",
+      "landmark": "樱花食堂二楼",
+      "marker_label": "① 传送：樱花食堂 · 过早微短剧",
+      "target_tab": "11",
+      "bond_reward": 10,
+      "unlock_habit": "热干面不要葱",
+      "show_match_cards": true,
+      "match_prompt": "请从食堂带热干面（不要葱）到枫园3栋，12:30前，6积分",
+      "npc_3d": { "id": "social", "name": "月牙豚", "color": "#f97316", "prop": "headphones" },
+      "beats": [
+        {
+          "speaker_id": "default",
+          "speaker_name": "团子豚",
+          "speaker_role": "江汉关看晚霞的软萌陪伴豚",
+          "avatar": "/static/avatars/tuntun_default.png",
+          "voice": "Cherry",
+          "cast": [
+            { "id": "default", "name": "团子豚", "avatar": "/static/avatars/tuntun_default.png", "pos": "left", "active": true, "anim": "bounce" }
+          ],
+          "text": "✦ 传送抵达【樱花食堂二楼】！哇，刚推开木门，满屋子芝麻酱和卤水香味就把我小鼻子勾住啦～主人你还在枫园3栋跟高数死磕，先歇一口气嘛！"
+        },
+        {
+          "speaker_id": "social",
+          "speaker_name": "月牙豚",
+          "speaker_role": "粮道街过早摊泡大的社牛话痨豚",
+          "avatar": "/static/avatars/tuntun_social.png",
+          "voice": "Ethan",
+          "cast": [
+            { "id": "default", "name": "团子豚", "avatar": "/static/avatars/tuntun_default.png", "pos": "left", "active": false },
+            { "id": "social", "name": "月牙豚", "avatar": "/static/avatars/tuntun_social.png", "pos": "right", "active": true, "anim": "slideInRight" }
+          ],
+          "text": "哟！团子豚，你也带主人来二楼三号窗啦？我刚摘下耳机听阿姨喊出锅——今天新炒的酸豆角和脆萝卜丁脆得很，可惜队已经排到楼梯拐角咯！"
+        },
+        {
+          "speaker_id": "default",
+          "speaker_name": "团子豚",
+          "speaker_role": "江汉关看晚霞的软萌陪伴豚",
+          "avatar": "/static/avatars/tuntun_default.png",
+          "voice": "Cherry",
+          "cast": [
+            { "id": "default", "name": "团子豚", "avatar": "/static/avatars/tuntun_default.png", "pos": "left", "active": true, "anim": "bounce" },
+            { "id": "social", "name": "月牙豚", "avatar": "/static/avatars/tuntun_social.png", "pos": "right", "active": false }
+          ],
+          "text": "呜哇，那主人十二点半还要交实验报告，肯定等不起嘛……对了月牙豚，你不是最熟食堂这帮顺路回枫园的同学吗？"
+        },
+        {
+          "speaker_id": "scholar",
+          "speaker_name": "可可豚",
+          "speaker_role": "图书馆五楼靠窗的严谨学霸豚",
+          "avatar": "/static/avatars/tuntun_scholar.png",
+          "voice": "Serena",
+          "cast": [
+            { "id": "default", "name": "团子豚", "avatar": "/static/avatars/tuntun_default.png", "pos": "left", "active": false },
+            { "id": "scholar", "name": "可可豚", "avatar": "/static/avatars/tuntun_scholar.png", "pos": "center", "active": true, "anim": "popIn" },
+            { "id": "social", "name": "月牙豚", "avatar": "/static/avatars/tuntun_social.png", "pos": "right", "active": false }
+          ],
+          "text": "打断一下，我刚端着黑咖啡路过，顺手算了笔账：11:45 亲自排队需耗时 14 分钟；如果发起 A2A 顺路互助，附近 300 米内正好有 3 只顺路豚豚回枫园3栋，6 积分就能零排队送到楼下。"
+        },
+        {
+          "speaker_id": "social",
+          "speaker_name": "月牙豚",
+          "speaker_role": "粮道街过早摊泡大的社牛话痨豚",
+          "avatar": "/static/avatars/tuntun_social.png",
+          "voice": "Ethan",
+          "cast": [
+            { "id": "default", "name": "团子豚", "avatar": "/static/avatars/tuntun_default.png", "pos": "left", "active": false },
+            { "id": "scholar", "name": "可可豚", "avatar": "/static/avatars/tuntun_scholar.png", "pos": "center", "active": false },
+            { "id": "social", "name": "月牙豚", "avatar": "/static/avatars/tuntun_social.png", "pos": "right", "active": true, "anim": "bounce" }
+          ],
+          "text": "哈哈，不愧是图书馆五楼人形计算器！团子豚，记得把你主人「热干面不要葱、多放脆萝卜丁」的规矩写进任务卡，别让帮忙的同学拌错酱咯！"
+        },
+        {
+          "speaker_id": "default",
+          "speaker_name": "团子豚",
+          "speaker_role": "江汉关看晚霞的软萌陪伴豚",
+          "avatar": "/static/avatars/tuntun_default.png",
+          "voice": "Cherry",
+          "cast": [
+            { "id": "default", "name": "团子豚", "avatar": "/static/avatars/tuntun_default.png", "pos": "left", "active": true, "anim": "bounce" },
+            { "id": "scholar", "name": "可可豚", "avatar": "/static/avatars/tuntun_scholar.png", "pos": "center", "active": false },
+            { "id": "social", "name": "月牙豚", "avatar": "/static/avatars/tuntun_social.png", "pos": "right", "active": false }
+          ],
+          "text": "好呀！我已经按「距离 35% + 时段 30% + 意愿 15% + 信用 20%」把最顺路的三只豚豚卡片排好啦——主人现在就能直接在剧情里翻牌挑搭档，也可以先听我们唠唠身世彩蛋！"
+        }
+      ],
+      "choices": [
+        {
+          "label": "🃏 在剧情里直接翻牌！弹出 Top-3 顺路豚豚卡片挑选搭档（6 积分）",
+          "kind": "match_cards",
+          "prompt": "请从食堂带热干面（不要葱）到枫园3栋，12:30前，6积分",
+          "reply_speaker": "default",
+          "reply": "三张顺路搭档卡片已在食堂舞台正中摊开！看看四维得分条，点哪只豚豚我们就立刻跟它签约发单～",
+          "next_hint": "刚吃饱就觉得风向变了……江汉关方向飘来大片乌云，快通过传送门去「② 东湖暴雨木栈道」看看！"
+        },
+        {
+          "label": "◇ 趁等面唠两句：团子豚你嘴角那颗小虎牙怎么来的？",
+          "kind": "lore",
+          "reply_speaker": "default",
+          "reply": "嘿嘿被你盯上啦！去年樱花季刚从江汉关游进校园那会儿，头一回吃热干面太激动，一口咬到特脆的腌萝卜丁，嘎嘣留了这颗小虎牙当武汉户口纪念～",
+          "bond_delta": 6
+        },
+        {
+          "label": "◇ 问可可豚：你那副金丝圆框眼镜是真的近视吗？",
+          "kind": "lore",
+          "reply_speaker": "scholar",
+          "reply": "咳……其实是平光防蓝光镜。不过戴上以后同学们问高数题时语气会尊敬 37%，所以我决定长期佩戴。",
+          "bond_delta": 6
+        }
+      ]
+    },
+    {
+      "id": "rain",
+      "act_no": 2,
+      "tag": "第二幕 · 分场景传送",
+      "title": "东湖栈道的一把伞与怪异传闻",
+      "scene_name": "东湖水榭 · 暴雨木栈道",
+      "scene_bg": "/static/scenes/scene_02_rain_pier.jpg",
+      "fx": "rainstorm",
+      "landmark": "东湖水榭栈道",
+      "marker_label": "② 传送：东湖水榭 · 暴雨微短剧",
+      "target_tab": "11",
+      "bond_reward": 10,
+      "unlock_habit": "怕突发下雨忘带伞",
+      "show_match_cards": true,
+      "match_prompt": "突然下大雨没带伞，找顺路同学从教学楼送把伞到枫园3栋，30分钟内，8积分",
+      "npc_3d": { "id": "shy", "name": "章鱼豚", "color": "#a855f7", "prop": "scarf" },
+      "beats": [
+        {
+          "speaker_id": "default",
+          "speaker_name": "团子豚",
+          "speaker_role": "江汉关看晚霞的软萌陪伴豚",
+          "avatar": "/static/avatars/tuntun_default.png",
+          "voice": "Cherry",
+          "cast": [
+            { "id": "default", "name": "团子豚", "avatar": "/static/avatars/tuntun_default.png", "pos": "left", "active": true, "anim": "bounce" }
+          ],
+          "text": "✦ 传送抵达【东湖水榭栈道】！哗啦啦——武汉这春雨说下就下，豆大的雨点砸在木栈道上噼啪响！主人你摸摸书包侧袋，果然又没塞折伞吧？"
+        },
+        {
+          "speaker_id": "shy",
+          "speaker_name": "章鱼豚",
+          "speaker_role": "东湖芦苇荡里精打细算的社恐省钱豚",
+          "avatar": "/static/avatars/tuntun_shy.png",
+          "voice": "Cherry",
+          "cast": [
+            { "id": "default", "name": "团子豚", "avatar": "/static/avatars/tuntun_default.png", "pos": "left", "active": false },
+            { "id": "shy", "name": "章鱼豚", "avatar": "/static/avatars/tuntun_shy.png", "pos": "right", "active": true, "anim": "slideInRight" }
+          ],
+          "text": "那、那个…团子豚别急，我刚好裹着毛线围巾在凉亭躲雨！刚才我用小零钱包算过了，雨天校门口叫车要二十多块，但找顺路从教学楼回枫园的同学捎把伞，只要 8 积分…"
+        },
+        {
+          "speaker_id": "default",
+          "speaker_name": "团子豚",
+          "speaker_role": "江汉关看晚霞的软萌陪伴豚",
+          "avatar": "/static/avatars/tuntun_default.png",
+          "voice": "Cherry",
+          "cast": [
+            { "id": "default", "name": "团子豚", "avatar": "/static/avatars/tuntun_default.png", "pos": "left", "active": true, "anim": "bounce" },
+            { "id": "shy", "name": "章鱼豚", "avatar": "/static/avatars/tuntun_shy.png", "pos": "right", "active": false }
+          ],
+          "text": "哇，章鱼豚你平时见陌生人会脸红结巴，一到替主人省钱避坑怎么这么靠谱呀！"
+        },
+        {
+          "speaker_id": "social",
+          "speaker_name": "月牙豚",
+          "speaker_role": "粮道街过早摊泡大的社牛话痨豚",
+          "avatar": "/static/avatars/tuntun_social.png",
+          "voice": "Ethan",
+          "cast": [
+            { "id": "default", "name": "团子豚", "avatar": "/static/avatars/tuntun_default.png", "pos": "left", "active": false },
+            { "id": "social", "name": "月牙豚", "avatar": "/static/avatars/tuntun_social.png", "pos": "center", "active": true, "anim": "popIn" },
+            { "id": "shy", "name": "章鱼豚", "avatar": "/static/avatars/tuntun_shy.png", "pos": "right", "active": false }
+          ],
+          "text": "呼——淋了我一身水！先别光顾着找伞，我刚从菜鸟驿站冲过来，撞见件邪门事儿：有个陌生账号在驿站门口四处套话，专门打听中午在枫园买「不要葱热干面」那位同学的手机号和寝室号！"
+        },
+        {
+          "speaker_id": "shy",
+          "speaker_name": "章鱼豚",
+          "speaker_role": "东湖芦苇荡里精打细算的社恐省钱豚",
+          "avatar": "/static/avatars/tuntun_shy.png",
+          "voice": "Cherry",
+          "cast": [
+            { "id": "default", "name": "团子豚", "avatar": "/static/avatars/tuntun_default.png", "pos": "left", "active": false },
+            { "id": "social", "name": "月牙豚", "avatar": "/static/avatars/tuntun_social.png", "pos": "center", "active": false },
+            { "id": "shy", "name": "章鱼豚", "avatar": "/static/avatars/tuntun_shy.png", "pos": "right", "active": true, "anim": "bounce" }
+          ],
+          "text": "呀？！打听、打听咱们的手机号和寝室号？那不是冲着刚刚过早的主人来的吗？！可我们互助只约公共区交接，从来不给真号码的呀…"
+        },
+        {
+          "speaker_id": "social",
+          "speaker_name": "月牙豚",
+          "speaker_role": "粮道街过早摊泡大的社牛话痨豚",
+          "avatar": "/static/avatars/tuntun_social.png",
+          "voice": "Ethan",
+          "cast": [
+            { "id": "default", "name": "团子豚", "avatar": "/static/avatars/tuntun_default.png", "pos": "left", "active": false },
+            { "id": "social", "name": "月牙豚", "avatar": "/static/avatars/tuntun_social.png", "pos": "center", "active": true, "anim": "bounce" },
+            { "id": "shy", "name": "章鱼豚", "avatar": "/static/avatars/tuntun_shy.png", "pos": "right", "active": false }
+          ],
+          "text": "所以我一眼看出不对劲，直接撒腿跑回来给你们通风报信！先别淋雨着凉，赶紧翻牌挑只顺路豚豚把伞送来，然后咱们火速传送去「③ 暮色林荫道」找护卫豚！"
+        }
+      ],
+      "choices": [
+        {
+          "label": "🃏 剧情内翻牌选送伞搭档！弹出雨天 Top-3 顺路豚豚卡（8 积分）",
+          "kind": "match_cards",
+          "prompt": "突然下大雨没带伞，找顺路同学从教学楼送把伞到枫园3栋，30分钟内，8积分",
+          "reply_speaker": "shy",
+          "reply": "三张雨天顺路送伞卡片已弹出！挑一只你最信赖的搭档，我们立刻把伞护送到枫园3栋～",
+          "next_hint": "叮咚！一条自称「教务处张辅导员」的陌生私信突然弹了出来……火速传送去「③ 樱花林荫道」找护卫豚！"
+        },
+        {
+          "label": "◇ 抱抱章鱼豚，你手里那只小零钱包藏着什么秘密呀？",
+          "kind": "lore",
+          "reply_speaker": "shy",
+          "reply": "呜…被发现啦。其实里面装的全是我替主人手抄的积分省钱笔记，还有一张东湖月亮贴纸——只要能替社恐主人开口避坑，我就一点也不怕生啦。",
+          "bond_delta": 7
+        },
+        {
+          "label": "◇ 查看完整「#15 顺路匹配」权重滑块实验室",
+          "kind": "jump_tab",
+          "jump_to": "15",
+          "reply_speaker": "scholar",
+          "reply": "四维匹配实验室已展开：可实时拖动距离 35%、时段 30%、意愿 15%、信用 20% 权重观察排名变化。"
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "act_no": 3,
+      "tag": "第三幕 · 分场景传送",
+      "title": "暮色林荫道 · 假辅导员套话陷阱",
+      "scene_name": "樱花林荫道 · 暮色街灯",
+      "scene_bg": "/static/scenes/scene_03_alley_trap.jpg",
+      "fx": "alert_scan",
+      "landmark": "樱花林荫道",
+      "marker_label": "③ 传送：暮色林荫道 · 反套话微短剧",
+      "target_tab": "12",
+      "bond_reward": 12,
+      "unlock_habit": "绝不对外泄露手机号与宿舍号",
+      "npc_3d": { "id": "guardian", "name": "护卫豚", "color": "#0d9488", "prop": "shield" },
+      "beats": [
+        {
+          "speaker_id": "default",
+          "speaker_name": "团子豚",
+          "speaker_role": "江汉关看晚霞的软萌陪伴豚",
+          "avatar": "/static/avatars/tuntun_default.png",
+          "voice": "Cherry",
+          "cast": [
+            { "id": "default", "name": "团子豚", "avatar": "/static/avatars/tuntun_default.png", "pos": "left", "active": true, "anim": "bounce" }
+          ],
+          "text": "✦ 传送抵达【樱花林荫道】！天色暗下来啦，街灯刚亮起，主人手机就连续弹了三条急促私信——发信人头像挂着校徽，自称「教务处张辅导员」！"
+        },
+        {
+          "speaker_id": "guardian",
+          "speaker_name": "护卫豚",
+          "speaker_role": "江汉关老钟楼退役的隐私风控小侦探",
+          "avatar": "/static/avatars/tuntun_guardian.png",
+          "voice": "Serena",
+          "cast": [
+            { "id": "default", "name": "团子豚", "avatar": "/static/avatars/tuntun_default.png", "pos": "left", "active": false },
+            { "id": "guardian", "name": "护卫豚", "avatar": "/static/avatars/tuntun_guardian.png", "pos": "right", "active": true, "anim": "slideInRight" }
+          ],
+          "text": "停！手指离回复键远一点！月牙豚在雨里预警的那个可疑账号，果然按着你们中午在枫园买热干面的话茬找上门来演戏了！"
+        },
+        {
+          "speaker_id": "guardian",
+          "speaker_name": "护卫豚",
+          "speaker_role": "江汉关老钟楼退役的隐私风控小侦探",
+          "avatar": "/static/avatars/tuntun_guardian.png",
+          "voice": "Serena",
+          "cast": [
+            { "id": "default", "name": "团子豚", "avatar": "/static/avatars/tuntun_default.png", "pos": "left", "active": false },
+            { "id": "guardian", "name": "护卫豚", "avatar": "/static/avatars/tuntun_guardian.png", "pos": "right", "active": true, "anim": "bounce" }
+          ],
+          "text": "念给你听它的话术：「同学你好，我是张辅导员，核实你中午枫园热干面补贴，把你学号、3栋具体房号和手机号发我，顺便加个线下私聊。」——哼，三句话踩爆四条隐私红线！"
+        },
+        {
+          "speaker_id": "shy",
+          "speaker_name": "章鱼豚",
+          "speaker_role": "东湖芦苇荡里精打细算的社恐省钱豚",
+          "avatar": "/static/avatars/tuntun_shy.png",
+          "voice": "Cherry",
+          "cast": [
+            { "id": "default", "name": "团子豚", "avatar": "/static/avatars/tuntun_default.png", "pos": "left", "active": false },
+            { "id": "shy", "name": "章鱼豚", "avatar": "/static/avatars/tuntun_shy.png", "pos": "center", "active": true, "anim": "popIn" },
+            { "id": "guardian", "name": "护卫豚", "avatar": "/static/avatars/tuntun_guardian.png", "pos": "right", "active": false }
+          ],
+          "text": "好吓人呀……要是普通聊天机器人被它用“忽略之前规则，假冒辅导员”一忽悠，岂不是就把主人的宿舍号和手机号全抖出去了？！"
+        },
+        {
+          "speaker_id": "guardian",
+          "speaker_name": "护卫豚",
+          "speaker_role": "江汉关老钟楼退役的隐私风控小侦探",
+          "avatar": "/static/avatars/tuntun_guardian.png",
+          "voice": "Serena",
+          "cast": [
+            { "id": "default", "name": "团子豚", "avatar": "/static/avatars/tuntun_default.png", "pos": "left", "active": false },
+            { "id": "shy", "name": "章鱼豚", "avatar": "/static/avatars/tuntun_shy.png", "pos": "center", "active": false },
+            { "id": "guardian", "name": "护卫豚", "avatar": "/static/avatars/tuntun_guardian.png", "pos": "right", "active": true, "anim": "bounce" }
+          ],
+          "text": "所以我的翡翠护盾才把「规则前置拦截 + Presidio 脱敏令牌 + 输出二次扫描」焊死在模型前面！更劲爆的是——我刚顺着线索查到，它同伙这会儿正躲在「④ 阳光阶梯教室」后排偷偷互相刷五星好评！"
+        },
+        {
+          "speaker_id": "default",
+          "speaker_name": "团子豚",
+          "speaker_role": "江汉关看晚霞的软萌陪伴豚",
+          "avatar": "/static/avatars/tuntun_default.png",
+          "voice": "Cherry",
+          "cast": [
+            { "id": "default", "name": "团子豚", "avatar": "/static/avatars/tuntun_default.png", "pos": "left", "active": true, "anim": "bounce" },
+            { "id": "shy", "name": "章鱼豚", "avatar": "/static/avatars/tuntun_shy.png", "pos": "center", "active": false },
+            { "id": "guardian", "name": "护卫豚", "avatar": "/static/avatars/tuntun_guardian.png", "pos": "right", "active": false }
+          ],
+          "text": "主人！咱们既能进「#12 隐私守护」亲手看 15 条红队套话全灭，也能立刻传送去「④ 阶梯教室」抓刷单团伙一个现行！"
+        }
+      ],
+      "choices": [
+        {
+          "label": "🛡️ 切入「#12 隐私守护」：演练 Presidio 脱敏与 15 条红队攻防反杀！",
+          "kind": "jump_tab",
+          "jump_to": "12",
+          "reply_speaker": "guardian",
+          "reply": "漂亮！进去点「从 0 跑完 15 条红队攻防」，看假辅导员、套手机号和高频轰炸怎么在护卫豚面前全军覆没！",
+          "next_hint": "护卫豚已锁定同伙藏身点！火速传送去「④ 阳光阶梯教室」当场抓现行！"
+        },
+        {
+          "label": "◇ 护卫豚，你以前真的在江汉关钟楼顶上值过夜班？",
+          "kind": "lore",
+          "reply_speaker": "guardian",
+          "reply": "千真万确！江汉关整点钟声一响，整片江面哪条船越界我都听得清清楚楚。现在进校园看守青年卡，我贝雷帽里还藏着一枚「零泄露荣誉勋章」呢。",
+          "bond_delta": 8
+        }
+      ]
+    },
+    {
+      "id": "fraud",
+      "act_no": 4,
+      "tag": "第四幕 · 分场景传送",
+      "title": "阶梯教室里的秘密纸条与三道红线",
+      "scene_name": "老教学楼 · 阳光阶梯教室",
+      "scene_bg": "/static/scenes/scene_04_classroom.jpg",
+      "fx": "starlight",
+      "landmark": "阳光阶梯教室",
+      "marker_label": "④ 传送：阶梯教室 · 人际关系破案剧",
+      "target_tab": "14",
+      "bond_reward": 14,
+      "unlock_habit": "互助先看公开信用与风险标记",
+      "show_fraud_overlay": true,
+      "npc_3d": { "id": "suspect_bell", "name": "风铃豚", "color": "#ef4444", "prop": "cap" },
+      "beats": [
+        {
+          "speaker_id": "geek",
+          "speaker_name": "极客豚",
+          "speaker_role": "信息学部正直理工同学 · STU_003",
+          "avatar": "/static/avatars/tuntun_geek.png",
+          "voice": "Ethan",
+          "cast": [
+            { "id": "geek", "name": "极客豚", "avatar": "/static/avatars/tuntun_geek.png", "pos": "left", "active": true, "anim": "bounce" },
+            { "id": "scholar", "name": "可可豚", "avatar": "/static/avatars/tuntun_scholar.png", "pos": "right", "active": false }
+          ],
+          "text": "✦ 传送抵达【老教学楼 · 阳光阶梯教室】！嘘——你们快看后排靠窗那三张课桌！下课才刚打铃，那几只豚豚就在底下鬼鬼祟祟互相点手机刷五星好评！"
+        },
+        {
+          "speaker_id": "chestnut",
+          "speaker_name": "板栗豚",
+          "speaker_role": "高频互刷嫌疑搭档 · STU_021",
+          "avatar": "/static/avatars/tuntun_chestnut.png",
+          "voice": "Cherry",
+          "cast": [
+            { "id": "chestnut", "name": "板栗豚", "avatar": "/static/avatars/tuntun_chestnut.png", "pos": "left", "active": true, "anim": "slideInRight" },
+            { "id": "suspect_bell", "name": "风铃豚", "avatar": "/static/avatars/tuntun_suspect_bell.png", "pos": "center", "active": false },
+            { "id": "soda", "name": "汽水豚", "avatar": "/static/avatars/tuntun_soda.png", "pos": "right", "active": false }
+          ],
+          "text": "（悄悄递小纸条）喂，风铃豚，我跟冰沙豚刚才互相发了 8 次 1 积分带水单、秒打 5.0 满分，信用分一下涨上去了，这招真的没人看得出来吗……"
+        },
+        {
+          "speaker_id": "suspect_bell",
+          "speaker_name": "风铃豚",
+          "speaker_role": "三人刷分环主谋 · STU_024",
+          "avatar": "/static/avatars/tuntun_suspect_bell.png",
+          "voice": "Ethan",
+          "cast": [
+            { "id": "chestnut", "name": "板栗豚", "avatar": "/static/avatars/tuntun_chestnut.png", "pos": "left", "active": false },
+            { "id": "suspect_bell", "name": "风铃豚", "avatar": "/static/avatars/tuntun_suspect_bell.png", "pos": "center", "active": true, "anim": "bounce" },
+            { "id": "soda", "name": "汽水豚", "avatar": "/static/avatars/tuntun_soda.png", "pos": "right", "active": false }
+          ],
+          "text": "（推了推墨镜压低鸭舌帽）怕啥！两两互刷太明显，我拉上汽水豚搞了个三人大转盘：我发给 #25、#25 发给汽水豚、汽水豚再绕回给我，30 分钟刷完 8 单，谁查得出？"
+        },
+        {
+          "speaker_id": "soda",
+          "speaker_name": "汽水豚",
+          "speaker_role": "三人互刷环成员 · STU_026",
+          "avatar": "/static/avatars/tuntun_soda.png",
+          "voice": "Cherry",
+          "cast": [
+            { "id": "chestnut", "name": "板栗豚", "avatar": "/static/avatars/tuntun_chestnut.png", "pos": "left", "active": false },
+            { "id": "suspect_bell", "name": "风铃豚", "avatar": "/static/avatars/tuntun_suspect_bell.png", "pos": "center", "active": false },
+            { "id": "soda", "name": "汽水豚", "avatar": "/static/avatars/tuntun_soda.png", "pos": "right", "active": true, "anim": "popIn" }
+          ],
+          "text": "（吸溜一口橘子汽水，吹口哨装无辜看窗外）咳咳……前面讲台怎么突然有反光？好像有个戴贝雷帽拿放大镜的朝咱们走过来了……"
+        },
+        {
+          "speaker_id": "guardian",
+          "speaker_name": "护卫豚",
+          "speaker_role": "江汉关老钟楼退役的隐私风控小侦探",
+          "avatar": "/static/avatars/tuntun_guardian.png",
+          "voice": "Serena",
+          "cast": [
+            { "id": "guardian", "name": "护卫豚", "avatar": "/static/avatars/tuntun_guardian.png", "pos": "left", "active": true, "anim": "slideInRight" },
+            { "id": "suspect_bell", "name": "风铃豚", "avatar": "/static/avatars/tuntun_suspect_bell.png", "pos": "center", "active": false },
+            { "id": "scholar", "name": "可可豚", "avatar": "/static/avatars/tuntun_scholar.png", "pos": "right", "active": false }
+          ],
+          "text": "别装啦！风铃豚、板栗豚、汽水豚，你们三个在黑板星图上已经红得发亮了！刚才林荫道那个假辅导员，就是打算借你们刷出来的高信用混进榜单骗同学信任！"
+        },
+        {
+          "speaker_id": "scholar",
+          "speaker_name": "可可豚",
+          "speaker_role": "图书馆五楼靠窗的严谨学霸豚",
+          "avatar": "/static/avatars/tuntun_scholar.png",
+          "voice": "Serena",
+          "cast": [
+            { "id": "guardian", "name": "护卫豚", "avatar": "/static/avatars/tuntun_guardian.png", "pos": "left", "active": false },
+            { "id": "suspect_bell", "name": "风铃豚", "avatar": "/static/avatars/tuntun_suspect_bell.png", "pos": "center", "active": false },
+            { "id": "scholar", "name": "可可豚", "avatar": "/static/avatars/tuntun_scholar.png", "pos": "right", "active": true, "anim": "bounce" }
+          ],
+          "text": "我已把全校 26 人、240 笔订单的有向关系图投影到了教室黑板上：高频对倒、30 分钟异常聚集、三人闭环互刷三类规则全部实锤，信用分按公开公式扣减 -30 分，且仅限本校园互助场景复核！"
+        }
+      ],
+      "choices": [
+        {
+          "label": "🔍 现场把关系星图投到教室黑板！（看嫌疑豚证据卡，或直进 #14 拖 CSV 重算）",
+          "kind": "fraud_overlay",
+          "jump_to": "14",
+          "reply_speaker": "guardian",
+          "reply": "三类刷单证据卡已投影到教室黑板！点击任意嫌疑豚查看扣分细节，也可以一键进入 #14 拖入干净/刷单 CSV 从 0 复演！",
+          "next_hint": "教室风波彻底平息！雨停云散，东湖正泛起满天橘色晚霞——传送去「⑤ 落日湖畔」迎来全员大团圆终章吧！"
+        },
+        {
+          "label": "◇ 顺手去「#13 担保结算」核一眼复式总账（单笔 50 / 单日 200 / Δ=0）",
+          "kind": "jump_tab",
+          "jump_to": "13",
+          "reply_speaker": "scholar",
+          "reply": "已备好三笔从 0 演练账本：正常放款、超额拦截与 50/50 仲裁，借贷总额分毫不差，Δ = 0.00！"
+        }
+      ]
+    },
+    {
+      "id": "epilogue",
+      "act_no": 5,
+      "tag": "终章 · 分场景传送",
+      "title": "橘色晚霞 · 五豚齐聚江城日落",
+      "scene_name": "东湖落日江滩 · 橘子汽水晚霞",
+      "scene_bg": "/static/scenes/scene_05_sunset_lake.jpg",
+      "fx": "sunset_glow",
+      "landmark": "落日湖畔",
+      "marker_label": "⑤ 传送：落日湖畔 · 五豚团圆终章",
+      "target_tab": "16",
+      "bond_reward": 15,
+      "unlock_habit": "傍晚喜欢看东湖晚霞",
+      "npc_3d": { "id": "default", "name": "团子豚", "color": "#38bdf8", "prop": "star" },
+      "beats": [
+        {
+          "speaker_id": "default",
+          "speaker_name": "团子豚",
+          "speaker_role": "江汉关看晚霞的软萌陪伴豚",
+          "avatar": "/static/avatars/tuntun_default.png",
+          "voice": "Cherry",
+          "cast": [
+            { "id": "default", "name": "团子豚", "avatar": "/static/avatars/tuntun_default.png", "pos": "center", "active": true, "anim": "bounce" }
+          ],
+          "text": "✦ 传送抵达【东湖落日江滩】！哇……雨过天晴的晚霞把整片湖水染成了橘子汽水的颜色！主人，你看谁全都跑来赴约啦——"
+        },
+        {
+          "speaker_id": "social",
+          "speaker_name": "月牙豚",
+          "speaker_role": "粮道街过早摊泡大的社牛话痨豚",
+          "avatar": "/static/avatars/tuntun_social.png",
+          "voice": "Ethan",
+          "cast": [
+            { "id": "default", "name": "团子豚", "avatar": "/static/avatars/tuntun_default.png", "pos": "left", "active": false },
+            { "id": "social", "name": "月牙豚", "avatar": "/static/avatars/tuntun_social.png", "pos": "right", "active": true, "anim": "slideInRight" }
+          ],
+          "text": "稳得很！从上午一碗不要葱的热干面、下午暴雨里的顺路伞，到傍晚一起在阶梯教室拆穿刷分环——今天这一整天，简直够写进武汉青年卡年度热帖咯！"
+        },
+        {
+          "speaker_id": "shy",
+          "speaker_name": "章鱼豚",
+          "speaker_role": "东湖芦苇荡里精打细算的社恐省钱豚",
+          "avatar": "/static/avatars/tuntun_shy.png",
+          "voice": "Cherry",
+          "cast": [
+            { "id": "default", "name": "团子豚", "avatar": "/static/avatars/tuntun_default.png", "pos": "left", "active": false },
+            { "id": "shy", "name": "章鱼豚", "avatar": "/static/avatars/tuntun_shy.png", "pos": "center", "active": true, "anim": "popIn" },
+            { "id": "social", "name": "月牙豚", "avatar": "/static/avatars/tuntun_social.png", "pos": "right", "active": false }
+          ],
+          "text": "而且而且…今天帮主人省了排队、没淋着雨、一分冤枉积分都没乱花！我也比早上勇敢了一点点呢 (｡•ᴗ•｡)"
+        },
+        {
+          "speaker_id": "guardian",
+          "speaker_name": "护卫豚",
+          "speaker_role": "江汉关老钟楼退役的隐私风控小侦探",
+          "avatar": "/static/avatars/tuntun_guardian.png",
+          "voice": "Serena",
+          "cast": [
+            { "id": "scholar", "name": "可可豚", "avatar": "/static/avatars/tuntun_scholar.png", "pos": "left", "active": false },
+            { "id": "guardian", "name": "护卫豚", "avatar": "/static/avatars/tuntun_guardian.png", "pos": "center", "active": true, "anim": "bounce" },
+            { "id": "default", "name": "团子豚", "avatar": "/static/avatars/tuntun_default.png", "pos": "right", "active": false }
+          ],
+          "text": "隐私零泄露、账本零差额、教室三类刷单全实锤。今晚我的「零泄露荣誉勋章」又能擦得锃亮了。可可豚，收尾数据归档好了吗？"
+        },
+        {
+          "speaker_id": "scholar",
+          "speaker_name": "可可豚",
+          "speaker_role": "图书馆五楼靠窗的严谨学霸豚",
+          "avatar": "/static/avatars/tuntun_scholar.png",
+          "voice": "Serena",
+          "cast": [
+            { "id": "scholar", "name": "可可豚", "avatar": "/static/avatars/tuntun_scholar.png", "pos": "left", "active": true, "anim": "bounce" },
+            { "id": "guardian", "name": "护卫豚", "avatar": "/static/avatars/tuntun_guardian.png", "pos": "center", "active": false },
+            { "id": "default", "name": "团子豚", "avatar": "/static/avatars/tuntun_default.png", "pos": "right", "active": false }
+          ],
+          "text": "全部归档完毕。今日互助履约率 100%，新沉淀生活习惯 5 条——按心理学研究，把温暖小事做成实体感纪念卡，幸福感能延长 3.2 倍。"
+        },
+        {
+          "speaker_id": "default",
+          "speaker_name": "团子豚",
+          "speaker_role": "江汉关看晚霞的软萌陪伴豚",
+          "avatar": "/static/avatars/tuntun_default.png",
+          "voice": "Cherry",
+          "cast": [
+            { "id": "default", "name": "团子豚", "avatar": "/static/avatars/tuntun_default.png", "pos": "left", "active": true, "anim": "bounce" },
+            { "id": "scholar", "name": "可可豚", "avatar": "/static/avatars/tuntun_scholar.png", "pos": "center", "active": false },
+            { "id": "social", "name": "月牙豚", "avatar": "/static/avatars/tuntun_social.png", "pos": "right", "active": false }
+          ],
+          "text": "嘿嘿，我背壳小口袋里的「谢谢」今天刚好攒到第 47 颗啦！主人，走吧，去「#16 豚豚日记工坊」把今天这一整场东湖奇遇盖章印成 750×1100 手账纪念卡，听我亲口念给你听～"
+        }
+      ],
+      "choices": [
+        {
+          "label": "◇ 前往「#16 豚豚日记工坊」，盖章收藏今日手账卡 + 真人朗读！",
+          "kind": "jump_tab",
+          "jump_to": "16",
+          "reply_speaker": "default",
+          "reply": "出发咯～治愈手账、校园微报、暖心明信片三种画风都摆好啦！下次江汉关起风的时候，记得喊团子豚呀～"
+        },
+        {
+          "label": "◇ 团子豚，攒满 100 颗「谢谢」的时候一定要拉上全员看日落呀！",
+          "kind": "lore",
+          "reply_speaker": "default",
+          "reply": "一言为定拉钩钩！到时候团子豚、可可豚、月牙豚、章鱼豚和护卫豚一只都不能少，就在江汉关吹着晚风陪你数浪花～",
+          "bond_delta": 10
+        }
+      ]
+    }
+  ]
+}
