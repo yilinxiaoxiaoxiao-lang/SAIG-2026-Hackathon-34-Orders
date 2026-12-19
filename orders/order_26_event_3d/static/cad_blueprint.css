@@ -2,7 +2,10 @@
    蜂鸟创意 · 工程蓝图四视图 & 点位属性工作台 (CAD Blueprint UI)
    ============================================================ */
 
-#step2.cad-shell, .cad-shell {
+#step2.cad-shell[hidden], .cad-shell[hidden] {
+  display: none !important;
+}
+#step2.cad-shell:not([hidden]), .cad-shell:not([hidden]) {
   display: block !important;
   min-height: 0 !important;
   background: #0d121c;
