@@ -1,0 +1,26 @@
+Health / KB / shortcuts OK
+01 PASS 几点入住、几点退房？ 
+02 PASS 能否帮我寄存行李？ 
+03 PASS 无线网络收费吗？ 
+04 PASS 早餐几点，有热干面吗？ 
+05 PASS 黎黄陂路有什么看点？ 
+06 PASS 江汉路步行街远吗？ 
+07 PASS 去汉口江滩要走多久？ 
+08 PASS 附近地铁站是哪几个？ 
+09 PASS 巴公房子什么时候建成的？谁出资兴建？ 
+10 PASS 巴公房子地下密室里是否藏有宝藏？ 
+11 PASS Can I arrange a late check-out? 
+12 PASS Is smoking allowed in my room? 
+13 PASS Do you have international plug adapters? 
+14 PASS When is breakfast served? 
+15 PASS How can I get to Tianhe Airport by metro? 
+16 PASS How do I get here from Wuhan Railway Station? 
+17 PASS Who built Bagong House and when? 
+18 PASS What is special about the architecture of Bagong House? 
+19 PASS How is Bagong House connected to the Great Tea Road? 
+20 PASS Did Lord Imaginary hold secret meetings in a tunnel here? 
+Benchmark 20/20
+Privacy OK (22 requests)
+Handoff OK (queued -> assigned)
+Language / RAG / fallback OK
+ALL PASSED

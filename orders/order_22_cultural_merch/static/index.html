@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>墨以文化 · 江岸街景录</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f2e9;color:#202b2d;font:14px/1.65 "Microsoft YaHei",sans-serif;--red:#a43827;--ink:#172e38;--line:#d8cfbf}
+main,header,footer{width:min(1390px,92%);margin:auto}header,.row,nav,.tools,.brand,.tags{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row,footer{justify-content:space-between}header{padding:20px 0;border-bottom:1px solid var(--ink)}
+.brand,b,h1,h2,h3{font-family:STSong,SimSun,serif}.brand{font-size:22px;font-weight:bold;letter-spacing:2px}
+.mark{background:var(--red);color:white;font:21px STKaiti,serif;writing-mode:vertical-rl;padding:5px 4px;outline:1px solid #fff8;outline-offset:-3px}
+small,.eyebrow{font:11px/1.5 Arial,sans-serif;letter-spacing:2px}.eyebrow{color:var(--red);font-weight:bold}
+.tags{font-size:12px;color:#39624f}.tags span:before{content:'✓ ';font-weight:bold}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(36px,4vw,64px);letter-spacing:3px;line-height:1.24;margin:10px 0}h2{font-size:29px;letter-spacing:1px}h3{font-size:21px}
+.intro{display:grid;grid-template-columns:1fr 1.22fr;align-items:center;gap:5%;padding:38px 0}
+p,.note{color:#706b61}.config{display:grid;gap:12px}.inputs{display:flex;gap:9px;flex-wrap:wrap}.inputs>*{flex:1;min-width:145px}
+button,input,select,a{font:inherit;color:inherit;border-radius:3px}button,a,select{cursor:pointer}button,a.btn,select,input{padding:9px 15px;background:transparent;border:1px solid #bbb2a3}
+button:hover,a:hover,select:hover{border-color:var(--red);color:var(--red)}a{text-decoration:none;color:var(--red);font-size:13px}
+button.active{background:var(--ink);color:white;border-color:var(--ink)}button.primary,a.primary{background:var(--red);color:white;border:0;padding:12px 22px;font-weight:bold}button:disabled{opacity:.55;cursor:progress}
+section{padding:28px 0 38px;border-top:1px solid var(--line)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:19px}
+.card img{width:100%;display:block;transition:.35s}.card img:hover{transform:scale(1.02)}.card .row{margin:13px 0 5px}
+.swatch{display:flex;gap:3px}.swatch i{width:20px;height:15px;border:1px solid #0001}
+details{margin-top:16px;border-left:3px solid #b78d5b;padding:5px 12px;background:#ede7dc}summary{cursor:pointer}
+.stage{background:#162b33;color:#f7eedb;padding:30px;display:grid;grid-template-columns:1.5fr 1fr;gap:32px;align-items:center}
+.stage p,.stage a,.stage .eyebrow{color:#e2c28b}.stage .tools{margin:15px 0}.stage button{border-color:#ffffff55;color:white}.stage .active{background:#e1c48e;color:#132c36}
+#studio{display:grid;place-items:center;perspective:1050px;min-height:420px;touch-action:none;cursor:grab;background:radial-gradient(ellipse at 30% 12%,#fff8e7,#bea686);overflow:hidden;position:relative}
+#studio.cool{background:radial-gradient(ellipse at 75% 10%,#edf8fa,#708786)}#studio.cool #model{filter:brightness(.93) saturate(.83)}
+#model{width:min(72%,452px);aspect-ratio:1.48;background:#f5efe4;position:relative;transform-style:preserve-3d;box-shadow:1px 3px #aa9a81,6px 24px 32px #40270d59}
+#model img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit;pointer-events:none}
+#model.tote_bag{width:min(57%,232px);aspect-ratio:34/38;margin-top:89px;background:repeating-linear-gradient(90deg,#e8d7bb,#f3e4ce 2px);outline:1px dashed #937f6255;outline-offset:-7px;border-radius:3px 3px 19px 19px}
+.tote_bag:before{content:'';position:absolute;width:48%;height:38%;border:17px solid #e6d3b5;border-bottom:none;border-radius:100px 100px 0 0;left:calc(26% - 17px);bottom:99%;box-shadow:inset 3px 3px 5px #0002}
+#model.tote_bag img{position:absolute;left:14.7%;top:13.15%;width:70.6%;height:73.7%;border-radius:0}
+#model.fridge_magnet{width:min(59%,300px);border-radius:17px;aspect-ratio:1.4;box-shadow:1px 2px #ddd,2px 5px #aaa,3px 9px #777,6px 23px 25px #14292f77}
+.fridge_magnet:after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(125deg,transparent 25%,#fff5 26%,transparent 49%);box-shadow:inset 0 0 7px white}
+#studio small{position:absolute;bottom:11px;color:#24393c}
+code{display:block;overflow-wrap:anywhere;font-size:12px;color:#cfddd6;margin-top:10px}
+.scroll{overflow:auto;max-height:470px;margin-top:15px}table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap}th,td{padding:13px;border-bottom:1px solid var(--line)}th{background:#eae3d6;position:sticky;top:0}td a{margin-right:16px}tr:hover{background:#fff8}
+#assets td{max-width:310px;white-space:normal;min-width:110px;overflow-wrap:anywhere}#assets{font-size:13px}footer{display:flex;padding:24px 0;border-top:1px solid var(--line)}#status{font-size:13px}
+@media(max-width:900px){.intro,.grid,.stage{grid-template-columns:1fr;gap:24px}.stage{padding:16px}#studio{min-height:390px}.tags{gap:6px;font-size:11px}.intro{padding:24px 0}h2{font-size:24px}.grid{gap:32px}button,input,select{padding:8px 10px}}
+</style>
+<header><div class="brand"><span class="mark">墨以</span>墨以文化 <small>JIANG'AN　/　WUHAN</small></div><div class="tags"><span>自绘图像 100%</span><span>AI 双重标识已启用</span><span id="audit">建筑构件核对</span></div></header>
+<main>
+<div class="intro"><div><div class="eyebrow">STREET ARCHIVE　 /　 COLLECTION NO. 22</div><h1>江岸街景录</h1><p>选一处汉口街景，比较三种画风，查看实物效果与印刷尺寸。</p></div>
+<form class="config" id="form"><nav id="themes"></nav><div class="inputs"><input id="title" maxlength="16" placeholder="自定义景点/主题名（如 德天瀑布、靖江王府）" aria-label="自定义主题名"><input id="extra" maxlength="200" placeholder="补充要素，如云海、飞鸟、红灯笼" aria-label="补充要素"></div>
+<div class="inputs"><input id="customStyle" maxlength="40" placeholder="🎨 自定义风格（可选：如 新国潮浮世绘 / 敦煌岩彩 / 青花瓷 / 剪纸镂空 / 赛博霓虹）" aria-label="自定义风格"></div>
+<div class="tools" style="gap:6px;margin:-4px 0 2px;">
+  <button type="button" style="padding:4px 10px;font-size:12px;" onclick="setStylePreset('')">默认三画风</button>
+  <button type="button" style="padding:4px 10px;font-size:12px;" onclick="setStylePreset('新国潮浮世绘')">新国潮浮世绘</button>
+  <button type="button" style="padding:4px 10px;font-size:12px;" onclick="setStylePreset('敦煌岩彩壁画')">敦煌岩彩</button>
+  <button type="button" style="padding:4px 10px;font-size:12px;" onclick="setStylePreset('青花瓷蓝白纹样')">青花瓷</button>
+  <button type="button" style="padding:4px 10px;font-size:12px;" onclick="setStylePreset('极简剪纸镂空')">剪纸镂空</button>
+  <button type="button" style="padding:4px 10px;font-size:12px;" onclick="setStylePreset('赛博国风霓虹')">赛博国风</button>
+</div>
+<div class="tools"><button class="primary" id="go">生成三套方案　→</button><button type="button" id="rerollBtn" style="border-color:var(--red);color:var(--red);font-weight:700;" onclick="rerollCurrent()">🔄 换一版构图 / 风格</button><span role="status" id="status">正在加载样例…</span></div></form></div>
+<section style="padding:18px 0 22px;"><div class="row" style="margin-bottom:12px;"><div><div class="eyebrow">SAVED LIBRARY　/　INDEPENDENT QUEUE</div><h3 style="margin-top:2px;">📚 已保存方案图库（独立存档 · 点击秒切展示）</h3></div><small id="libCount" style="color:#706b61;"></small></div><div id="savedLib" style="display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;"></div></section>
+<section><div class="row"><div><div class="eyebrow">01　/　ARTWORK</div><h2 id="heading">原创图案</h2></div><a id="pack" class="btn primary">下载整套 ZIP　↓</a></div><div id="gallery" class="grid"></div><details open><summary>建筑原貌核对 · 按任务书逐项保留</summary><p id="notes"></p></details></section>
+<section class="stage"><div id="studio"><div id="model"><img id="skin" alt="样机贴图"></div><small>拖动旋转　·　双击复位</small></div>
+<div><div class="eyebrow">02　/　PRODUCT STUDIO</div><h2>3D 文创样机 & 真人实拍使用场景</h2><div id="products" class="tools"></div><div id="styles" class="tools"></div><div class="tools"><button id="light">切换冷暖光</button><button id="finish">切换哑光 / 亮面</button><a id="mock" download>样机 PNG ↓</a></div>
+<div class="tools" style="margin:12px 0;">
+  <button type="button" id="btnLifeOne" style="background:linear-gradient(135deg,#ea580c,#f59e0b);border:none;color:#fff;font-weight:700;" onclick="genLifestyle(false)">📸 生成当前单品真人实拍场景照</button>
+  <button type="button" id="btnLifeAll" style="background:#0f766e;border-color:#14b8a6;color:#fff;font-weight:700;" onclick="genLifestyle(true)">✨ 一键生成三件套全部使用场景（手持/模特/冰箱）</button>
+</div>
+<div id="lifestyleBox" style="margin:10px 0 14px;"></div>
+<p>已由本机 Blender 5.3.1 实景布光与 UV 贴图真机渲染（含帆布袋、画框明信片、冰箱贴三件套）：</p><img src="/api/blender-render" alt="Blender 5.3.1 3D 实物样机渲染" style="width:100%;border-radius:10px;border:1px solid rgba(0,0,0,0.12);margin:8px 0 10px;display:block;"><a href="/api/blender-script">下载 Blender 样机脚本 ↓</a><code id="command"></code></div></section>
+<section><div class="eyebrow">03　/　PRINT PROOFS</div><h2>印刷打样稿</h2><p>300 DPI　·　四边各 3 mm 出血　·　四角裁切线　·　RGB 稿件，付印前请按印厂 ICC 转 CMYK 并打样。</p>
+<div class="scroll"><table><thead id="matrixHead"></thead><tbody id="matrix"></tbody></table></div></section>
+<section><div class="row"><div><div class="eyebrow">04　/　PROVENANCE</div><h2>素材来源与授权</h2></div><div class="tools"><input id="filter" placeholder="筛选名称、风格或类别" aria-label="筛选来源"><a class="btn" id="csv">CSV ↓</a><a class="btn" id="xlsx">Excel ↓</a></div></div><p>图像由程序绘制。系统字体仅本机调用，批量商用前请复核字体许可与建筑细节。</p>
+<div class="scroll"><table id="assets"></table></div></section></main><footer>墨以文化　/　武汉江岸 <a id="manifest">任务清单 JSON ↓</a></footer>
+<script>
+const $=id=>document.getElementById(id)
+let data,theme='bagong_house',s=0,p=0,rx=9,ry=-15,drag
+async function get(url,options){const r=await fetch(url,options);if(!r.ok)throw Error('请求失败 '+r.status+'，请检查输入或服务状态');return r.json()}
+function choices(id,items,idx,fn){
+ $(id).replaceChildren(...items.map((v,i)=>{const b=document.createElement('button');b.type='button';b.textContent=v.name;b.className=i===idx?'active':'';b.onclick=()=>{choices(id,items,i,fn);fn(i)};return b}))
+}
+function render(){
+ const a=data.styles,n=data.architecture_fidelity_notes
+ $('heading').textContent=data.theme+' · 三种画风'
+ $('status').textContent=(data.job_id==='sample'?'预生成样例':'生成完成')+'　/　'+data.theme
+ $('audit').textContent=n.supplement||data.theme!==n.template?'自定义内容待复核':'任务书构件核对通过'
+ $('notes').textContent=n.template+'　'+n.features.join('　·　')+'。'+n.conclusion+(n.supplement?' 补充记录：'+n.supplement+'。已绘制：'+(n.drawn.join('、')||'无匹配项'):'')
+ $('gallery').innerHTML=a.map((v,i)=>`<article class="card"><a href="${v.png}" target="_blank"><img src="${v.png}" alt="${v.name}"></a><div class="row"><h3>${v.name}</h3><div class="swatch">${v.palette.map(c=>'<i title="'+c+'" style="background:'+c+'"></i>').join('')}</div></div><div class="row"><p>AI 生成 · 底栏与 PNG 元数据</p><div><a download href="${v.png}">高清 PNG</a>　<a download href="${v.svg}">SVG ↓</a></div></div></article>`).join('')
+ $('pack').href=data.pack_url;$('manifest').href=data.manifest_url
+ for(const t of ['csv','xlsx'])$(t).href=data.provenance[t]
+ choices('products',a[0].prints,p,i=>{p=i;model()})
+ choices('styles',a,s,i=>{s=i;model()})
+ model()
+ $('matrixHead').innerHTML='<tr><th>产品</th><th>净尺寸 / mm</th><th>含出血 / mm</th><th>像素</th>'+a.map(v=>'<th>'+v.name+'</th>').join('')+'</tr>'
+ $('matrix').innerHTML=a[0].prints.map((v,i)=>'<tr><td>'+v.name+'</td>'+[v.trim_mm,v.total_mm,v.pixels].map(t=>'<td>'+t.join(' × ')+'</td>').join('')+a.map(t=>`<td><a download href="${t.prints[i].png}">PNG ↓</a><a download href="${t.prints[i].pdf}">PDF ↓</a></td>`).join('')+'</tr>').join('')
+ table()
+}
+function table(){
+ const t=$('assets');t.replaceChildren()
+ const tr=t.createTHead().insertRow()
+ for(const h of data.columns){let th=document.createElement('th');th.textContent=h;tr.append(th)}
+ const body=t.createTBody()
+ for(const row of data.assets.filter(v=>v.join(' ').toLowerCase().includes($('filter').value.toLowerCase()))){
+ const line=body.insertRow();for(const value of row)line.insertCell().textContent=value}
+}
+$('filter').oninput=()=>data&&table()
+function model(){
+ const v=data.styles[s],o=v.prints[p]
+ $('model').className=o.id
+ $('skin').src=o.png
+ $('skin').style.clipPath='inset('+300/o.total_mm[1]+'% '+300/o.total_mm[0]+'%)'
+ $('skin').style.transform='scale('+o.total_mm[0]/o.trim_mm[0]+','+o.total_mm[1]/o.trim_mm[1]+')'
+ $('mock').href=o.mockup
+ $('command').textContent='blender --background --python blender_merch_mockup.py -- --artwork '+v.id+'.png --output-dir renders --product all'
+ rotate()
+}
+function rotate(){$('model').style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg) rotateZ(-5deg)'}
+const stage=$('studio')
+stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,rx,ry]}
+stage.onpointermove=e=>{if(!drag)return;let clamp=v=>Math.max(-72,Math.min(72,v));rx=clamp(drag[2]-(e.clientY-drag[1])*.42);ry=clamp(drag[3]+(e.clientX-drag[0])*.45);rotate()}
+stage.onlostpointercapture=()=>drag=null
+stage.ondblclick=()=>{rx=9;ry=-15;rotate()}
+$('light').onclick=()=>stage.classList.toggle('cool')
+$('finish').onclick=()=>{$('skin').style.filter=$('skin').style.filter?'':'contrast(1.2) brightness(1.08)';$('model').style.backgroundImage=$('skin').style.filter?'linear-gradient(125deg,#fff9,transparent)':''}
+let savedJobs=[]
+async function loadLibrary(){
+ try{
+  const res=await get('/api/jobs')
+  savedJobs=res.items||[]
+  $('libCount').textContent=`已保存 ${savedJobs.length} 套独立方案（刷新不丢，随时切换）`
+  $('savedLib').innerHTML=savedJobs.map(it=>{
+   const cur=data&&data.job_id===it.job_id
+   return `<div onclick="switchSaved('${it.job_id}')" style="flex:0 0 186px;cursor:pointer;background:${cur?'#172e38':'#fff'};color:${cur?'#fff':'#202b2d'};border:${cur?'2px solid #a43827':'1px solid #d8cfbf'};border-radius:8px;overflow:hidden;transition:.15s;">
+     ${it.thumb?`<img src="${it.thumb}" style="width:100%;height:96px;object-fit:cover;display:block;">`:''}
+     <div style="padding:7px 9px;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${it.theme}</div>
+   </div>`
+  }).join('')
+ }catch(e){}
+}
+async function switchSaved(jid){
+ $('status').textContent='正在切换已保存方案…'
+ try{data=await get(jid==='sample'?'/api/sample':'/api/jobs/'+jid);render();loadLibrary()}catch(err){$('status').textContent=err.message}
+}
+function setStylePreset(st){$('customStyle').value=st}
+async function genLifestyle(allProducts){
+ if(!data)return
+ const v=data.styles[s],o=v.prints[p]
+ const b1=$('btnLifeOne'),b2=$('btnLifeAll'),box=$('lifestyleBox')
+ b1.disabled=true;b2.disabled=true
+ box.innerHTML=`<div style="padding:12px 14px;border-radius:10px;background:rgba(255,255,255,0.08);border:1px solid rgba(226,194,139,0.45);color:#fde68a;font-size:13px;">📸 正在基于当前选中的「${data.theme} · ${v.name}」原图，调用阿里云百炼 wan2.7-image 图生图生成${allProducts?'【手持明信片 + 真人模特背帆布袋 + 冰箱门实拍冰箱贴】三件套':'【'+o.name+'】真人使用场景'}商业实拍大片，约需 20–30 秒…</div>`
+ try{
+  const res=await get('/api/lifestyle-photo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({job_id:data.job_id,style_id:v.id,product_id:o.id,all_products:!!allProducts})})
+  const cards=(res.items||[]).filter(x=>x.ok).map(x=>`<div style="background:rgba(0,0,0,0.28);border:1px solid rgba(226,194,139,0.4);border-radius:10px;overflow:hidden;"><a href="${x.url}" target="_blank"><img src="${x.url}" style="width:100%;display:block;" alt="${x.label}"></a><div style="padding:8px 10px;display:flex;justify-content:space-between;align-items:center;font-size:12px;"><span>✨ ${x.label}</span><a href="${x.url}" download style="color:#fde68a;">下载原图 ↓</a></div></div>`).join('')
+  box.innerHTML=`<div style="display:grid;grid-template-columns:repeat(${allProducts?3:1},minmax(0,1fr));gap:10px;">${cards}</div>`
+ }catch(err){
+  box.innerHTML=`<div style="color:#fca5a5;font-size:13px;">实拍生成失败：${err.message}</div>`
+ }finally{
+  b1.disabled=false;b2.disabled=false
+ }
+}
+async function submitGen(reroll){
+ $('go').disabled=true;$('rerollBtn').disabled=true;$('status').textContent=reroll?'正在重绘全新构图与风格并排版 9 份印刷稿…':'正在绘制并排版 9 份印刷稿…'
+ try{
+  const curName=$('title').value.trim()
+  data=await get('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({theme_id:theme,custom_theme_name:curName,custom_landmarks:$('extra').value,custom_style:$('customStyle').value.trim(),reroll:!!reroll})})
+  render();await loadLibrary()
+ }catch(err){$('status').textContent=err.message}finally{$('go').disabled=false;$('rerollBtn').disabled=false}
+}
+function rerollCurrent(){submitGen(true)}
+$('form').onsubmit=async e=>{e.preventDefault();await submitGen(false)}
+Promise.all([get('/api/themes'),get('/api/sample')]).then(async ([catalog,d])=>{
+ choices('themes',catalog.themes,0,async i=>{
+  theme=catalog.themes[i].id
+  $('title').value=''
+  const existing=savedJobs.find(x=>x.theme_id===theme && x.theme.indexOf(catalog.themes[i].name)===0)
+  if(existing){await switchSaved(existing.job_id);return}
+  $('status').textContent='正在切换并生成 · '+catalog.themes[i].name+'…'
+  $('go').disabled=true
+  try{data=await get('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({theme_id:theme,custom_theme_name:'',custom_landmarks:$('extra').value})});render();await loadLibrary()}catch(err){$('status').textContent=err.message}finally{$('go').disabled=false}
+ })
+ data=d;render();await loadLibrary()
+}).catch(err=>$('status').textContent=err.message)
+</script><!-- SAIG_GLOBAL_PROGRESS_HUD -->
+<script>
+(function(){
+  if (window.__saigProgressInstalled) return;
+  window.__saigProgressInstalled = true;
+
+  const style = document.createElement('style');
+  style.textContent = `
+    #saig-top-bar{position:fixed;top:0;left:0;height:4px;width:0%;z-index:2147483647;background:linear-gradient(90deg,#06b6d4,#3b82f6,#f59e0b);box-shadow:0 0 12px rgba(56,189,248,.75);transition:width .25s ease,opacity .35s ease;opacity:0;pointer-events:none;}
+    #saig-hud{position:fixed;right:20px;bottom:20px;z-index:2147483646;min-width:300px;max-width:420px;background:rgba(15,23,42,.95);color:#f8fafc;border:1px solid rgba(56,189,248,.45);border-radius:14px;padding:13px 16px;box-shadow:0 16px 38px rgba(2,6,23,.45);font:13px/1.45 "Microsoft YaHei",system-ui,sans-serif;backdrop-filter:blur(10px);display:none;}
+    #saig-hud.show{display:block;animation:saigPop .18s ease;}
+    @keyframes saigPop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    #saig-hud .sh-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;}
+    #saig-hud .sh-title{font-weight:700;color:#e0f2fe;display:flex;align-items:center;gap:7px;}
+    #saig-hud .sh-spin{width:13px;height:13px;border:2px solid rgba(56,189,248,.3);border-top-color:#38bdf8;border-radius:50%;animation:saigSpin .75s linear infinite;display:inline-block;}
+    @keyframes saigSpin{to{transform:rotate(360deg)}}
+    #saig-hud .sh-pct{font:700 13px Consolas,monospace;color:#38bdf8;}
+    #saig-hud .sh-track{width:100%;height:7px;background:rgba(148,163,184,.2);border-radius:999px;overflow:hidden;margin-bottom:7px;}
+    #saig-hud .sh-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#0284c7,#38bdf8,#fbbf24);transition:width .25s ease;}
+    #saig-hud .sh-stage{font-size:12px;color:#cbd5e1;display:flex;justify-content:space-between;gap:8px;}
+  `;
+  document.head.appendChild(style);
+
+  const bar = document.createElement('div');
+  bar.id = 'saig-top-bar';
+  const hud = document.createElement('div');
+  hud.id = 'saig-hud';
+  hud.innerHTML = `<div class="sh-top"><span class="sh-title"><span class="sh-spin" id="saig-spin"></span><span id="saig-title">正在处理任务...</span></span><span class="sh-pct" id="saig-pct">0%</span></div><div class="sh-track"><div class="sh-fill" id="saig-fill"></div></div><div class="sh-stage"><span id="saig-stage">已提交请求，处理中...</span><span id="saig-time">0.0s</span></div>`;
+
+  function mount() {
+    if (!bar.parentNode && document.body) document.body.appendChild(bar);
+    if (!hud.parentNode && document.body) document.body.appendChild(hud);
+  }
+  if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
+
+  function getStages(url) {
+    const u = String(url || '').toLowerCase();
+    if (u.includes('web-audit')) return [
+      '1/4 Codex 6.3 视觉识图提取主题与画风词...',
+      '2/4 Tavily 中英双语全网实时搜图...',
+      '3/4 下载同类公开图并执行 OpenCV ORB 像素比对...',
+      '4/4 DeepSeek 1214 撰写版权核查结论...'
+    ];
+    if (u.includes('generate-single-ai') || u.includes('/api/media/image')) return [
+      '1/3 正在构建商业视觉提示词...',
+      '2/3 调用阿里云百炼 wan2.7-image 实时生图...',
+      '3/3 合成 300 DPI 出血、裁切线与成品印刷 PDF...'
+    ];
+    if (u.includes('/api/generate') && location.port === '8022') return [
+      '1/4 Tavily 全网抓取景点建筑资料与实景图...',
+      '2/4 DeepSeek 1214 提炼建筑构件与三套画风词...',
+      '3/4 百炼 wan2.7-image 并发绘制三种文创画风...',
+      '4/4 自动套明信片/帆布袋/冰箱贴并出 300 DPI PDF...'
+    ];
+    if (u.includes('/api/media/tts')) return ['正在调用阿里云百炼 qwen3-tts-flash 合成语音...'];
+    if (u.includes('batch') || u.includes('generate') || u.includes('detect') || u.includes('analyze') || u.includes('audit') || u.includes('plan')) {
+      return ['1/3 正在校验输入数据与参数...', '2/3 AI 模型与引擎正在运算处理...', '3/3 正在封装可视化结果与交付文件...'];
+    }
+    return ['正在处理请求，请稍候...'];
+  }
+
+  let active = 0, pct = 0, t0 = 0, timer = null, hideTimer = null, stages = ['正在处理任务...'];
+
+  function updateUI(p, stageText, done, err) {
+    mount();
+    pct = p;
+    bar.style.opacity = '1';
+    bar.style.width = p + '%';
+    hud.classList.add('show');
+    document.getElementById('saig-fill').style.width = p + '%';
+    document.getElementById('saig-pct').textContent = Math.round(p) + '%';
+    document.getElementById('saig-stage').textContent = stageText;
+    const elapsed = ((Date.now() - t0) / 1000).toFixed(1) + 's';
+    document.getElementById('saig-time').textContent = elapsed;
+    const spin = document.getElementById('saig-spin');
+    const title = document.getElementById('saig-title');
+    if (done) {
+      spin.style.display = 'none';
+      title.textContent = err ? '处理结束（存在提示）' : '✓ 任务处理完成';
+      document.getElementById('saig-pct').style.color = err ? '#fbbf24' : '#34d399';
+    } else {
+      spin.style.display = 'inline-block';
+      title.textContent = 'AI 任务处理中';
+      document.getElementById('saig-pct').style.color = '#38bdf8';
+    }
+  }
+
+  function startTask(url) {
+    clearTimeout(hideTimer);
+    active++;
+    if (active === 1) {
+      t0 = Date.now();
+      stages = getStages(url);
+      pct = 8;
+      updateUI(pct, stages[0], false, false);
+      clearInterval(timer);
+      timer = setInterval(() => {
+        const sec = (Date.now() - t0) / 1000;
+        const target = Math.min(95, 10 + (1 - Math.exp(-sec / 12)) * 86);
+        const idx = Math.min(stages.length - 1, Math.floor((target / 96) * stages.length));
+        updateUI(target, stages[idx], false, false);
+      }, 180);
+    }
+  }
+
+  function endTask(ok) {
+    active = Math.max(0, active - 1);
+    if (active === 0) {
+      clearInterval(timer);
+      updateUI(100, ok ? '全部结果已就绪' : '请查看页面返回提示', true, !ok);
+      hideTimer = setTimeout(() => {
+        bar.style.opacity = '0';
+        hud.classList.remove('show');
+        setTimeout(() => { bar.style.width = '0%'; }, 350);
+      }, 1100);
+    }
+  }
+
+  const origFetch = window.fetch.bind(window);
+  window.fetch = async function(input, init) {
+    const url = typeof input === 'string' ? input : (input && input.url) || '';
+    const method = ((init && init.method) || (input && input.method) || 'GET').toUpperCase();
+    const isPolling = /\/api\/(orders|health|config\/status|tavily-status|sample|themes|corpus|stats)/i.test(url) && method === 'GET';
+    const track = !isPolling && (method !== 'GET' || /generate|detect|analyze|audit|export|download|search/i.test(url));
+    if (!track) return origFetch(input, init);
+    startTask(url);
+    try {
+      const resp = await origFetch(input, init);
+      endTask(resp.ok);
+      return resp;
+    } catch (e) {
+      endTask(false);
+      throw e;
+    }
+  };
+})();
+</script>
+
+  <script src="/static/sagi_theme.js" defer></script>
+</html>

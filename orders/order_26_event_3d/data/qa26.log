@@ -1,0 +1,9 @@
+PASS health, docs, HTML, Blender scripts and status {'executable': 'C:\\Users\\16852\\AppData\\Local\\Microsoft\\WindowsApps\\blender-launcher.exe', 'mcp': False, 'available': True, 'job': 'idle'}
+PASS geometry / BOM / quote / Excel / marks / ZIP 01_summit_hall 72745.26
+PASS geometry / BOM / quote / Excel / marks / ZIP 02_plaza_market 67385.26
+PASS generation 0.641 s
+PASS geometry / BOM / quote / Excel / marks / ZIP 5152d7b501ec44a1a25c3047549a38c4 57191.45
+PASS generation 0.699 s
+PASS geometry / BOM / quote / Excel / marks / ZIP 70fef1e05aec401199a676f07559c051 56102.72
+PASS persisted price change, snapshots, tax, reset and LLM fallback
+ALL PASS

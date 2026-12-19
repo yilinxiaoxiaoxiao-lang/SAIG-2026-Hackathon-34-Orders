@@ -1,0 +1,92 @@
+[
+  {
+    "item_name": "签到背景板",
+    "standard_price": 95,
+    "unit": "㎡",
+    "keywords": "签到板"
+  },
+  {
+    "item_name": "异形KT板立体打卡墙",
+    "standard_price": 168,
+    "unit": "㎡",
+    "keywords": "KT板"
+  },
+  {
+    "item_name": "桁架喷绘",
+    "standard_price": 85,
+    "unit": "㎡",
+    "keywords": "桁架"
+  },
+  {
+    "item_name": "P2.6高清LED屏",
+    "standard_price": 480,
+    "unit": "㎡",
+    "keywords": "LED屏"
+  },
+  {
+    "item_name": "主舞台拉绒地毯",
+    "standard_price": 32,
+    "unit": "㎡",
+    "keywords": "地毯"
+  },
+  {
+    "item_name": "亚克力发光字",
+    "standard_price": 260,
+    "unit": "字",
+    "keywords": "发光字"
+  },
+  {
+    "item_name": "立式指引牌",
+    "standard_price": 120,
+    "unit": "块",
+    "keywords": "指引牌"
+  },
+  {
+    "item_name": "户外注水道旗",
+    "standard_price": 95,
+    "unit": "面",
+    "keywords": "道旗"
+  },
+  {
+    "item_name": "展品陈列台",
+    "standard_price": 380,
+    "unit": "套",
+    "keywords": "陈列台"
+  },
+  {
+    "item_name": "音响灯光套组",
+    "standard_price": 6800,
+    "unit": "套",
+    "keywords": "音响"
+  },
+  {
+    "item_name": "氛围灯带",
+    "standard_price": 26,
+    "unit": "米",
+    "keywords": "灯带"
+  },
+  {
+    "item_name": "现场搭建与拆撤物流",
+    "standard_price": 2200,
+    "unit": "项",
+    "keywords": "物流"
+  },
+  {
+    "item_name": "花艺桌饰",
+    "standard_price": 180,
+    "unit": "组",
+    "keywords": "花艺"
+  },
+  {
+    "item_name": "礼宾隔离带",
+    "standard_price": 60,
+    "unit": "套",
+    "keywords": "隔离带"
+  },
+  {
+    "item_name": "折叠椅",
+    "standard_price": 12,
+    "unit": "把",
+    "keywords": "椅子"
+  }
+]

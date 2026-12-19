@@ -1,0 +1,347 @@
+{
+  "project": "2026 蜂鸟创意品牌盛典",
+  "rows": [
+    {
+      "point_code": "P01",
+      "point_name": "迎宾签到区",
+      "item_name": "签到背景板",
+      "quantity": 1,
+      "required": "是",
+      "length": 6,
+      "width": 3,
+      "row_id": 1,
+      "spec": "哑光覆膜",
+      "unit": "㎡",
+      "unit_price": 95,
+      "pricing_mode": "area",
+      "remark": "",
+      "reported_area": "18.0000",
+      "reported_subtotal": "1710.00"
+    },
+    {
+      "point_code": "P02",
+      "point_name": "签到打卡墙",
+      "item_name": "异形KT板立体打卡墙",
+      "quantity": 1,
+      "required": "是",
+      "length": 5,
+      "width": 3,
+      "row_id": 2,
+      "spec": "10mm",
+      "unit": "㎡",
+      "unit_price": 168,
+      "pricing_mode": "area",
+      "remark": "",
+      "reported_area": "15.0000",
+      "reported_subtotal": "2520.00"
+    },
+    {
+      "point_code": "P03",
+      "point_name": "主舞台背景桁架",
+      "item_name": "桁架喷绘",
+      "quantity": 1,
+      "required": "是",
+      "length": 12,
+      "width": 4.5,
+      "row_id": 3,
+      "spec": "黑底高清",
+      "unit": "㎡",
+      "unit_price": 85,
+      "pricing_mode": "area",
+      "remark": "",
+      "reported_area": 45,
+      "reported_subtotal": "3825.00"
+    },
+    {
+      "point_code": "P04",
+      "point_name": "主舞台P2.6高清LED屏",
+      "item_name": "P2.6高清LED屏",
+      "quantity": 1,
+      "required": "是",
+      "length": 8,
+      "width": 4,
+      "row_id": 4,
+      "spec": "室内租赁",
+      "unit": "㎡",
+      "unit_price": 780,
+      "pricing_mode": "area",
+      "remark": "",
+      "reported_area": "32.0000",
+      "reported_subtotal": "24960.00"
+    },
+    {
+      "point_code": "P05",
+      "point_name": "主舞台地面",
+      "item_name": "主舞台拉绒地毯",
+      "quantity": 1,
+      "required": "是",
+      "length": 12,
+      "width": 6,
+      "row_id": 5,
+      "spec": "灰色阻燃",
+      "unit": "㎡",
+      "unit_price": 32,
+      "pricing_mode": "area",
+      "remark": "",
+      "reported_area": "72.0000",
+      "reported_subtotal": "2304.00"
+    },
+    {
+      "point_code": "P06",
+      "point_name": "品牌标识",
+      "item_name": "亚克力发光字",
+      "quantity": 6,
+      "required": "是",
+      "row_id": 6,
+      "spec": "暖白光",
+      "unit": "字",
+      "unit_price": 260,
+      "pricing_mode": "unit",
+      "remark": "",
+      "reported_area": null,
+      "reported_subtotal": "1560.00"
+    },
+    {
+      "point_code": "P07",
+      "point_name": "会场导视",
+      "item_name": "立式指引牌",
+      "quantity": 8,
+      "required": "是",
+      "row_id": 7,
+      "spec": "双面",
+      "unit": "块",
+      "unit_price": 120,
+      "pricing_mode": "unit",
+      "remark": "",
+      "reported_area": null,
+      "reported_subtotal": "960.00"
+    },
+    {
+      "point_code": "P09",
+      "point_name": "新品展示区",
+      "item_name": "展品陈列台",
+      "quantity": 4,
+      "required": "是",
+      "row_id": 9,
+      "spec": "白色烤漆",
+      "unit": "套",
+      "unit_price": 380,
+      "pricing_mode": "unit",
+      "remark": "",
+      "reported_area": null,
+      "reported_subtotal": "1520.00"
+    },
+    {
+      "point_code": "P10",
+      "point_name": "音控区",
+      "item_name": "音响灯光套组",
+      "quantity": 1,
+      "required": "是",
+      "row_id": 10,
+      "spec": "全天含调试",
+      "unit": "套",
+      "unit_price": 6800,
+      "pricing_mode": "unit",
+      "remark": "",
+      "reported_area": null,
+      "reported_subtotal": "6800.00"
+    },
+    {
+      "point_code": "P02",
+      "point_name": "签到打卡墙",
+      "item_name": "异形KT板立体打卡墙",
+      "quantity": 1,
+      "required": "是",
+      "length": 5,
+      "width": 3,
+      "row_id": 11,
+      "spec": "10mm",
+      "unit": "㎡",
+      "unit_price": 168,
+      "pricing_mode": "area",
+      "remark": "",
+      "reported_area": "15.0000",
+      "reported_subtotal": "2520.00"
+    }
+  ],
+  "points": [
+    {
+      "point_code": "P01",
+      "point_name": "迎宾签到区",
+      "item_name": "签到背景板",
+      "quantity": 1,
+      "required": "是",
+      "length": 6,
+      "width": 3
+    },
+    {
+      "point_code": "P02",
+      "point_name": "签到打卡墙",
+      "item_name": "异形KT板立体打卡墙",
+      "quantity": 1,
+      "required": "是",
+      "length": 5,
+      "width": 3
+    },
+    {
+      "point_code": "P03",
+      "point_name": "主舞台背景桁架",
+      "item_name": "桁架喷绘",
+      "quantity": 1,
+      "required": "是",
+      "length": 12,
+      "width": 4.5
+    },
+    {
+      "point_code": "P04",
+      "point_name": "主舞台P2.6高清LED屏",
+      "item_name": "P2.6高清LED屏",
+      "quantity": 1,
+      "required": "是",
+      "length": 8,
+      "width": 4
+    },
+    {
+      "point_code": "P05",
+      "point_name": "主舞台地面",
+      "item_name": "主舞台拉绒地毯",
+      "quantity": 1,
+      "required": "是",
+      "length": 12,
+      "width": 6
+    },
+    {
+      "point_code": "P06",
+      "point_name": "品牌标识",
+      "item_name": "亚克力发光字",
+      "quantity": 6,
+      "required": "是"
+    },
+    {
+      "point_code": "P07",
+      "point_name": "会场导视",
+      "item_name": "立式指引牌",
+      "quantity": 8,
+      "required": "是"
+    },
+    {
+      "point_code": "P08",
+      "point_name": "户外注水道旗",
+      "item_name": "户外注水道旗",
+      "quantity": 20,
+      "required": "是"
+    },
+    {
+      "point_code": "P09",
+      "point_name": "新品展示区",
+      "item_name": "展品陈列台",
+      "quantity": 4,
+      "required": "是"
+    },
+    {
+      "point_code": "P10",
+      "point_name": "音控区",
+      "item_name": "音响灯光套组",
+      "quantity": 1,
+      "required": "是"
+    }
+  ],
+  "price_book": [
+    {
+      "item_name": "签到背景板",
+      "standard_price": 95,
+      "unit": "㎡",
+      "keywords": "签到板"
+    },
+    {
+      "item_name": "异形KT板立体打卡墙",
+      "standard_price": 168,
+      "unit": "㎡",
+      "keywords": "KT板"
+    },
+    {
+      "item_name": "桁架喷绘",
+      "standard_price": 85,
+      "unit": "㎡",
+      "keywords": "桁架"
+    },
+    {
+      "item_name": "P2.6高清LED屏",
+      "standard_price": 480,
+      "unit": "㎡",
+      "keywords": "LED屏"
+    },
+    {
+      "item_name": "主舞台拉绒地毯",
+      "standard_price": 32,
+      "unit": "㎡",
+      "keywords": "地毯"
+    },
+    {
+      "item_name": "亚克力发光字",
+      "standard_price": 260,
+      "unit": "字",
+      "keywords": "发光字"
+    },
+    {
+      "item_name": "立式指引牌",
+      "standard_price": 120,
+      "unit": "块",
+      "keywords": "指引牌"
+    },
+    {
+      "item_name": "户外注水道旗",
+      "standard_price": 95,
+      "unit": "面",
+      "keywords": "道旗"
+    },
+    {
+      "item_name": "展品陈列台",
+      "standard_price": 380,
+      "unit": "套",
+      "keywords": "陈列台"
+    },
+    {
+      "item_name": "音响灯光套组",
+      "standard_price": 6800,
+      "unit": "套",
+      "keywords": "音响"
+    },
+    {
+      "item_name": "氛围灯带",
+      "standard_price": 26,
+      "unit": "米",
+      "keywords": "灯带"
+    },
+    {
+      "item_name": "现场搭建与拆撤物流",
+      "standard_price": 2200,
+      "unit": "项",
+      "keywords": "物流"
+    },
+    {
+      "item_name": "花艺桌饰",
+      "standard_price": 180,
+      "unit": "组",
+      "keywords": "花艺"
+    },
+    {
+      "item_name": "礼宾隔离带",
+      "standard_price": 60,
+      "unit": "套",
+      "keywords": "隔离带"
+    },
+    {
+      "item_name": "折叠椅",
+      "standard_price": 12,
+      "unit": "把",
+      "keywords": "椅子"
+    }
+  ],
+  "tax_rate": 0.06,
+  "reported_subtotal_excl_tax": "49444.00",
+  "reported_tax_amount": "2966.64",
+  "reported_total_incl_tax": "52410.64",
+  "reported_tax_rate": "0.06",
+  "reported_rmb_upper": "人民币伍万贰仟伍佰壹拾元陆角肆分"
+}

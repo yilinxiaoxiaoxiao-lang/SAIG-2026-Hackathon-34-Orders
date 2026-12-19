@@ -1,0 +1,14 @@
+{
+  "length_m": 20.0,
+  "width_m": 12.0,
+  "height_m": 5.5,
+  "entrance": "南",
+  "notes": "",
+  "event_name": "现代多功能无柱峰会展厅",
+  "event_type": "峰会",
+  "theme": "现代极简科技风",
+  "attendees": 150,
+  "budget": 120000.0,
+  "required_points": [],
+  "use_llm": false
+}

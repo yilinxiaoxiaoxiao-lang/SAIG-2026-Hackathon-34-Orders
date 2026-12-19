@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T05 蜂鸟创意 · 设计稿一键出印刷文件</title>
+  <style>
+    :root {
+      color-scheme:light;
+      --bg:#f6f6f4; --panel:#fff; --card:#fff; --border:#e7e6e2;
+      --text:#242321; --muted:#706f6b; --accent:#c84a05; --orange:#f97316;
+      --ok:#047857; --ok-bg:#ecfdf5; --warn:#92400e; --warn-bg:#fffbeb;
+      --err:#b91c1c; --err-bg:#fff1f2;
+      --shadow:0 2px 6px #3028140a,0 1px 2px #30281408;
+    }
+    * {box-sizing:border-box}
+    body {margin:0;font:14px/1.55 "Segoe UI","Microsoft YaHei UI","PingFang SC","Microsoft YaHei",sans-serif;
+      color:var(--text);background:var(--bg);font-variant-numeric:tabular-nums}
+    button,input,select {font:inherit;color:inherit;accent-color:var(--orange)}
+    a {text-decoration:none;color:inherit}
+    :focus-visible {outline:2px solid #fdba8c;outline-offset:2px}
+    .container {width:min(1400px,94%);margin:auto}
+    .security-banner {background:#ecfdf5;color:#047857;border-bottom:1px solid #d1fae5;padding:6px 14px;text-align:center;font-size:13px}
+    .icon {width:16px;height:16px;vertical-align:-3px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .suite {background:#faf9f7;font-size:13px;color:#575651}
+    .suite .container,.mast,.brand,.tools,.tabs,.hero,.metrics {display:flex;align-items:center}
+    .suite .container {min-height:38px;gap:6px;flex-wrap:wrap;padding:4px 0}
+    .suite b {margin-right:16px;color:var(--text)}
+    .suite a {padding:4px 13px;border-radius:30px;font-weight:500}
+    .suite a:last-child {margin-left:auto;padding-right:0}
+    .suite a:hover,.tab-btn:hover {color:var(--accent)}
+    .suite [aria-current=page] {background:var(--orange);color:white;font-weight:600}
+    header {background:white;border-block:1px solid var(--border)}
+    .mast {min-height:76px;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .brand {gap:9px;line-height:1.35}
+    .fn-bird {width:46px;height:auto}
+    .brand strong {font-size:21px;letter-spacing:1px}
+    .brand small {display:block;color:var(--muted);font-size:12px}
+    .tabs {align-self:stretch;gap:clamp(14px,2vw,36px)}
+    .tab-btn {align-self:stretch;padding:12px 0 9px;background:none;border:0;border-bottom:3px solid transparent;
+      font-weight:600;color:#575651;cursor:pointer}
+    .tab-btn.active {color:var(--accent);border-color:var(--orange)}
+    .tools {gap:8px;flex-wrap:wrap}
+    #healthPill {font-size:13px;color:var(--muted);margin-right:8px}
+    #healthPill:before {content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#aaa;margin:0 8px 2px 4px}
+    #healthPill.live:before {background:#10b981;box-shadow:0 0 0 4px #e6f8f2}
+    main {padding:20px 0 32px}
+    .hero {background:linear-gradient(110deg,#292927,#252422 72%,#2f2d2a);color:white;border-radius:16px;
+      min-height:158px;padding:22px 2.6%;margin-bottom:18px;justify-content:space-between;box-shadow:var(--shadow)}
+    h1 {font-size:27px;margin:0 0 8px;letter-spacing:.5px}
+    .hero p {margin:0;max-width:350px;color:#d1ceca;line-height:1.8;font-size:13px}
+    .sheets {width:16%;max-height:120px}
+    .metrics {width:55%;text-align:center}
+    .metrics div {flex:1;color:#cbc9c5;font-size:13px}
+    .metrics div+div {border-left:1px solid #ffffff26}
+    .metrics strong {display:block;font-size:32px;line-height:1.25;color:white;margin-bottom:8px}
+    .metrics span {font-size:18px}
+    .metrics div:last-child strong {color:#ff963f}
+    .metrics div:last-child {font-size:12px}
+    @media(max-width:1210px){
+      .tabs {order:3;width:100%;justify-content:center}
+      .mast {padding-top:12px;gap:4px}
+      .sheets {display:none}
+      .metrics {width:61%}
+      .hero p {max-width:290px}
+    }
+    @media(max-width:900px){
+      .hero {display:block;padding:20px}
+      .hero p {max-width:none}
+      .metrics {width:100%;margin-top:20px}
+      .mast {gap:10px}
+      .tabs {justify-content:start;overflow:auto;white-space:nowrap}
+      .suite .container {gap:2px}
+      .suite a {padding:4px 6px}
+      .suite b {width:100%}
+    }
+    @media(max-width:600px){
+      .metrics {display:grid;grid-template-columns:1fr 1fr;gap:16px 0}
+      .metrics div:nth-child(3){border:0}
+      .metrics strong {font-size:24px}
+      .card {min-width:0}
+      .grid-2>* {min-width:0}
+      .tools {gap:5px}
+      #healthPill {width:100%}
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.15s;
+    }
+    .btn:hover {border-color:#fdba8c;color:var(--accent);background:#fff9f5}
+    .btn:disabled {opacity:.55;cursor:not-allowed}
+    .btn-primary, #btnBatchAI, #btnAiSingle {background:var(--orange);border-color:var(--orange);color:#241803}
+    .btn-primary:hover, #btnBatchAI:hover, #btnAiSingle:hover {background:#ea580c;color:#211609}
+    .btn-ok {background:var(--ok-bg);border-color:#a7f3d0;color:var(--ok)}
+    .btn-warn {background:#fff4ec;border-color:#fed7aa;color:var(--accent)}
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 6px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+    th {
+      background: #faf9f7;
+      color: #575651;
+      font-weight: 600;
+      font-size: 12px;
+    }
+    td input[type="text"], td input[type="number"] {
+      width: 100%;
+      min-width: 72px;
+      background: #faf9f7;
+      border: 1px solid #e7e6e2;
+      color: var(--text);
+      padding: 5px 7px;
+      border-radius: 5px;
+      font-size: 12px;
+    }
+    input:focus,select:focus {outline:2px solid #fdba8c;outline-offset:0}
+    tbody tr:hover, #batchTableBody tr.bound:hover {background:#fff9f5}
+    td input[type=text]:not(:focus) {text-overflow:ellipsis}
+    tbody tr:last-child td {border:0}
+    #batchTableBody td:first-child {padding-left:10px;color:var(--muted)}
+    #batchTableBody td:nth-child(2) {width:7%}
+    #batchTableBody td:nth-child(3) {width:12%}
+    #batchTableBody td:nth-child(10) {width:16%}
+    #batchTableBody td:last-child .btn:hover {color:var(--err);border-color:#fecaca}
+    .status-box img,.proof {background:#1e1e1c;padding:6px;border-radius:8px;object-fit:contain}
+    .sample-card,.status-box {box-shadow:var(--shadow)}
+    .card-title .step {color:var(--accent);font-size:15px;margin-right:9px}
+    .dropzone:hover {border-color:var(--orange)}
+    .dropzone {
+      border: 2px dashed #d6d3cd;
+      border-radius: 10px;
+      padding: 18px;
+      text-align: center;
+      background: #faf9f7;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .dropzone.dragover {
+      border-color: var(--accent);
+      background: #fff4ec;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge-ok { background: var(--ok-bg); color: #047857; border: 1px solid rgba(52,211,153,0.4); }
+    .badge-warn { background: var(--warn-bg); color: #92400e; border: 1px solid rgba(251,191,36,0.45); }
+    .badge-err { background: var(--err-bg); color: #b91c1c; border: 1px solid rgba(248,113,113,0.45); }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%,300px), 1fr));
+      gap: 16px;
+    }
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    .field input, .field select {
+      width: 100%;
+      background: #faf9f7;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 7px;
+      font-size: 13px;
+    }
+    .sample-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%,290px), 1fr));
+      gap: 14px;
+    }
+    .sample-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .sample-thumb {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      background: #1e1e1c;
+      border-bottom: 1px solid var(--border);
+    }
+    .sample-body {
+      padding: 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+    }
+    .muted { color: var(--muted); }
+    .status-box {
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      margin-top: 12px;
+    }
+    .hidden { display: none !important; }
+      #sheetBar {background:#fff9f5;border:1px dashed #fed7aa;border-radius:9px;padding:10px 14px;color:#575651;font-size:13px}
+    #sheetBar.dragover {border-color:#f97316}
+    #sheetInfo {margin-left:auto;color:#c84a05}
+    #batchTableBody td {padding:6px}
+    #batchTableBody input[type=number] {width:69px;min-width:0}
+    #batchTableBody td:nth-child(3) input {min-width:148px}
+    #batchTableBody td:nth-child(8) input {min-width:115px}
+    #batchTableBody tr.bound {background:#ecfdf5}
+    .proof {width:94px;height:92px;object-fit:contain;vertical-align:middle;margin-right:14px}
+
+    #batchStatusText {white-space:pre-line}
+    </style>
+</head>
+<body>
+  <div class="security-banner">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6q1 7 9 10 8-3 9-10V6Z M8 12l3 3 5-6"/></svg>
+    本地出片不外传 · 仅点击 AI 按钮才联网。单张 AI 会发送参考图和提示词，批量 AI 仅发送缺图行的名称、尺寸与材质。
+  </div>
+  <nav class="suite" aria-label="蜂鸟创意套件">
+    <div class="container">
+      <b>T05 蜂鸟创意全链路工作台</b>
+      <a data-port="8026">① 3D 活动布置</a>
+      <a data-port="8027">② 智能报价核价</a>
+      <a data-port="8028">③ 现场施工打卡</a>
+      <a data-port="8029" aria-current="page">④ 设计稿印前出片</a>
+      <a data-port="8000">← 返回大赛总控台</a>
+    </div>
+  </nav>
+  <header>
+    <div class="mast container">
+      <div class="brand"><svg class="fn-bird" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 48" width="34" height="30" aria-hidden="true">
+  <path fill="#f97316" d="M0 4 30 14 35 24 22 23Z"/>
+  <path fill="#ff9d33" d="M12 3 32 11 34 17Z"/>
+  <path fill="#e9590b" d="M11 19 36 26 19 32Z"/>
+  <path fill="#f97316" d="M14 46 34 17 41 16 53 21 42 21 30 35 23 35Z"/>
+  <path fill="#bc430b" d="m22 33 9-6-5 8-12 11Z"/>
+</svg>
+        <div><strong>蜂鸟创意</strong><small>设计稿一键出印刷工作台</small></div>
+      </div>
+      <div class="tabs">
+      <button class="tab-btn active" data-tab="batch" onclick="switchTab('batch')">1. 批量出片与物料尺寸表</button>
+      <button class="tab-btn" data-tab="single" onclick="switchTab('single')">2. 单张设计稿快速出片</button>
+      <button class="tab-btn" data-tab="samples" onclick="switchTab('samples')">3. 内置 10 套示例成品库</button>
+    </div>
+      <div class="tools">
+        <span id="healthPill" role="status">检测中</span>
+        <a class="btn btn-sm" href="/api/template/csv">↓ 下载 CSV 模板</a>
+        <a class="btn btn-sm" href="/api/template/xlsx">↓ 下载 Excel 模板</a>
+        <button class="btn btn-warn btn-sm" onclick="runLowDpiDemo()">⚠ 演示低分辨率告警</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>SAIG 印前自动化出片</h1>
+        <p>按物料尺寸批量生成印刷 PDF，自动添加出血、裁切线和材质标注，出片前检查图像分辨率。</p>
+      </div>
+      <svg class="sheets" viewBox="0 0 220 140" aria-hidden="true">
+        <g transform="translate(110 10) matrix(1 .46 -1 .46 0 0)">
+          <path fill="#aaa8a3" d="M36 36h106v84H36z"/>
+          <path fill="#e2dfd7" d="M24 24h106v84H24z"/>
+          <path fill="#fff" d="M12 12h106v84H12z"/>
+          <path fill="#f97316" d="M0 0h106v84H0z"/>
+          <path fill="#ff9d33" d="M0 84 59 0h47L47 84Z"/>
+          <path fill="#e9590b" d="M47 84 106 0v84Z"/>
+          <path stroke="white" stroke-width="1.5" fill="none" d="M-9 6H3M6-9V3M103 6h12M100-9V3M-9 78H3M6 81v12M103 78h12M100 81v12"/>
+          <path fill="none" stroke="#fff9" stroke-dasharray="4 3" d="M6 6h94v72H6z"/>
+        </g>
+      </svg>
+      <div class="metrics">
+        <div><strong>300 <span>DPI</span></strong>印刷精度</div>
+        <div><strong>3 <span>mm</span></strong>标准四边出血</div>
+        <div><strong>10 <span>套</span></strong>内置示例库</div>
+        <div><strong>AI <span>商业大片</span></strong>百炼 wan2.7-image 已就绪</div>
+      </div>
+    </section>
+    <!-- TAB 1: BATCH -->
+    <div id="tab-batch" class="tab-panel active">
+      <div class="card">
+        <div class="card-title">
+          <span><b class="step">01</b>物料组合与尺寸表</span>
+          <div class="toolbar" style="margin-bottom:0;">
+            <label class="btn btn-primary btn-sm" style="cursor:pointer;">
+              ↑ 导入 CSV / XLSX 表格
+              <input type="file" id="tableUpload" accept=".csv,.xlsx,.xlsm" class="hidden" onchange="handleTableUpload(event)" />
+            </label>
+            <button class="btn btn-sm" onclick="loadSampleTableToBatch()">一键载入 10 套示例物料表</button>
+            <button class="btn btn-sm" onclick="addBatchRow()">＋ 新增物料行</button>
+          </div>
+        </div>
+
+        <div class="toolbar" id="sheetBar">
+          <b>导入预设演示 Excel</b>
+          <button class="btn btn-sm" id="demoA" onclick="loadDemo('A')">表 A · SAIG 峰会</button>
+          <button class="btn btn-sm" id="demoB" onclick="loadDemo('B')">表 B · 蜂鸟咖啡</button>
+          <span>或拖入 XLSX / CSV　·　表格可直接编辑</span>
+          <span id="sheetInfo"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th><input type="checkbox" id="selectAll" aria-label="全选物料" onchange="batchRows.forEach(r=>r.selected=this.checked);renderBatchTable()"> 全选</th>
+                <th>物料编号 *</th>
+                <th>物料名称 *</th>
+                <th>宽 (mm) *</th>
+                <th>高 (mm) *</th>
+                <th>出血 (mm)</th><th>DPI</th>
+                <th>材质标注</th>
+                <th>工艺备注</th>
+                <th>设计稿文件名</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="batchTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span><b class="step">02</b>设计稿与批量出片</span>
+          <div class="toolbar" style="margin-bottom:0;">
+            <span class="muted" style="font-size:12px;">统一设置 DPI</span>
+            <select id="batchTargetDpi" onchange="batchRows.forEach(r=>r.target_dpi=Number(this.value));renderBatchTable()" style="background:#faf9f7;color:var(--text);border:1px solid #e7e6e2;border-radius:6px;padding:6px 10px;font-size:12px;">
+              <option value="300" selected>300 DPI（标准高清印刷）</option>
+              <option value="150">150 DPI（大型户外喷绘）</option>
+            </select>
+            <label style="font-size:12px;color:#575651;display:flex;align-items:center;gap:5px;">
+              <input type="checkbox" id="useSampleFallback" checked />
+              仅本地出片时用示例补图
+            </label>
+          </div>
+        </div>
+
+        <div class="dropzone" id="batchDropzone" onclick="document.getElementById('batchImagesInput').click()">
+          <input type="file" id="batchImagesInput" multiple accept="image/png,image/jpeg,image/webp,image/bmp,.webp,.bmp" class="hidden" onchange="handleBatchImages(this.files)" />
+          <div style="font-size:14px;font-weight:600;">点击或拖入设计稿，按文件名或物料编号匹配 · 也可拖入 Excel / CSV</div>
+          <div class="muted" style="font-size:12px;margin-top:4px;" id="batchFilesSummary">当前已选 0 张本地图片（支持按文件名 / 物料编号自动匹配，或 1 张主视觉批量套用多尺寸）</div>
+        </div>
+
+        <div class="toolbar" style="margin-top:14px;margin-bottom:0;">
+          <button class="btn btn-primary" id="btnGenerateBatch" onclick="generateBatch()">本地批量生成印刷 PDF</button>
+          <button class="btn" id="btnBatchAI" onclick="generateBatch(true)">✦ 批量百炼 AI 生图 + 一键出 300 DPI 印刷 PDF</button>
+          <a class="btn btn-ok hidden" id="btnBatchZip" href="#" target="_blank">⬇ 一键打包下载全部 PDF (ZIP)</a>
+          <span id="batchStatusText" class="muted" style="font-size:13px;"></span>
+        </div>
+
+        <div class="muted" style="font-size:12px">仅处理勾选行，按表内 DPI 和出血执行。批量 AI 优先复用已匹配图，缺图时调用 wan2.7-image，可能产生费用。放大后的 DPI 不代表原图细节。</div>
+        <div id="batchResultsWrap" class="hidden" style="margin-top:16px;">
+          <div class="card-title"><span>批量成品与印前质检</span><span id="batchSummaryBadges"></span></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>编号</th>
+                  <th>输出文件名（按编号规范）</th>
+                  <th>净尺寸</th>
+                  <th>含出血尺寸</th>
+                  <th>出片像素</th>
+                  <th>有效 DPI 质检</th>
+                  <th>下载</th>
+                </tr>
+              </thead>
+              <tbody id="batchResultsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: SINGLE -->
+    <div id="tab-single" class="tab-panel">
+      <div class="card">
+        <div class="card-title">
+          <span>单张设计稿快速出片</span>
+          <div class="toolbar" style="margin-bottom:0;">
+            <button class="btn btn-sm" onclick="applyPreset('FN-001','主视觉KV展板',600,400,3,'5mm高密度雪弗板UV直喷','四边3mm出血、哑膜保护')">预设：展板 600×400</button>
+            <button class="btn btn-sm" onclick="applyPreset('FN-006','A4产品单页',210,297,3,'157g铜版纸双面四色','过水性光油、精准裁切')">预设：A4 210×297</button>
+            <button class="btn btn-sm" onclick="applyPreset('FN-010','商务名片',90,54,3,'350g荷兰白卡纸','双面印、正面烫金')">预设：名片 90×54</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="field">
+              <label>选择本地设计稿图片（PNG / JPG / WebP / BMP）*</label>
+              <input type="file" id="singleImageInput" accept="image/png,image/jpeg,image/webp,image/bmp,.webp,.bmp" onchange="inspectSingleImage(this)" />
+            </div>
+            <div class="grid-2" style="gap:10px;">
+              <div class="field"><label>物料编号 *</label><input type="text" id="s_id" value="FN-099" /></div>
+              <div class="field"><label>物料名称 *</label><input type="text" id="s_name" value="定制活动海报" /></div>
+            </div>
+            <div class="grid-2" style="gap:10px;">
+              <div class="field"><label>净宽 (mm) *</label><input type="number" id="s_w" value="297" step="0.5" oninput="updateSingleClientDpi()" /></div>
+              <div class="field"><label>净高 (mm) *</label><input type="number" id="s_h" value="420" step="0.5" oninput="updateSingleClientDpi()" /></div>
+            </div>
+            <div class="grid-2" style="gap:10px;">
+              <div class="field"><label>四边出血 (mm，默认3mm)</label><input type="number" id="s_bleed" value="3" step="0.5" oninput="updateSingleClientDpi()" /></div>
+              <div class="field"><label>目标印刷 DPI</label><input type="number" id="s_dpi" value="300" step="10" oninput="updateSingleClientDpi()" /></div>
+            </div>
+            <div class="field"><label>材质标注</label><input type="text" id="s_material" value="200g哑粉纸四色印刷" /></div>
+            <div class="field"><label>工艺备注</label><input type="text" id="s_note" value="单面覆哑膜、四边精准裁切" /></div>
+            <div class="field"><label>AI 商业海报风格要求（点击下方橙色按钮调用百炼 Qwen-Image-3.0 实时图生图）</label><input type="text" id="s_ai_style" value="高级轻奢商业摄影棚质感，精致大理石展台与暖金色轮廓光，高端杂志级商业海报视觉" /></div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn" id="btnAiSingle" onclick="generateSingleAI()">✨ 百炼 AI 生成商业大片并出 300 DPI 印刷 PDF</button>
+              <button class="btn btn-primary" onclick="generateSingle()">⚡ 直接原图本地出 PDF</button>
+            </div>
+          </div>
+          <div>
+            <div class="status-box" style="margin-top:0;">
+              <div style="font-weight:700;margin-bottom:8px;">本地实时印前预检（未出本机）</div>
+              <div id="singlePreviewInfo" class="muted">请选择一张 PNG、JPG、WebP 或 BMP 设计稿，系统将在浏览器与本机实时测算 300 DPI 分辨率是否达标。</div>
+              <img id="singlePreviewImg" class="hidden" style="max-width:100%;max-height:240px;margin-top:12px;border-radius:8px;border:1px solid #e7e6e2;" />
+            </div>
+            <div id="singleResultBox" class="status-box hidden"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: SAMPLES -->
+    <div id="tab-samples" class="tab-panel">
+      <div class="card">
+        <div class="card-title">
+          <span>内置 10 套示例物料与预生成成品 PDF（sample_outputs/）</span>
+          <div class="toolbar" style="margin-bottom:0;">
+            <a class="btn btn-ok btn-sm" href="/api/samples/download-zip">⬇ 一键打包下载 10 份示例 PDF (ZIP)</a>
+            <button class="btn btn-sm" onclick="loadSampleTableToBatch(); switchTab('batch');">📋 导入到批量工作台编辑</button>
+          </div>
+        </div>
+        <div id="samplesGrid" class="sample-grid"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Low DPI Demo Modal / Banner Area -->
+  <div id="demoAlertBox" class="container hidden" style="padding-top:0;"></div>
+
+  <script>
+    document.querySelectorAll('.suite a').forEach(link => {
+      link.href = location.protocol + '//' + location.hostname + ':' + link.dataset.port;
+    });
+    let batchRows = [];
+    let selectedFiles = [];
+    let singleImageDims = null;
+
+    function switchTab(name) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + name));
+    }
+
+    async function checkHealth() {
+      try {
+        const res = await fetch("/api/health");
+        const data = await res.json();
+        if (!res.ok || data.status !== "ok") throw new Error();
+        const pill = document.getElementById("healthPill");
+        pill.classList.add("live");
+        pill.textContent = "引擎在线";
+        pill.title =
+          `引擎在线 · 端口 ${data.port} · 示例成品 ${data.samples_count}/10`;
+      } catch (e) {
+        document.getElementById("healthPill").textContent = "本地服务未连接";
+      }
+    }
+
+    let sheetLabel = "物料表";
+    function syncSelection() {
+      const n = batchRows.filter(r=>r.selected !== false).length;
+      const all = document.getElementById("selectAll");
+      all.checked = !!n && n === batchRows.length;
+      all.indeterminate = n > 0 && n < batchRows.length;
+      document.getElementById("sheetInfo").textContent = `${sheetLabel} · 共 ${batchRows.length} 行 · 已选 ${n}`;
+    }
+
+    function renderBatchTable() {
+      syncSelection();
+      const tbody = document.getElementById("batchTableBody");
+      tbody.innerHTML = "";
+      batchRows.forEach((row, idx) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><input type="checkbox" aria-label="选择第${idx+1}行" ${row.selected===false?"":"checked"} onchange="updateRow(${idx},'selected',this.checked);syncSelection()"> ${idx+1}</td>
+          <td><input type="text" value="${escapeHtml(row.material_id || "")}" onchange="updateRow(${idx},'material_id',this.value)" /></td>
+          <td><input type="text" value="${escapeHtml(row.name || "")}" onchange="updateRow(${idx},'name',this.value)" /></td>
+          <td><input type="number" step="0.5" value="${row.width_mm ?? 210}" onchange="updateRow(${idx},'width_mm',parseFloat(this.value))" /></td>
+          <td><input type="number" step="0.5" value="${row.height_mm ?? 297}" onchange="updateRow(${idx},'height_mm',parseFloat(this.value))" /></td>
+          <td><input type="number" step="0.5" value="${row.bleed_mm ?? 3}" onchange="updateRow(${idx},'bleed_mm',parseFloat(this.value))" /></td>
+          <td><input type="number" min="1" max="2400" value="${Number(row.target_dpi ?? document.getElementById('batchTargetDpi').value)}" onchange="updateRow(${idx},'target_dpi',Number(this.value))"></td>
+          <td><input type="text" value="${escapeHtml(row.material || "")}" onchange="updateRow(${idx},'material',this.value)" /></td>
+          <td><input type="text" value="${escapeHtml(row.process_note || "")}" onchange="updateRow(${idx},'process_note',this.value)" /></td>
+          <td>${row.art ? `<span class="badge badge-ok" title="${escapeHtml(row.art.name)}">✓ 单张已绑定</span> <button class="btn btn-sm" onclick="unbind(${idx})">解绑</button>` : `<input type="text" value="${escapeHtml(row.image_filename || "")}" onchange="updateRow(${idx},'image_filename',this.value)" />`}</td>
+          <td><button class="btn btn-sm" onclick="removeBatchRow(${idx})">删除</button></td>
+        `;
+        tr.querySelectorAll('input[type=text]').forEach(input => {
+          input.title = input.value;
+          input.addEventListener('input', () => { input.title = input.value; });
+        });
+        if (row.art) tr.className="bound";
+        tbody.appendChild(tr);
+      });
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+
+    function updateRow(idx, key, val) {
+      batchRows[idx][key] = val;
+    }
+
+    function addBatchRow() {
+      const nextNum = String(batchRows.length + 1).padStart(3, "0");
+      batchRows.push({
+        material_id: `FN-${nextNum}`,
+        name: "新印刷物料",
+        width_mm: 210,
+        height_mm: 297,
+        bleed_mm: 3,
+        material: "200g哑粉纸",
+        process_note: "四边精准裁切",
+        image_filename: "",
+      });
+      renderBatchTable();
+    }
+
+    function removeBatchRow(idx) {
+      batchRows.splice(idx, 1);
+      renderBatchTable();
+    }
+
+    async function loadSamples() {
+      const res = await fetch("/api/samples");
+      const data = await res.json();
+      if (!batchRows.length && data.samples) {
+        batchRows = data.samples.map(s => ({
+          material_id: s.material_id,
+          name: s.name,
+          width_mm: s.width_mm,
+          height_mm: s.height_mm,
+          bleed_mm: s.bleed_mm,
+          material: s.material,
+          process_note: s.process_note,
+          image_filename: s.image_filename,
+        }));
+        renderBatchTable();
+      }
+      renderSamplesGrid(data);
+    }
+
+    async function loadSampleTableToBatch() {
+      clearResults();
+      sheetLabel="示例物料";
+      const res = await fetch("/api/samples");
+      const data = await res.json();
+      const linkedRows=batchRows.filter(r=>r.art);
+      batchRows = (data.samples || []).map(s => ({
+        material_id: s.material_id,
+        name: s.name,
+        width_mm: s.width_mm,
+        height_mm: s.height_mm,
+        bleed_mm: s.bleed_mm,
+        material: s.material,
+        process_note: s.process_note,
+        image_filename: s.image_filename,
+      }));
+      batchRows.push(...linkedRows);
+      renderBatchTable();
+      document.getElementById("batchStatusText").textContent = "已载入 10 套 T05 蜂鸟创意示例物料表。";
+    }
+
+    function renderSamplesGrid(data) {
+      const grid = document.getElementById("samplesGrid");
+      grid.innerHTML = "";
+      const outputsById = {};
+      (data.outputs || []).forEach(o => { outputsById[o.material_id] = o; });
+      (data.samples || []).forEach(s => {
+        const out = outputsById[s.material_id];
+        const card = document.createElement("div");
+        card.className = "sample-card";
+        const dpiBadge = out && out.dpi_ok
+          ? `<span class="badge badge-ok">✓ ${out.effective_dpi} DPI 达标</span>`
+          : `<span class="badge badge-warn">⚠ ${out ? out.effective_dpi : "?"} DPI</span>`;
+        card.innerHTML = `
+          <img class="sample-thumb" src="${s.preview_url}" alt="${escapeHtml(s.name)}" loading="lazy" />
+          <div class="sample-body">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <strong>${escapeHtml(s.material_id)} · ${escapeHtml(s.name)}</strong>
+              ${dpiBadge}
+            </div>
+            <div class="muted">净尺寸：${s.width_mm}×${s.height_mm}mm（出血 +${s.bleed_mm}mm → ${s.width_mm + 2*s.bleed_mm}×${s.height_mm + 2*s.bleed_mm}mm）</div>
+            <div class="muted">材质：${escapeHtml(s.material)}</div>
+            <div class="muted">工艺：${escapeHtml(s.process_note)}</div>
+            <div style="margin-top:auto;padding-top:8px;display:flex;justify-content:space-between;align-items:center;">
+              <span class="muted">${s.image_width_px}×${s.image_height_px}px</span>
+              ${out ? `<a class="btn btn-primary btn-sm" href="${out.download_url}">⬇ 下载成品 PDF</a>` : ""}
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function unbind(idx) {
+      delete batchRows[idx].art;
+      batchRows[idx].image_filename = "";
+      renderBatchTable();
+    }
+
+    function offerSingle(box, fd, data, ai=false) {
+      const button = document.createElement("button");
+      button.className = "btn btn-ok";
+      button.id = "addSingle";
+      button.textContent = "＋ 加入批量物料表";
+      button.onclick = async () => {
+        button.disabled = true;
+        try {
+          const row = Object.fromEntries(fd.entries());
+          delete row.image;
+          delete row.style_prompt;
+          for (const key of ["width_mm","height_mm","bleed_mm","target_dpi"]) row[key]=Number(row[key]);
+          let art = fd.get("image");
+          if (ai) {
+            const response = await fetch(data.ai_preview_url);
+            if (!response.ok) throw Error("未能读取 AI 成品");
+            art = await response.blob();
+          }
+          row.image_filename = "linked_" + data.job_id + (ai ? ".png" : "."+art.name.split(".").pop());
+          row.art = new File([art],row.image_filename,{type:art.type});
+          batchRows.push(row);
+          renderBatchTable();
+          switchTab("batch");
+          button.textContent = "已加入物料表";
+          document.querySelector("#batchTableBody tr:last-child").scrollIntoView({block:"center"});
+        } catch (e) {button.disabled=false; alert(e.message)}
+      };
+      box.append(" ",button);
+    }
+
+    async function loadDemo(key) {
+      const response=await fetch("/api/demo-excels/"+key);
+      if (!response.ok) return alert("演示表读取失败");
+      await importSheet(new File([await response.blob()],key==="A"?"表 A · SAIG 峰会.xlsx":"表 B · 蜂鸟咖啡.xlsx"));
+    }
+    const sheetBar=document.getElementById("sheetBar");
+    sheetBar.ondragover=e=>{e.preventDefault();sheetBar.classList.add("dragover")};
+    sheetBar.ondragleave=()=>sheetBar.classList.remove("dragover");
+    sheetBar.ondrop=e=>{e.preventDefault();sheetBar.ondragleave();importSheet(e.dataTransfer.files[0])};
+
+    async function handleTableUpload(event) {
+      const file = event.target.files[0];
+      event.target.value = "";
+      await importSheet(file);
+    }
+
+    async function importSheet(file) {
+      if (!file) return;
+      const fd = new FormData();
+      fd.append("file", file);
+      const res = await fetch("/api/parse-spec-sheet", { method: "POST", body: fd });
+      const data = await res.json();
+      if (!res.ok) {
+        alert("解析失败：" + (data.detail || "未知错误"));
+        return;
+      }
+      sheetLabel = file.name;
+      batchRows = [...data.rows,...batchRows.filter(r=>r.art)];
+      handleBatchImages([]);
+      clearResults();
+      renderBatchTable();
+      document.getElementById("batchStatusText").textContent = `已从 ${file.name} 导入 ${data.count} 条物料规格。`;
+    }
+
+    function handleBatchImages(fileList) {
+      selectedFiles = Array.from(fileList || []);
+      document.getElementById("batchFilesSummary").textContent =
+        `已选 ${selectedFiles.length} 张本地设计稿${selectedFiles.length?"：":" · 单张绑定图随物料行保留"}` +
+        selectedFiles.slice(0, 5).map(f => f.name).join("、") +
+        (selectedFiles.length > 5 ? ` 等 ${selectedFiles.length} 个文件` : "");
+    }
+
+    const dz = document.getElementById("batchDropzone");
+    dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("dragover"); });
+    dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+    dz.addEventListener("drop", e => {
+      e.preventDefault();
+      dz.classList.remove("dragover");
+      const file=e.dataTransfer.files[0];
+      if (file && /\.(xlsx|csv|xlsm)$/i.test(file.name)) return importSheet(file);
+      handleBatchImages(e.dataTransfer.files);
+    });
+
+    function clearResults() {
+      for (const id of ["btnBatchZip","batchResultsWrap"]) document.getElementById(id).classList.add("hidden");
+    }
+
+    async function generateBatch(ai=false) {
+      const rows=batchRows.filter(r=>r.selected!==false);
+      if (!rows.length) return alert("请勾选物料");
+      const status=document.getElementById("batchStatusText");
+      const buttons=["btnGenerateBatch","btnBatchAI"].map(id=>document.getElementById(id));
+      const fd=new FormData();
+      const dpi=Number(document.getElementById("batchTargetDpi").value);
+      if(rows.some(r=>!r.width_mm || !r.height_mm || !r.material_id.trim() || !r.name.trim() ||
+          !Number.isFinite(Number(r.bleed_mm)) || !(Number(r.target_dpi??dpi)>0))) return alert("请检查编号、名称、净宽、净高、出血和 DPI");
+      const specs=rows.map(({art,selected,...r})=>({...r,target_dpi:r.target_dpi??dpi}));
+      fd.append("specs_json", JSON.stringify(specs));
+      fd.append("target_dpi", dpi);
+      fd.append("use_sample_fallback",document.getElementById("useSampleFallback").checked);
+      selectedFiles.forEach(f=>fd.append("images",f));
+      rows.forEach(r=>{if(r.art) fd.append(ai?"images":"linked",r.art)});
+      clearResults();
+      buttons.forEach(b=>b.disabled=true);
+      status.textContent=ai?"正在匹配设计稿、为缺图物料生成主视觉并逐张出片…":"正在本机离线合成 PDF…";
+      try {
+        const res=await fetch(ai?"/api/batch-ai-generate":"/api/generate-batch",{method:"POST",body:fd});
+        const data=await res.json();
+        if(!res.ok) throw Error(data.detail || "出片失败");
+        renderBatchResults(data);
+      } catch(e) {status.textContent="生成失败 · "+e.message}
+      finally {buttons.forEach(b=>b.disabled=false)}
+    }
+
+    function renderBatchResults(data) {
+      document.getElementById("batchStatusText").textContent =
+        [`本次生成 ${data.generated_count} / ${data.total_requested} 份 PDF`,...data.errors.map(e=>e.material_id+" · "+e.error)].join("\n");
+      document.getElementById("batchResultsWrap").classList.remove("hidden");
+      const zipBtn = document.getElementById("btnBatchZip");
+      zipBtn.href = data.zip_download_url;
+      zipBtn.classList.remove("hidden");
+
+      document.getElementById("batchSummaryBadges").innerHTML = `
+        <span class="badge badge-ok">达标 ${data.dpi_pass_count}</span>
+        ${data.dpi_warn_count ? `<span class="badge badge-warn">分辨率告警 ${data.dpi_warn_count}</span>` : ""}
+      `;
+
+      const tbody = document.getElementById("batchResultsBody");
+      tbody.innerHTML = "";
+      data.results.forEach(r => {
+        const dpiBadge = r.dpi_ok
+          ? `<span class="badge badge-ok">✓ ${r.effective_dpi} DPI</span>`
+          : `<span class="badge badge-warn">⚠ ${r.effective_dpi} DPI (需≥${r.required_width_px}×${r.required_height_px}px)</span>`;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${escapeHtml(r.material_id)}</strong></td>
+          <td>${r.preview_url?`<a href="${r.preview_url}" target="_blank"><img class="proof" alt="成品预览" src="${r.preview_url}"></a>`:""}${escapeHtml(r.output_filename)}</td>
+          <td>${r.width_mm}×${r.height_mm} mm</td>
+          <td>${r.bleed_width_mm}×${r.bleed_height_mm} mm (出血+${r.bleed_mm})</td>
+          <td>${r.image_width_px}×${r.image_height_px} px</td>
+          <td>${dpiBadge}${r.preview_url?`<div class="muted">${escapeHtml(r.ai_model||"复用原图")}${r.resampled_up?" · 已放大":""}</div>`:""}</td>
+          <td><a class="btn btn-primary btn-sm" href="${r.download_url}">⬇ 下载 PDF</a></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function applyPreset(id, name, w, h, bleed, mat, note) {
+      document.getElementById("s_id").value = id;
+      document.getElementById("s_name").value = name;
+      document.getElementById("s_w").value = w;
+      document.getElementById("s_h").value = h;
+      document.getElementById("s_bleed").value = bleed;
+      document.getElementById("s_material").value = mat;
+      document.getElementById("s_note").value = note;
+      updateSingleClientDpi();
+    }
+
+    function inspectSingleImage(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        singleImageDims = { w: img.naturalWidth, h: img.naturalHeight, name: file.name };
+        const preview = document.getElementById("singlePreviewImg");
+        preview.src = url;
+        preview.classList.remove("hidden");
+        updateSingleClientDpi();
+      };
+      img.src = url;
+    }
+
+    function updateSingleClientDpi() {
+      const box = document.getElementById("singlePreviewInfo");
+      if (!singleImageDims) return;
+      const w = parseFloat(document.getElementById("s_w").value) || 0;
+      const h = parseFloat(document.getElementById("s_h").value) || 0;
+      const bleed = parseFloat(document.getElementById("s_bleed").value) || 0;
+      const targetDpi = parseFloat(document.getElementById("s_dpi").value) || 300;
+      const bw = w + 2 * bleed;
+      const bh = h + 2 * bleed;
+      if (bw <= 0 || bh <= 0) return;
+      const effX = singleImageDims.w / (bw / 25.4);
+      const effY = singleImageDims.h / (bh / 25.4);
+      const eff = Math.min(effX, effY);
+      const reqW = Math.round((bw / 25.4) * targetDpi);
+      const reqH = Math.round((bh / 25.4) * targetDpi);
+      const ok = eff >= targetDpi - 0.5;
+      box.innerHTML = `
+        <div>文件：<strong>${escapeHtml(singleImageDims.name)}</strong>（${singleImageDims.w}×${singleImageDims.h} px）</div>
+        <div>含出血印刷尺寸：${bw}×${bh} mm（最低要求 ${reqW}×${reqH} px @ ${targetDpi} DPI）</div>
+        <div style="margin-top:6px;">
+          ${ok
+            ? `<span class="badge badge-ok">✓ 预检通过：${eff.toFixed(1)} DPI</span>`
+            : `<span class="badge badge-warn">⚠ 分辨率不足告警：仅 ${eff.toFixed(1)} DPI（低于 ${targetDpi} DPI）</span>`
+          }
+        </div>
+      `;
+    }
+
+    async function generateSingle() {
+      const fileInput = document.getElementById("singleImageInput");
+      if (!fileInput.files[0]) {
+        alert("请先选择一张 PNG / JPG / WebP / BMP 设计稿图片");
+        return;
+      }
+      const fd = new FormData();
+      fd.append("image", fileInput.files[0]);
+      fd.append("material_id", document.getElementById("s_id").value);
+      fd.append("name", document.getElementById("s_name").value);
+      fd.append("width_mm", document.getElementById("s_w").value);
+      fd.append("height_mm", document.getElementById("s_h").value);
+      fd.append("bleed_mm", document.getElementById("s_bleed").value);
+      fd.append("material", document.getElementById("s_material").value);
+      fd.append("process_note", document.getElementById("s_note").value);
+      fd.append("target_dpi", document.getElementById("s_dpi").value);
+
+      const res = await fetch("/api/generate-single", { method: "POST", body: fd });
+      const data = await res.json();
+      if (!res.ok) {
+        alert("生成失败：" + (data.detail || "未知错误"));
+        return;
+      }
+      const box = document.getElementById("singleResultBox");
+      box.classList.remove("hidden");
+      box.innerHTML = `
+        <div style="font-weight:700;margin-bottom:6px;">✓ 已在本地生成印刷 PDF</div>
+        <div>规范文件名：<strong>${escapeHtml(data.output_filename)}</strong></div>
+        <div>净尺寸 ${data.width_mm}×${data.height_mm}mm · 含出血 ${data.bleed_width_mm}×${data.bleed_height_mm}mm</div>
+        <div style="margin:6px 0;">
+          ${data.dpi_ok
+            ? `<span class="badge badge-ok">✓ ${data.effective_dpi} DPI 达标</span>`
+            : `<span class="badge badge-warn">⚠ ${escapeHtml(data.warnings.join("；"))}</span>`}
+        </div>
+        <a class="btn btn-primary btn-sm" href="${data.download_url}">⬇ 下载印刷 PDF</a>`;
+      offerSingle(box,fd,data);
+    }
+
+    async function generateSingleAI() {
+      const fileInput = document.getElementById("singleImageInput");
+      const btn = document.getElementById("btnAiSingle");
+      const box = document.getElementById("singleResultBox");
+      btn.disabled = true;
+      btn.textContent = "🎨 正在调用百炼 Qwen-Image-3.0 生成商业大片并合成 300 DPI PDF...";
+      box.classList.remove("hidden");
+      box.innerHTML = `<div style="color:#92400e;">🎨 正在将上传设计图送入 <b>阿里云百炼 Qwen-Image-3.0</b> 生成高奢商业海报，并自动加 3mm 出血、四角裁切线与 300 DPI 印前规范，请稍候 10–25 秒…</div>`;
+      try {
+        const fd = new FormData();
+        if (fileInput.files[0]) fd.append("image", fileInput.files[0]);
+        fd.append("material_id", document.getElementById("s_id").value);
+        fd.append("name", document.getElementById("s_name").value);
+        fd.append("width_mm", document.getElementById("s_w").value);
+        fd.append("height_mm", document.getElementById("s_h").value);
+        fd.append("bleed_mm", document.getElementById("s_bleed").value);
+        fd.append("material", document.getElementById("s_material").value);
+        fd.append("process_note", document.getElementById("s_note").value);
+        fd.append("target_dpi", document.getElementById("s_dpi").value);
+        fd.append("style_prompt", document.getElementById("s_ai_style").value);
+        const res = await fetch("/api/generate-single-ai", { method: "POST", body: fd });
+        const data = await res.json();
+        if (!res.ok) {
+          box.innerHTML = `<div class="badge badge-err">生图失败：${escapeHtml(data.detail || "未知错误")}</div>`;
+          return;
+        }
+        box.innerHTML = `
+          <div style="font-weight:700;color:#047857;margin-bottom:8px;">✨ 百炼 AI 商业大片 + 300 DPI 印刷成品 PDF 已生成（${escapeHtml(data.ai_model || 'qwen-image-3.0')} · ${(data.ai_elapsed_ms/1000).toFixed(1)}s）</div>
+          <img src="${data.ai_preview_url}" style="max-width:100%;max-height:340px;border-radius:10px;border:1px solid #c84a05;margin-bottom:10px;display:block;" />
+          <div>规范文件名：<strong>${escapeHtml(data.output_filename)}</strong></div>
+          <div>净尺寸 ${data.width_mm}×${data.height_mm}mm · 含出血 ${data.bleed_width_mm}×${data.bleed_height_mm}mm（带四角裁切线 + 材质工艺外框标注栏）</div>
+          <div style="margin:8px 0;"><span class="badge badge-ok">✓ ${data.effective_dpi} DPI 达标 · 可直接发印刷厂</span></div>
+          <a class="btn btn-ok" href="${data.download_url}" target="_blank">⬇ 下载 300 DPI 成品印刷 PDF</a>
+        `;
+        offerSingle(box,fd,data,true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✨ 百炼 AI 生成商业大片并出 300 DPI 印刷 PDF";
+      }
+    }
+
+    async function runLowDpiDemo() {
+      const res = await fetch("/api/demo-low-dpi", { method: "POST" });
+      const data = await res.json();
+      const box = document.getElementById("demoAlertBox");
+      box.classList.remove("hidden");
+      box.innerHTML = `
+        <div class="card" style="border-color:#f59e0b;background:rgba(245,158,11,0.08);">
+          <div class="card-title" style="color:#92400e;">
+            <span>⚠ 低分辨率自动告警演示结果</span>
+            <a class="btn btn-primary btn-sm" href="${data.download_url}">⬇ 查看带告警标注栏的 PDF</a>
+          </div>
+          <div style="font-size:13px;">${escapeHtml((data.warnings || []).join("；"))}</div>
+        </div>
+      `;
+    }
+
+    checkHealth();
+async function receive26(id,kind,apply){
+ const bar=document.createElement('div')
+ bar.id='from26Status'
+ bar.setAttribute('role','status')
+ bar.style.cssText='padding:10px 4%;background:#e7f7ec;color:#12663c;font:600 14px/1.6 Microsoft YaHei,sans-serif'
+ document.body.prepend(bar)
+ bar.textContent='正在读取 #26 活动方案…'
+ try{
+  if(!/^(?:[a-f0-9]{32}|01_summit_hall|02_plaza_market)$/.test(id))throw Error('方案编号无效')
+  const res=await fetch('http://'+location.hostname+':8026/api/plans/'+id+'/handoff/'+kind,{signal:AbortSignal.timeout(15000)})
+  if(!res.ok)throw Error('未找到方案或服务异常')
+  const data=await res.json()
+  if(!Array.isArray(data.rows)||!data.rows.length)throw Error('方案明细为空')
+  bar.textContent=apply(data)
+ }catch(e){
+  bar.style.background='#fff0df'
+  bar.style.color='#983c09'
+  bar.textContent='#26 导入失败，请核对方案编号及 8026 服务后刷新。'+e.message
+ }
+}
+    const planFrom26=new URLSearchParams(location.search).get('from26')
+    if(planFrom26===null)loadSamples()
+    else receive26(planFrom26,'print-spec',data=>{
+      sheetLabel='#26 · '+data.project
+      batchRows=data.rows
+      switchTab('batch')
+      clearResults()
+      renderBatchTable()
+      return '✅ 已从 #26 活动布置自动导入 '+batchRows.length+' 项印刷物料尺寸，可直接批量 AI 出片！'
+    }).then(()=>{if(batchRows.length)loadSamples()})
+  </script>
+<!-- SAIG_GLOBAL_PROGRESS_HUD -->
+<script>
+(function(){
+  if (window.__saigProgressInstalled) return;
+  window.__saigProgressInstalled = true;
+
+  const style = document.createElement('style');
+  style.textContent = `
+    #saig-top-bar{position:fixed;top:0;left:0;height:4px;width:0%;z-index:2147483647;background:linear-gradient(90deg,#ea580c,#f97316,#ffb575);box-shadow:0 0 12px #fdba8c;transition:width .25s ease,opacity .35s ease;opacity:0;pointer-events:none;}
+    #saig-hud{position:fixed;right:20px;bottom:20px;z-index:2147483646;min-width:300px;max-width:420px;background:#fff;color:#242321;border:1px solid #fed7aa;border-radius:14px;padding:13px 16px;box-shadow:0 16px 38px #30281422;font:13px/1.45 "Microsoft YaHei",system-ui,sans-serif;backdrop-filter:blur(10px);display:none;}
+    #saig-hud.show{display:block;animation:saigPop .18s ease;}
+    @keyframes saigPop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    #saig-hud .sh-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;}
+    #saig-hud .sh-title{font-weight:700;color:#242321;display:flex;align-items:center;gap:7px;}
+    #saig-hud .sh-spin{width:13px;height:13px;border:2px solid #fed7aa;border-top-color:#c84a05;border-radius:50%;animation:saigSpin .75s linear infinite;display:inline-block;}
+    @keyframes saigSpin{to{transform:rotate(360deg)}}
+    #saig-hud .sh-pct{font:700 13px Consolas,monospace;color:#c84a05;}
+    #saig-hud .sh-track{width:100%;height:7px;background:#e7e6e2;border-radius:999px;overflow:hidden;margin-bottom:7px;}
+    #saig-hud .sh-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#ea580c,#f97316,#ffb575);transition:width .25s ease;}
+    #saig-hud .sh-stage{font-size:12px;color:#575651;display:flex;justify-content:space-between;gap:8px;}
+  `;
+  document.head.appendChild(style);
+
+  const bar = document.createElement('div');
+  bar.id = 'saig-top-bar';
+  const hud = document.createElement('div');
+  hud.id = 'saig-hud';
+  hud.innerHTML = `<div class="sh-top"><span class="sh-title"><span class="sh-spin" id="saig-spin"></span><span id="saig-title">正在处理任务...</span></span><span class="sh-pct" id="saig-pct">0%</span></div><div class="sh-track"><div class="sh-fill" id="saig-fill"></div></div><div class="sh-stage"><span id="saig-stage">已提交请求，处理中...</span><span id="saig-time">0.0s</span></div>`;
+
+  function mount() {
+    if (!bar.parentNode && document.body) document.body.appendChild(bar);
+    if (!hud.parentNode && document.body) document.body.appendChild(hud);
+  }
+  if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
+
+  function getStages(url) {
+    const u = String(url || '').toLowerCase();
+    if (u.includes('web-audit')) return [
+      '1/4 Codex 6.3 视觉识图提取主题与画风词...',
+      '2/4 Tavily 中英双语全网实时搜图...',
+      '3/4 下载同类公开图并执行 OpenCV ORB 像素比对...',
+      '4/4 DeepSeek 1214 撰写版权核查结论...'
+    ];
+    if (u.includes('batch-ai-generate')) return ['匹配已绑定设计稿','百炼生成缺图物料','本地印前处理与打包'];
+    if (u.includes('generate-single-ai') || u.includes('/api/media/image')) return [
+      '1/3 正在构建商业视觉提示词...',
+      '2/3 调用阿里云百炼 wan2.7-image 实时生图...',
+      '3/3 合成 300 DPI 出血、裁切线与成品印刷 PDF...'
+    ];
+    if (u.includes('/api/generate') && location.port === '8022') return [
+      '1/4 Tavily 全网抓取景点建筑资料与实景图...',
+      '2/4 DeepSeek 1214 提炼建筑构件与三套画风词...',
+      '3/4 百炼 wan2.7-image 并发绘制三种文创画风...',
+      '4/4 自动套明信片/帆布袋/冰箱贴并出 300 DPI PDF...'
+    ];
+    if (u.includes('/api/media/tts')) return ['正在调用阿里云百炼 qwen3-tts-flash 合成语音...'];
+    if (u.includes('batch') || u.includes('generate') || u.includes('detect') || u.includes('analyze') || u.includes('audit') || u.includes('plan')) {
+      return ['1/3 正在校验输入数据与参数...', '2/3 AI 模型与引擎正在运算处理...', '3/3 正在封装可视化结果与交付文件...'];
+    }
+    return ['正在处理请求，请稍候...'];
+  }
+
+  let active = 0, pct = 0, t0 = 0, timer = null, hideTimer = null, stages = ['正在处理任务...'];
+
+  function updateUI(p, stageText, done, err) {
+    mount();
+    pct = p;
+    bar.style.opacity = '1';
+    bar.style.width = p + '%';
+    hud.classList.add('show');
+    document.getElementById('saig-fill').style.width = p + '%';
+    document.getElementById('saig-pct').textContent = Math.round(p) + '%';
+    document.getElementById('saig-stage').textContent = stageText;
+    const elapsed = ((Date.now() - t0) / 1000).toFixed(1) + 's';
+    document.getElementById('saig-time').textContent = elapsed;
+    const spin = document.getElementById('saig-spin');
+    const title = document.getElementById('saig-title');
+    if (done) {
+      spin.style.display = 'none';
+      title.textContent = err ? '处理结束（存在提示）' : '✓ 任务处理完成';
+      document.getElementById('saig-pct').style.color = err ? '#92400e' : '#047857';
+    } else {
+      spin.style.display = 'inline-block';
+      title.textContent = 'AI 任务处理中';
+      document.getElementById('saig-pct').style.color = '#c84a05';
+    }
+  }
+
+  function startTask(url) {
+    clearTimeout(hideTimer);
+    active++;
+    if (active === 1) {
+      t0 = Date.now();
+      stages = getStages(url);
+      pct = 8;
+      updateUI(pct, stages[0], false, false);
+      clearInterval(timer);
+      timer = setInterval(() => {
+        const sec = (Date.now() - t0) / 1000;
+        const target = Math.min(95, 10 + (1 - Math.exp(-sec / 12)) * 86);
+        const idx = Math.min(stages.length - 1, Math.floor((target / 96) * stages.length));
+        updateUI(target, stages[idx], false, false);
+      }, 180);
+    }
+  }
+
+  function endTask(ok) {
+    active = Math.max(0, active - 1);
+    if (active === 0) {
+      clearInterval(timer);
+      updateUI(100, ok ? '全部结果已就绪' : '请查看页面返回提示', true, !ok);
+      hideTimer = setTimeout(() => {
+        bar.style.opacity = '0';
+        hud.classList.remove('show');
+        setTimeout(() => { bar.style.width = '0%'; }, 350);
+      }, 1100);
+    }
+  }
+
+  const origFetch = window.fetch.bind(window);
+  window.fetch = async function(input, init) {
+    const url = typeof input === 'string' ? input : (input && input.url) || '';
+    const method = ((init && init.method) || (input && input.method) || 'GET').toUpperCase();
+    const isPolling = /\/api\/(orders|health|config\/status|tavily-status|sample|themes|corpus|stats)/i.test(url) && method === 'GET';
+    const track = !isPolling && (method !== 'GET' || /generate|detect|analyze|audit|export|download|search/i.test(url));
+    if (!track) return origFetch(input, init);
+    startTask(url);
+    try {
+      const resp = await origFetch(input, init);
+      endTask(resp.ok);
+      return resp;
+    } catch (e) {
+      endTask(false);
+      throw e;
+    }
+  };
+})();
+</script>
+
+  <script src="/static/sagi_theme.js" defer></script>
+</body>
+</html>

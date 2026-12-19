@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f7f5">
+  <title>蜂鸟创意 · SAIG 现场验收</title>
+  <link rel="icon" href="/static/bird.svg">
+  <link rel="stylesheet" href="/static/site.css?v=fn_suite1">
+  <script src="/static/site.js?v=fn_suite1" defer></script>
+</head>
+<body>
+  <aside class="notice"><i data-icon="shield"></i>项目内部验收专用 · 所有现场照片仅限本地项目归档，严禁外传</aside>
+  <div class="suite" role="navigation" aria-label="蜂鸟创意套件">
+    <div class="wrap suite-bar">
+      <strong>T05 蜂鸟创意全链路工作台</strong>
+      <div class="suite-links">
+        <a data-port="8026">① 3D 活动布置</a>
+        <a data-port="8027">② 智能报价核价</a>
+        <a data-port="8028" aria-current="page">③ 现场施工打卡</a>
+        <a data-port="8029">④ 设计稿印前出片</a>
+      </div>
+      <a data-port="8000">← 返回大赛总控台</a>
+    </div>
+  </div>
+  <header class="mast">
+    <div class="wrap bar">
+      <div class="brand"><img src="/static/bird.svg" width="44" height="44" alt="">蜂鸟创意</div>
+      <nav aria-label="主导航">
+        <button data-page="board"><i data-icon="grid"></i>进度总览</button>
+        <button data-page="check"><i data-icon="scan"></i>现场打卡</button>
+        <button data-page="history"><i data-icon="history"></i>打卡记录</button>
+      </nav>
+      <div class="end">
+        <span id="online" role="status">连接中</span>
+        <label class="switch"><i data-icon="box"></i><select id="project" aria-label="切换验收项目">
+          <option value="demo">演示项目</option><option value="site">正式验收</option>
+        </select><i data-icon="down"></i></label>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <div id="alert" role="alert" hidden></div>
+    <section id="board" hidden>
+      <div class="heading">
+        <div>
+          <h1>SAIG 会场搭建验收</h1>
+          <div class="meta"><i data-icon="pin"></i>武汉 · 江岸区<span></span><i data-icon="clock"></i><time id="updated"></time></div>
+        </div>
+        <div class="actions">
+          <button class="btn" id="copy"><i data-icon="copy"></i>复制微信汇报</button>
+          <div class="exports">
+            <button class="btn primary" id="export" aria-expanded="false" aria-controls="options"><i data-icon="download"></i>导出进度表<i data-icon="down"></i></button>
+            <div class="dropdown" id="options" hidden>
+              <a id="html" download><i data-icon="file"></i>HTML 图文进度单</a>
+              <a id="csv" download><i data-icon="table"></i>CSV 数据表</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="summary" aria-label="当前验收进度">
+        <div class="dial">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="54"/>
+            <circle id="arc" cx="60" cy="60" r="54" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 60 60)"/>
+          </svg>
+          <div><strong id="percent">0</strong><b>%</b><small>总完成率</small></div>
+        </div>
+        <div class="stats" id="stats"></div>
+      </div>
+      <section class="panel venue" aria-labelledby="venue-title">
+        <div class="venue-head">
+          <h2 id="venue-title">🗺️ SAIG 会场四视图总览 <small>· 点击锚点直达打卡/核验</small></h2>
+          <button class="btn" data-zoom="/static/venue_four_view.jpg?v=4view2"><i data-icon="search"></i>查看原图</button>
+        </div>
+        <div class="drawing">
+          <button data-zoom="/static/venue_four_view.jpg?v=4view2" aria-label="放大会场四视图"><img src="/static/venue_four_view.jpg?v=4view2" width="1344" height="756" alt="会场轴测图、舞台正视图、平面布局及剖面图"></button>
+          <div id="pins"></div>
+        </div>
+        <div id="shortcuts" aria-label="点位快捷入口"></div>
+        <div id="pin-tip" hidden></div>
+      </section>
+      <div class="panel listpanel">
+        <div class="toolbar">
+          <div class="tabs" id="filters" role="group" aria-label="筛选状态"></div>
+          <div class="tools">
+            <label class="search"><i data-icon="search"></i><input id="search" aria-label="搜索点位或区域" type="search" placeholder="搜索点位或区域"></label>
+            <div class="views">
+              <button data-view="list" aria-label="列表视图" title="列表视图"><i data-icon="list"></i></button>
+              <button data-view="tiles" aria-label="卡片视图" title="卡片视图"><i data-icon="grid"></i></button>
+            </div>
+          </div>
+        </div>
+        <div id="points"></div>
+      </div>
+    </section>
+    <section id="check" hidden>
+      <div class="heading"><div><h1>现场打卡</h1><div class="meta"><i data-icon="pin"></i>SAIG 会场搭建验收<span></span><b class="scope"></b></div></div></div>
+      <div class="workflow">
+        <section class="panel pick" data-step="1">
+          <h2><em>1</em>选择点位</h2>
+          <div id="picker"></div>
+        </section>
+        <section class="panel capture" data-step="2" id="capture">
+          <h2><em>2</em>拍照或上传<span id="chosen"></span></h2>
+          <div id="target"></div>
+          <input type="file" id="camera" accept="image/*" capture="environment" hidden>
+          <input type="file" id="upload" accept="image/png,image/jpeg,image/webp,image/bmp,.webp,.bmp" hidden>
+          <div class="photo-actions">
+            <button class="btn" id="take"><i data-icon="camera"></i>拍现场照</button>
+            <button class="btn" id="browse"><i data-icon="upload"></i>相册上传</button>
+          </div>
+          <div class="samples" id="samples"><span>SAIG 模拟照</span><button data-sample="ok">载入合格照</button><button data-sample="bad">载入不符照</button></div>
+          <div class="send" data-step="3"><button class="btn primary" id="submit" disabled><em>3</em>提交打卡</button></div>
+          <p class="fine" id="feedback" role="status"></p>
+        </section>
+      </div>
+    </section>
+    <section id="history" hidden>
+      <div class="heading"><div><h1>打卡记录</h1><div class="meta">按提交时间倒序排列<span></span><b class="scope"></b></div></div>
+        <select id="history-filter" class="btn" aria-label="按点位筛选记录"></select>
+      </div>
+      <div class="panel" id="log"></div>
+    </section>
+    <div id="loading">正在读取项目进度…</div>
+    <footer>蜂鸟创意 · 项目内部验收专用</footer>
+  </main>
+  <dialog id="detail" aria-labelledby="dialog-title"></dialog>
+  <dialog id="zoom"><button class="iconbtn" aria-label="关闭大图" data-dismiss><i data-icon="close"></i></button><img alt="照片大图"></dialog>
+  <div id="toast" role="status" hidden></div>
+<!-- SAIG_GLOBAL_PROGRESS_HUD -->
+<script src="/static/progress.js?v=4view2"></script>
+
+  <script src="/static/sagi_theme.js" defer></script>
+</body>
+</html>

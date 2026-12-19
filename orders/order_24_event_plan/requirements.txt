@@ -1,0 +1,7 @@
+fastapi>=0.115
+pydantic>=2
+uvicorn
+pillow
+qrcode
+reportlab
+httpx

@@ -1,0 +1,14 @@
+{
+  "length_m": 18.0,
+  "width_m": 10.0,
+  "height_m": 6.0,
+  "entrance": "南",
+  "notes": "",
+  "event_name": "阳光滨水户外创意广场",
+  "event_type": "户外市集",
+  "theme": "原木绿植快闪市集风",
+  "attendees": 220,
+  "budget": 85000.0,
+  "required_points": [],
+  "use_llm": false
+}

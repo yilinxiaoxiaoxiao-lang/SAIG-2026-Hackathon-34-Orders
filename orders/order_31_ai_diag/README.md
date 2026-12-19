@@ -1,0 +1,59 @@
+# #31 · 企业 AI 转型快速诊断（B厅 · T06 数命SPU）
+
+> **在线访问（华为云服务器）**：http://150.40.181.51:8031/  
+> **GitHub 仓库子目录**：https://github.com/YOUR_GITHUB_USER/SAIG-2026-FullStack/tree/main/orders/order_31_ai_diag  
+> **独立演示视频**：`deliverables/videos/order_31_ai_diag_demo.mp4`  
+
+---
+
+## 一、 题目一一对应完成结果与红线自查
+
+| 题号 | 题目名称 | 难度与分值 | 完成情况 | 红线触发情况 |
+|---|---|---|---|---|
+| **#31** | 企业 AI 转型快速诊断 | A · 80分 | ✅ 已完成前后端联调、真实 SQLite 持久化、手机端适配、明暗主题切换与云端部署 | **0 触发** |
+
+- **交付红线逐项核验**：
+  - ✅ **完整前后端与数据库仓库**：非单 HTML 静态预览，包含独立 Python 后端（`app.py`）、前端静态资源与真实 SQLite 持久化数据库；
+  - ✅ **真实数据库持久化**：所有业务记录、配置与文件资产均写入本地 SQLite WAL 数据库；
+  - ✅ **手机端响应式适配**：支持 `390×844` 移动端视口自适应排版；
+  - ✅ **明暗主题一键切换**：页面内置 `☀️ 浅色 / 🌙 深色` 切换开关（`sagi_theme.js`，状态持久化至 `localStorage`）；
+  - ✅ **隐私与合规红线**：零违禁词、无人脸识别/比对、无真实监控图源，全部公开真图人像面部已完成自动打码脱敏。
+
+---
+
+## 二、 前后端代码技术说明
+
+- **前端架构**：原生 HTML5 + CSS3（响应式 `@media` + `sagi_theme.js` 明暗主题引擎）+ 模块化 ES6 JavaScript，与后端通过 RESTful JSON API 解耦通信。
+- **后端架构**：Python 3.11+ / FastAPI + Uvicorn（或轻量 stdlib HTTPServer），提供健康检查、业务 CRUD、AI 推理与静态资源服务。
+- **真实数据库与持久化设计（SQLite WAL）**：
+- `data/ai_diag.db`：4 张表，当前持久化 **68** 条记录（核心表：`file_assets, audit_events, diagnoses, action_plans`）
+
+---
+
+## 三、 模型来源、引用说明与许可证
+
+| 模型 / 引擎 | 来源与许可证 | 官方引用链接 | 用途说明 |
+|---|---|---|---|
+| **DeepSeek 1214 大语言模型** | DeepSeek OpenAI-Compatible API（赛事授权） | https://www.deepseek.com/ | 智能多轮对话、语义解析、文案生成与策略解读（内置离线兜底） |
+| **阿里云百炼 DashScope 语音合成 (CosyVoice / Qwen-TTS)** | Alibaba Cloud DashScope API | https://help.aliyun.com/zh/model-studio/ | 真人音色语音播报与交互配音（本地缓存复用） |
+| **AIGC 视觉生成（本地持久化素材）** | OpenAI / Nano Banana / 本地 Canvas & SVG | https://openai.com/ | 品牌视觉、场景原画、角色立绘与高清纪念卡片渲染 |
+| **FastAPI / Uvicorn / SQLite WAL** | **MIT** / **BSD-3** / **Public Domain** | https://fastapi.tiangolo.com/ ｜ https://www.sqlite.org/ | 前后端分离架构与真实持久化数据库 |
+
+---
+
+## 四、 一键启动、云端部署与运行日志（LOG）
+
+### 1. 本地一键启动
+- **Windows**：双击运行 `start.bat`（或在终端执行 `.\start.bat`）
+- **Linux / macOS**：执行 `bash start.sh`
+- 启动后访问：`http://127.0.0.1:8031/`
+- 本地启动与核验日志已保存在：`logs/local_run.log`
+
+### 2. 云端部署（华为云 2 核 2G · `150.40.181.51`）
+- 已通过 `systemd`（`saig-full.service`）+ `saig_full_manager.py` 托管部署，端口 `:8031` 公网独立可达；
+- 独立访问地址：http://150.40.181.51:8031/
+- 总控门户与全局数据管理中心：http://150.40.181.51:8000/
+
+### 3. 项目管理说明
+- 使用 Git 进行多阶段版本管理，保留真实功能迭代、红线整改、数据库持久化与云端部署提交记录；
+- 每个项目目录内均附带 `README.md`、`ONE_PAGER.md`、`start.bat`、`start.sh`、`logs/local_run.log` 与 `screenshots/` 最新实机截图。

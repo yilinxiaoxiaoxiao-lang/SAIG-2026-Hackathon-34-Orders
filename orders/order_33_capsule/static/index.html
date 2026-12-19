@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mark 印时间胶囊 · 致 2036 年的自己</title>
+  <style>
+    :root {
+      --bg: #0c0e14;
+      --surface: rgba(20, 22, 31, 0.88);
+      --surface-soft: rgba(255, 248, 236, 0.045);
+      --border: rgba(232, 198, 138, 0.22);
+      --gold: #e8c68a;
+      --gold-bright: #f7dfb0;
+      --crimson: #9e2a2b;
+      --crimson-bright: #c43c35;
+      --paper: #f8f1e1;
+      --ink: #2b2118;
+      --muted: #a6a095;
+      --ok: #34d399;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: #f4efe6;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(232, 198, 138, 0.09), transparent 38%),
+        radial-gradient(circle at 85% 90%, rgba(158, 42, 43, 0.11), transparent 40%),
+        #0c0e14;
+      font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    }
+
+    /* Cinematic Full-Bleed Hero Banner */
+    .hero {
+      position: relative;
+      min-height: 300px;
+      background:
+        linear-gradient(180deg, rgba(12, 14, 20, 0.42) 0%, rgba(12, 14, 20, 0.78) 68%, #0c0e14 100%),
+        url('/static/assets/hero_capsule_desk.png') center/cover no-repeat;
+      border-bottom: 1px solid var(--border);
+      padding: 28px 24px 36px;
+      display: flex;
+      align-items: flex-end;
+    }
+    .hero-inner {
+      max-width: 1260px; width: 100%; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11.5px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 10px;
+    }
+    .hero-eyebrow span.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-family: "STSong", "SimSun", Georgia, serif;
+      font-size: clamp(28px, 3.6vw, 44px);
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #fffaf0;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.65);
+    }
+    .hero p {
+      margin: 0; max-width: 640px; font-size: 14px; line-height: 1.7;
+      color: rgba(244, 239, 230, 0.85);
+    }
+
+    /* Live 10-Year Countdown Glass Plaque */
+    .clock-plaque {
+      background: rgba(14, 16, 24, 0.72);
+      border: 1px solid rgba(232, 198, 138, 0.36);
+      backdrop-filter: blur(14px);
+      border-radius: 16px;
+      padding: 16px 22px;
+      min-width: 320px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+    .clock-label { font-size: 11.5px; color: var(--gold); letter-spacing: 1.5px; margin-bottom: 8px; display: flex; justify-content: space-between; }
+    .clock-digits { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
+    .clock-unit { background: rgba(255, 248, 236, 0.06); border: 1px solid rgba(232, 198, 138, 0.18); border-radius: 10px; padding: 8px 4px; }
+    .clock-unit b { display: block; font: 700 20px/1.1 Georgia, serif; color: var(--gold-bright); }
+    .clock-unit small { font-size: 11px; color: var(--muted); }
+    .privacy-strip {
+      margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(232, 198, 138, 0.16);
+      font-size: 11.5px; color: #6ee7b7; display: flex; justify-content: space-between;
+    }
+
+    /* Main Container */
+    .shell { max-width: 1260px; margin: -12px auto 0; padding: 0 24px 64px; position: relative; z-index: 2; }
+
+    /* Refined 4-Step Ribbon */
+    .ribbon {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 22px;
+    }
+    .step {
+      padding: 13px 16px; border-radius: 14px;
+      background: var(--surface); border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex; align-items: center; gap: 12px; transition: .2s;
+    }
+    .step.active {
+      background: linear-gradient(135deg, rgba(232, 198, 138, 0.16), rgba(158, 42, 43, 0.14));
+      border-color: var(--gold);
+    }
+    .step.done { border-color: rgba(52, 211, 153, 0.45); }
+    .step-idx {
+      width: 30px; height: 30px; border-radius: 50%; flex: 0 0 auto;
+      display: grid; place-items: center; font: 700 13px Georgia, serif;
+      border: 1px solid rgba(232, 198, 138, 0.45); color: var(--gold);
+    }
+    .step.active .step-idx { background: var(--gold); color: #19130c; border-color: var(--gold); }
+    .step.done .step-idx { background: #10b981; color: #fff; border-color: #10b981; }
+    .step h4 { margin: 0; font-size: 13.5px; color: #fffaf0; }
+    .step span { font-size: 11.5px; color: var(--muted); }
+
+    /* Workspace Split */
+    .grid-main { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(360px, 0.88fr); gap: 22px; align-items: start; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 22px 24px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+    }
+    .card-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .card-head h2 {
+      margin: 0; font-family: "STSong", "SimSun", serif; font-size: 19px; color: var(--gold-bright); letter-spacing: .5px;
+    }
+
+    /* Perforated Stamp Strip (zero ugly wrapping!) */
+    .stamp-bar {
+      display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px;
+    }
+    .stamp {
+      flex: 0 0 auto; white-space: nowrap;
+      padding: 9px 15px; border-radius: 10px; cursor: pointer;
+      background: rgba(255, 248, 236, 0.04);
+      border: 1px dashed rgba(232, 198, 138, 0.35);
+      color: #e8e1d5; font-size: 13px; transition: .18s;
+    }
+    .stamp:hover { background: rgba(232, 198, 138, 0.14); border-color: var(--gold); }
+    .stamp.on {
+      background: linear-gradient(135deg, rgba(232, 198, 138, 0.24), rgba(158, 42, 43, 0.22));
+      border: 1.5px solid var(--gold); color: #fffaf0; font-weight: 700;
+    }
+    .stamp small { display: block; font-size: 11px; color: var(--muted); font-weight: 400; margin-top: 2px; }
+
+    /* Inputs & Buttons */
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    input, select, textarea {
+      font: inherit; color: #f8f4ec; background: rgba(10, 12, 18, 0.78);
+      border: 1px solid rgba(232, 198, 138, 0.24); border-radius: 10px; padding: 9px 12px;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
+    button, a.btn {
+      font: inherit; cursor: pointer; border-radius: 10px; padding: 9px 15px;
+      border: 1px solid rgba(232, 198, 138, 0.32); background: rgba(255, 248, 236, 0.06);
+      color: #f8f4ec; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: .16s;
+    }
+    button:hover, a.btn:hover { background: rgba(232, 198, 138, 0.16); border-color: var(--gold); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-gold { background: linear-gradient(135deg, #d8ad66, #f4d599); color: #1d150c; border: none; }
+    .btn-gold:hover { filter: brightness(1.06); background: linear-gradient(135deg, #d8ad66, #f4d599); }
+    .btn-wax {
+      background: linear-gradient(135deg, #8b1e20, #c43c35); color: #fffaf0; border: none;
+      box-shadow: 0 10px 24px rgba(158, 42, 43, 0.45);
+    }
+    .btn-wax:hover { filter: brightness(1.08); background: linear-gradient(135deg, #8b1e20, #c43c35); }
+
+    /* Chat Conversation */
+    .chat-box {
+      max-height: 300px; overflow-y: auto; padding: 16px; border-radius: 14px;
+      background: rgba(10, 12, 18, 0.62); border: 1px solid rgba(232, 198, 138, 0.14);
+      margin-bottom: 12px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .msg { max-width: 88%; padding: 12px 16px; border-radius: 14px; line-height: 1.68; font-size: 14px; white-space: pre-wrap; }
+    .msg.ai { align-self: flex-start; background: rgba(32, 36, 48, 0.92); border: 1px solid rgba(232, 198, 138, 0.22); border-bottom-left-radius: 4px; color: #f3ede2; }
+    .msg.user { align-self: flex-end; background: linear-gradient(135deg, rgba(232, 198, 138, 0.22), rgba(158, 42, 43, 0.24)); border: 1px solid rgba(232, 198, 138, 0.45); border-bottom-right-radius: 4px; color: #fffaf0; }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .chip { font-size: 12.5px; padding: 6px 13px; border-radius: 999px; background: rgba(232, 198, 138, 0.09); border: 1px solid rgba(232, 198, 138, 0.28); color: var(--gold-bright); }
+    .composer { display: flex; gap: 10px; align-items: stretch; }
+    .composer textarea { flex: 1; min-height: 76px; resize: vertical; line-height: 1.6; }
+
+    /* Right Visual Showcase Gallery (Real AI-Rendered Artifacts) */
+    .artifact-showcase {
+      border-radius: 18px; overflow: hidden; border: 1px solid var(--border);
+      background: #12141c; margin-bottom: 18px; box-shadow: 0 18px 36px rgba(0, 0, 0, 0.42);
+    }
+    .artifact-stage { position: relative; height: 225px; overflow: hidden; background: #0d0f16; }
+    .artifact-stage img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+    .artifact-stage:hover img { transform: scale(1.03); }
+    .artifact-caption {
+      position: absolute; inset: auto 0 0 0;
+      padding: 28px 16px 12px;
+      background: linear-gradient(180deg, transparent, rgba(10, 12, 18, 0.92));
+      display: flex; justify-content: space-between; align-items: flex-end;
+    }
+    .artifact-caption b { font-family: "STSong", "SimSun", serif; font-size: 15px; color: var(--gold-bright); }
+    .artifact-caption small { font-size: 11.5px; color: rgba(244, 239, 230, 0.78); display: block; }
+    .artifact-tabs { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(232, 198, 138, 0.16); }
+    .artifact-tabs button {
+      border: 0; border-radius: 0; padding: 10px 8px; font-size: 12px;
+      background: transparent; color: var(--muted); border-right: 1px solid rgba(232, 198, 138, 0.12);
+    }
+    .artifact-tabs button:last-child { border-right: 0; }
+    .artifact-tabs button.on { background: rgba(232, 198, 138, 0.14); color: var(--gold-bright); }
+
+    /* Vintage Cotton Letter Paper */
+    .letter-paper {
+      background:
+        repeating-linear-gradient(transparent, transparent 31px, rgba(139, 108, 72, 0.12) 32px),
+        linear-gradient(180deg, #fbf5e6 0%, #f1e4c8 100%);
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 26px 26px 20px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(139, 108, 72, 0.3);
+      position: relative;
+      min-height: 350px;
+      font-family: "STSong", "SimSun", Georgia, serif;
+    }
+    .postmark {
+      position: absolute; top: 18px; right: 20px;
+      border: 1.5px dashed #9e2a2b; color: #9e2a2b;
+      padding: 6px 11px; border-radius: 8px; text-align: center;
+      transform: rotate(5deg); font-family: "Microsoft YaHei", sans-serif;
+      background: rgba(251, 245, 230, 0.9);
+    }
+    .postmark b { display: block; font-size: 12.5px; letter-spacing: 1px; }
+    .postmark small { font-size: 10.5px; }
+    .paper-to { font-size: 11.5px; letter-spacing: 2px; color: #846a4d; font-family: "Microsoft YaHei", sans-serif; margin-bottom: 6px; }
+    .paper-title { margin: 0 0 14px; font-size: 21px; color: #241910; padding-right: 115px; }
+    .paper-body { font-size: 15px; line-height: 32px; white-space: pre-wrap; min-height: 175px; color: #36281c; }
+    .paper-foot {
+      margin-top: 16px; padding-top: 12px; border-top: 1px dashed rgba(139, 108, 72, 0.35);
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: "Microsoft YaHei", sans-serif; font-size: 12px; color: #6e5a47;
+    }
+    .wax-seal-dot {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 28%, #d9534f, #8b1e20 75%, #560d0e);
+      color: #fdebd0; display: grid; place-items: center;
+      font-family: "STSong", "SimSun", serif; font-weight: 700; font-size: 13px;
+      box-shadow: 0 5px 14px rgba(139, 30, 32, 0.45), inset 0 1px 2px rgba(255,255,255,0.35);
+    }
+
+    .hidden { display: none !important; }
+    .memorial-img { width: 100%; border-radius: 12px; border: 1px solid var(--border); margin-top: 10px; display: block; }
+    .nfc-box {
+      padding: 18px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(232, 198, 138, 0.12));
+      border: 1px solid rgba(52, 211, 153, 0.4);
+    }
+    .pub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
+    .pub-card { background: rgba(10, 12, 18, 0.65); border: 1px solid rgba(232, 198, 138, 0.2); border-radius: 12px; padding: 14px; font-size: 13px; }
+    @media (max-width: 980px) {
+      .ribbon { grid-template-columns: repeat(2, 1fr); }
+      .grid-main { grid-template-columns: 1fr; }
+    }
+  </style>
+<link rel="stylesheet" href="/static/live.css"><script src="/static/letter.js"></script></head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-eyebrow"><span class="dot"></span>MARK 印 · 十年时光慢递邮局 · 2026 — 2036</div>
+        <h1>写给十年后的自己</h1>
+        <p>用三分钟安静的对话，把此刻真实的心境装进黄铜玻璃时间胶囊。保留你的每一句原话，盖上朱砂火漆印，写入 Mark 印实体 NFC 纪念卡，约定十年后亲手启封。</p>
+      </div>
+      <div class="clock-plaque">
+        <div class="clock-label"><span>距 2036 年启封倒计时</span><span id="timerBadge">引导 03:00</span></div>
+        <div class="clock-digits">
+          <div class="clock-unit"><b id="cdDays">3652</b><small>天</small></div>
+          <div class="clock-unit"><b id="cdHours">00</b><small>时</small></div>
+          <div class="clock-unit"><b id="cdMins">00</b><small>分</small></div>
+          <div class="clock-unit"><b id="cdSecs">00</b><small>秒</small></div>
+        </div>
+        <div class="privacy-strip">
+          <span>未确认封存绝不保存</span>
+          <span>默认仅本人凭口令可见</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="ribbon">
+      <div class="step active" id="st1"><div class="step-idx">I</div><div><h4>挑选今日邮戳</h4><span>定格此刻的情绪气候</span></div></div>
+      <div class="step" id="st2"><div class="step-idx">II</div><div><h4>三分钟温和陪聊</h4><span>支持语音倾诉 · 说大白话</span></div></div>
+      <div class="step" id="st3"><div class="step-idx">III</div><div><h4>审校手写信笺</h4><span>完全忠实原话 · 生成纪念画</span></div></div>
+      <div class="step" id="st4"><div class="step-idx">IV</div><div><h4>火漆封缄 + NFC</h4><span>口令落锁 · 写入实体纪念卡</span></div></div>
+    </div>
+
+    <div class="grid-main">
+      <!-- Left Interactive Studio -->
+      <div>
+        <section class="card" id="chatPanel">
+          <div class="card-head">
+            <h2>第一幕 · 挑选今日邮戳，开启三分钟轻盈陪聊</h2>
+            <div class="row">
+              <input id="nicknameInput" value="我" placeholder="落款称呼" style="width:86px;padding:6px 10px;font-size:13px;" />
+              <select id="themeSelect" style="padding:6px 10px;font-size:13px;">
+                <option value="starlight">星夜火漆</option>
+                <option value="amber">琥珀余晖</option>
+                <option value="parchment">复古羊皮纸</option>
+              </select>
+              <button style="padding:6px 12px;font-size:12.5px;" onclick="startNewDraft()">重新开始</button>
+            </div>
+          </div>
+
+          <div class="stamp-bar" id="stampGrid">
+            <button type="button" class="stamp on" onclick="pickStamp(this,'星夜赶路','还在路上，但没放弃')">星夜赶路<small>还在路上，没放弃</small></button>
+            <button type="button" class="stamp" onclick="pickStamp(this,'微雨放空','有点累，给自己喘口气')">微雨放空<small>给自己喘口气</small></button>
+            <button type="button" class="stamp" onclick="pickStamp(this,'向阳生长','正在经历重要变化')">向阳生长<small>经历重要变化</small></button>
+            <button type="button" class="stamp" onclick="pickStamp(this,'告别昨日','与遗憾认真道别')">告别昨日<small>与遗憾认真道别</small></button>
+            <button type="button" class="stamp" onclick="pickStamp(this,'怦然心动','留住闪闪发光的瞬间')">怦然心动<small>闪闪发光的瞬间</small></button>
+            <button type="button" class="stamp" onclick="pickStamp(this,'静候花开','写给十年后的老朋友')">静候花开<small>写给十年后的老友</small></button>
+          </div>
+
+          <div class="chat-box" id="chatBox"></div>
+          <div id="chipHint" aria-live="polite"></div><div class="chips" id="chipsBox"></div>
+
+          <div class="composer">
+            <textarea id="chatInput" maxlength="1200" placeholder="想到什么就说什么，不用雕琢词句（支持右侧语音倾诉，或 Ctrl+Enter 发送）…"></textarea>
+            <div style="display:flex;flex-direction:column;gap:8px;min-width:128px;">
+              <button type="button" onclick="voiceDictate(this)">语音倾诉</button>
+              <button type="button" class="btn-gold" id="sendBtn" onclick="sendTurn()">发送 →</button>
+              <button type="button" id="orgBtn" onclick="organizeLetter()">整理成信笺</button>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-top:9px;">
+            第 <b id="roundNum" style="color:var(--gold);">1</b> / 4 轮温和引导 · 当前仅内存暂存，未勾选「本人确认封存」绝不会写入数据库。
+          </div>
+        </section>
+
+        <section class="card hidden" id="reviewPanel" style="margin-top:18px;">
+          <div class="card-head">
+            <h2>第三幕 · 审校忠实信笺并盖下朱砂火漆印</h2>
+            <button style="padding:6px 12px;font-size:12.5px;" onclick="backToChat()">← 返回继续聊两句</button>
+          </div>
+          <div style="margin-bottom:10px;">
+            <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">信件标题</label>
+            <input id="letterTitle" maxlength="40" style="width:100%;" oninput="syncPaperPreview()" />
+          </div>
+          <div style="margin-bottom:12px;">
+            <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">信件正文（完全忠实于你的原话，可自由增删微调）</label>
+            <textarea id="letterBody" maxlength="5000" style="width:100%;min-height:170px;line-height:1.7;" oninput="syncPaperPreview()"></textarea>
+          </div>
+          <div class="row" style="margin-bottom:14px;">
+            <button type="button" onclick="saveDraftEdit()">刷新纪念画预览</button>
+            <span id="reviewMsg" style="font-size:12.5px;color:var(--gold);"></span>
+          </div>
+
+          <div style="padding:18px;border-radius:14px;background:rgba(158,42,43,0.16);border:1px solid rgba(196,60,53,0.45);">
+            <div style="font-weight:700;color:var(--gold-bright);margin-bottom:10px;">第四幕 · 设置私密开启口令并盖下火漆印（2036 年凭口令启封）</div>
+            <div class="row" style="margin-bottom:12px;">
+              <input id="passcodeInput" type="password" placeholder="设置至少 4 位私密访问口令（如 2036）" style="flex:1;min-width:220px;" />
+              <label style="font-size:13px;display:flex;align-items:center;gap:6px;cursor:pointer;">
+                <input type="checkbox" id="confirmSealChk" /> 本人确认封存（默认仅本人可见）
+              </label>
+            </div>
+            <button type="button" class="btn-wax" id="sealBtn" onclick="sealCapsule()">盖下朱砂火漆印 · 正式封存十年胶囊</button>
+            <div id="sealErr" style="font-size:12.5px;color:#fca5a5;margin-top:8px;"></div>
+          </div>
+        </section>
+
+        <section class="card hidden" id="sealedPanel" style="margin-top:18px;">
+          <div class="card-head">
+            <h2>火漆已封缄 · 你的 2036 十年胶囊已安全落锁</h2>
+            <button onclick="startNewDraft()">再写一封新胶囊</button>
+          </div>
+          <div class="nfc-box" id="sealedSummary"></div>
+        </section>
+      </div>
+
+      <!-- Right Visual Gallery + Vintage Paper Preview -->
+      <div>
+        <div class="artifact-showcase">
+          <div class="artifact-stage">
+            <img id="artifactImg" src="/static/assets/capsule_bottle_3d.png" alt="黄铜玻璃时间胶囊实物视觉" />
+            <div class="artifact-caption">
+              <div>
+                <b id="artifactTitle">黄铜玻璃时间胶囊 · 2026 典藏容器</b>
+                <small id="artifactSub">将你此刻的心境信笺装入容器，静候十年后开启</small>
+              </div>
+            </div>
+          </div>
+          <div class="artifact-tabs">
+            <button type="button" class="on" onclick="showArtifact(this,'/static/assets/capsule_bottle_3d.png','黄铜玻璃时间胶囊 · 2026 典藏容器','将你此刻的心境信笺装入容器，静候十年后开启')">时间胶囊容器</button>
+            <button type="button" onclick="showArtifact(this,'/static/assets/wax_seal_stamp.png','朱砂火漆封缄 · 本人确认落锁','未确认封存不保存，盖印后即加密落锁')">朱砂火漆封缄</button>
+            <button type="button" onclick="showArtifact(this,'/static/assets/nfc_card_luxury.png','Mark 印黑金 NFC 实体纪念卡','手机一碰即唤醒十年后的专属信笺页')">NFC 黑金纪念卡</button>
+          </div>
+        </div>
+
+        <div class="letter-paper">
+          <div class="postmark">
+            <b id="paperStamp">星夜赶路</b>
+            <small>2026.12.18 · 武汉</small>
+          </div>
+          <div class="paper-to">TO: 2036 年的自己 · TIME CAPSULE</div>
+          <div class="versions" role="group" aria-label="信笺版本">
+            <button id="aiVersion" aria-pressed="true" onclick="showVersion(false)">✨ AI 书信版</button>
+            <button id="rawVersion" aria-pressed="false" onclick="showVersion(true)" disabled>📄 原话留存版</button>
+          </div>
+          <div id="paperNote" role="status">✍️ 实时随对话生长 · 点击正文可直接修改</div>
+          <input class="paper-title" id="paperTitle" maxlength="40" aria-label="信笺标题">
+          <div class="paper-body" id="paperBody" role="textbox" aria-multiline="true" aria-label="信笺正文" contenteditable="plaintext-only" data-placeholder="在这里直接写，或从左边聊起。"></div>
+          <div class="paper-foot">
+            <div>
+              <div>落款：<b id="paperNick">我</b></div>
+              <div>状态：<b id="paperPrivacy">仅本人可见 · 草稿未保存</b></div>
+            </div>
+            <button class="wax-seal-dot" id="paperWax" onclick="goSeal()">待封</button>
+          </div>
+          <div class="tools">
+            <button id="polish" onclick="organizeLetter(true)">✨ AI 重新润色转写</button>
+            <button id="read" onclick="readLetter()" title="优先使用百炼合成语音">🔊 朗读这封信</button>
+            <button id="export" onclick="exportLetter()">🖼️ 导出信笺纪念图</button>
+            <button id="goSeal" onclick="goSeal()">🔴 去盖火漆封存 ↓</button>
+          </div>
+        </div>
+
+        <div class="card hidden" id="memorialBox" style="margin-top:16px;padding:16px;">
+          <div class="row" style="justify-content:space-between;">
+            <strong style="color:var(--gold-bright);font-size:14px;">专属胶囊纪念画（AI 生成示意）</strong>
+            <a id="downloadMemorial" class="btn" style="padding:5px 12px;font-size:12px;" download="mark_capsule_memorial.png">下载纪念画 ↓</a>
+          </div>
+          <img id="memorialImg" class="memorial-img" alt="胶囊纪念画预览" />
+        </div>
+      </div>
+    </div>
+
+    <section class="card" style="margin-top:22px;">
+      <div class="card-head">
+        <h2>时光漂流墙（仅展示经本人二次同意公开的胶囊）</h2>
+        <button style="padding:6px 12px;font-size:12.5px;" onclick="loadPublic()">刷新漂流墙</button>
+      </div>
+      <div id="publicList" style="font-size:13px;color:var(--muted);">暂无公开时间胶囊（所有新建胶囊默认仅本人可见）。</div>
+    </section>
+  </main>
+
+  <script>
+    let draftId = null, startTs = Date.now(), timerId = null;
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+
+    function updateCountdown() {
+      const target = new Date('2036-12-18T18:00:00+08:00').getTime();
+      const diff = Math.max(0, target - Date.now());
+      const days = Math.floor(diff / 86400000);
+      const hrs = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+      $('cdDays').textContent = days;
+      $('cdHours').textContent = String(hrs).padStart(2, '0');
+      $('cdMins').textContent = String(mins).padStart(2, '0');
+      $('cdSecs').textContent = String(secs).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    function showArtifact(btn, src, title, sub) {
+      document.querySelectorAll('.artifact-tabs button').forEach(b => b.classList.remove('on'));
+      if (btn) btn.classList.add('on');
+      $('artifactImg').src = src;
+      $('artifactTitle').textContent = title;
+      $('artifactSub').textContent = sub;
+    }
+
+    function setStep(step) {
+      for (let i = 1; i <= 4; i++) {
+        const el = $('st' + i);
+        el.classList.toggle('active', i === step);
+        el.classList.toggle('done', i < step);
+      }
+    }
+
+    function pickStamp(btn, label, hint) {
+      document.querySelectorAll('.stamp').forEach(x => x.classList.remove('on'));
+      btn.classList.add('on');
+      $('paperStamp').textContent = label;
+      if (!$('chatInput').value.trim()) $('chatInput').placeholder = `此刻心境「${label}」：${hint}… 想到什么就说什么`;
+      setStep(2);
+    }
+
+    function appendMsg(role, text) {
+      const div = document.createElement('div');
+      div.className = 'msg ' + role;
+      div.textContent = text;
+      $('chatBox').appendChild(div);
+      $('chatBox').scrollTop = $('chatBox').scrollHeight;
+    }
+
+    function startTimer() {
+      clearInterval(timerId);
+      startTs = Date.now();
+      timerId = setInterval(() => {
+        const left = Math.max(0, 180 - Math.floor((Date.now() - startTs) / 1000));
+        $('timerBadge').textContent = `引导 ${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`;
+      }, 1000);
+    }
+
+    async function startNewDraft() {
+      busy(false);
+      $('chatBox').innerHTML = '';
+      $('reviewPanel').classList.add('hidden');
+      $('sealedPanel').classList.add('hidden');
+      $('chatPanel').classList.remove('hidden');
+      $('memorialBox').classList.add('hidden');
+      $('paperWax').textContent = '待封';
+      $('paperPrivacy').textContent = '仅本人可见 · 草稿未保存';
+      stopReading();
+      resetVersions();
+      lockPaper(false);
+      draftId = null;
+      $('letterTitle').value = '写给 2036 年的自己';
+      $('chatInput').value = $('passcodeInput').value = $('letterBody').value = '';
+      $('sealErr').textContent = '';
+      syncPaperPreview();
+      showArtifact(document.querySelectorAll('.artifact-tabs button')[0], '/static/assets/capsule_bottle_3d.png', '黄铜玻璃时间胶囊 · 2026 典藏容器', '将你此刻的心境信笺装入容器，静候十年后开启');
+      setStep(1);
+      startTimer();
+      const res = await fetch('/api/drafts/start', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nickname: $('nicknameInput').value.trim() || '我', preferred_theme: $('themeSelect').value })
+      });
+      const d = await res.json();
+      draftId = d.draft_id;
+      $('roundNum').textContent = d.round || 1;
+      appendMsg('ai', d.reply);
+      renderChips(d.chips);
+    }
+
+    async function sendTurn() {
+      const txt = $('chatInput').value.trim();
+      if (!txt || !draftId || $('sendBtn').disabled) return;
+      if (rawBody.length + txt.length + (rawBody ? 2 : 0) > 5000) return alert('原话已达上限，请先完成这封信');
+      const revision = editRevision;
+      $('chatInput').value = '';
+      appendMsg('user', txt);
+      setStep(2);
+      busy(true);
+      $('chipsBox').replaceChildren();
+      $('chipHint').textContent = '正在读你刚才写的话…';
+      try {
+        const res = await fetch(`/api/drafts/${draftId}/chat`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: txt, mood: $("paperStamp").textContent, elapsed_seconds: Math.min(600, Math.floor((Date.now() - startTs) / 1000)) })
+        });
+        const d = await res.json();
+        if (!res.ok) throw Error('发送失败');
+        $('roundNum').textContent = Math.min(4, (d.user_turns_count || 1) + 1);
+        appendMsg('ai', d.reply);
+        renderChips(d.quick_replies, d.source);
+        turns = d.user_turns_count;
+        applyLetter(d.draft_preview, revision !== editRevision || manuallyEdited);
+        $('reviewPanel').classList.remove('hidden');
+        if (d.ready_to_draft) {
+          $('orgBtn').classList.add('btn-gold');
+          $('orgBtn').textContent = '整理成我的信笺';
+        }
+      } catch {
+        $('chipHint').textContent = '发送失败，请重试';
+        if (!$('chatInput').value) $('chatInput').value = txt;
+      } finally { busy(false); }
+    }
+
+    async function organizeLetter(stay=false) {
+      if (!draftId || $('orgBtn').disabled) return;
+      const current_body = $('letterBody').value, current_title = $('letterTitle').value;
+      if (!current_body.trim()) return alert('请先写下想保留的话');
+      busy(true);
+      try {
+        const res = await fetch(`/api/drafts/${draftId}/organize`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ current_title, current_body, mood: $('paperStamp').textContent, nickname: $('nicknameInput').value.trim() || '我', preferred_theme: $('themeSelect').value })
+        });
+        const d = await res.json();
+        if (!res.ok) { alert(d.detail || '整理失败'); return; }
+        if (current_body !== $('letterBody').value || current_title !== $('letterTitle').value) return alert('已保留刚刚的修改，请重新整理。');
+        applyLetter(d, false);
+        $('reviewPanel').classList.remove('hidden');
+        $('memorialBox').classList.remove('hidden');
+        $('memorialImg').src = d.preview_image_url;
+        $('downloadMemorial').href = d.preview_image_url;
+        $('reviewMsg').textContent = '已重新转写 · 请核对正文，草稿尚未封存';
+        showArtifact(document.querySelectorAll('.artifact-tabs button')[1], '/static/assets/wax_seal_stamp.png', '朱砂火漆封缄 · 本人确认落锁', '审校无误后设置口令并盖下火漆印');
+        if (d.source === 'offline_fallback') $('reviewMsg').textContent = '本次转写未成功，已保留原文';
+        setStep(3);
+        if (!stay) $('reviewPanel').scrollIntoView({ behavior: 'smooth' });
+      } finally {
+        busy(false);
+      }
+    }
+
+    function backToChat() { $('reviewPanel').classList.add('hidden'); setStep(2); }
+
+    async function saveDraftEdit() {
+      if (!draftId) return;
+      const res = await fetch(`/api/drafts/${draftId}/letter`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: $('letterTitle').value.trim(),
+          letter_body: $('letterBody').value.trim(),
+          theme: $('themeSelect').value,
+          nickname: $('nicknameInput').value.trim() || '我'
+        })
+      });
+      const d = await res.json();
+      if (res.ok) {
+        $('memorialImg').src = d.preview_image_url;
+        $('downloadMemorial').href = d.preview_image_url;
+        $('reviewMsg').textContent = '已刷新纪念画预览（尚未封存）';
+      }
+    }
+
+    async function sealCapsule() {
+      $('sealErr').textContent = '';
+      if (!$('confirmSealChk').checked) { $('sealErr').textContent = '红线保护：请先勾选「本人确认封存」才会保存。'; return; }
+      const pass = $('passcodeInput').value.trim();
+      if (pass.length < 4) { $('sealErr').textContent = '请设置至少 4 位私密开启口令。'; return; }
+      if ($('letterBody').value.trim().length < 5 || $('letterBody').value.length > 5000) return $('sealErr').textContent = '正文需为 5 至 5000 字';
+      busy(true);
+      lockPaper(true);
+      $('letterTitle').readOnly = $('letterBody').readOnly = true;
+      try {
+        const res = await fetch('/api/capsules/seal', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            draft_id: draftId,
+            confirmed_seal: true,
+            passcode: pass,
+            title: $('letterTitle').value.trim(),
+            letter_body: $('letterBody').value.trim(),
+            theme: $('themeSelect').value
+          })
+        });
+        const d = await res.json();
+        if (!res.ok) { $('sealErr').textContent = d.detail || '封存失败'; return; }
+        draftId = null;
+        $('letterTitle').value = d.title;
+        $('letterBody').value = d.letter_body;
+        syncPaperPreview();
+        setStep(4);
+        $('paperWax').textContent = '已封';
+        $('paperPrivacy').textContent = '已火漆封存 · 仅本人可见';
+        $('reviewPanel').classList.add('hidden');
+        $('chatPanel').classList.add('hidden');
+        $('sealedPanel').classList.remove('hidden');
+        $('memorialBox').classList.remove('hidden');
+        $('memorialImg').src = d.memorial_image_url;
+        $('downloadMemorial').href = d.memorial_image_url;
+        showArtifact(document.querySelectorAll('.artifact-tabs button')[2], '/static/assets/nfc_card_luxury.png', 'Mark 印黑金 NFC 实体纪念卡 · 已生成', '点击下方链接或写入 NDEF 即可碰一碰唤醒');
+        $('sealedSummary').innerHTML = `
+          <div style="font-size:15px;font-weight:700;color:#6ee7b7;margin-bottom:8px;">${esc(d.privacy_notice)}</div>
+          <div><b>胶囊编号：</b><code>${esc(d.capsule_code)}</code>　｜　<b>启封年份：</b>${d.unlock_year} 年</div>
+          <div style="margin:6px 0;"><b>Mark 印 NFC 专属页：</b><a href="${esc(d.nfc_url)}" target="_blank" style="color:#e8c68a;">${esc(d.nfc_url)} ↗</a></div>
+          <div class="row" style="margin-top:12px;">
+            <img src="${esc(d.qr_url)}" style="width:110px;height:110px;border-radius:10px;background:#fff;padding:4px;" alt="NFC 二维码" />
+            <div style="flex:1;font-size:12.5px;color:#d6d0c4;">
+              <div><b>NDEF NFC 写入指令（直接写入 Mark 印实体卡）：</b></div>
+              <pre style="background:rgba(10,12,18,0.75);padding:8px 10px;border-radius:8px;overflow:auto;max-height:95px;margin:6px 0;">${esc(JSON.stringify(d.nfc_payload, null, 2))}</pre>
+            </div>
+          </div>
+        `;
+        loadPublic();
+      } finally {
+        busy(false);
+        $('letterTitle').readOnly = $('letterBody').readOnly = false;
+        lockPaper(!draftId);
+        $('polish').disabled = !draftId;
+      }
+    }
+
+    function voiceDictate(btn) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { alert('请使用 Edge 或 Chrome 浏览器开启中文语音倾诉'); return; }
+      const rec = new SR();
+      rec.lang = 'zh-CN'; rec.interimResults = false;
+      btn.textContent = '正在聆听...'; btn.disabled = true;
+      rec.onresult = e => {
+        const t = (e.results[0] && e.results[0][0] && e.results[0][0].transcript) || '';
+        if (t) $('chatInput').value = ($('chatInput').value ? $('chatInput').value + ' ' : '') + t;
+      };
+      rec.onend = () => { btn.textContent = '语音倾诉'; btn.disabled = false; };
+      rec.start();
+    }
+
+    async function loadPublic() {
+      try {
+        const res = await fetch('/api/public/capsules');
+        const d = await res.json();
+        const list = Array.isArray(d) ? d : (d.items || d.capsules || []);
+        if (!list.length) {
+          $('publicList').innerHTML = '暂无公开时间胶囊（所有新建胶囊默认仅本人可见）。';
+          return;
+        }
+        $('publicList').innerHTML = `<div class="pub-grid">${list.map(x => `
+          <div class="pub-card">
+            <div style="font-weight:700;color:var(--gold-bright);margin-bottom:4px;">${esc(x.title)}</div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">${esc(x.nickname)} · 封存于 ${esc(x.sealed_date)} → ${x.unlock_year}</div>
+            <div style="color:#e2dcd0;line-height:1.55;">${esc((x.excerpt || x.letter_body || '').slice(0, 88))}…</div>
+          </div>`).join('')}</div>`;
+      } catch (e) {}
+    }
+
+    $('chatInput').addEventListener('keydown', e => { if (e.ctrlKey && e.key === 'Enter') sendTurn(); });
+    $('nicknameInput').addEventListener('input', syncPaperPreview);
+    bindPaper();
+    startNewDraft();
+    loadPublic();
+  </script>
+<!-- SAIG_GLOBAL_PROGRESS_HUD -->
+<script>
+(function(){
+  if (window.__saigProgressInstalled) return;
+  window.__saigProgressInstalled = true;
+
+  const style = document.createElement('style');
+  style.textContent = `
+    #saig-top-bar{position:fixed;top:0;left:0;height:4px;width:0%;z-index:2147483647;background:linear-gradient(90deg,#06b6d4,#3b82f6,#f59e0b);box-shadow:0 0 12px rgba(56,189,248,.75);transition:width .25s ease,opacity .35s ease;opacity:0;pointer-events:none;}
+    #saig-hud{position:fixed;right:20px;bottom:20px;z-index:2147483646;min-width:300px;max-width:420px;background:rgba(15,23,42,.95);color:#f8fafc;border:1px solid rgba(56,189,248,.45);border-radius:14px;padding:13px 16px;box-shadow:0 16px 38px rgba(2,6,23,.45);font:13px/1.45 "Microsoft YaHei",system-ui,sans-serif;backdrop-filter:blur(10px);display:none;}
+    #saig-hud.show{display:block;animation:saigPop .18s ease;}
+    @keyframes saigPop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    #saig-hud .sh-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;}
+    #saig-hud .sh-title{font-weight:700;color:#e0f2fe;display:flex;align-items:center;gap:7px;}
+    #saig-hud .sh-spin{width:13px;height:13px;border:2px solid rgba(56,189,248,.3);border-top-color:#38bdf8;border-radius:50%;animation:saigSpin .75s linear infinite;display:inline-block;}
+    @keyframes saigSpin{to{transform:rotate(360deg)}}
+    #saig-hud .sh-pct{font:700 13px Consolas,monospace;color:#38bdf8;}
+    #saig-hud .sh-track{width:100%;height:7px;background:rgba(148,163,184,.2);border-radius:999px;overflow:hidden;margin-bottom:7px;}
+    #saig-hud .sh-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#0284c7,#38bdf8,#fbbf24);transition:width .25s ease;}
+    #saig-hud .sh-stage{font-size:12px;color:#cbd5e1;display:flex;justify-content:space-between;gap:8px;}
+  `;
+  document.head.appendChild(style);
+
+  const bar = document.createElement('div');
+  bar.id = 'saig-top-bar';
+  const hud = document.createElement('div');
+  hud.id = 'saig-hud';
+  hud.innerHTML = `<div class="sh-top"><span class="sh-title"><span class="sh-spin" id="saig-spin"></span><span id="saig-title">正在处理任务...</span></span><span class="sh-pct" id="saig-pct">0%</span></div><div class="sh-track"><div class="sh-fill" id="saig-fill"></div></div><div class="sh-stage"><span id="saig-stage">已提交请求，处理中...</span><span id="saig-time">0.0s</span></div>`;
+
+  function mount() {
+    if (!bar.parentNode && document.body) document.body.appendChild(bar);
+    if (!hud.parentNode && document.body) document.body.appendChild(hud);
+  }
+  if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
+
+  function getStages(url) {
+    const u = String(url || '').toLowerCase();
+    if (u.includes('web-audit')) return [
+      '1/4 Codex 6.3 视觉识图提取主题与画风词...',
+      '2/4 Tavily 中英双语全网实时搜图...',
+      '3/4 下载同类公开图并执行 OpenCV ORB 像素比对...',
+      '4/4 DeepSeek 1214 撰写版权核查结论...'
+    ];
+    if (u.includes('generate-single-ai') || u.includes('/api/media/image')) return [
+      '1/3 正在构建商业视觉提示词...',
+      '2/3 调用阿里云百炼 wan2.7-image 实时生图...',
+      '3/3 合成 300 DPI 出血、裁切线与成品印刷 PDF...'
+    ];
+    if (u.includes('/api/generate') && location.port === '8022') return [
+      '1/4 Tavily 全网抓取景点建筑资料与实景图...',
+      '2/4 DeepSeek 1214 提炼建筑构件与三套画风词...',
+      '3/4 百炼 wan2.7-image 并发绘制三种文创画风...',
+      '4/4 自动套明信片/帆布袋/冰箱贴并出 300 DPI PDF...'
+    ];
+    if (u.includes('/api/media/tts')) return ['正在调用阿里云百炼 qwen3-tts-flash 合成语音...'];
+    if (u.includes('batch') || u.includes('generate') || u.includes('detect') || u.includes('analyze') || u.includes('audit') || u.includes('plan')) {
+      return ['1/3 正在校验输入数据与参数...', '2/3 AI 模型与引擎正在运算处理...', '3/3 正在封装可视化结果与交付文件...'];
+    }
+    return ['正在处理请求，请稍候...'];
+  }
+
+  let active = 0, pct = 0, t0 = 0, timer = null, hideTimer = null, stages = ['正在处理任务...'];
+
+  function updateUI(p, stageText, done, err) {
+    mount();
+    pct = p;
+    bar.style.opacity = '1';
+    bar.style.width = p + '%';
+    hud.classList.add('show');
+    document.getElementById('saig-fill').style.width = p + '%';
+    document.getElementById('saig-pct').textContent = Math.round(p) + '%';
+    document.getElementById('saig-stage').textContent = stageText;
+    const elapsed = ((Date.now() - t0) / 1000).toFixed(1) + 's';
+    document.getElementById('saig-time').textContent = elapsed;
+    const spin = document.getElementById('saig-spin');
+    const title = document.getElementById('saig-title');
+    if (done) {
+      spin.style.display = 'none';
+      title.textContent = err ? '处理结束（存在提示）' : '✓ 任务处理完成';
+      document.getElementById('saig-pct').style.color = err ? '#fbbf24' : '#34d399';
+    } else {
+      spin.style.display = 'inline-block';
+      title.textContent = 'AI 任务处理中';
+      document.getElementById('saig-pct').style.color = '#38bdf8';
+    }
+  }
+
+  function startTask(url) {
+    clearTimeout(hideTimer);
+    active++;
+    if (active === 1) {
+      t0 = Date.now();
+      stages = getStages(url);
+      pct = 8;
+      updateUI(pct, stages[0], false, false);
+      clearInterval(timer);
+      timer = setInterval(() => {
+        const sec = (Date.now() - t0) / 1000;
+        const target = Math.min(95, 10 + (1 - Math.exp(-sec / 12)) * 86);
+        const idx = Math.min(stages.length - 1, Math.floor((target / 96) * stages.length));
+        updateUI(target, stages[idx], false, false);
+      }, 180);
+    }
+  }
+
+  function endTask(ok) {
+    active = Math.max(0, active - 1);
+    if (active === 0) {
+      clearInterval(timer);
+      updateUI(100, ok ? '全部结果已就绪' : '请查看页面返回提示', true, !ok);
+      hideTimer = setTimeout(() => {
+        bar.style.opacity = '0';
+        hud.classList.remove('show');
+        setTimeout(() => { bar.style.width = '0%'; }, 350);
+      }, 1100);
+    }
+  }
+
+  const origFetch = window.fetch.bind(window);
+  window.fetch = async function(input, init) {
+    const url = typeof input === 'string' ? input : (input && input.url) || '';
+    const method = ((init && init.method) || (input && input.method) || 'GET').toUpperCase();
+    const isPolling = /\/api\/(orders|health|config\/status|tavily-status|sample|themes|corpus|stats)/i.test(url) && method === 'GET';
+    const track = !isPolling && (method !== 'GET' || /generate|detect|analyze|audit|export|download|search/i.test(url));
+    if (!track) return origFetch(input, init);
+    startTask(url);
+    try {
+      const resp = await origFetch(input, init);
+      endTask(resp.ok);
+      return resp;
+    } catch (e) {
+      endTask(false);
+      throw e;
+    }
+  };
+})();
+</script>
+
+  <script src="/static/sagi_theme.js" defer></script>
+</body>
+</html>

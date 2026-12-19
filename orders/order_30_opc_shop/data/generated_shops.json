@@ -1,0 +1,64 @@
+[
+  {
+    "shop_id": "741c7cacfb92",
+    "name": "武汉桂花米酒",
+    "tagline": "传统风味手工武汉桂花米酒，现做现取。",
+    "category": "风味小食",
+    "booth_location": "黎黄陂路B区12号摊位现做现取",
+    "pickup_hours": "时间请与摊主确认",
+    "pickup_method": "取货方式请与摊主确认",
+    "story": "我卖亲民定价传统风味的手工武汉桂花米酒，每瓶38元，500ml玻璃瓶装，黎黄陂路B区12号摊位现做现取",
+    "theme_color": "#914532",
+    "accent_color": "#F0DFBF",
+    "badge_text": "摊主自述",
+    "products": [
+      {
+        "id": "p1",
+        "name": "瓶",
+        "price": 38.0,
+        "unit": "份",
+        "spec": "规格请咨询摊主",
+        "ingredients_or_material": "用料请向摊主确认",
+        "description": "瓶 · 规格请咨询摊主，取货方式请与摊主确认。",
+        "tags": [
+          "风味小食",
+          "取货方式请与摊主确认"
+        ],
+        "stock_note": "余量请现场确认",
+        "icon_type": "card"
+      }
+    ],
+    "faq": [
+      {
+        "q": "在哪里取货？",
+        "a": "黎黄陂路B区12号摊位现做现取"
+      },
+      {
+        "q": "几点可以取？",
+        "a": "时间请与摊主确认 · 取货方式请与摊主确认"
+      },
+      {
+        "q": "如何保存或使用？",
+        "a": "请现场核对包装标注，并向摊主确认保存与使用方式。"
+      }
+    ],
+    "compliance_report": {
+      "passed": true,
+      "rewritten_count": 2,
+      "hits": [
+        {
+          "original": "全＊＊＊",
+          "replacement": "亲民定价",
+          "field": "摊主输入 1"
+        },
+        {
+          "original": "最＊＊",
+          "replacement": "传统风味",
+          "field": "摊主输入 1"
+        }
+      ]
+    },
+    "generation_mode": "llm",
+    "generation_ms": 6284
+  }
+]

@@ -1,0 +1,48 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>活动报名 · 江岸区墨以文化</title><link rel="stylesheet" href="/style.css">
+<main class="ticket"><img id="banner" alt="活动海报"><article class="card">
+<div class="row"><span class="badge">江岸区墨以文化</span><small id="left"></small></div>
+<progress id="seats"></progress><h1 id="theme"></h1><div id="when"></div><div id="where"></div><hr>
+<form id="signup"><h3>活动报名</h3>
+<label>姓名<input name="name" required maxlength="30" autocomplete="name"></label>
+<label>手机号码<input type="tel" name="phone" required pattern="1[3-9][0-9]{9}" maxlength="11" autocomplete="tel" placeholder="11 位手机号码"></label>
+<label>同行人数（不含本人）<input name="companions" type="number" min="0" value="0" required></label>
+<label>备注（选填）<textarea name="notes" maxlength="300" placeholder="如有特殊需求请告知"></textarea></label>
+<label><input type="checkbox" required id="consent" name="purpose_authorized" autocomplete="off"> 本人确认并授权：本次填写的姓名、手机号等信息仅用于本场文化活动的签到核验与行前通知，严禁用于任何其他商业推广，活动结束后主办方将对个人联系方式进行脱敏销毁。</label>
+<button class="primary" disabled>确认报名</button></form><p role="status" id="message"></p></article></main>
+<dialog id="pass"><div class="kicker">MOYI　 /　 ADMISSION</div><h2>电子入场凭证</h2>
+<strong id="serial"></strong><h3 id="passTitle"></h3><p id="info"></p>
+<small>请截图保存，入场时向工作人员出示。</small>
+<form method="dialog"><button class="primary">完成</button></form></dialog>
+<script>
+const eventData=__EVENT__, $=s=>document.querySelector(s),f=$('#signup'),b=$('button')
+$('#banner').src='/api/events/'+eventData.id+'/poster.png'
+$('#seats').max=eventData.capacity
+$('#seats').value=eventData.remaining
+$('#theme').textContent=eventData.theme
+$('#when').textContent='时间　'+eventData.event_time
+$('#where').textContent='地点　'+eventData.location
+$('#left').textContent=eventData.contacts_purged?'已归档':'剩余 '+eventData.remaining+' 个名额'
+f.hidden=eventData.contacts_purged||!eventData.remaining
+f.companions.max=Math.min(100,eventData.remaining-1)
+$('#consent').checked=false
+$('#consent').onchange=function(){b.disabled=!this.checked}
+f.onsubmit=async x=>{
+ x.preventDefault();b.disabled=true
+ try{
+ const res=await fetch('/api/events/'+eventData.id+'/registrations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...Object.fromEntries(new FormData(f)),purpose_authorized:$('#consent').checked})})
+ const data=await res.json()
+ if(!res.ok)throw Error(typeof data.detail==='string'?data.detail:'请检查姓名、手机号和人数')
+ f.reset();f.hidden=true
+ $('#seats').value=data.remaining
+ $('#left').textContent='剩余 '+data.remaining+' 个名额'
+ const key='moyi_event_signup', notice={id:data.event_id,time:Date.now()}
+ try{localStorage.setItem(key,JSON.stringify(notice))}catch{}
+ try{const bus=new BroadcastChannel(key);bus.postMessage(notice);bus.close()}catch{}
+ $('#serial').textContent='#'+data.id+'　·　共 '+data.seats+' 人'
+ $('#passTitle').textContent=eventData.theme
+ $('#info').textContent=eventData.event_time+'\n'+eventData.location
+ $('#pass').showModal()
+ $('#message').textContent='电子报名凭证 #'+data.id+'　共 '+data.seats+' 人。请截图保存，入场时向工作人员出示。'
+ }catch(err){$('#message').textContent=err.message;b.disabled=!$('#consent').checked}
+}
+</script></html>

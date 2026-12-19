@@ -1,0 +1,1183 @@
+{
+  "sources": [
+    {
+      "id": "S01",
+      "publisher": "江岸区政府",
+      "title": "江岸区文物保护单位名录",
+      "en": "Jiang’an protected sites register",
+      "url": "https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml",
+      "locator": "按公告名检索地点、级别、公布年份。名录“年代”可能指事件年代。"
+    },
+    {
+      "id": "S02",
+      "publisher": "武汉市政府",
+      "title": "巴公房子复活记",
+      "en": "The revival of Bagong House",
+      "url": "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml",
+      "locator": "巴诺夫兄弟、始建与建成、材料与建筑细部。"
+    },
+    {
+      "id": "S03",
+      "publisher": "八七会议会址纪念馆供稿 · 武汉市政协",
+      "title": "武汉红色印记 · 八七会议会址复原陈列",
+      "en": "Wuhan Red Heritage · August 7 meeting room",
+      "url": "https://www.whzx.gov.cn/zxzl/wsl/whwszl/202301/P020240129733544913556.pdf#page=1",
+      "locator": "PDF 首页图说。怡和新房建造、会议日期与房间方位。"
+    },
+    {
+      "id": "S04",
+      "publisher": "武汉市文化和旅游局",
+      "title": "看！武汉十大“镇馆之宝”的前世今生",
+      "en": "Ten treasures of Wuhan’s museums",
+      "url": "https://wlj.wuhan.gov.cn/zwgk_27/zwdt/xydt/202305/t20230518_2202491.shtml",
+      "locator": "第 ⑥ 至 ⑧ 项。江汉关钟楼、机关旧址用途、八七会议。"
+    },
+    {
+      "id": "S05",
+      "publisher": "武汉文明网",
+      "title": "宋庆龄汉口旧居纪念馆",
+      "en": "Memorial to Soong Ching Ling in Hankou",
+      "url": "https://hbwh.wenming.cn/zt2025/wcnrxwhdcs/jianganqu/202509/t20250922_9031750.html",
+      "locator": "场馆简介。1896 年始建、俄式砖木结构及银行前身。"
+    },
+    {
+      "id": "S06",
+      "publisher": "央广网",
+      "title": "宋庆龄汉口旧居纪念馆",
+      "en": "Soong Ching Ling’s former residence",
+      "url": "https://www.cnr.cn/hubei/zt/hkzxmhja/hsja/cg/20210401/t20210401_525451704.shtml",
+      "locator": "到汉、在二楼居住办公和离汉时间。"
+    },
+    {
+      "id": "S07",
+      "publisher": "湖北日报",
+      "title": "“61号”行走的大思政课走进武大，以建筑学视角传承红色记忆",
+      "en": "No. 61 · An architectural reading of the former headquarters",
+      "url": "https://news.hubeidaily.net/pc/c_3330381.html",
+      "locator": "纪念馆馆长介绍。约 1911 年、联体里份、墙面工艺与 1927 年用途。"
+    },
+    {
+      "id": "S08",
+      "publisher": "武汉市政府转载光明网",
+      "title": "走出围墙走上舞台，让文物“活”进人们日常生活",
+      "en": "Industrial heritage in everyday life",
+      "url": "https://www.wuhan.gov.cn/sy/kwh/202606/t20260609_2775419.shtml",
+      "locator": "平和打包厂建成时间、建筑特点、经长江外运的货物。"
+    },
+    {
+      "id": "S09",
+      "publisher": "武汉市政府",
+      "title": "老房子变身时尚产业集聚地",
+      "en": "The conversion of Pinghe Packing Plant",
+      "url": "https://www.wuhan.gov.cn/zwgk/xxgk/zdjsxm/ssqk/202011/t20201102_1490107.shtml",
+      "locator": "红砖墙面和走廊、修缮完工时间与再利用。"
+    },
+    {
+      "id": "S10",
+      "publisher": "江汉区政府",
+      "title": "文化娱乐 · 江汉关大楼",
+      "en": "Jianghan District · Customs House",
+      "url": "https://www.jianghan.gov.cn/mljh/jbgk/201802/t20180201_11563.shtml",
+      "locator": "动工、竣工、结构及钟楼。"
+    },
+    {
+      "id": "S11",
+      "publisher": "江汉区文化和旅游局",
+      "title": "江汉区博物馆名录",
+      "en": "Jianghan museum directory",
+      "url": "https://www.jianghan.gov.cn/zfxxgk/fdzdgknr/gysyjs/ggwhfw/ggwhtyfw/202304/t20230427_2192808.shtml",
+      "locator": "江汉关博物馆馆址，区分同一机构的不同场馆。"
+    },
+    {
+      "id": "S12",
+      "publisher": "国务院公报",
+      "title": "国务院关于核定并公布第八批全国重点文物保护单位的通知",
+      "en": "State Council · Eighth national heritage list",
+      "url": "https://www.gov.cn/gbgl/75e17ff291dd418f8f758d508087cd8b/files/6250670fc770465787b85d705d4b12f9.pdf#page=38",
+      "locator": "合并项目“汉口新泰大楼旧址”，编号 8-0000-5-013。"
+    },
+    {
+      "id": "S13",
+      "publisher": "武汉出版社 · 王汗吾、吴明堂",
+      "title": "汉口五国租界",
+      "en": "The Five Concessions of Hankou",
+      "url": "https://www.whcbs.com/Upload/BookReadFile/202004/8bcbb02411c04eb6b90f150e861056bb.pdf",
+      "locator": "PDF 全文定位“俄国新泰洋行”“那克伐申公馆”“盐业银行”“惠罗公司”。"
+    },
+    {
+      "id": "S14",
+      "publisher": "武汉市政府",
+      "title": "公布部分市级文物保护单位保护范围和建设控制地带的通知",
+      "en": "Wuhan protected boundaries · historical register",
+      "url": "https://www.wuhan.gov.cn/zwgk/xxgk/zfwj/szfwj/202003/t20200316_973960.shtml",
+      "locator": "“汉口俄租界巡捕房旧址”旧登记名称与门牌。现级别依江岸区新名录。"
+    },
+    {
+      "id": "S15",
+      "publisher": "武汉市政府",
+      "title": "市人民政府关于公布第十批优秀历史建筑保护目录的通告",
+      "en": "Wuhan’s tenth register of outstanding historic buildings",
+      "url": "https://www.wuhan.gov.cn/zwgk/xxgk/zfwj/szfwj/202003/P020191022607748143387.pdf#page=2",
+      "locator": "附件第 1 项。惠罗公司旧址的门牌和建筑年代。"
+    },
+    {
+      "id": "S16",
+      "publisher": "荆楚网",
+      "title": "寻证旧貌修缮翻新 汉口老租界洗尽铅华清爽回归",
+      "en": "Restoring the verandas of Hankou",
+      "url": "https://news.cnhubei.com/xw/wh/201611/t3745330.shtml",
+      "locator": "英商惠罗公司旧址修复前后的外廊。"
+    },
+    {
+      "id": "S17",
+      "publisher": "湖北省文化和旅游厅",
+      "title": "湖北省省级文物保护单位公布名录",
+      "en": "Hubei provincial heritage register",
+      "url": "https://wlt.hubei.gov.cn/bsfw/bmcxfw/wwbhdwml/202306/t20230625_4721281.shtml",
+      "locator": "检索汉口盐业银行大楼，核实 1926 年名录年代。"
+    },
+    {
+      "id": "S18",
+      "publisher": "荆楚网",
+      "title": "6号线顺利穿行百年中山大道 沿街65栋老建筑安然无恙",
+      "en": "Historic buildings along Zhongshan Avenue",
+      "url": "https://news.cnhubei.com/xw/wuhan/201612/t3757569.shtml",
+      "locator": "盐业银行的路口、材料及欧洲古典主义风格。"
+    },
+    {
+      "id": "S19",
+      "publisher": "长江网",
+      "title": "湖北汉口：“东方茶港”之俄商盛景",
+      "en": "Hankou tea trade and Russian merchants",
+      "url": "https://zt.cjn.cn/zt2014/czzewlcd/dfcg/201408/t2518487.htm",
+      "locator": "新泰砖茶厂旧址上五层大楼的落成年、设计与施工。"
+    },
+    {
+      "id": "S20",
+      "publisher": "荆楚网",
+      "title": "黎黄陂路街头博物馆：民国老建筑散发新情调",
+      "en": "Lihuangpi Road Street Museum",
+      "url": "https://news.cnhubei.com/xw/wh/201408/t3004716_2.shtml",
+      "locator": "惠罗公司条下的晚期复古主义风格及另一年代说法。"
+    },
+    {
+      "id": "S21",
+      "publisher": "长江日报 · 长江网",
+      "title": "百年老街黎黄陂路入选国家级旅游休闲街区",
+      "en": "Historic Lihuangpi Road",
+      "url": "https://news.cjn.cn/csqpd/wh_20004/202303/t4472756.htm",
+      "locator": "街区范围、沿街建筑及俄国巡捕房旧称。"
+    },
+    {
+      "id": "S22",
+      "publisher": "湖北党史网",
+      "title": "宋庆龄汉口旧居",
+      "en": "Soong Ching Ling’s residence · Hubei history",
+      "url": "https://www.hbdsw.org.cn/jcfb/hsly/202004/t20200428_158797.shtml",
+      "locator": "旧居建筑年代与俄罗斯风格。"
+    },
+    {
+      "id": "S23",
+      "publisher": "武汉市政府",
+      "title": "112岁巴公房子露出老底子“活起来”",
+      "en": "Bagong House · Floors and materials",
+      "url": "https://www.wuhan.gov.cn/zjwh/whly/202205/t20220524_1976148.shtml",
+      "locator": "地上三层和地下一层。"
+    }
+  ],
+  "buildings": [
+    {
+      "id": "bagong",
+      "zh": "巴公房子",
+      "en": "Bagong House",
+      "aliases": [
+        "巴公邸",
+        "巴公公寓",
+        "巴公大楼",
+        "巴公房子旧址",
+        "巴公",
+        "Bagong Mansion",
+        "Ba Gong House",
+        "Bagong Apartments",
+        "Bagong Building",
+        "Bagong",
+        "Baranov House"
+      ],
+      "year": 1910,
+      "year_label": {
+        "zh": "1910",
+        "en": "1910"
+      },
+      "art": 0,
+      "facts": {
+        "year": {
+          "zh": "巴公房子于1901年始建，1910年建成。",
+          "en": "Work on Bagong House began in 1901 and finished in 1910.",
+          "refs": [
+            "S02"
+          ]
+        },
+        "location": {
+          "zh": "武汉市江岸区鄱阳街、洞庭街和兰陵路围合的地段，靠近黎黄陂路。",
+          "en": "Jiang’an District, Wuhan, between Poyang Street, Dongting Street and Lanling Road, near Lihuangpi Road.",
+          "refs": [
+            "S01",
+            "S02"
+          ]
+        },
+        "style": {
+          "zh": "俄式古典复兴建筑。三角形平面，红砖墙配以拱券、立柱和曲栏，采用砖木结构。",
+          "en": "Russian-influenced Classical Revival architecture with a triangular plan, red brick, timber framing, arches, columns and curved railings.",
+          "refs": [
+            "S02"
+          ]
+        },
+        "protection": {
+          "zh": "湖北省文物保护单位，2021年公布。",
+          "en": "A provincial-level protected heritage site in Hubei, listed in 2021.",
+          "refs": [
+            "S01"
+          ]
+        },
+        "guide": {
+          "zh": "巴公房子有个尖角。要是从上往下看，整栋公寓是个三角形。1901年，俄国茶商巴诺夫兄弟动工盖这栋楼，直到1910年才盖好。你猜，兄弟俩谁是“巴公”？",
+          "en": "See that sharp corner? Bagong House is triangular. The Baranov brothers, Russian tea merchants, started these apartments in 1901 and finished in 1910. Which brother do you think people called Bagong?",
+          "refs": [
+            "S02"
+          ]
+        },
+        "story": {
+          "zh": "“巴公”指两位俄国茶商。人们称巴诺夫兄弟为“大巴公”和“小巴公”，两人共同建造了这座公寓。",
+          "en": "The name recalls two Russian tea merchants. The Baranov brothers, known locally as the elder and younger Bagong, built the apartments together.",
+          "refs": [
+            "S02"
+          ]
+        },
+        "floors": {
+          "zh": "地上三层，地下一层，共四层。",
+          "en": "There are three storeys above ground and one basement level, four in all.",
+          "refs": [
+            "S02",
+            "S23"
+          ]
+        }
+      },
+      "lng": 114.300209,
+      "lat": 30.586516,
+      "photos": [
+        {
+          "url": "/static/real_photos/bagong_1.jpg",
+          "source_label": "武汉市人民政府",
+          "caption": "三角街口与红砖外墙",
+          "source_url": "https://www.wuhan.gov.cn/sy/whyw/202205/W020220525355149784140.jpg"
+        },
+        {
+          "url": "/static/real_photos/bagong_2.jpg",
+          "source_label": "Commons · Chen Huang · CC BY 3.0",
+          "caption": "2016年街角旧貌",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%E5%B7%B4%E5%85%AC%E6%88%BF%E5%AD%90_-_Russian_Sytle_Apartment_-_2016.04_-_panoramio.jpg"
+        },
+        {
+          "url": "/static/real_photos/bagong_3.jpg",
+          "source_label": "长江网",
+          "caption": "穹顶与弧形窗",
+          "source_url": "http://oss.cjn.cn/images/20241203/17331952374098ce00c9b-362e-44c8-a757-da5d3132782c.jpeg"
+        }
+      ]
+    },
+    {
+      "id": "august",
+      "zh": "八七会议会址",
+      "en": "August 7th Conference Site",
+      "aliases": [
+        "八七会议会址纪念馆",
+        "八七会议旧址",
+        "八七会议",
+        "八七会址",
+        "87会议会址",
+        "八七会议纪念馆",
+        "August 7 Conference Site",
+        "August 7th Meeting Site",
+        "August 7 Meeting",
+        "August 7th Meeting",
+        "August 7 Conference",
+        "August 7th Conference",
+        "August Seventh Conference",
+        "August 7 Memorial Hall",
+        "August 7th Conference Memorial Hall"
+      ],
+      "year": 1920,
+      "year_label": {
+        "zh": "1920",
+        "en": "1920"
+      },
+      "art": 1,
+      "facts": {
+        "year": {
+          "zh": "会址所在的“怡和新房”公寓建于1920年。八七会议召开于1927年8月7日。",
+          "en": "The apartment row was built in 1920. The conference took place on August 7, 1927.",
+          "refs": [
+            "S03"
+          ]
+        },
+        "location": {
+          "zh": "武汉市江岸区鄱阳街139号，原三教街41号。会场在公寓二楼靠后巷的房间。",
+          "en": "139 Poyang Street, Jiang’an District, Wuhan, formerly 41 Sanjiao Street. The meeting room faced the back lane on the second floor.",
+          "refs": [
+            "S01",
+            "S03"
+          ]
+        },
+        "style": {
+          "zh": "会址是联排西式公寓“怡和新房”中的一个单元，由英商怡和洋行投资建造。",
+          "en": "The venue is in a row of Western-style apartments commissioned by Jardine Matheson.",
+          "refs": [
+            "S03"
+          ]
+        },
+        "protection": {
+          "zh": "全国重点文物保护单位，1982年公布。",
+          "en": "A national-level protected heritage site, listed in 1982.",
+          "refs": [
+            "S01"
+          ]
+        },
+        "guide": {
+          "zh": "从鄱阳街这头看，八七会议的会场藏在哪儿，还真不好猜。1920年建的这排公寓叫“怡和新房”。1927年8月7日，中共中央就在其中一户开紧急会议。你猜，那间屋子朝街还是朝后巷？",
+          "en": "The meeting room is easy to miss from Poyang Street. This row of flats went up in 1920. On August 7, 1927, the CPC Central Committee met in one of them. Did the room face the street or the back lane?",
+          "refs": [
+            "S03",
+            "S04"
+          ]
+        },
+        "story": {
+          "zh": "1927年8月7日，中共中央在这里召开紧急会议。毛泽东在会上提出了关于枪杆子与政权的著名论断。",
+          "en": "On August 7, 1927, the CPC Central Committee held an emergency conference here. Mao Zedong spoke about the role of armed force in obtaining political power.",
+          "refs": [
+            "S03",
+            "S04"
+          ]
+        }
+      },
+      "lng": 114.29982,
+      "lat": 30.586571,
+      "photos": [
+        {
+          "url": "/static/real_photos/august_1.jpg",
+          "source_label": "Commons · Windmemories · CC BY-SA 4.0",
+          "caption": "鄱阳街上的纪念馆正面",
+          "source_url": "https://commons.wikimedia.org/wiki/File:20240622_Site_of_the_August_7_Conference_01.jpg"
+        },
+        {
+          "url": "/static/real_photos/august_2.jpg",
+          "source_label": "Commons · Saigyouji-Noriko · CC BY-SA 4.0",
+          "caption": "怡和新房屋顶与街巷",
+          "source_url": "https://commons.wikimedia.org/wiki/File:20240526-%E5%85%AB%E4%B8%83%E4%BC%9A%E8%AE%AE%E4%BC%9A%E5%9D%80-%E6%AD%A3%E9%9D%A2%E4%BF%AF%E7%9E%B0.png"
+        }
+      ]
+    },
+    {
+      "id": "soong",
+      "zh": "宋庆龄汉口旧居",
+      "en": "Soong Ching Ling’s Hankou Residence",
+      "aliases": [
+        "宋庆龄汉口旧居纪念馆",
+        "汉口宋庆龄旧居",
+        "宋庆龄故居",
+        "宋庆龄旧居",
+        "宋庆龄",
+        "汉口华俄道胜银行旧址",
+        "华俄道胜银行",
+        "Soong Ching Ling",
+        "Song Qingling",
+        "Soong Ching-ling",
+        "Soong Ching Ling Former Residence",
+        "Soong Ching Ling’s Former Residence",
+        "Song Qingling’s Former Residence",
+        "Hankou Residence of Soong Ching Ling",
+        "Russo-Chinese Bank"
+      ],
+      "year": 1896,
+      "year_label": {
+        "zh": "1896",
+        "en": "1896"
+      },
+      "art": 2,
+      "facts": {
+        "year": {
+          "zh": "宋庆龄汉口旧居始建于1896年。她入住这里是在1926年12月。",
+          "en": "Construction dates to 1896. Soong Ching Ling moved here in December 1926.",
+          "refs": [
+            "S05",
+            "S06",
+            "S22"
+          ]
+        },
+        "location": {
+          "zh": "武汉市江岸区沿江大道162号。",
+          "en": "162 Yanjiang Avenue, Jiang’an District, Wuhan.",
+          "refs": [
+            "S01",
+            "S05"
+          ]
+        },
+        "style": {
+          "zh": "俄式砖木结构建筑，原为华俄道胜银行汉口分行。",
+          "en": "A Russian-style brick-and-timber building, originally the Hankou branch of the Russo-Chinese Bank.",
+          "refs": [
+            "S05"
+          ]
+        },
+        "protection": {
+          "zh": "以“汉口华俄道胜银行旧址”之名列入全国重点文物保护单位汉口近代建筑群，2019年公布。",
+          "en": "Nationally protected since 2019 as the former Russo-Chinese Bank, part of the Hankou historic building group.",
+          "refs": [
+            "S01"
+          ]
+        },
+        "guide": {
+          "zh": "沿江大道162号，找银行旧址和找宋庆龄旧居，居然会找到同一栋楼。这里原来是华俄道胜银行汉口分行。1926年12月宋庆龄搬进来，住到次年7月。你猜她在哪一层办公？",
+          "en": "Looking for the Russo-Chinese Bank or Soong Ching Ling’s home? Both addresses lead to 162 Yanjiang Avenue. She lived here from December 1926 to July 1927. Which floor was her office on?",
+          "refs": [
+            "S05",
+            "S06"
+          ]
+        },
+        "story": {
+          "zh": "这里原是华俄道胜银行汉口分行。宋庆龄于1926年12月搬到二楼居住和办公，1927年7月17日离开汉口。",
+          "en": "It was originally the Hankou branch of the Russo-Chinese Bank. Soong Ching Ling lived and worked on the second floor from December 1926 until she left Hankou on July 17, 1927.",
+          "refs": [
+            "S05",
+            "S06"
+          ]
+        }
+      },
+      "lng": 114.302256,
+      "lat": 30.586506,
+      "photos": [
+        {
+          "url": "/static/real_photos/soong_1.jpg",
+          "source_label": "Commons · Windmemories · CC BY-SA 4.0",
+          "caption": "华俄道胜银行旧址正面",
+          "source_url": "https://commons.wikimedia.org/wiki/File:20240622_Former_Russo-Chinese_Bank_Building_in_Hankou.jpg"
+        },
+        {
+          "url": "/static/real_photos/soong_2.jpg",
+          "source_label": "Wikimedia Commons · 0964.a.0971",
+          "caption": "早期江岸旧影（原档镜像）",
+          "source_url": "https://commons.wikimedia.org/wiki/File:0964.a.0971.tif"
+        },
+        {
+          "url": "/static/real_photos/soong_3.jpg",
+          "source_label": "Commons · Saigyouji-Noriko · CC BY-SA 4.0",
+          "caption": "从上空看旧居与江岸",
+          "source_url": "https://commons.wikimedia.org/wiki/File:20240526-%E5%8D%8E%E4%BF%84%E9%81%93%E8%83%9C%E9%93%B6%E8%A1%8C%E6%97%A7%E5%9D%80-%E6%AD%A3%E9%9D%A2.png"
+        }
+      ]
+    },
+    {
+      "id": "central",
+      "zh": "汉口中共中央机关旧址",
+      "en": "Former CPC Central Committee Headquarters in Wuhan",
+      "aliases": [
+        "武汉中共中央机关旧址纪念馆",
+        "武汉中共中央机关旧址",
+        "中共中央机关旧址",
+        "中共中央机关旧址纪念馆",
+        "汉口中共中央旧址",
+        "中共中央旧址",
+        "Wuhan CPC Central Committee Site",
+        "CPC Central Committee Headquarters",
+        "CPC Central Committee Site",
+        "CPC Headquarters",
+        "Former Site of the CPC Central Committee in Wuhan",
+        "Former Site of the CPC Central Committee",
+        "CPC Central Committee",
+        "Wuhan CPC headquarters"
+      ],
+      "year": 1911,
+      "year_label": {
+        "zh": "约1911",
+        "en": "c. 1911"
+      },
+      "art": 3,
+      "facts": {
+        "year": {
+          "zh": "据纪念馆馆长介绍，旧址约建于1911年。1927年是中共中央在此办公的年份。",
+          "en": "The museum director dates the building to around 1911. The CPC Central Committee used it as offices in 1927.",
+          "refs": [
+            "S07",
+            "S04"
+          ]
+        },
+        "location": {
+          "zh": "旧址位于武汉市江岸区胜利街163号，旧门牌为四民街61、62号。",
+          "en": "163 Shengli Street, Jiang’an District, Wuhan, formerly 61 and 62 Simin Street.",
+          "refs": [
+            "S01",
+            "S04"
+          ]
+        },
+        "style": {
+          "zh": "联体式里份建筑。两个单元左右对称，外墙把清水红砖与“癞子灰”抹面结合在一起。",
+          "en": "A paired lane house with two symmetrical units. Exposed red brick contrasts with roughcast render.",
+          "refs": [
+            "S07"
+          ]
+        },
+        "protection": {
+          "zh": "全国重点文物保护单位，2013年列入第七批，登记名为武汉中共中央机关旧址。",
+          "en": "A national-level protected site listed in 2013 under the Wuhan name, in the seventh national batch.",
+          "refs": [
+            "S01",
+            "S04"
+          ]
+        },
+        "guide": {
+          "zh": "红砖旁边那层粗粗的灰，有个挺好记的名字，叫“癞子灰”。这两户左右对称，1927年中共中央把这里租了下来。你想先认认墙上的材料，还是听听当年谁在这儿开会？",
+          "en": "That rough finish beside the red brick has a local name, laizihui. The CPC Central Committee rented these matching units in 1927. Curious about the walls or who met inside?",
+          "refs": [
+            "S07",
+            "S04"
+          ]
+        },
+        "story": {
+          "zh": "1927年初中共中央租用这里，中央政治局常委会在此开会，中央秘书厅在此办公。",
+          "en": "In early 1927 the CPC Central Committee rented the premises for Politburo Standing Committee meetings and Secretariat offices.",
+          "refs": [
+            "S04"
+          ]
+        }
+      },
+      "lng": 114.29829,
+      "lat": 30.588098,
+      "photos": [
+        {
+          "url": "/static/real_photos/central_1.jpg",
+          "source_label": "Commons · 霧島聖 · CC BY-SA 4.0",
+          "caption": "旧址临街立面",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%E6%AD%A6%E6%B1%89%E4%B8%AD%E5%85%B1%E4%B8%AD%E5%A4%AE%E6%9C%BA%E5%85%B3%E6%97%A7%E5%9D%80.jpg"
+        },
+        {
+          "url": "/static/real_photos/central_2.jpg",
+          "source_label": "Commons · Saigyouji-Noriko · CC BY-SA 4.0",
+          "caption": "纪念馆建筑群俯瞰",
+          "source_url": "https://commons.wikimedia.org/wiki/File:20240719-%E6%AD%A6%E6%B1%89%E4%B8%AD%E5%85%B1%E4%B8%AD%E5%A4%AE%E6%9C%BA%E5%85%B3%E6%97%A7%E5%9D%80%E7%BA%AA%E5%BF%B5%E9%A6%86-%E4%BF%AF%E7%9E%B0.jpg"
+        },
+        {
+          "url": "/static/real_photos/central_3.jpg",
+          "source_label": "Commons · 红渡厨 · CC BY-SA 4.0",
+          "caption": "旧址使用的阜成砖",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%E6%AD%A6%E6%B1%89%E4%B8%AD%E5%85%B1%E4%B8%AD%E5%A4%AE%E6%9C%BA%E5%85%B3%E6%97%A7%E5%9D%80%E4%BD%BF%E7%94%A8%E7%9A%84%E9%98%9C%E6%88%90%E7%A0%96_20240819.jpg"
+        }
+      ]
+    },
+    {
+      "id": "pinghe",
+      "zh": "汉口平和打包厂旧址",
+      "en": "Pinghe Packing Plant",
+      "aliases": [
+        "平和打包厂旧址",
+        "平和打包厂",
+        "平和坊",
+        "平和洋行打包厂",
+        "汉口平和打包厂",
+        "Pinghe Packing Factory",
+        "Pinghe Packing Plant Site",
+        "Pinghe Packing House",
+        "Pinghe Baling Plant",
+        "Pinghe Cotton Packing Factory",
+        "Pinghe Factory",
+        "Pinghe"
+      ],
+      "year": 1905,
+      "year_label": {
+        "zh": "1905",
+        "en": "1905"
+      },
+      "art": 4,
+      "facts": {
+        "year": {
+          "zh": "平和打包厂建成于1905年。",
+          "en": "Pinghe Packing Plant was completed in 1905.",
+          "refs": [
+            "S01",
+            "S08"
+          ]
+        },
+        "location": {
+          "zh": "武汉市江岸区青岛路10至12号，青岛路与鄱阳街交会处。",
+          "en": "10–12 Qingdao Road at Poyang Street, Jiang’an District, Wuhan.",
+          "refs": [
+            "S01"
+          ]
+        },
+        "style": {
+          "zh": "中西结合的近代工业建筑群，红砖墙面、成排的窗户和高大的走廊是辨认线索。",
+          "en": "An early industrial complex blending Chinese and Western elements, with red brick walls, repeated windows and tall corridors.",
+          "refs": [
+            "S08",
+            "S09"
+          ]
+        },
+        "protection": {
+          "zh": "武汉市文物保护单位，2011年公布。",
+          "en": "A municipal-level protected heritage site in Wuhan, listed in 2011.",
+          "refs": [
+            "S01"
+          ]
+        },
+        "guide": {
+          "zh": "逛书店，怎么逛进了打包厂？这排红砖厂房1905年就盖好了。英国平和洋行在这儿把棉花、药材压成包，走长江水路运到欧洲。你想先看看厂房，还是听听它后来怎么又用起来了？",
+          "en": "A bookshop in a packing plant? In 1905 these brick workshops opened. A British firm packed cotton and medicinal goods here for shipment to Europe via the Yangtze. Shall we look at the workshops or their new use?",
+          "refs": [
+            "S08",
+            "S09"
+          ]
+        },
+        "story": {
+          "zh": "平和打包厂是英国平和洋行的贸易打包基地。棉花、药材等大宗货物在此压缩打包，再经长江航道运往欧洲。",
+          "en": "The British trading firm used the plant to compress and pack cotton and medicinal materials for shipment to Europe via the Yangtze.",
+          "refs": [
+            "S08"
+          ]
+        },
+        "reuse": {
+          "zh": "一期保护性修缮于2018年6月完工，2019年初投入运营，厂区转为文创产业集聚地。",
+          "en": "The first conservation phase finished in June 2018. The site reopened in early 2019 as a creative industries hub.",
+          "refs": [
+            "S09"
+          ]
+        }
+      },
+      "lng": 114.298223,
+      "lat": 30.581695,
+      "photos": [
+        {
+          "url": "/static/real_photos/pinghe_1.jpg",
+          "source_label": "Commons · Windmemories · CC BY-SA 4.0",
+          "caption": "厂房长街立面",
+          "source_url": "https://commons.wikimedia.org/wiki/File:20240622_Former_Site_of_Ping_He_Packaging_Factory_01.jpg"
+        },
+        {
+          "url": "/static/real_photos/pinghe_2.jpg",
+          "source_label": "Commons · Windmemories · CC BY-SA 4.0",
+          "caption": "厂区转角建筑",
+          "source_url": "https://commons.wikimedia.org/wiki/File:20240622_Former_Site_of_Ping_He_Packaging_Factory_03.jpg"
+        },
+        {
+          "url": "/static/real_photos/pinghe_3.jpg",
+          "source_label": "Commons · Windmemories · CC BY-SA 4.0",
+          "caption": "文物保护标志",
+          "source_url": "https://commons.wikimedia.org/wiki/File:20240622_Former_Site_of_Ping_He_Packaging_Factory_02.jpg"
+        }
+      ]
+    },
+    {
+      "id": "customs",
+      "zh": "汉口江汉关大楼",
+      "en": "Jianghan Customs House",
+      "aliases": [
+        "江汉关大楼",
+        "江汉关博物馆",
+        "江汉关",
+        "汉口江汉关",
+        "汉口海关大楼",
+        "Hankow Customs House",
+        "Jianghan Customs Building",
+        "Jianghan Customs",
+        "Hankou Customs House",
+        "Hankow Customs",
+        "Hankou Customs",
+        "Jianghan Customs Museum",
+        "Jianghanguan Building",
+        "Jianghanguan Museum",
+        "Jianghanguan",
+        "Customs House"
+      ],
+      "year": 1924,
+      "year_label": {
+        "zh": "1924",
+        "en": "1924"
+      },
+      "art": 5,
+      "facts": {
+        "year": {
+          "zh": "江汉关大楼于1921年兴建，1924年竣工。",
+          "en": "Construction of the Jianghan Customs House began in 1921 and was completed in 1924.",
+          "refs": [
+            "S10"
+          ]
+        },
+        "location": {
+          "zh": "跨区延伸点，在武汉市江汉区沿江大道129号，江汉关博物馆所在地。",
+          "en": "This stop extends into Jianghan District, Wuhan. The Customs House museum is at 129 Yanjiang Avenue.",
+          "refs": [
+            "S11"
+          ]
+        },
+        "style": {
+          "zh": "主楼外观融合希腊古典与欧洲文艺复兴风格，屋顶立着英式钟楼。",
+          "en": "The main block combines Greek Classical and European Renaissance elements, with a British-style clock tower above.",
+          "refs": [
+            "S04",
+            "S10"
+          ]
+        },
+        "protection": {
+          "zh": "全国重点文物保护单位，2001年列入第五批。",
+          "en": "A national-level protected heritage site in the fifth batch, listed in 2001.",
+          "refs": [
+            "S04"
+          ]
+        },
+        "guide": {
+          "zh": "到江汉区了。江汉关楼顶这座钟，1924年1月18日就走起来了。路过的人能听钟辨时，你猜海关当初装它，主要是给谁计时的？",
+          "en": "Here in Jianghan District, the Customs House clock started ticking on January 18, 1924. Passersby could tell the time by it. Who actually needed it for work?",
+          "refs": [
+            "S04",
+            "S11"
+          ]
+        },
+        "story": {
+          "zh": "塔钟从1924年1月18日开始运行，当初设置钟楼主要是为了海关业务计时。",
+          "en": "The tower clock began running on January 18, 1924. It was installed primarily for customs operations.",
+          "refs": [
+            "S04"
+          ]
+        },
+        "height": {
+          "zh": "江汉区政府资料记载大楼通高41米，其中钟楼高约21米，钟面直径4米。",
+          "en": "The district profile gives a total height of 41 metres. The tower accounts for about 21 metres and the clock face is 4 metres across.",
+          "refs": [
+            "S10"
+          ]
+        }
+      },
+      "lng": 114.297506,
+      "lat": 30.5763,
+      "photos": [
+        {
+          "url": "/static/real_photos/customs_1.jpg",
+          "source_label": "Commons · 红渡厨 · CC BY-SA 4.0",
+          "caption": "江汉关与钟楼",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%E6%B1%9F%E6%B1%89%E5%85%B3%E5%A4%A7%E6%A5%BC%E5%85%A8%E6%99%AF_20201216.jpg"
+        },
+        {
+          "url": "/static/real_photos/customs_2.jpg",
+          "source_label": "Wikimedia Commons · 1931",
+          "caption": "1931年汉口江滩明信片",
+          "source_url": "https://commons.wikimedia.org/wiki/File:A_Postcard_of_Wuhan_Bund_from_1931.jpg"
+        },
+        {
+          "url": "/static/real_photos/customs_3.jpg",
+          "source_label": "Commons · 谢宇杰 · CC BY-SA 4.0",
+          "caption": "钟楼夜景",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%E6%B1%9F%E6%B1%89%E5%85%B3%E5%8D%9A%E7%89%A9%E9%A6%86%E5%A4%A7%E6%A5%BC.jpg"
+        }
+      ]
+    },
+    {
+      "id": "xintai",
+      "zh": "汉口新泰大楼",
+      "en": "Xintai Building",
+      "aliases": [
+        "汉口新泰大楼旧址",
+        "汉口俄商新泰大楼",
+        "新泰大楼旧址",
+        "新泰大楼",
+        "新泰洋行大楼",
+        "俄商新泰大楼",
+        "Xintai Building Site",
+        "Hankou Xintai Building",
+        "Xintai Mansion",
+        "Hsin Tai Building",
+        "Xintai"
+      ],
+      "year": 1924,
+      "year_label": {
+        "zh": "1924",
+        "en": "1924"
+      },
+      "art": 6,
+      "facts": {
+        "year": {
+          "zh": "现存五层新泰大楼于1924年落成。区名录另记1874年，本导览以国务院公布的现楼年代及翻建记载为准。",
+          "en": "The present five-storey building was completed in 1924. The district register also records 1874. We use the national listing and the account of the rebuilding for the present structure.",
+          "refs": [
+            "S12",
+            "S13",
+            "S01"
+          ]
+        },
+        "location": {
+          "zh": "武汉市江岸区沿江大道与兰陵路交会处。",
+          "en": "At the corner of Yanjiang Avenue and Lanling Road in Jiang’an District, Wuhan.",
+          "refs": [
+            "S01",
+            "S13"
+          ]
+        },
+        "style": {
+          "zh": "五层古典主义风格洋行大楼，由景明洋行设计，永茂昌营造厂承建。",
+          "en": "A five-storey Classical commercial building designed by Jingming and built by Yongmaochang.",
+          "refs": [
+            "S13",
+            "S19"
+          ]
+        },
+        "protection": {
+          "zh": "全国重点文物保护单位，2019年以“汉口新泰大楼旧址”并入汉口近代建筑群。",
+          "en": "Nationally protected since 2019 as part of the Hankou historic building group.",
+          "refs": [
+            "S01",
+            "S12"
+          ]
+        },
+        "guide": {
+          "zh": "兰陵路口这栋五层楼，往前倒一倒，原址上还有座砖茶厂。新泰洋行1866年就来汉口做茶叶生意了，眼前这栋楼到1924年才落成。想先聊茶厂，还是聊盖楼的人？",
+          "en": "A brick tea factory once stood on this corner of Lanling Road. Xintai came to Hankou to trade tea in 1866. The five-storey building dates to 1924. Curious about the tea factory or the builders?",
+          "refs": [
+            "S13",
+            "S19"
+          ]
+        },
+        "story": {
+          "zh": "新泰洋行于1866年来汉口经营茶叶。新泰砖茶厂拆除后，原址建起五层的古典主义大楼。",
+          "en": "The Xintai firm came to Hankou in 1866 to trade tea. A five-storey Classical building replaced its brick tea factory on this site.",
+          "refs": [
+            "S13",
+            "S19"
+          ]
+        },
+        "floors": {
+          "zh": "现存新泰大楼共五层。",
+          "en": "The present Xintai Building has five storeys.",
+          "refs": [
+            "S13",
+            "S19"
+          ]
+        }
+      },
+      "lng": 114.3016,
+      "lat": 30.584767,
+      "photos": [
+        {
+          "url": "/static/real_photos/xintai_1.jpg",
+          "source_label": "Commons · Windmemories · CC BY-SA 4.0",
+          "caption": "新泰大楼街角",
+          "source_url": "https://commons.wikimedia.org/wiki/File:20240622_Former_Office_Building_of_Asiatic_Trading_Co.,_Ltd._01.jpg"
+        },
+        {
+          "url": "/static/real_photos/xintai_2.jpg",
+          "source_label": "Commons · Saigyouji-Noriko · CC BY-SA 4.0",
+          "caption": "沿江一侧俯瞰",
+          "source_url": "https://commons.wikimedia.org/wiki/File:20240519-%E6%96%B0%E6%B3%B0%E5%A4%A7%E6%A5%BC-%E6%80%BB%E8%A7%88.png"
+        },
+        {
+          "url": "/static/real_photos/xintai_3.jpg",
+          "source_label": "Commons · Windmemories · CC BY-SA 4.0",
+          "caption": "文物保护标志",
+          "source_url": "https://commons.wikimedia.org/wiki/File:20240622_Former_Office_Building_of_Asiatic_Trading_Co.,_Ltd._02.jpg"
+        }
+      ]
+    },
+    {
+      "id": "yuantai",
+      "zh": "黎黄陂路街头博物馆（俄国巡捕房旧址）",
+      "en": "Lihuangpi Road · Yuantai Building",
+      "aliases": [
+        "黎黄陂路街头博物馆",
+        "黎黄陂路",
+        "俄国巡捕房旧址",
+        "汉口俄租界巡捕房旧址",
+        "俄租界巡捕房旧址",
+        "俄国巡捕房",
+        "源泰洋行旧址",
+        "源泰洋行",
+        "那克伐申公馆",
+        "Lihuangpi Road Street Museum",
+        "Li Huangpi Road Street Museum",
+        "Lihuangpi Road",
+        "Russian Police Station",
+        "Russian Concession Police Station",
+        "Yuantai Trading House",
+        "Yuantai Building",
+        "Yuantai"
+      ],
+      "year": 1902,
+      "year_label": {
+        "zh": "1902",
+        "en": "1902"
+      },
+      "art": 7,
+      "facts": {
+        "year": {
+          "zh": "黎黄陂路8号这栋建筑建成于1902年。此处年代仅指源泰洋行旧址。",
+          "en": "The building at 8 Lihuangpi Road dates to 1902. This date applies to the Yuantai building only.",
+          "refs": [
+            "S01",
+            "S13"
+          ]
+        },
+        "location": {
+          "zh": "武汉市江岸区黎黄陂路8号，靠近洞庭街。街头博物馆指的是沿路建筑群，本点讲解其中这一栋。",
+          "en": "8 Lihuangpi Road near Dongting Street, Jiang’an District, Wuhan. The street museum spans multiple buildings. This stop focuses on one of them.",
+          "refs": [
+            "S01",
+            "S13",
+            "S21"
+          ]
+        },
+        "style": {
+          "zh": "文艺复兴晚期风格的砖木建筑。主体两层，侧面设三层塔楼，二楼窗上可见半圆券拱。",
+          "en": "A late Renaissance-style brick-and-timber building with two main storeys, a three-storey side tower and round arches above the upper windows.",
+          "refs": [
+            "S13"
+          ]
+        },
+        "protection": {
+          "zh": "区名录现登记为“源泰洋行旧址（原俄国巡捕房）”，2021年公布为湖北省文物保护单位。",
+          "en": "Provincially protected since 2021 under the name Yuantai Trading House. The district register retains the older Russian police station label in parentheses.",
+          "refs": [
+            "S01",
+            "S14"
+          ]
+        },
+        "guide": {
+          "zh": "黎黄陂路8号，一楼门楣是三角形，二楼窗上却是半圆的拱。找“俄国巡捕房”的人和找“源泰洋行”的人，都会走到这儿。你猜，光凭旧名能断定这里办过什么事吗？",
+          "en": "At 8 Lihuangpi Road, triangular lintels sit below round arches. An old listing calls this the Russian police station, while the district register says Yuantai. How much can an old name tell us?",
+          "refs": [
+            "S01",
+            "S13",
+            "S14"
+          ]
+        },
+        "story": {
+          "zh": "“俄国巡捕房”是旧登记名称。区名录现用“源泰洋行旧址”。《汉口五国租界》将此处记为俄国茶商的那克伐申公馆，仅凭旧称无法认定这里的警务活动。",
+          "en": "The Russian police station is an older listing name. The district now uses Yuantai Trading House. The book The Five Concessions of Hankou identifies the house with a Russian tea merchant. The earlier label alone does not establish police activity here.",
+          "refs": [
+            "S01",
+            "S13",
+            "S14"
+          ]
+        }
+      },
+      "lng": 114.300959,
+      "lat": 30.587007,
+      "photos": [
+        {
+          "url": "/static/real_photos/yuantai_1.jpg",
+          "source_label": "Commons · Windmemories · CC BY-SA 4.0",
+          "caption": "源泰洋行临街一侧",
+          "source_url": "https://commons.wikimedia.org/wiki/File:20240622_Police_Station_of_the_Russian_Concession_of_Hankou.jpg"
+        },
+        {
+          "url": "/static/real_photos/yuantai_2.jpg",
+          "source_label": "Commons · Saigyouji-Noriko · CC BY-SA 4.0",
+          "caption": "黎黄陂路转角全貌",
+          "source_url": "https://commons.wikimedia.org/wiki/File:20240526-%E4%BF%84%E7%A7%9F%E7%95%8C%E5%B7%A1%E6%8D%95%E6%88%BF%E6%97%A7%E5%9D%80-%E6%80%BB%E8%A7%88.png"
+        },
+        {
+          "url": "/static/real_photos/yuantai_3.jpg",
+          "source_label": "Commons · Towerman · CC BY-SA 3.0",
+          "caption": "旧称巡捕房的标牌",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%E4%BF%84%E5%9B%BD%E5%B7%A1%E6%8D%95%E6%88%BF%E6%97%A7%E5%9D%80.JPG"
+        }
+      ]
+    },
+    {
+      "id": "huiluo",
+      "zh": "汉口惠罗公司旧址",
+      "en": "Former Huiluo Company Building",
+      "aliases": [
+        "英商惠罗公司旧址",
+        "惠罗公司旧址",
+        "惠罗公司",
+        "惠罗大楼",
+        "汉口惠罗公司",
+        "Huiluo Company",
+        "Huiluo Building",
+        "Hui Luo Company",
+        "Whiteaway Laidlaw",
+        "Whiteaway Laidlaw and Co",
+        "Huiluo"
+      ],
+      "year": 1920,
+      "year_label": {
+        "zh": "1920",
+        "en": "1920"
+      },
+      "art": 8,
+      "facts": {
+        "year": {
+          "zh": "武汉市第十批优秀历史建筑保护目录标注的建筑年代是1920年。另有报道记作1915年，导览采用市政府目录。",
+          "en": "The municipal architecture register dates it to 1920. A separate press account gives 1915. This guide follows the municipal register.",
+          "refs": [
+            "S15",
+            "S20"
+          ]
+        },
+        "location": {
+          "zh": "武汉市江岸区黎黄陂路7号。",
+          "en": "7 Lihuangpi Road, Jiang’an District, Wuhan.",
+          "refs": [
+            "S15"
+          ]
+        },
+        "style": {
+          "zh": "报道将其归为晚期复古主义风格。修缮时，原本被封闭的外廊重新敞开。",
+          "en": "The building is described as late Revival in style. Its enclosed verandas were reopened during restoration.",
+          "refs": [
+            "S20",
+            "S16"
+          ]
+        },
+        "protection": {
+          "zh": "武汉市第十批优秀历史建筑。此项为历史建筑保护目录登记，不能直接换算为文物保护单位级别。",
+          "en": "Listed in Wuhan’s tenth batch of Outstanding Historic Buildings. This designation is separate from the graded cultural relics register.",
+          "refs": [
+            "S15"
+          ]
+        },
+        "guide": {
+          "zh": "黎黄陂路7号这道外廊，以前有段时间是封着的。英商惠罗公司的这栋楼修缮时，才把外廊重新打开。你想先听这次修缮，还是听听这栋楼为什么有两个建造年份？",
+          "en": "The veranda at 7 Lihuangpi Road was once closed in. Restoration opened it up again. Would you like to hear about the British firm that used the building or the two dates given for it?",
+          "refs": [
+            "S15",
+            "S16"
+          ]
+        },
+        "story": {
+          "zh": "这栋楼曾属英商惠罗公司。修缮恢复了被封闭的外廊，市政府将其列入优秀历史建筑保护目录。",
+          "en": "This building was associated with the British firm Whiteaway, Laidlaw & Co. Restoration reopened its verandas. The city lists it as an Outstanding Historic Building.",
+          "refs": [
+            "S13",
+            "S15",
+            "S16"
+          ]
+        }
+      },
+      "lng": 114.300283,
+      "lat": 30.586846,
+      "photos": [
+        {
+          "url": "/static/real_photos/huiluo_1.jpg",
+          "source_label": "Commons · Windmemories · CC BY-SA 4.0",
+          "caption": "惠罗公司转角与穹顶",
+          "source_url": "https://commons.wikimedia.org/wiki/File:20240622_Former_Office_of_Whiteaway,_Laidlaw_%26_Co._Ltd._in_Hankou.jpg"
+        },
+        {
+          "url": "/static/real_photos/huiluo_2.jpg",
+          "source_label": "Commons · Towerman · CC BY-SA 3.0",
+          "caption": "街角旧貌",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%E6%83%A0%E7%BD%97%E5%85%AC%E5%8F%B8%E6%97%A7%E5%9D%80.JPG"
+        },
+        {
+          "url": "/static/real_photos/huiluo_3.jpg",
+          "source_label": "Commons · Towerman · CC BY-SA 3.0",
+          "caption": "墙面铭牌",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%E6%83%A0%E7%BD%97%E5%85%AC%E5%8F%B8%E6%97%A7%E5%9D%802.JPG"
+        }
+      ]
+    },
+    {
+      "id": "salt",
+      "zh": "汉口盐业银行大楼",
+      "en": "Hankou Salt Bank Building",
+      "aliases": [
+        "汉口盐业银行",
+        "盐业银行大楼",
+        "盐业银行",
+        "盐业银行汉口分行",
+        "Salt Industry Bank Building",
+        "Salt Industry Bank",
+        "Salt Bank Building",
+        "Salt Bank",
+        "Yien Yieh Commercial Bank",
+        "Yien Yieh Bank",
+        "Hankou Salt Bank",
+        "Yanye Bank"
+      ],
+      "year": 1926,
+      "year_label": {
+        "zh": "1926",
+        "en": "1926"
+      },
+      "art": 9,
+      "facts": {
+        "year": {
+          "zh": "省、区文保名录均以1926年为建筑年代。该年是兴建年份，整栋最终竣工日期暂无确切资料。",
+          "en": "The provincial and district registers date the building to 1926, the year construction began. A precise date of final completion is not verified here.",
+          "refs": [
+            "S01",
+            "S17",
+            "S13"
+          ]
+        },
+        "location": {
+          "zh": "武汉市江岸区中山大道988号，北京路口。",
+          "en": "988 Zhongshan Avenue at Beijing Road, Jiang’an District, Wuhan.",
+          "refs": [
+            "S01",
+            "S18"
+          ]
+        },
+        "style": {
+          "zh": "欧洲古典主义风格，采用钢筋混凝土结构。",
+          "en": "European Classical architecture with a reinforced-concrete structure.",
+          "refs": [
+            "S13",
+            "S18"
+          ]
+        },
+        "protection": {
+          "zh": "湖北省文物保护单位，2008年公布。",
+          "en": "A provincial-level protected heritage site in Hubei, listed in 2008.",
+          "refs": [
+            "S01",
+            "S17"
+          ]
+        },
+        "guide": {
+          "zh": "中山大道北京路口这家银行，外头是欧洲古典样式，里面用的是钢筋混凝土。1926年开始盖楼。说到盐业银行，老资料里常提的“北四行”，你还知道另外哪几家？",
+          "en": "At Beijing Road, the Salt Bank has a European Classical exterior and a reinforced concrete structure. Work began in 1926. Can you name the other three of the Northern Four Banks?",
+          "refs": [
+            "S13",
+            "S17",
+            "S18"
+          ]
+        },
+        "story": {
+          "zh": "盐业银行与金城银行、中南银行、大陆银行合称“北四行”。汉口分行设在中山大道北京路口。",
+          "en": "The Salt Bank was one of the Northern Four Banks, alongside Jincheng, Zhongnan and Dalu. Its Hankou branch stood at Zhongshan Avenue and Beijing Road.",
+          "refs": [
+            "S13"
+          ]
+        }
+      },
+      "lng": 114.294564,
+      "lat": 30.585535,
+      "photos": [
+        {
+          "url": "/static/real_photos/salt_1.jpg",
+          "source_label": "Commons · Towerman · CC BY-SA 3.0",
+          "caption": "盐业银行全貌",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%E5%8E%9F%E6%B1%89%E5%8F%A3%E7%9B%90%E4%B8%9A%E9%93%B6%E8%A1%8C%E5%A4%A7%E6%A5%BC.JPG"
+        },
+        {
+          "url": "/static/real_photos/salt_2.jpg",
+          "source_label": "Commons · Towerman · CC BY-SA 3.0",
+          "caption": "仰看立面",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%E5%8E%9F%E6%B1%89%E5%8F%A3%E7%9B%90%E4%B8%9A%E9%93%B6%E8%A1%8C%E5%A4%A7%E6%A5%BC3.JPG"
+        },
+        {
+          "url": "/static/real_photos/salt_3.jpg",
+          "source_label": "Commons · Towerman · CC BY-SA 3.0",
+          "caption": "旧址标牌",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%E5%8E%9F%E6%B1%89%E5%8F%A3%E7%9B%90%E4%B8%9A%E9%93%B6%E8%A1%8C%E5%A4%A7%E6%A5%BC2.JPG"
+        }
+      ]
+    }
+  ]
+}

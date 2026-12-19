@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="zh-CN">
+<script src="http://127.0.0.1:8000/api/voice-polyfill.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>知序 · 企业 AI 转型快速诊断</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6fa;color:#17264b;font:15px/1.75 "Microsoft YaHei",sans-serif;overflow-wrap:anywhere}header{background:white;border-bottom:1px solid #e3e6ee}nav,main{width:min(1120px,92%);margin:auto}nav,.row,.links{display:flex;gap:12px;align-items:center;flex-wrap:wrap}nav{min-height:76px}nav strong{font-size:21px;letter-spacing:2px;margin-right:auto}nav strong b,.bot{display:inline-grid;place-items:center;color:white;background:#334ac0;border-radius:12px;width:39px;height:39px;margin-right:10px}button,a,input{font:inherit;color:inherit}button,a{border:1px solid #dbe0ee;cursor:pointer;background:white;padding:9px 17px;border-radius:9px;text-decoration:none;transition:.15s}button:hover,a:hover,.selected,nav .active{color:#334ac0;border-color:#6278de;background:#eff2ff}nav button{border:0;color:#53607a;font-size:14px}.primary,.primary:hover{background:#364fc7;color:white;border-color:#364fc7}.primary:hover{background:#243999}main{padding:35px 0 70px}.row{justify-content:space-between}h1,h2,h3,p{margin:0 0 14px}h1{font-size:32px;letter-spacing:1px}h2{font-size:21px}small,.muted{color:#67738b;font-size:13px}.tag{color:#334ac0;font:bold 12px/2 monospace;letter-spacing:2px}.card,details{background:white;border:1px solid #e1e5ef;border-radius:18px;padding:28px;box-shadow:0 5px 18px #233c7305;margin:16px 0}.layout{display:grid;grid-template-columns:1fr 310px;gap:22px}.side{background:#182b5c;color:white;overflow:hidden;position:relative}.side small{color:#bdcdf2}.side p{border-top:1px solid #ffffff25;padding-top:14px;margin-top:15px}.side b{color:#8adbd4;margin-right:11px}.bar{background:#ebedf6;height:7px;border-radius:6px;overflow:hidden;margin:10px 0 24px}.bar i{display:block;background:#4963db;height:100%}.bubble{background:#f0f3fa;border-radius:3px 16px 16px 16px;padding:14px 18px;display:inline-block;max-width:90%}.mine{background:#354fc4;color:white;display:block;width:fit-content;margin:10px 0 18px auto;border-radius:15px 3px 15px 15px}.choices{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.choices button{border-radius:24px;font-size:14px}.history{max-height:165px;overflow:auto;font-size:13px}.entry{display:flex;gap:10px;margin:20px 0 10px}input{min-width:0;flex:1;border:1px solid #d5daea;border-radius:10px;padding:12px}input:focus{outline:2px solid #8a9df6}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid .card{margin:0;padding:22px}.grid h3{min-height:64px;margin-top:12px}.links a,.links button{font-size:13px;padding:7px 12px}.warn{padding:17px;background:#fff8e9;color:#875315;border:1px solid #e9b24d;border-radius:12px;margin:20px 0}.chart{display:grid;grid-template-columns:40% 1fr;align-items:center}.chart svg{width:100%;max-height:330px}.chart .bar{margin:4px 0 8px}.scroll{overflow:auto}table{width:100%;min-width:610px;text-align:left;border-collapse:collapse;margin-bottom:18px}th,td{padding:13px;border-bottom:1px solid #dee4ef}th{background:#edf1fa}summary{font-size:17px;font-weight:bold;cursor:pointer;color:#324cb7}details p{margin-top:12px}footer{text-align:center;padding:15px;color:#73829b;font-size:12px}#status{background:#243974;color:white;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:12px 24px;border-radius:20px}#status:empty{display:none}
+.exec-hero{position:relative;border-radius:22px;overflow:hidden;padding:30px 32px;color:#fff;margin-bottom:20px;background:linear-gradient(125deg,rgba(15,23,54,0.88) 0%,rgba(24,43,92,0.78) 55%,rgba(15,23,42,0.92) 100%),url('/static/assets/hero_zhixu_boardroom.png') center/cover no-repeat;border:1px solid rgba(99,130,246,0.35);box-shadow:0 20px 44px rgba(15,23,54,0.22)}
+.exec-hero h1,.exec-hero h2{color:#fff;margin:0 0 8px}
+.kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.kpi-tile{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);backdrop-filter:blur(10px);border-radius:14px;padding:14px 16px;animation:fadeSlide .45s ease both}
+.kpi-tile small{color:#bfdbfe;display:block;font-size:12px}
+.kpi-tile strong{display:block;font:700 24px/1.2 Georgia,sans-serif;color:#fff;margin-top:4px}
+.kpi-tile b{color:#67e8f9}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.portrait-grid{display:grid;grid-template-columns:360px 1fr;gap:20px;align-items:stretch}
+.visual-card{border-radius:16px;overflow:hidden;position:relative;background:#0f172a;border:1px solid #cbd5e1;min-height:240px;display:flex;flex-direction:column;justify-content:flex-end}
+.visual-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.88;transition:transform .45s ease}
+.visual-card:hover img{transform:scale(1.04)}
+.visual-card .vcap{position:relative;z-index:2;padding:24px 16px 14px;background:linear-gradient(180deg,transparent,rgba(11,17,36,0.94));color:#fff;font-size:13px}
+.topo-svg{width:100%;height:220px;background:linear-gradient(135deg,#0f1c3f,#162a5c);border-radius:14px;margin-bottom:14px;display:block}
+.pulse-node{animation:nodePulse 2.4s ease-in-out infinite}
+@keyframes nodePulse{0%,100%{opacity:.75}50%{opacity:1}}
+.quote-sim{background:linear-gradient(135deg,#0f1c3f,#1b2f66);color:#fff;border-radius:18px;padding:24px;margin:18px 0;border:1px solid rgba(99,130,246,0.35)}
+.quote-sim h2,.quote-sim h3{color:#fff}
+.quote-sim .qbtn{background:rgba(255,255,255,0.08);color:#e2e8f0;border:1px solid rgba(255,255,255,0.22);border-radius:10px;padding:8px 14px;font-size:13px}
+.quote-sim .qbtn.on{background:#38bdf8;color:#0b1120;border-color:#38bdf8;font-weight:700}
+.qbar-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;align-items:center}
+.qbar-row{margin-bottom:10px}
+.qbar-track{height:10px;background:rgba(255,255,255,0.12);border-radius:99px;overflow:hidden;margin-top:4px}
+.qbar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#38bdf8,#818cf8,#fbbf24);transition:width .35s ease}
+@media(max-width:800px){.kpi-strip,.portrait-grid,.qbar-wrap{grid-template-columns:1fr}.layout,.grid,.chart{grid-template-columns:1fr}nav{gap:2px;padding:10px 0}nav strong{width:100%}nav button{padding:7px;font-size:12px}.card,details{padding:18px}h1{font-size:25px}.side{display:none}.grid h3{min-height:0}main{padding-top:20px}.entry button{padding:8px}.bot{display:none}.bubble{max-width:100%}}
+</style>
+<header><nav><strong><b>◈</b>知序 <small>企业 AI 顾问</small></strong><button onclick="start()">新建诊断访谈</button><button onclick="library()">行业样例报告库 · 3</button><button onclick="rules()">合规红线说明</button></nav></header>
+<main></main><div id="status" role="status"></div>
+<script>
+const main=document.querySelector('main'), msg=document.querySelector('#status')
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+let samples=[],answers={},busy=false,question,historyRows=[],selection=[],companyPortrait=null
+const labels=['企业名称与行业','团队规模','业务瓶颈','现有系统','数据基础','试点预算','部署要求','交付周期','业务追问']
+function active(i){document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('active',i===j));scrollTo(0,0)}
+async function api(url,body){
+ const res=await fetch('/api/'+url,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})
+ if(!res.ok)throw Error('请求失败，请检查输入长度或重新诊断')
+ return res.json()
+}
+async function run(fn){
+ if(busy)return
+ busy=true;msg.textContent='正在分析，请稍候…'
+ document.querySelector('header').inert=main.inert=true
+ try{await fn();msg.textContent=''}catch(e){msg.textContent=e.message;setTimeout(()=>msg.textContent='',4000)}
+ finally{busy=false;document.querySelector('header').inert=main.inert=false}
+}
+function start(){companyPortrait=null;run(async()=>{if(!samples.length)samples=await api('samples');await next({})})}
+function startVoiceInput(btn){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){msg.textContent='当前浏览器不支持语音输入，请使用 Edge/Chrome 浏览器';setTimeout(()=>msg.textContent='',3500);return}
+  const rec = new SR();
+  rec.lang = 'zh-CN'; rec.interimResults = false; rec.maxAlternatives = 1;
+  btn.textContent = '🔴 正在聆听...'; btn.disabled = true;
+  rec.onresult = e => {
+    const txt = (e.results[0] && e.results[0][0] && e.results[0][0].transcript) || '';
+    const inp = main.querySelector('.entry input');
+    if(inp && txt){ inp.value = (inp.value ? inp.value + ' ' : '') + txt; inp.focus(); }
+  };
+  rec.onerror = () => { msg.textContent = '未识别到清晰语音，请重试'; setTimeout(()=>msg.textContent='',2800); };
+  rec.onend = () => { btn.textContent = '🎤 语音输入'; btn.disabled = false; };
+  rec.start();
+}
+async function runCompanyMcp(){
+  const inp = main.querySelector('.entry input');
+  const cname = (inp && inp.value.trim()) || '';
+  if(!cname){msg.textContent='请先输入或语音说出企业名称（如：北海强盛集团）';setTimeout(()=>msg.textContent='',3000);if(inp)inp.focus();return}
+  run(async()=>{
+    const res = await api('company/research',{company_name:cname});
+    if(!res.ok) throw Error(res.error || '背调查询失败');
+    companyPortrait = res.portrait;
+    // Auto-fill Q1 (company + industry) & Q2 (estimated scale) so flow stays ultra-concise!
+    const prefilled = {
+      company_and_industry: `${companyPortrait.company_name} · ${companyPortrait.industry_category}（${companyPortrait.sub_sector}）`,
+      team_size: companyPortrait.estimated_scale,
+    };
+    await next(prefilled);
+  });
+}
+function demo(){run(async()=>{let a={...samples[0].answers};delete a.follow_up;await next(a)})}
+async function next(data){
+ const result=await api('interview',data)
+ if(result.report)return show(result.report)
+ active(0);answers=result.answers;question=result.question;selection=[]
+ const n=result.number
+ // Dynamically adapt Q3 bottlenecks and Q9 follow-up to the researched company's real domestic industry!
+ let qText = question.text;
+ let qOptions = question.options || [];
+ if(companyPortrait){
+   if(question.id === 'core_bottleneck' && companyPortrait.tailored_bottlenecks && companyPortrait.tailored_bottlenecks.length){
+     qText = `已识别「${companyPortrait.company_name}」归属【${companyPortrait.industry_category} · ${companyPortrait.sub_sector}】，请选择 1–2 项最痛的业务瓶颈`;
+     qOptions = companyPortrait.tailored_bottlenecks;
+   } else if(question.id === 'follow_up' && companyPortrait.tailored_follow_up){
+     qText = companyPortrait.tailored_follow_up;
+   }
+ }
+ const portraitCard = companyPortrait ? `<div style="background:#f8faff;border:1px solid #c7d2fe;border-left:4px solid #364fc7;border-radius:12px;padding:14px 16px;margin-bottom:16px;font-size:13px;">
+   <div class="row" style="margin-bottom:6px;"><b style="color:#1e3a8a;">🏢 MCP 企业背调档案 · ${esc(companyPortrait.company_name)}</b><span class="tag" style="background:#e0e7ff;padding:2px 8px;border-radius:99px;">${esc(companyPortrait.industry_category)} · ${esc(companyPortrait.claim_state)}</span></div>
+   <div style="color:#334155;margin-bottom:6px;"><b>历史与全貌：</b>${esc(companyPortrait.history_overview)}</div>
+   <div style="color:#334155;margin-bottom:6px;"><b>业务细分：</b>${companyPortrait.business_segments.map(x=>`<span style="display:inline-block;background:#eef2ff;color:#3730a3;padding:1px 8px;border-radius:6px;margin:2px 4px 2px 0;">${esc(x)}</span>`).join('')}　｜　<b>规模预判：</b>${esc(companyPortrait.estimated_scale)}</div>
+   ${(companyPortrait.web_sources||[]).length ? `<div class="muted">公开信源（强盛 V4.0 核验口径）：${companyPortrait.web_sources.slice(0,3).map(s=>`<a href="${esc(s.url)}" target="_blank" style="padding:0;border:0;background:none;color:#364fc7;margin-right:10px;">${esc(s.title.slice(0,22))}↗</a>`).join('')}</div>` : ''}
+ </div>` : '';
+ main.innerHTML=`<div class="exec-hero" style="padding:24px 28px;"><div class="row"><div><div class="tag" style="color:#67e8f9;">ZHIXU AI · MCP + QIANGSHENG V4.0 EXECUTIVE CONSOLE</div><h1 style="font-size:28px;">企业 AI 转型快速诊断与智能背调</h1><p style="margin:0;color:#dbeafe;font-size:13.5px;">输入企业名称或语音口述，自动联网查历史沿革与业务细分，动态定制行业追问，直出企业动态画像与实施报价看板。</p></div><button onclick="demo()" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.3);">✧ 一键填入演示案例</button></div></div>
+ <div class="layout"><section class="card"><div class="row"><b>诊断访谈</b><small>第 ${n} / 9 问（已接入强盛V4.0背调MCP · 语音可用）</small></div><div class="bar"><i style="width:${n/9*100}%"></i></div>
+ ${portraitCard}
+ <div class="history">${Object.values(answers).map((v,i)=>'<span class="muted">'+labels[i]+'</span><div class="bubble mine">'+esc(v)+'</div>').join('')}</div>
+ <span class="bot">AI</span><div class="bubble"><b>${n===1?'您好！输入企业名称，可一键调用 MCP 全网背调并自动匹配行业问题：':labels[n-1]}</b><br>${esc(qText)}${n===9?'':'？'}</div>
+ <div class="choices">${qOptions.map((s,i)=>`<button onclick="pick(${i},this)">${esc(s)}</button>`).join('')}</div>
+ <small>${n===3?'可选 1–2 项，第一项优先（已按行业自动定制选项）。':'可点选、打字或点击 🎤 语音输入。'} 请勿填写客户隐私或商业机密。</small>
+ <form class="entry"><input maxlength="180" aria-label="回答" placeholder="${n===1?'输入企业全称（如 北海强盛集团 / 蜜雪冰城），点右侧 MCP 自动背调':'输入回答或点击麦克风语音回答'}"><button type="button" onclick="startVoiceInput(this)" title="中文实时语音输入">🎤 语音输入</button>${n===1?'<button type="button" class="primary" style="background:#0f766e;border-color:#0f766e;" onclick="runCompanyMcp()">🌐 MCP自动背调</button>':''}<button class="primary">${n===9?'生成报告':'下一问 →'}</button></form>
+ <div class="row">${n>1?'<button onclick="back()">上一问</button>':'<small>支持 MCP 自动查企业历史/业务细分/行业分类，精简追问直出企业画像</small>'}${n===9?'<button onclick="submitAnswer(true)">跳过并生成报告</button>':''}</div></section>
+ <aside class="card side" style="padding:0;overflow:hidden;"><div style="position:relative;height:150px;"><img src="/static/assets/visual_enterprise_portrait.png" style="width:100%;height:100%;object-fit:cover;display:block;" alt="数字企业全景架构"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,43,92,0.15),#182b5c);"></div></div><div style="padding:18px 22px 24px;"><small>MCP + QIANGSHENG V4.0</small><h2>您将获得的动态看板</h2>
+ <p><b>01</b>动态企业全景画像<br><small>自动查询历史沿革、业务细分与拓扑关系</small></p><p><b>02</b>行业专属精准追问<br><small>跳过无关问题，支持语音交互快速访谈</small></p><p><b>03</b>交互式报价与落地看板<br><small>公有云/混合云/私有化实时报价对比，严守零ROI承诺红线</small></p><small>MCP 端点：POST /mcp</small></div></aside></div>`
+ question = {...question, options: qOptions};
+ const h=main.querySelector('.history');h.scrollTop=h.scrollHeight
+ main.querySelector('form').onsubmit=e=>{e.preventDefault();submitAnswer(false)}
+ cards()
+}
+function pick(i,b){
+ const v=question.options[i]
+ selection=selection.includes(v)?selection.filter(x=>x!==v):question.id==='core_bottleneck'?[...selection,v].slice(-2):[v]
+ main.querySelectorAll('.choices button').forEach(x=>x.classList.toggle('selected',selection.includes(x.textContent)))
+}
+function submitAnswer(skip){
+ const input=main.querySelector('input'),value=[...selection,input.value.trim()].filter(Boolean).join(' · ')
+ if(!skip&&!value){input.focus();return}
+ run(()=>next({...answers,[question.id]:skip?'':value}))
+}
+function back(){run(()=>next(Object.fromEntries(Object.entries(answers).slice(0,-1))))}
+function links(id,short=false){return `<div class="links"><a href="/api/report/${id}/download/md">下载 ${short?'MD':'Markdown'}</a><a class="primary" href="/api/report/${id}/download/pdf">下载 PDF</a></div>`}
+function cards(){
+ main.insertAdjacentHTML('beforeend','<h2 style="margin-top:25px">行业样例报告 <small>虚构企业 · 3 份</small></h2><div class="grid">'+samples.map(({answers:a,report_id:id},i)=>`<section class="card"><span class="tag">0${i+1} / ${esc(a.company_and_industry.split(' · ')[1])}</span><h3>${esc(a.company_and_industry.split(' · ')[0])}</h3><p class="muted">${esc(a.team_size.split(' · ')[1])} · ${esc(a.core_bottleneck)}</p><p><button onclick="preview('${id}')">预览完整报告 →</button></p>${links(id,true)}</section>`).join('')+'</div>')
+}
+function library(){active(1);main.innerHTML='<div class="tag">CASE LIBRARY</div>';cards()}
+function rules(){active(2);main.innerHTML='<h1>合规红线说明</h1><section class="card"><h2>用试点数据判断成效</h2><div class="warn">诊断只提供实施投入与工期估算，不承诺营收、成本改善或投资回报。</div><p>系统检查访谈和模型输出，发现收益担保措辞时会替换相关字段。建议以历史工单建立基线，再比较试点结果。</p><p>仅预设分类可用于模型分析。私有化或未明确允许云处理时使用本地规则。临时报告仅保留在当前服务内存，请及时下载。</p></section>'}
+function preview(id){run(async()=>show(await api('report/'+id)))}
+function table(rows){return '<div class="scroll"><table><tr>'+Object.keys(rows[0]).map(k=>'<th>'+esc(k)+'</th>').join('')+'</tr>'+rows.map(row=>'<tr>'+Object.values(row).map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</table></div>'}
+function radar(ds){
+ function pt(i,r){let a=i*Math.PI*.4-Math.PI/2;return [170+r*Math.cos(a),145+r*Math.sin(a)]}
+ const poly=s=>'<polygon points="'+ds.map((d,i)=>pt(i,s||d.score).join(',')).join(' ')+'" stroke="'+(s?'#cbd5eb':'#394fcc')+'" fill="'+(s?'none':'#536ada40')+'"/>'
+ return '<svg viewBox="0 0 340 290">'+[20,40,60,80,100,0].map(poly).join('')+ds.map((d,i)=>{let [x,y]=pt(i,128);return `<text x="${x}" y="${y}" text-anchor="middle" font-size="12" fill="#293962">${['流程','数据','团队','集成','安全'][i]} ${d.score}</text>`}).join('')+'</svg>'
+}
+let simDeploy='cloud', simScope='p0p1';
+function renderQuoteSim(){
+  const deployMap = {
+    cloud:  { name:'公有云 API 轻量试点', dev:6,  infra:0.6, hw:0,  weeks:'3–5 周', note:'按 Token/调用量计费，上线最快，需做敏感字段脱敏' },
+    hybrid: { name:'混合云（核心脱敏+云端推理）', dev:12, infra:1.2, hw:4,  weeks:'6–8 周', note:'内部知识库留本地，非敏推理走云端，平衡成本与安全' },
+    private:{ name:'全私有化本地算力部署', dev:18, infra:0.4, hw:16, weeks:'8–12 周', note:'数据完全不出内网，一次性采购推理服务器/GPU，运维可控' }
+  };
+  const scopeMult = { p0: {name:'仅 P0 首选单点验证', mult:0.65}, p0p1: {name:'P0 + P1 双场景组合', mult:1.0}, all: {name:'三项体系化协同落地', mult:1.45} };
+  const d = deployMap[simDeploy], s = scopeMult[simScope];
+  const devCost = Math.round(d.dev * s.mult * 10) / 10;
+  const hwCost = Math.round(d.hw * (simScope==='all'?1.2:1.0) * 10) / 10;
+  const apiYr = Math.round(d.infra * 12 * s.mult * 10) / 10;
+  const totalLow = Math.round((devCost + hwCost + apiYr * 0.5) * 0.85);
+  const totalHigh = Math.round((devCost + hwCost + apiYr) * 1.15);
+  const maxV = Math.max(devCost, hwCost, apiYr, 1);
+  const box = document.getElementById('quoteSimOut');
+  if(!box) return;
+  box.innerHTML = `
+    <div>
+      <div style="font-size:13px;color:#93c5fd;margin-bottom:6px;">当前方案：<b>${d.name}</b> × <b>${s.name}</b></div>
+      <div style="font:700 32px/1.2 Georgia,sans-serif;color:#fde68a;margin-bottom:6px;">¥${totalLow}万 – ¥${totalHigh}万 <small style="font-size:13px;color:#cbd5e1;font-weight:400;">（首年估算总投入 · 工期 ${d.weeks}）</small></div>
+      <div style="font-size:12.5px;color:#cbd5e1;line-height:1.6;">${d.note}。注：以上仅为工程实施与算力投入报价参考，不构成任何营收增长或投资回报率承诺。</div>
+    </div>
+    <div>
+      <div class="qbar-row"><div class="row" style="font-size:12.5px;"><span>实施开发与系统集成费</span><b>¥${devCost} 万</b></div><div class="qbar-track"><div class="qbar-fill" style="width:${Math.min(100,devCost/maxV*100)}%"></div></div></div>
+      <div class="qbar-row"><div class="row" style="font-size:12.5px;"><span>私有化硬件 / 安全网关投入</span><b>¥${hwCost} 万</b></div><div class="qbar-track"><div class="qbar-fill" style="width:${Math.min(100,hwCost/maxV*100)}%"></div></div></div>
+      <div class="qbar-row"><div class="row" style="font-size:12.5px;"><span>年度模型算力 / API 预估费</span><b>¥${apiYr} 万/年</b></div><div class="qbar-track"><div class="qbar-fill" style="width:${Math.min(100,apiYr/maxV*100)}%"></div></div></div>
+    </div>`;
+  document.querySelectorAll('[data-dep]').forEach(b=>b.classList.toggle('on',b.dataset.dep===simDeploy));
+  document.querySelectorAll('[data-scp]').forEach(b=>b.classList.toggle('on',b.dataset.scp===simScope));
+}
+function setQuoteOpt(kind,val){ if(kind==='dep') simDeploy=val; else simScope=val; renderQuoteSim(); }
+
+function buildTopoSvg(p){
+  const segs = (p.business_segments||['核心主营','渠道交付','供应链协同']).slice(0,3);
+  return `<svg class="topo-svg" viewBox="0 0 680 220">
+    <defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#fbbf24"/></linearGradient></defs>
+    <line x1="340" y1="110" x2="120" y2="52" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4 4" opacity=".75"/>
+    <line x1="340" y1="110" x2="120" y2="168" stroke="#818cf8" stroke-width="1.8" stroke-dasharray="4 4" opacity=".75"/>
+    <line x1="340" y1="110" x2="560" y2="45" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="4 4" opacity=".75"/>
+    <line x1="340" y1="110" x2="560" y2="110" stroke="#34d399" stroke-width="1.8" stroke-dasharray="4 4" opacity=".75"/>
+    <line x1="340" y1="110" x2="560" y2="175" stroke="#f472b6" stroke-width="1.8" stroke-dasharray="4 4" opacity=".75"/>
+    <g class="pulse-node"><circle cx="340" cy="110" r="46" fill="url(#lg1)" opacity=".2"/><circle cx="340" cy="110" r="36" fill="#1e3a8a" stroke="#67e8f9" stroke-width="2.5"/></g>
+    <text x="340" y="106" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">${esc(p.company_name.slice(0,8))}</text>
+    <text x="340" y="124" text-anchor="middle" fill="#67e8f9" font-size="10">${esc(p.industry_category.slice(0,8))}</text>
+    <rect x="20" y="30" width="185" height="44" rx="10" fill="#172554" stroke="#38bdf8" stroke-opacity=".6"/><text x="112" y="49" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="700">细分赛道 · ${esc(p.claim_state)}</text><text x="112" y="65" text-anchor="middle" fill="#e2e8f0" font-size="11">${esc(p.sub_sector.slice(0,14))}</text>
+    <rect x="20" y="146" width="185" height="44" rx="10" fill="#172554" stroke="#818cf8" stroke-opacity=".6"/><text x="112" y="165" text-anchor="middle" fill="#c7d2fe" font-size="11" font-weight="700">组织规模预判</text><text x="112" y="181" text-anchor="middle" fill="#e2e8f0" font-size="11">${esc(p.estimated_scale.slice(0,15))}</text>
+    ${segs.map((sg,i)=>{const y=[24,89,154][i];const col=['#fbbf24','#34d399','#f472b6'][i];return `<rect x="470" y="${y}" width="192" height="42" rx="10" fill="#172554" stroke="${col}" stroke-opacity=".65"/><text x="566" y="${y+18}" text-anchor="middle" fill="${col}" font-size="10.5" font-weight="700">业务板块 0${i+1}</text><text x="566" y="${y+33}" text-anchor="middle" fill="#f8fafc" font-size="11">${esc(sg.slice(0,14))}</text>`}).join('')}
+  </svg>`;
+}
+
+function show(r){
+ active(-1)
+ const m=r.maturity_assessment,t=r.timeline_and_budget
+ const portraitSection = companyPortrait ? `<section class="card">
+   <div class="row" style="margin-bottom:14px;"><div><div class="tag">DYNAMIC ENTERPRISE PORTRAIT · QIANGSHENG V4.0</div><h2>🏢 动态企业背调全景画像</h2></div><span class="tag" style="background:#eef2ff;padding:4px 12px;border-radius:99px;">${esc(companyPortrait.industry_category)} · ${esc(companyPortrait.claim_state)}</span></div>
+   <div class="portrait-grid">
+     <div class="visual-card"><img src="/static/assets/visual_enterprise_portrait.png" alt="企业数字画像视觉"><div class="vcap"><b>${esc(companyPortrait.company_name)}</b><div style="margin-top:4px;color:#cbd5e1;">${esc(companyPortrait.sub_sector)} · ${esc(companyPortrait.estimated_scale)}</div></div></div>
+     <div>${buildTopoSvg(companyPortrait)}<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">
+       ${(companyPortrait.chapters||[]).map(ch=>`<div style="background:#f8faff;border:1px solid #e0e7ff;border-radius:12px;padding:12px;"><div class="row" style="margin-bottom:4px;"><b style="font-size:13.5px;">${esc(ch.title)}</b><small style="color:#364fc7;">${esc(ch.state)}</small></div><p class="muted" style="margin:0;font-size:12.5px;">${esc(ch.summary)}</p></div>`).join('')}
+     </div></div>
+   </div>
+ </section>` : '';
+
+ main.innerHTML=`
+ <div class="exec-hero">
+   <div class="row">
+     <div><div class="tag" style="color:#67e8f9;">EXECUTIVE AI DIAGNOSTIC DASHBOARD / ${esc(r.source)}</div><h1 style="font-size:30px;">${esc(r.company)}</h1><div style="color:#dbeafe;font-size:13.5px;">${companyPortrait ? esc(companyPortrait.industry_category + ' · ' + companyPortrait.sub_sector) : '企业 AI 转型成熟度与落地路线决策看板'}</div></div>
+     ${links(r.report_id)}
+   </div>
+   <div class="kpi-strip">
+     <div class="kpi-tile"><small>AI 成熟度综合得分</small><strong><b>${m.score}</b> / 100</strong></div>
+     <div class="kpi-tile"><small>当前数字化阶段</small><strong>${esc(m.level)}</strong></div>
+     <div class="kpi-tile"><small>建议首期落地工期</small><strong>${esc(t.total_weeks)}</strong></div>
+     <div class="kpi-tile"><small>首期实施预算估算</small><strong>${esc(t.total_budget_cny)}</strong></div>
+   </div>
+ </div>
+ <div class="warn"><b>合规免责声明　</b>${esc(r.disclaimer)}</div>
+ ${portraitSection}
+ <section class="card"><h2>诊断摘要</h2><p style="font-size:15.5px;">${esc(r.executive_summary)}</p></section>
+ <section class="card"><h2>五维 AI 成熟度可视化看板　<span style="color:#364fc7;">${m.score} / 100 · ${m.level}</span></h2><div class="chart">${radar(m.dimensions)}<div>${m.dimensions.map(d=>`<b>${d.name}　${d.score}</b><div class="bar"><i style="width:${d.score}%;transition:width .6s ease;"></i></div><p class="muted">${esc(d.basis)}</p>`).join('')}</div></div></section>
+ <section class="quote-sim">
+   <div class="row" style="margin-bottom:14px;">
+     <div><div class="tag" style="color:#67e8f9;">INTERACTIVE QUOTE & DEPLOYMENT SIMULATOR</div><h2 style="margin:0;">💰 交互式实施报价与部署方案测算器</h2></div>
+     <img src="/static/assets/visual_roadmap_budget.png" style="width:120px;height:66px;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,0.25);" alt="三阶段路线视觉" />
+   </div>
+   <div class="row" style="margin-bottom:10px;">
+     <span style="font-size:13px;color:#bfdbfe;">部署架构：</span>
+     <button type="button" class="qbtn on" data-dep="cloud" onclick="setQuoteOpt('dep','cloud')">☁️ 公有云 API 轻量试点</button>
+     <button type="button" class="qbtn" data-dep="hybrid" onclick="setQuoteOpt('dep','hybrid')">🔀 混合云（本地库+云推理）</button>
+     <button type="button" class="qbtn" data-dep="private" onclick="setQuoteOpt('dep','private')">🛡️ 全私有化本地部署</button>
+   </div>
+   <div class="row">
+     <span style="font-size:13px;color:#bfdbfe;">试点范围：</span>
+     <button type="button" class="qbtn" data-scp="p0" onclick="setQuoteOpt('scp','p0')">仅 P0 首选单点</button>
+     <button type="button" class="qbtn on" data-scp="p0p1" onclick="setQuoteOpt('scp','p0p1')">P0 + P1 组合落地</button>
+     <button type="button" class="qbtn" data-scp="all" onclick="setQuoteOpt('scp','all')">三项体系化建设</button>
+   </div>
+   <div class="qbar-wrap" id="quoteSimOut"></div>
+ </section>
+ <h2>优先落地方案（可展开核验技术栈与风险控制）</h2>${r.recommendations.map((x,i)=>`<details ${i?'':'open'}><summary>${x.priority}　${esc(x.name)}　${x.effort_days} / ${x.budget_range_cny}</summary>${['scenario','inputs_outputs','tech_stack','data_prerequisites','risk_and_mitigation'].map((k,j)=>'<p><b>'+['岗位场景','输入与交付','技术路径','数据准备','风险控制'][j]+'　</b>'+esc(x[k])+'</p>').join('')}<ol>${x.implementation_steps.map(s=>'<li>'+esc(s)+'</li>').join('')}</ol></details>`).join('')}
+ <section class="card"><h2>详细工期与预算拆解　${t.total_weeks} / ${t.total_budget_cny}</h2><p>${t.pricing_basis}</p>${table(t.effort_breakdown)}<h3>月度算力费用</h3><p>${t.runtime_cost_basis}</p><h3>公有云与私有化对比</h3>${table(t.cloud_vs_private_comparison)}</section><button onclick="library()">查看行业样例</button>`
+ renderQuoteSim();
+}
+start()
+</script><!-- SAIG_GLOBAL_PROGRESS_HUD -->
+<script>
+(function(){
+  if (window.__saigProgressInstalled) return;
+  window.__saigProgressInstalled = true;
+
+  const style = document.createElement('style');
+  style.textContent = `
+    #saig-top-bar{position:fixed;top:0;left:0;height:4px;width:0%;z-index:2147483647;background:linear-gradient(90deg,#06b6d4,#3b82f6,#f59e0b);box-shadow:0 0 12px rgba(56,189,248,.75);transition:width .25s ease,opacity .35s ease;opacity:0;pointer-events:none;}
+    #saig-hud{position:fixed;right:20px;bottom:20px;z-index:2147483646;min-width:300px;max-width:420px;background:rgba(15,23,42,.95);color:#f8fafc;border:1px solid rgba(56,189,248,.45);border-radius:14px;padding:13px 16px;box-shadow:0 16px 38px rgba(2,6,23,.45);font:13px/1.45 "Microsoft YaHei",system-ui,sans-serif;backdrop-filter:blur(10px);display:none;}
+    #saig-hud.show{display:block;animation:saigPop .18s ease;}
+    @keyframes saigPop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    #saig-hud .sh-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;}
+    #saig-hud .sh-title{font-weight:700;color:#e0f2fe;display:flex;align-items:center;gap:7px;}
+    #saig-hud .sh-spin{width:13px;height:13px;border:2px solid rgba(56,189,248,.3);border-top-color:#38bdf8;border-radius:50%;animation:saigSpin .75s linear infinite;display:inline-block;}
+    @keyframes saigSpin{to{transform:rotate(360deg)}}
+    #saig-hud .sh-pct{font:700 13px Consolas,monospace;color:#38bdf8;}
+    #saig-hud .sh-track{width:100%;height:7px;background:rgba(148,163,184,.2);border-radius:999px;overflow:hidden;margin-bottom:7px;}
+    #saig-hud .sh-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#0284c7,#38bdf8,#fbbf24);transition:width .25s ease;}
+    #saig-hud .sh-stage{font-size:12px;color:#cbd5e1;display:flex;justify-content:space-between;gap:8px;}
+  `;
+  document.head.appendChild(style);
+
+  const bar = document.createElement('div');
+  bar.id = 'saig-top-bar';
+  const hud = document.createElement('div');
+  hud.id = 'saig-hud';
+  hud.innerHTML = `<div class="sh-top"><span class="sh-title"><span class="sh-spin" id="saig-spin"></span><span id="saig-title">正在处理任务...</span></span><span class="sh-pct" id="saig-pct">0%</span></div><div class="sh-track"><div class="sh-fill" id="saig-fill"></div></div><div class="sh-stage"><span id="saig-stage">已提交请求，处理中...</span><span id="saig-time">0.0s</span></div>`;
+
+  function mount() {
+    if (!bar.parentNode && document.body) document.body.appendChild(bar);
+    if (!hud.parentNode && document.body) document.body.appendChild(hud);
+  }
+  if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
+
+  function getStages(url) {
+    const u = String(url || '').toLowerCase();
+    if (u.includes('web-audit')) return [
+      '1/4 Codex 6.3 视觉识图提取主题与画风词...',
+      '2/4 Tavily 中英双语全网实时搜图...',
+      '3/4 下载同类公开图并执行 OpenCV ORB 像素比对...',
+      '4/4 DeepSeek 1214 撰写版权核查结论...'
+    ];
+    if (u.includes('generate-single-ai') || u.includes('/api/media/image')) return [
+      '1/3 正在构建商业视觉提示词...',
+      '2/3 调用阿里云百炼 wan2.7-image 实时生图...',
+      '3/3 合成 300 DPI 出血、裁切线与成品印刷 PDF...'
+    ];
+    if (u.includes('/api/generate') && location.port === '8022') return [
+      '1/4 Tavily 全网抓取景点建筑资料与实景图...',
+      '2/4 DeepSeek 1214 提炼建筑构件与三套画风词...',
+      '3/4 百炼 wan2.7-image 并发绘制三种文创画风...',
+      '4/4 自动套明信片/帆布袋/冰箱贴并出 300 DPI PDF...'
+    ];
+    if (u.includes('/api/media/tts')) return ['正在调用阿里云百炼 qwen3-tts-flash 合成语音...'];
+    if (u.includes('batch') || u.includes('generate') || u.includes('detect') || u.includes('analyze') || u.includes('audit') || u.includes('plan')) {
+      return ['1/3 正在校验输入数据与参数...', '2/3 AI 模型与引擎正在运算处理...', '3/3 正在封装可视化结果与交付文件...'];
+    }
+    return ['正在处理请求，请稍候...'];
+  }
+
+  let active = 0, pct = 0, t0 = 0, timer = null, hideTimer = null, stages = ['正在处理任务...'];
+
+  function updateUI(p, stageText, done, err) {
+    mount();
+    pct = p;
+    bar.style.opacity = '1';
+    bar.style.width = p + '%';
+    hud.classList.add('show');
+    document.getElementById('saig-fill').style.width = p + '%';
+    document.getElementById('saig-pct').textContent = Math.round(p) + '%';
+    document.getElementById('saig-stage').textContent = stageText;
+    const elapsed = ((Date.now() - t0) / 1000).toFixed(1) + 's';
+    document.getElementById('saig-time').textContent = elapsed;
+    const spin = document.getElementById('saig-spin');
+    const title = document.getElementById('saig-title');
+    if (done) {
+      spin.style.display = 'none';
+      title.textContent = err ? '处理结束（存在提示）' : '✓ 任务处理完成';
+      document.getElementById('saig-pct').style.color = err ? '#fbbf24' : '#34d399';
+    } else {
+      spin.style.display = 'inline-block';
+      title.textContent = 'AI 任务处理中';
+      document.getElementById('saig-pct').style.color = '#38bdf8';
+    }
+  }
+
+  function startTask(url) {
+    clearTimeout(hideTimer);
+    active++;
+    if (active === 1) {
+      t0 = Date.now();
+      stages = getStages(url);
+      pct = 8;
+      updateUI(pct, stages[0], false, false);
+      clearInterval(timer);
+      timer = setInterval(() => {
+        const sec = (Date.now() - t0) / 1000;
+        const target = Math.min(95, 10 + (1 - Math.exp(-sec / 12)) * 86);
+        const idx = Math.min(stages.length - 1, Math.floor((target / 96) * stages.length));
+        updateUI(target, stages[idx], false, false);
+      }, 180);
+    }
+  }
+
+  function endTask(ok) {
+    active = Math.max(0, active - 1);
+    if (active === 0) {
+      clearInterval(timer);
+      updateUI(100, ok ? '全部结果已就绪' : '请查看页面返回提示', true, !ok);
+      hideTimer = setTimeout(() => {
+        bar.style.opacity = '0';
+        hud.classList.remove('show');
+        setTimeout(() => { bar.style.width = '0%'; }, 350);
+      }, 1100);
+    }
+  }
+
+  const origFetch = window.fetch.bind(window);
+  window.fetch = async function(input, init) {
+    const url = typeof input === 'string' ? input : (input && input.url) || '';
+    const method = ((init && init.method) || (input && input.method) || 'GET').toUpperCase();
+    const isPolling = /\/api\/(orders|health|config\/status|tavily-status|sample|themes|corpus|stats)/i.test(url) && method === 'GET';
+    const track = !isPolling && (method !== 'GET' || /generate|detect|analyze|audit|export|download|search/i.test(url));
+    if (!track) return origFetch(input, init);
+    startTask(url);
+    try {
+      const resp = await origFetch(input, init);
+      endTask(resp.ok);
+      return resp;
+    } catch (e) {
+      endTask(false);
+      throw e;
+    }
+  };
+})();
+</script>
+
+  <script src="/static/sagi_theme.js" defer></script>
+</html>

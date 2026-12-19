@@ -1,0 +1,32 @@
+PASS  health, UI assets, 10 bilingual stops, 23 references and both download routes
+PASS  01 巴公房子是什么时候建成的？  [local] 巴公房子于1901年始建，1910年建成。
+PASS  02 Who built Bagong House?  [local] The name recalls two Russian tea merchants. The Baranov brothers, known locally as the elder and younger Bagong, built the apartments together.
+PASS  03 八七会议是哪一天召开的？  [local] 1927年8月7日，中共中央在这里召开紧急会议。毛泽东在会上提出了关于枪杆子与政权的著名论断。
+PASS  04 Where is the August 7th Conference Site located?  [local] 139 Poyang Street, Jiang’an District, Wuhan, formerly 41 Sanjiao Street. The meeting room faced the back lane on the second floor.
+PASS  05 宋庆龄汉口旧居以前是哪家银行？  [local] 这里原是华俄道胜银行汉口分行。宋庆龄于1926年12月搬到二楼居住和办公，1927年7月17日离开汉口。
+PASS  06 What architectural style is Soong Ching Ling’s Hankou Residence?  [local] A Russian-style brick-and-timber building, originally the Hankou branch of the Russo-Chinese Bank.
+PASS  07 武汉中共中央机关旧址建于哪一年？  [local] 据纪念馆馆长介绍，旧址约建于1911年。1927年是中共中央在此办公的年份。
+PASS  08 Is the former CPC Central Committee headquarters in Wuhan protected?  [local] A national-level protected site listed in 2013 under the Wuhan name, in the seventh national batch.
+PASS  09 平和打包厂以前是做什么的？  [local] 平和打包厂是英国平和洋行的贸易打包基地。棉花、药材等大宗货物在此压缩打包，再经长江航道运往欧洲。
+PASS  10 When was the Pinghe Packing Plant built?  [local] Pinghe Packing Plant was completed in 1905.
+PASS  11 江汉关博物馆位于哪个区？  [local] 跨区延伸点，在武汉市江汉区沿江大道129号，江汉关博物馆所在地。
+PASS  12 What style is the Jianghan Customs House?  [local] The main block combines Greek Classical and European Renaissance elements, with a British-style clock tower above.
+PASS  13 汉口新泰大楼是哪年建成的？  [local] 现存五层新泰大楼于1924年落成。区名录另记1874年，本导览以国务院公布的现楼年代及翻建记载为准。
+PASS  14 How many floors does the Xintai Building have?  [local] The present Xintai Building has five storeys.
+PASS  15 黎黄陂路街头博物馆的俄国巡捕房旧址现在叫什么？  [local] “俄国巡捕房”是旧登记名称。区名录现用“源泰洋行旧址”。《汉口五国租界》将此处记为俄国茶商的那克伐申公馆，仅凭旧称无法认定这里的警务活动。
+PASS  16 Where is the Yuantai Trading House?  [local] 8 Lihuangpi Road near Dongting Street, Jiang’an District, Wuhan. The street museum spans multiple buildings. This stop focuses on one of them.
+PASS  17 惠罗公司旧址的保护级别是什么？  [local] 武汉市第十批优秀历史建筑。此项为历史建筑保护目录登记，不能直接换算为文物保护单位级别。
+PASS  18 What year was the Huiluo Company building built?  [local] The municipal architecture register dates it to 1920. A separate press account gives 1915. This guide follows the municipal register.
+PASS  19 汉口盐业银行大楼是什么风格？  [local] 欧洲古典主义风格，采用钢筋混凝土结构。
+PASS  20 What is the protection level of the Hankou Salt Bank Building?  [local] A provincial-level protected heritage site in Hubei, listed in 2008.
+PASS  bilingual knowledge 20/20 (required 19/20)
+PASS  R1 江岸区月影魔法城堡建于哪一年？  暂无确切资料
+PASS  R2 巴公房子里有地下藏宝密道的野史吗？  暂无确切资料
+PASS  R3 宋庆龄汉口旧居有哪些从未公开的私人情书？  暂无确切资料
+PASS  R4 Who is the ghost in the Jianghan Customs House clock tower?  No verified historical record is available.
+PASS  R5 When was the fictional Dragon Moon Palace built?  No verified historical record is available.
+PASS  refusal 5/5 and 10 extra negative controls
+PASS  context, language override, input validation and provenance on 48 responses
+Response modes {'local': 32, 'refusal': 16}
+PASS  simulated model selection, invalid output, outage and refusal bypass
+ALL PASS

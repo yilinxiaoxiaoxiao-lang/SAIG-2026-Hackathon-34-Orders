@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 232">
+<defs>
+<pattern id="brick" width="21" height="12" patternUnits="userSpaceOnUse"><path d="M0 0H21M0 6H21M5 0V6M16 6V12" fill="none" stroke="#fff1d5" opacity=".32"/></pattern>
+<g id="win" stroke="#643c30" stroke-width="2"><path d="M0 49V15a15 15 0 0 1 30 0V49Z" fill="#ffedc9"/><path d="M5 47V16a10 10 0 0 1 20 0V47Z" fill="#354941"/><path stroke="#efd8af" d="M15 6V46M5 19H25M5 33H25"/><path d="M-3 49H33v4H-3Z" fill="#efd8af"/></g>
+<g id="tree"><path fill="#798363" d="M0 0q-41 8-32-27-25-18 5-35-3-27 21-29 17-21 30 16 28 6 18 33 19 43-42 42"/><path d="M4 40V-69M4-17l-24-30M4-32l21-22" stroke="#344737" stroke-width="4" fill="none"/></g>
+<g id="panel"><path d="M0 0H28l-3 41H-8Z" fill="#b84a39"/><path d="M-8 41h33v8a16.5 13 0 0 1-33 0Z" fill="#953a2d"/></g>
+</defs>
+<circle cx="376" cy="97" r="82" fill="#ecc270"/><path fill="#dfd5bd" d="M15 209V127H80V96H246V70H305V125H479V89H532V210Z"/>
+<use href="#tree" x="493" y="167"/><use href="#tree" x="57" y="165"/>
+<g stroke="#583c30" stroke-width="2"><path fill="#c77756" d="M87 211V57l96-38 111 40v152Z"/><path fill="#a8533d" d="M183 19l111 40v152H183Z"/><path fill="url(#brick)" d="M87 211V57l96-38 111 40v152Z"/>
+<path d="M79 55l104-42 119 43v9L183 27 79 65Zm4 73 100-17 114 16v7l-114-14-100 16Z" fill="#f4dbaf"/></g>
+<use href="#win" x="103" y="67"/><use href="#win" x="143" y="54"/><use href="#win" x="201" y="54"/><use href="#win" x="247" y="68"/><use href="#win" x="103" y="147"/><use href="#win" x="145" y="139"/><use href="#win" x="202" y="139"/>
+<path d="M8 212H546M83 220H427M451 220h27" stroke="#56493a" stroke-width="2"/>
+<path stroke="#53362c" stroke-width="5" d="M259 115v94m181-94v94"/>
+<path fill="#fff1cf" stroke="#593c30" stroke-width="2" d="M265 79H433L466 120v10H232v-10Z"/>
+<use href="#panel" transform="translate(265 79) skewX(-23)"/><use href="#panel" transform="translate(321 79) skewX(-6)"/><use href="#panel" transform="translate(377 79) skewX(12)"/>
+<path d="M233 120H466" stroke="#683829" stroke-width="2"/>
+<path fill="#35574a" d="M248 171h203v40H248z"/><path fill="#f0cb89" stroke="#573827" stroke-width="2" d="M242 166h215v9H242zM316 181h65v24h-65z"/>
+<text x="349" y="198" text-anchor="middle" fill="#653527" font-weight="bold" font-size="14">巷口市集</text>
+<g fill="#b65134"><circle cx="286" cy="158" r="9"/><circle cx="302" cy="158" r="9"/><circle cx="294" cy="146" r="8"/></g><path fill="#d49953" d="M323 166v-20h21v20m8 0v-26h20v26m27 0v-16h24v16"/><path fill="#486249" d="M411 153q-31-25-5-9 4-36 9 0 27-19-4 9"/>
+<path d="M11 31Q98 107 186 26M377 25Q455 103 548 32" stroke="#4e473c" fill="none"/><path fill="#b84a39" d="M25 41l17 10-14 11m38-2 18 3-10 16m50-20 17-6-2 19m276-20 19 7-13 12m43-8h18l-9 17m36-26 19-10-2 20"/>
+</svg>

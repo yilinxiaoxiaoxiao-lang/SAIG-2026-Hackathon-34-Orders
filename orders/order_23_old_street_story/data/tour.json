@@ -1,0 +1,562 @@
+{
+  "bagong": {
+    "story": {
+      "zh": [
+        "我猜两兄弟都叫巴公",
+        "那大巴公和小巴公是谁呀？"
+      ],
+      "en": [
+        "Was it both brothers?",
+        "Who were the two Bagongs?"
+      ]
+    },
+    "style": {
+      "zh": [
+        "我想看看尖角这边的红砖墙",
+        "尖角这边的红砖墙上，你注意到拱券了吗？"
+      ],
+      "en": [
+        "Show me the brickwork",
+        "Did you spot the arches in the brickwork?"
+      ]
+    },
+    "floors": {
+      "zh": [
+        "从街上能数清有几层吗",
+        "光从街上数楼层，会不会漏掉一层？"
+      ],
+      "en": [
+        "Can we count every floor?",
+        "Could we miss a floor from here?"
+      ]
+    },
+    "location": {
+      "zh": [
+        "哪几条街围出了这个三角",
+        "想对着街名找找这个三角形的三条边吗？"
+      ],
+      "en": [
+        "Which streets surround it?",
+        "Shall we trace the triangle by street name?"
+      ]
+    },
+    "year": {
+      "zh": [
+        "当年这栋楼盖了多久",
+        "还记得这栋公寓从动工到盖好隔了几年吗？"
+      ],
+      "en": [
+        "How long did it take?",
+        "How long did the work take?"
+      ]
+    },
+    "protection": {
+      "zh": [
+        "如今这栋公寓是几级文保",
+        "想知道巴公房子哪年列入省级文保吗？"
+      ],
+      "en": [
+        "Is it protected today?",
+        "When did it gain provincial protection?"
+      ]
+    }
+  },
+  "august": {
+    "location": {
+      "zh": [
+        "我猜在靠后巷的那一间",
+        "要不要按老门牌找找开会的房间？"
+      ],
+      "en": [
+        "I’d guess the back lane",
+        "Where was the meeting room?"
+      ]
+    },
+    "story": {
+      "zh": [
+        "那天会上谈到了什么",
+        "想听听毛泽东在会上讲了什么吗？"
+      ],
+      "en": [
+        "What came up at the meeting?",
+        "What did Mao say at the meeting?"
+      ]
+    },
+    "style": {
+      "zh": [
+        "这排公寓当初是谁盖的",
+        "想知道哪家洋行出钱盖了这排公寓吗？"
+      ],
+      "en": [
+        "Who paid for the flats?",
+        "Who financed these flats?"
+      ]
+    },
+    "year": {
+      "zh": [
+        "房子比这场会早了几年",
+        "公寓盖好多久后才开了这场会？"
+      ],
+      "en": [
+        "How old was the flat then?",
+        "How long before the meeting were the flats built?"
+      ]
+    },
+    "protection": {
+      "zh": [
+        "会址哪年列入全国重点文保",
+        "想知道会址哪年列入全国重点文保吗？"
+      ],
+      "en": [
+        "When was it listed?",
+        "When was the site listed?"
+      ]
+    }
+  },
+  "soong": {
+    "story": {
+      "zh": [
+        "我猜她就在二楼办公",
+        "想听听宋庆龄在二楼住到哪一天吗？"
+      ],
+      "en": [
+        "Was her office upstairs?",
+        "When did Soong leave Hankou?"
+      ]
+    },
+    "style": {
+      "zh": [
+        "我想看看老银行的建筑样式",
+        "从这栋老银行的结构聊起，好吗？"
+      ],
+      "en": [
+        "Show me the bank’s design",
+        "Shall we look at the bank’s construction?"
+      ]
+    },
+    "year": {
+      "zh": [
+        "她搬来时楼已经多大了",
+        "想把她入住的时间跟建楼的年份对一对吗？"
+      ],
+      "en": [
+        "How old was it when she moved in?",
+        "How old was the building when she moved in?"
+      ]
+    },
+    "protection": {
+      "zh": [
+        "现在名录上用哪个名字",
+        "你猜文保名录用的是哪个名字？"
+      ],
+      "en": [
+        "Which name is on the register?",
+        "Which name made the heritage register?"
+      ]
+    },
+    "location": {
+      "zh": [
+        "再说一遍沿江大道的门牌",
+        "要记一下沿江大道的门牌吗？"
+      ],
+      "en": [
+        "What’s the street number?",
+        "Want the street number?"
+      ]
+    }
+  },
+  "central": {
+    "style": {
+      "zh": [
+        "癞子灰跟红砖怎么搭的",
+        "看出这两户在布局上有什么讲究了吗？"
+      ],
+      "en": [
+        "Show me the wall finish",
+        "How do the two units fit together?"
+      ]
+    },
+    "story": {
+      "zh": [
+        "先讲当年谁在这里开会",
+        "想知道当年哪个部门在这儿办公吗？"
+      ],
+      "en": [
+        "Who met in these rooms?",
+        "Who worked here in 1927?"
+      ]
+    },
+    "year": {
+      "zh": [
+        "租下来的时候楼有多老",
+        "1927年说的是租房，那房子大约哪年盖的呢？"
+      ],
+      "en": [
+        "How old were the premises?",
+        "When were the premises probably built?"
+      ]
+    },
+    "location": {
+      "zh": [
+        "以前这两户各是几号",
+        "要不要对一下新旧门牌？"
+      ],
+      "en": [
+        "What were the old numbers?",
+        "Shall we compare the addresses?"
+      ]
+    },
+    "protection": {
+      "zh": [
+        "现在文保名录里怎么写",
+        "猜猜名录里写的是汉口还是武汉？"
+      ],
+      "en": [
+        "How is the site listed?",
+        "Which city name appears on the register?"
+      ]
+    }
+  },
+  "pinghe": {
+    "style": {
+      "zh": [
+        "先看看老厂房有什么特点",
+        "除了红砖墙，还有什么能帮你认出这座厂？"
+      ],
+      "en": [
+        "Show me the old workshops",
+        "What gives the factory away?"
+      ]
+    },
+    "story": {
+      "zh": [
+        "我想跟着货包走一趟",
+        "想知道压好的货包从哪儿走水路吗？"
+      ],
+      "en": [
+        "Where did the bales go?",
+        "Which river carried the bales?"
+      ]
+    },
+    "reuse": {
+      "zh": [
+        "后来厂房是怎么用起来的",
+        "想听听厂区修好以后做了什么吗？"
+      ],
+      "en": [
+        "What’s here now?",
+        "What changed after restoration?"
+      ]
+    },
+    "location": {
+      "zh": [
+        "从哪个路口找这家厂",
+        "想记下厂房所在的路口吗？"
+      ],
+      "en": [
+        "Which corner is it on?",
+        "Where do the two streets meet?"
+      ]
+    },
+    "year": {
+      "zh": [
+        "老厂房是哪一年盖好的",
+        "还记得打包厂是哪年建成的吗？"
+      ],
+      "en": [
+        "When was it built?",
+        "When was the plant built?"
+      ]
+    },
+    "protection": {
+      "zh": [
+        "这座老厂哪年列入文保",
+        "老厂房从哪年起有了文保身份？"
+      ],
+      "en": [
+        "When was it listed?",
+        "When was the plant listed?"
+      ]
+    }
+  },
+  "customs": {
+    "story": {
+      "zh": [
+        "我猜是海关自己办业务用",
+        "当初海关装钟是做什么用的？"
+      ],
+      "en": [
+        "For customs staff, perhaps?",
+        "What was the clock for?"
+      ]
+    },
+    "height": {
+      "zh": [
+        "从下面看钟面到底有多大",
+        "从这里看，你猜钟面直径有几米？"
+      ],
+      "en": [
+        "How big is that dial?",
+        "How wide is the clock face?"
+      ]
+    },
+    "style": {
+      "zh": [
+        "钟楼跟下面是同一种风格吗",
+        "想比较一下钟楼和主楼的样式吗？"
+      ],
+      "en": [
+        "Does the tower match the building?",
+        "Does the tower match the main building?"
+      ]
+    },
+    "location": {
+      "zh": [
+        "今天的博物馆在哪儿",
+        "想记下江汉关博物馆的门牌吗？"
+      ],
+      "en": [
+        "Where’s the museum?",
+        "Want the museum address?"
+      ]
+    },
+    "year": {
+      "zh": [
+        "主楼是哪年开始盖的",
+        "大楼从开工到竣工隔了几年？"
+      ],
+      "en": [
+        "When did work start?",
+        "How long did construction take?"
+      ]
+    },
+    "protection": {
+      "zh": [
+        "江汉关哪年列入全国文保",
+        "想知道江汉关是哪一批全国重点文保吗？"
+      ],
+      "en": [
+        "When was it listed?",
+        "When was the building listed?"
+      ]
+    }
+  },
+  "xintai": {
+    "story": {
+      "zh": [
+        "先讲讲这里的砖茶厂",
+        "茶厂跟眼前这栋楼有什么关系？"
+      ],
+      "en": [
+        "Tell me about the tea factory",
+        "What happened to the factory?"
+      ]
+    },
+    "style": {
+      "zh": [
+        "这栋楼的图纸是谁画的",
+        "想知道哪家洋行设计了这栋楼吗？"
+      ],
+      "en": [
+        "Who designed the building?",
+        "Who designed this building?"
+      ]
+    },
+    "year": {
+      "zh": [
+        "我想弄清名录上的年份",
+        "名录里的年份和现楼年代怎么对得上？"
+      ],
+      "en": [
+        "Why do the dates differ?",
+        "Why are there different dates?"
+      ]
+    },
+    "protection": {
+      "zh": [
+        "现在这楼登记在哪个名下",
+        "想查查现楼归在哪组近代建筑里吗？"
+      ],
+      "en": [
+        "How is it listed now?",
+        "Which heritage group includes it?"
+      ]
+    },
+    "location": {
+      "zh": [
+        "兰陵路在这儿跟哪条路交会",
+        "要不要记下这个路口？"
+      ],
+      "en": [
+        "Which road crosses Lanling?",
+        "Want to pin down the corner?"
+      ]
+    },
+    "floors": {
+      "zh": [
+        "再跟我数数现在有几层",
+        "要再数一遍现楼的层数吗？"
+      ],
+      "en": [
+        "How many floors are there?",
+        "Shall we count the floors?"
+      ]
+    }
+  },
+  "yuantai": {
+    "story": {
+      "zh": [
+        "旧名真能说明这里的用途吗",
+        "要不要对照一下书里和名录里的说法？"
+      ],
+      "en": [
+        "What can the old name prove?",
+        "What does the book call this place?"
+      ]
+    },
+    "style": {
+      "zh": [
+        "侧面那座塔楼有几层",
+        "你看侧面的塔楼比主楼多几层？"
+      ],
+      "en": [
+        "How tall is the side tower?",
+        "How many floors does the tower have?"
+      ]
+    },
+    "protection": {
+      "zh": [
+        "我想查查现在登记的全名",
+        "想听听区名录里括号内的旧称吗？"
+      ],
+      "en": [
+        "What’s the full listing today?",
+        "How does the register preserve the old name?"
+      ]
+    },
+    "location": {
+      "zh": [
+        "街头博物馆就这一栋吗",
+        "这栋楼跟街头博物馆是什么关系？"
+      ],
+      "en": [
+        "Is this the whole street museum?",
+        "How much of the street is the museum?"
+      ]
+    },
+    "year": {
+      "zh": [
+        "单说八号这栋是哪年建的",
+        "单说八号这一栋，想知道它的年代吗？"
+      ],
+      "en": [
+        "When was number eight built?",
+        "When was this particular building built?"
+      ]
+    }
+  },
+  "huiluo": {
+    "story": {
+      "zh": [
+        "外廊修好后这里怎么登记",
+        "想知道外廊重新敞开后，这栋楼进了哪份目录吗？"
+      ],
+      "en": [
+        "What changed with the restoration?",
+        "How is the building registered?"
+      ]
+    },
+    "year": {
+      "zh": [
+        "先讲讲两个年份怎么回事",
+        "想知道市政府目录和报道各写了哪一年吗？"
+      ],
+      "en": [
+        "Why are there two dates?",
+        "Which year does the city use?"
+      ]
+    },
+    "style": {
+      "zh": [
+        "外廊以外再聊聊建筑风格",
+        "报道里怎么形容这栋楼的风格？"
+      ],
+      "en": [
+        "What style is the building?",
+        "What style did the report describe?"
+      ]
+    },
+    "protection": {
+      "zh": [
+        "优秀历史建筑算几级文保",
+        "优秀历史建筑能直接算成几级文保吗？"
+      ],
+      "en": [
+        "Is this a heritage designation?",
+        "Does the city listing specify a relics grade?"
+      ]
+    },
+    "location": {
+      "zh": [
+        "帮我确认一下这栋的门牌",
+        "要记一下惠罗公司的门牌吗？"
+      ],
+      "en": [
+        "Which street number is it?",
+        "Want the address?"
+      ]
+    }
+  },
+  "salt": {
+    "story": {
+      "zh": [
+        "另外三家银行我还真不知道",
+        "想听听哪几家银行合称北四行吗？"
+      ],
+      "en": [
+        "Which were the other three?",
+        "Who made up the Northern Four Banks?"
+      ]
+    },
+    "style": {
+      "zh": [
+        "先聊聊这楼是怎么盖的",
+        "想看看古典外墙背后用的什么材料吗？"
+      ],
+      "en": [
+        "What holds it up?",
+        "What supports that Classical exterior?"
+      ]
+    },
+    "year": {
+      "zh": [
+        "一九二六年是竣工那年吗",
+        "名录上写的年份能当竣工年吗？"
+      ],
+      "en": [
+        "Was it finished in 1926?",
+        "Is that the completion year?"
+      ]
+    },
+    "protection": {
+      "zh": [
+        "如今这家银行旧址怎么保护",
+        "想知道它哪年列入省级文保吗？"
+      ],
+      "en": [
+        "How is it protected today?",
+        "When did it gain provincial protection?"
+      ]
+    },
+    "location": {
+      "zh": [
+        "我想记下北京路口的门牌",
+        "要记下中山大道上的门牌号吗？"
+      ],
+      "en": [
+        "What’s the street number?",
+        "Want the Zhongshan Avenue number?"
+      ]
+    }
+  }
+}

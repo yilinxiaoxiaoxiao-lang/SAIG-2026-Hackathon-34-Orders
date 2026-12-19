@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mark 印 NFC 时间胶囊卡片</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #131b31;
+      --border: rgba(224, 185, 115, 0.28);
+      --gold: #e0b973;
+      --text: #f4eee0;
+      --muted: #aeb7cf;
+      --seal: #9c3035;
+      --ok: #5ec28c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+      background: radial-gradient(circle at top, #1b2647 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+    .hidden { display: none !important; }
+    .lock-box {
+      max-width: 460px;
+      margin: 56px auto;
+      text-align: center;
+    }
+    .wax-seal {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #c64449, var(--seal));
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #fdecc8;
+      box-shadow: 0 6px 24px rgba(156, 48, 53, 0.5);
+    }
+    input[type="password"] {
+      width: 100%;
+      background: #0b1122;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 15px;
+      margin: 12px 0;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-gold {
+      background: linear-gradient(135deg, #d7aa5d, #f0cf8c);
+      color: #1c1509;
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .btn-danger {
+      background: rgba(217, 83, 79, 0.18);
+      color: #ffb8b5;
+      border: 1px solid rgba(217, 83, 79, 0.45);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+    }
+    @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
+    .nfc-card {
+      border-radius: 18px;
+      padding: 22px;
+      background: linear-gradient(135deg, #161f3b 0%, #263259 55%, #11182c 100%);
+      border: 2px solid var(--gold);
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+    }
+    pre.ndef {
+      background: #080d1a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 12px;
+      color: #d6e2ff;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .letter-paper {
+      background: #0e1528;
+      border: 1px solid rgba(224, 185, 115, 0.24);
+      border-radius: 14px;
+      padding: 20px;
+      white-space: pre-wrap;
+      line-height: 1.85;
+      font-size: 15.5px;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 18, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+    .modal-card {
+      max-width: 460px;
+      width: 100%;
+      background: #141d36;
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 22px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <a href="/" style="color:var(--gold); text-decoration:none; font-size:14px;">← 返回 Mark 印时间胶囊首页</a>
+      <span style="font-size:13px; color:var(--muted);">Mark 印 NFC 实体卡可写入专页</span>
+    </div>
+
+    <!-- LOCKED SCREEN -->
+    <section class="panel lock-box hidden" id="lockedView">
+      <div class="wax-seal">仅本人</div>
+      <h2 style="margin:0 0 8px; color:var(--gold);">该时间胶囊仅本人可见</h2>
+      <p style="margin:0 0 12px; font-size:13.5px; color:var(--muted);" id="lockedMeta">
+        未获得本人二次公开授权前，必须输入封存口令才可解锁阅读与写入 NFC。
+      </p>
+      <input type="password" id="unlockPasscode" placeholder="请输入本人封存口令" />
+      <button class="btn-gold" id="btnUnlock" style="width:100%;">验证口令并开启胶囊</button>
+      <div id="unlockErr" style="color:#ff9c9c; font-size:13px; margin-top:10px;"></div>
+    </section>
+
+    <!-- NOT FOUND -->
+    <section class="panel lock-box hidden" id="notFoundView">
+      <h2 style="color:var(--gold);">未找到该时间胶囊</h2>
+      <p style="color:var(--muted); font-size:13.5px;">未点击「本人确认封存」的草稿不会保存，请返回首页开启一次新的 3 分钟胶囊记录。</p>
+      <a href="/"><button class="btn-gold">返回首页</button></a>
+    </section>
+
+    <!-- UNLOCKED / PUBLIC CONTENT -->
+    <div id="unlockedView" class="hidden">
+      <section class="panel">
+        <div class="grid-2">
+          <div>
+            <div class="nfc-card">
+              <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--gold);">
+                <span>MARK 印 · NFC TIME CAPSULE</span>
+                <span id="badgePriv">🔒 仅本人可见</span>
+              </div>
+              <div>
+                <h2 style="margin:10px 0 6px; font-size:22px;" id="vTitle"></h2>
+                <div style="font-size:13px; color:var(--gold);" id="vCode"></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:12.5px; color:var(--muted);">
+                <span id="vDates"></span>
+                <span id="vChip"></span>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+              <button class="btn-gold" id="btnCopyUrl">一键复制 NFC 写入链接</button>
+              <button class="btn-ghost" id="btnWebNfc">Web NFC 写入卡片</button>
+            </div>
+            <div id="copyStatus" style="font-size:13px; color:var(--ok); margin-top:8px;"></div>
+
+            <h4 style="margin:14px 0 8px; color:var(--gold);">标准 NDEF URL / 文本写入载荷预览</h4>
+            <pre class="ndef" id="vNdef"></pre>
+          </div>
+
+          <div style="text-align:center;">
+            <img id="vMemorial" style="width:100%; border-radius:14px; border:1px solid var(--border);" alt="时间胶囊纪念图" />
+            <div style="display:flex; align-items:center; justify-content:center; gap:14px; margin-top:14px; background:#0d1426; padding:12px; border-radius:12px;">
+              <img id="vQr" style="width:106px; height:106px; border-radius:8px;" alt="胶囊二维码" />
+              <div style="text-align:left; font-size:12.5px; color:var(--muted);">
+                <strong style="color:var(--gold); display:block; margin-bottom:4px;">Mark 印 NFC / 扫码入口</strong>
+                <span>扫码或手机贴近 NFC 卡片即可打开本页面；若设为仅本人可见，他人打开将触发口令锁。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <h3 style="margin:0; color:var(--gold);">✉️ 写给十年后的自己（忠实原意正文）</h3>
+          <div id="ownerVisibilityCtrl" class="hidden">
+            <button class="btn-ghost" id="btnNfcTogglePublic"></button>
+          </div>
+        </div>
+        <div class="letter-paper" id="vLetter"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="consentModal">
+    <div class="modal-card">
+      <h3 style="margin:0 0 10px; color:var(--gold);">⚠️ 公开分享需本人二次同意</h3>
+      <p style="font-size:13.5px;">开启后，任何人打开此链接或浏览社区列表都可看到该胶囊正文与配图。</p>
+      <label style="display:flex; gap:8px; font-size:13px; margin:12px 0 16px; cursor:pointer;">
+        <input type="checkbox" id="secCheck" />
+        <span>我作为本人二次同意公开此时间胶囊。</span>
+      </label>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button class="btn-ghost" id="btnSecCancel">取消</button>
+        <button class="btn-danger" id="btnSecConfirm" disabled>二次确认公开</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const capsuleId = location.pathname.split("/").filter(Boolean).pop();
+    const $ = (id) => document.getElementById(id);
+    let ownerToken = "";
+    let currentCapsule = null;
+
+    function resolveInitialToken() {
+      const hash = new URLSearchParams(location.hash.replace(/^#/, ""));
+      const fromHash = hash.get("token");
+      if (fromHash) return fromHash;
+      const fromQuery = new URLSearchParams(location.search).get("token");
+      if (fromQuery) return fromQuery;
+      try {
+        return localStorage.getItem(`mark_capsule_token_${capsuleId}`) || "";
+      } catch (e) {
+        return "";
+      }
+    }
+
+    async function loadCapsule() {
+      ownerToken = resolveInitialToken();
+      const headers = {};
+      if (ownerToken) headers["X-Owner-Token"] = ownerToken;
+      const resp = await fetch(`/api/capsules/${capsuleId}`, { headers });
+      if (resp.status === 404) {
+        $("notFoundView").classList.remove("hidden");
+        return;
+      }
+      const data = await resp.json();
+      if (resp.status === 403 && data.locked) {
+        $("lockedMeta").textContent = `胶囊编号 ${data.capsule_code}（封存于 ${data.sealed_date}）默认仅本人可见，请输入封存口令解锁。`;
+        $("lockedView").classList.remove("hidden");
+        $("unlockedView").classList.add("hidden");
+        return;
+      }
+      renderCapsule(data);
+    }
+
+    function renderCapsule(c) {
+      currentCapsule = c;
+      $("lockedView").classList.add("hidden");
+      $("unlockedView").classList.remove("hidden");
+      $("vTitle").textContent = c.title;
+      $("vCode").textContent = `编号：${c.capsule_code} · 十年之约`;
+      $("vDates").textContent = `封存 ${c.sealed_date} → 开启 ${c.unlock_year}`;
+      $("vChip").textContent = c.nfc_payload.recommended_chip;
+      $("badgePriv").textContent = c.is_public ? "🌐 已二次同意公开" : "🔒 仅本人可见";
+      $("vMemorial").src = c.memorial_image_url;
+      $("vQr").src = c.qr_url;
+      $("vLetter").textContent = c.letter_body;
+
+      const np = c.nfc_payload;
+      $("vNdef").textContent =
+        `NFC 写入链接：${np.nfc_url}\n` +
+        `NDEF 字节：${np.total_bytes} B（${np.recommended_chip}）\n` +
+        `Record #1 [URI]: ${np.ndef_records[0].data}\n` +
+        `Record #2 [Text]: ${np.ndef_records[1].data}\n` +
+        `HEX: ${np.ndef_hex}`;
+
+      if (c.is_owner) {
+        $("ownerVisibilityCtrl").classList.remove("hidden");
+        $("btnNfcTogglePublic").textContent = c.is_public ? "收回为仅本人可见" : "开启公开分享（需二次同意）";
+      }
+    }
+
+    $("btnUnlock").onclick = async () => {
+      $("unlockErr").textContent = "";
+      const passcode = $("unlockPasscode").value.trim();
+      const resp = await fetch(`/api/capsules/${capsuleId}/unlock`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ passcode }),
+      });
+      const data = await resp.json();
+      if (!resp.ok) {
+        $("unlockErr").textContent = data.detail || "口令错误";
+        return;
+      }
+      ownerToken = data.owner_token;
+      try {
+        localStorage.setItem(`mark_capsule_token_${capsuleId}`, ownerToken);
+      } catch (e) {}
+      renderCapsule(data);
+    };
+
+    $("btnCopyUrl").onclick = async () => {
+      if (!currentCapsule) return;
+      try {
+        await navigator.clipboard.writeText(currentCapsule.nfc_url);
+        $("copyStatus").textContent = `✓ 已复制 NFC 写入链接：${currentCapsule.nfc_url}`;
+      } catch (e) {
+        $("copyStatus").textContent = `请复制：${currentCapsule.nfc_url}`;
+      }
+    };
+
+    $("btnWebNfc").onclick = async () => {
+      if (!currentCapsule) return;
+      if (!("NDEFReader" in window)) {
+        $("copyStatus").textContent = "当前浏览器不支持 Web NFC，请复制链接在手机 NFC Tools 写入。";
+        return;
+      }
+      try {
+        const ndef = new NDEFReader();
+        await ndef.write({ records: currentCapsule.nfc_payload.web_nfc_records });
+        $("copyStatus").textContent = "✓ 已写入实体 NFC 卡！";
+      } catch (err) {
+        $("copyStatus").textContent = `写入失败：${err.message}`;
+      }
+    };
+
+    async function updateVis(makePublic, secondaryConsent) {
+      const resp = await fetch(`/api/capsules/${capsuleId}/visibility`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Owner-Token": ownerToken,
+        },
+        body: JSON.stringify({ is_public: makePublic, secondary_consent: secondaryConsent }),
+      });
+      const data = await resp.json();
+      if (!resp.ok) {
+        alert(data.detail || "操作失败");
+        return;
+      }
+      renderCapsule(data);
+    }
+
+    $("btnNfcTogglePublic").onclick = () => {
+      if (!currentCapsule) return;
+      if (currentCapsule.is_public) {
+        updateVis(false, false);
+      } else {
+        $("secCheck").checked = false;
+        $("btnSecConfirm").disabled = true;
+        $("consentModal").classList.remove("hidden");
+      }
+    };
+    $("secCheck").onchange = () => { $("btnSecConfirm").disabled = !$("secCheck").checked; };
+    $("btnSecCancel").onclick = () => $("consentModal").classList.add("hidden");
+    $("btnSecConfirm").onclick = async () => {
+      $("consentModal").classList.add("hidden");
+      await updateVis(true, true);
+    };
+
+    loadCapsule();
+  </script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>江岸老街故事 · 手机漫游端</title>
+<link rel="icon" href="/static/seal.svg">
+<link rel="stylesheet" href="/static/heritage.css">
+<link rel="stylesheet" href="/static/mobile.css">
+<script async src="http://127.0.0.1:8000/api/voice-polyfill.js" onerror="this.onerror=null;this.src='/static/saig_voice_polyfill.js'"></script>
+<script defer src="/static/guide.js"></script>
+<script defer src="/static/heritage.js"></script>
+<script defer src="/static/mobile.js"></script>
+</head>
+<body class="mobileTour">
+<section class="intro">
+  <div class="mast"><img src="/static/seal.svg" width="44" alt=""> HANKOU HERITAGE WALK</div>
+  <h1>江岸老街<small>手机漫游端</small></h1>
+  <p>沿着汉口老街走十站。点地图上的门牌，听领队讲讲红砖墙里的往事。</p>
+  <div id="stats"></div>
+  <button id="expand">切换纯手机全屏 <span>⛶</span></button>
+  <a href="/">←　返回桌面端</a>
+</section>
+<main>
+<header class="top">
+  <img src="/static/seal.svg" width="28" alt=""><strong>江岸老街故事</strong>
+  <button id="catalog" data-t="stops"></button>
+  <div class="langs"><button data-lang="zh">中</button>/<button data-lang="en">EN</button></div>
+  <button id="collapse" aria-label="返回投屏">↙</button>
+</header>
+<aside id="rail" aria-labelledby="railtitle">
+      <div class="railhead">
+        <h2 id="railtitle" data-t="catalog"></h2><span class="total">10</span>
+        <button class="plain" id="sort"><i data-icon="sort"></i><span></span></button>
+        <button class="mobile iconbtn" id="closeRail" data-icon="close" data-label="close"></button>
+      </div>
+      <div class="search">
+        <i data-icon="search"></i><input type="search" id="search" data-label="find" autocomplete="off">
+      </div>
+      <nav id="sites" aria-label="建筑 / Buildings"></nav>
+    </aside>
+    <button id="shade" hidden data-label="close" tabindex="-1"></button>
+    
+<section class="stage">
+  <div id="modes"><button data-view="photo"></button><button data-view="map"></button><button data-view="art"></button></div>
+  <section id="scene">
+    <div id="album">
+          <button id="enlarge" aria-label="放大照片"><img id="featured" alt=""></button>
+          <div id="strip"></div>
+          <a id="creditLink" target="_blank" rel="noopener noreferrer"></a>
+        </div>
+        <div id="atlas" aria-label="汉口江岸老街 · 高德地图导览" hidden>
+          <div id="layers"></div>
+          <div id="zoom"><button id="plus" aria-label="放大地图">+</button><button id="minus" aria-label="缩小地图">−</button><button id="fit">全览</button></div>
+          <small id="mapNote"></small>
+        </div>
+        <dialog id="light"><button aria-label="关闭照片">×</button><img alt=""><a target="_blank" rel="noopener noreferrer"></a></dialog>
+        <div class="picture" role="img" id="heroArt"></div>
+        
+    <div class="flips"><button id="prev" data-icon="left" data-label="prev"></button><button id="next" data-icon="right" data-label="next"></button></div>
+  </section>
+  <div class="stop"><strong id="number"></strong><h2 id="siteName"></h2><span id="year"></span></div>
+  <div id="walkInfo"><a id="navigate" target="_blank" rel="noopener"></a><a id="leg" target="_blank" rel="noopener"></a></div>
+  <div class="player"><button id="play"></button><button id="speed" data-label="speed">1.0×</button><button id="autoRead" role="switch" aria-checked="false"><span data-t="autoRead"></span><i></i></button></div>
+  <div class="chatTitle"><i data-icon="headphones"></i><strong data-t="guide"></strong><button id="currentRefs" data-t="refs"></button><button id="reset" data-icon="refresh" data-label="reset"></button></div>
+  <div id="log" role="log" aria-live="polite"></div>
+  <div class="tourHead"><strong data-t="lead"></strong><button id="nextStop" hidden></button></div>
+  <div id="quick"></div>
+  <form id="form">
+    <button id="mic" type="button" data-label="mic" data-icon="mic"></button>
+    <input id="question" maxlength="360" required autocomplete="off" data-label="ask">
+    <button id="send" data-icon="send" data-label="send"></button>
+  </form>
+</section>
+<div hidden><span id="district"></span><span id="altname"></span><span id="address"></span><button id="auto"></button><button id="roam"></button><button id="bibliography"></button></div>
+<dialog id="sources" aria-labelledby="srcTitle">
+    <div class="drawer">
+      <div class="drawerHead"><i data-icon="book"></i><h2 id="srcTitle" data-t="sourceList"></h2><button class="iconbtn" data-label="close" id="close" data-icon="close"></button></div>
+      <p id="context"></p>
+      <div id="links"></div>
+      <div class="drawerFoot"><button class="plain" id="viewAll" data-t="allRefs"></button><a href="/SOURCES_LIST.md" download><i data-icon="download"></i><span data-t="download"></span></a></div>
+    </div>
+  </dialog>
+  <div id="notice" role="status" hidden></div>
+  
+</main>
+</body>
+</html>

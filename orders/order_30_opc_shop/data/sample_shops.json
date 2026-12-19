@@ -1,0 +1,372 @@
+[
+  {
+    "shop_id": "lihuangpi-leather",
+    "name": "坡上植鞣",
+    "category": "手作皮具",
+    "tagline": "一针一线，收起每天随身的小物。",
+    "story": "在黎黄陂路的斜坡边支一张木桌。裁下的边角料也留着，做成可以敲字的小挂牌。",
+    "booth_location": "武汉 · 黎黄陂路市集 A03 号摊",
+    "pickup_hours": "11:00–19:00",
+    "pickup_method": "现场自提",
+    "theme_color": "#85482F",
+    "accent_color": "#F4D9B2",
+    "badge_text": "黎黄陂路 · A03",
+    "products": [
+      {
+        "id": "p1",
+        "name": "马鞍棕双层卡套",
+        "price": 88,
+        "unit": "个",
+        "spec": "10 × 7 cm · 两卡位",
+        "ingredients_or_material": "植鞣牛皮、蜡线",
+        "description": "斜切袋口，拇指轻推就能抽出常用卡。",
+        "tags": [
+          "手作皮具",
+          "10 × 7 cm"
+        ],
+        "stock_note": "请到摊确认当日余量或排期",
+        "icon_type": "leather"
+      },
+      {
+        "id": "p2",
+        "name": "黄铜环钥匙扣",
+        "price": 38,
+        "unit": "枚",
+        "spec": "皮带长 8 cm",
+        "ingredients_or_material": "原色牛皮、黄铜圈",
+        "description": "边缘手工打磨，皮面保留自然纹路。",
+        "tags": [
+          "手作皮具",
+          "皮带长 8 cm"
+        ],
+        "stock_note": "请到摊确认当日余量或排期",
+        "icon_type": "leather"
+      },
+      {
+        "id": "p3",
+        "name": "行李挂牌",
+        "price": 68,
+        "unit": "件",
+        "spec": "11 × 6 cm · 含纸芯",
+        "ingredients_or_material": "牛皮、棉纸、黄铜扣",
+        "description": "翻盖遮住联系信息，现场可询问压字排期。",
+        "tags": [
+          "手作皮具",
+          "11 × 6 cm"
+        ],
+        "stock_note": "请到摊确认当日余量或排期",
+        "icon_type": "leather"
+      }
+    ],
+    "faq": [
+      {
+        "q": "摊位在哪里？",
+        "a": "武汉 · 黎黄陂路市集 A03 号摊"
+      },
+      {
+        "q": "如何取货？",
+        "a": "11:00–19:00 · 现场自提"
+      },
+      {
+        "q": "怎样保存或使用？",
+        "a": "避水避晒，沾湿后以软布轻按，置于通风处阴干。"
+      }
+    ]
+  },
+  {
+    "shop_id": "hankou-postcards",
+    "name": "汉口旧邮局",
+    "category": "老街明信片",
+    "tagline": "把江风寄给远方的朋友。",
+    "story": "沿街写生时，我把窗框、路灯和轮渡收进速写本，再把它们印成可投递的小画。",
+    "booth_location": "武汉 · 黎黄陂路市集 A09 号摊",
+    "pickup_hours": "10:30–18:30",
+    "pickup_method": "现场挑选自提",
+    "theme_color": "#305C56",
+    "accent_color": "#D6E7D8",
+    "badge_text": "黎黄陂路 · A09",
+    "products": [
+      {
+        "id": "p1",
+        "name": "巴公房子水彩片",
+        "price": 8,
+        "unit": "张",
+        "spec": "148 × 100 mm",
+        "ingredients_or_material": "300g 水彩纹纸",
+        "description": "砖红转角配奶白留边，背面预留地址栏。",
+        "tags": [
+          "老街明信片",
+          "148 × 100 mm"
+        ],
+        "stock_note": "请到摊确认当日余量或排期",
+        "icon_type": "card"
+      },
+      {
+        "id": "p2",
+        "name": "沿江大道夜色套组",
+        "price": 36,
+        "unit": "套",
+        "spec": "6 张 · A6",
+        "ingredients_or_material": "哑光纸、牛皮纸封套",
+        "description": "从日落到亮灯，六张画连成一次江边散步。",
+        "tags": [
+          "老街明信片",
+          "6 张"
+        ],
+        "stock_note": "请到摊确认当日余量或排期",
+        "icon_type": "card"
+      },
+      {
+        "id": "p3",
+        "name": "里份窗花折页",
+        "price": 18,
+        "unit": "份",
+        "spec": "展开 30 × 10 cm",
+        "ingredients_or_material": "米白棉纸",
+        "description": "三折小景，展开能立在书桌上。",
+        "tags": [
+          "老街明信片",
+          "展开 30 × 10 cm"
+        ],
+        "stock_note": "请到摊确认当日余量或排期",
+        "icon_type": "card"
+      }
+    ],
+    "faq": [
+      {
+        "q": "摊位在哪里？",
+        "a": "武汉 · 黎黄陂路市集 A09 号摊"
+      },
+      {
+        "q": "如何取货？",
+        "a": "10:30–18:30 · 现场挑选自提"
+      },
+      {
+        "q": "怎样保存或使用？",
+        "a": "用铅笔或中性笔书写，墨迹干透后装袋，避潮平放。"
+      }
+    ]
+  },
+  {
+    "shop_id": "yulan-aroma",
+    "name": "檐下浮香",
+    "category": "手作香薰",
+    "tagline": "从一盏烛光里，闻见老街的春天。",
+    "story": "院里的玉兰开花时，我们试着用白花和木质香调记录那个傍晚。每一批蜡都在工作台分杯浇注。",
+    "booth_location": "武汉 · 黎黄陂路市集 B03 号摊",
+    "pickup_hours": "13:00–20:30",
+    "pickup_method": "现场自提",
+    "theme_color": "#52644B",
+    "accent_color": "#E4E5C5",
+    "badge_text": "黎黄陂路 · B03",
+    "products": [
+      {
+        "id": "p1",
+        "name": "白玉兰杯蜡",
+        "price": 69,
+        "unit": "杯",
+        "spec": "120 g · 单芯",
+        "ingredients_or_material": "大豆蜡、香精、棉芯",
+        "description": "白花香调，收在透光的磨砂玻璃杯里。",
+        "tags": [
+          "手作香薰",
+          "120 g"
+        ],
+        "stock_note": "请到摊确认当日余量或排期",
+        "icon_type": "aroma"
+      },
+      {
+        "id": "p2",
+        "name": "雨后雪松旅行蜡",
+        "price": 39,
+        "unit": "罐",
+        "spec": "55 g · 带盖",
+        "ingredients_or_material": "大豆蜡、雪松调香精、棉芯",
+        "description": "木质调搭配轻巧铁罐，方便收纳。",
+        "tags": [
+          "手作香薰",
+          "55 g"
+        ],
+        "stock_note": "请到摊确认当日余量或排期",
+        "icon_type": "aroma"
+      },
+      {
+        "id": "p3",
+        "name": "桂花衣橱香片",
+        "price": 26,
+        "unit": "片",
+        "spec": "32 g · 附棉绳",
+        "ingredients_or_material": "大豆蜡、蜂蜡、桂花调香精",
+        "description": "可悬挂于柜内，避免直接接触衣物。",
+        "tags": [
+          "手作香薰",
+          "32 g"
+        ],
+        "stock_note": "请到摊确认当日余量或排期",
+        "icon_type": "aroma"
+      }
+    ],
+    "faq": [
+      {
+        "q": "摊位在哪里？",
+        "a": "武汉 · 黎黄陂路市集 B03 号摊"
+      },
+      {
+        "q": "如何取货？",
+        "a": "13:00–20:30 · 现场自提"
+      },
+      {
+        "q": "怎样保存或使用？",
+        "a": "蜡烛请置于耐热平面，远离儿童与可燃物，离开前熄灭。香片请勿点燃。"
+      }
+    ]
+  },
+  {
+    "shop_id": "jianghan-coffee",
+    "name": "巴公房角",
+    "category": "独立咖啡挂耳",
+    "tagline": "在转角停一停，冲一杯汉口的早晨。",
+    "story": "周末带着小批次烘焙的挂耳来摆摊。包装上画了街角的三扇窗，分别对应三种烘焙组合。",
+    "booth_location": "武汉 · 黎黄陂路市集 B08 号摊",
+    "pickup_hours": "09:00–17:30",
+    "pickup_method": "到摊自取",
+    "theme_color": "#644537",
+    "accent_color": "#EBD4AC",
+    "badge_text": "黎黄陂路 · B08",
+    "products": [
+      {
+        "id": "p1",
+        "name": "江岸拼配挂耳",
+        "price": 12,
+        "unit": "包",
+        "spec": "12 g · 中深烘",
+        "ingredients_or_material": "巴西、哥伦比亚咖啡豆",
+        "description": "可可与烤坚果风味，适合搭配早餐。",
+        "tags": [
+          "独立咖啡挂耳",
+          "12 g"
+        ],
+        "stock_note": "请到摊确认当日余量或排期",
+        "icon_type": "coffee"
+      },
+      {
+        "id": "p2",
+        "name": "花市耶加雪菲",
+        "price": 16,
+        "unit": "包",
+        "spec": "10 g · 浅烘",
+        "ingredients_or_material": "埃塞俄比亚水洗咖啡豆",
+        "description": "柑橘般的酸香，尾韵带一点茶感。",
+        "tags": [
+          "独立咖啡挂耳",
+          "10 g"
+        ],
+        "stock_note": "请到摊确认当日余量或排期",
+        "icon_type": "coffee"
+      },
+      {
+        "id": "p3",
+        "name": "街角试饮盒",
+        "price": 58,
+        "unit": "盒",
+        "spec": "5 包 · 共 56 g",
+        "ingredients_or_material": "江岸拼配 3 包、花市单品 2 包",
+        "description": "两种烘焙度装在同一盒，附手绘冲泡卡。",
+        "tags": [
+          "独立咖啡挂耳",
+          "5 包"
+        ],
+        "stock_note": "请到摊确认当日余量或排期",
+        "icon_type": "coffee"
+      }
+    ],
+    "faq": [
+      {
+        "q": "摊位在哪里？",
+        "a": "武汉 · 黎黄陂路市集 B08 号摊"
+      },
+      {
+        "q": "如何取货？",
+        "a": "09:00–17:30 · 到摊自取"
+      },
+      {
+        "q": "怎样保存或使用？",
+        "a": "密封放在阴凉干燥处，开袋后及时冲泡。每 10 g 可先试 150 ml 热水。"
+      }
+    ]
+  },
+  {
+    "shop_id": "retro-film-lab",
+    "name": "老街暗房",
+    "category": "复古胶片冲印",
+    "tagline": "把这卷街景，洗成可以捧在手里的记忆。",
+    "story": "我们在老街收卷，每卷分袋编号。交接时一起核对胶片类型和回执，底片留给拍照的人。",
+    "booth_location": "武汉 · 黎黄陂路市集 C02 号摊",
+    "pickup_hours": "12:00–20:00",
+    "pickup_method": "摊位交卷，凭回执取件",
+    "theme_color": "#354C58",
+    "accent_color": "#D1DFE1",
+    "badge_text": "黎黄陂路 · C02",
+    "products": [
+      {
+        "id": "p1",
+        "name": "彩负冲扫",
+        "price": 42,
+        "unit": "卷",
+        "spec": "135 · 36 张以内",
+        "ingredients_or_material": "C-41 药液、底片保护袋",
+        "description": "适用于标准彩色负片，含 JPEG 扫描文件。",
+        "tags": [
+          "复古胶片冲印",
+          "135"
+        ],
+        "stock_note": "请到摊确认当日余量或排期",
+        "icon_type": "film"
+      },
+      {
+        "id": "p2",
+        "name": "黑白手冲",
+        "price": 48,
+        "unit": "卷",
+        "spec": "120 · 单卷",
+        "ingredients_or_material": "黑白显影液、定影液",
+        "description": "交卷时请注明胶片型号与拍摄感光度。",
+        "tags": [
+          "复古胶片冲印",
+          "120"
+        ],
+        "stock_note": "请到摊确认当日余量或排期",
+        "icon_type": "film"
+      },
+      {
+        "id": "p3",
+        "name": "六寸照片加印",
+        "price": 5,
+        "unit": "张",
+        "spec": "10 × 15 cm",
+        "ingredients_or_material": "绒面相纸",
+        "description": "从扫描文件选片，边框样式交接时确认。",
+        "tags": [
+          "复古胶片冲印",
+          "10 × 15 cm"
+        ],
+        "stock_note": "请到摊确认当日余量或排期",
+        "icon_type": "film"
+      }
+    ],
+    "faq": [
+      {
+        "q": "摊位在哪里？",
+        "a": "武汉 · 黎黄陂路市集 C02 号摊"
+      },
+      {
+        "q": "如何取货？",
+        "a": "12:00–20:00 · 摊位交卷，凭回执取件"
+      },
+      {
+        "q": "怎样保存或使用？",
+        "a": "底片装入无酸袋，避光防潮，拿取时捏住边缘。交付日期以收卷回执为准。"
+      }
+    ]
+  }
+]

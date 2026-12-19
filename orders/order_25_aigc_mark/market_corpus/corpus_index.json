@@ -1,0 +1,143 @@
+[
+  {
+    "id": "mkt_01_hummingbird_pavilion",
+    "filename": "mkt_01_hummingbird_pavilion.jpg",
+    "title": "翡翠折纸蜂鸟现代展馆 KV",
+    "platform": "本机本地项目内部素材库",
+    "model_hint": "Midjourney / 商业视觉示范",
+    "license": "CC0 公开演示",
+    "source_type": "local_internal"
+  },
+  {
+    "id": "mkt_02_crimson_silk_gala",
+    "filename": "mkt_02_crimson_silk_gala.jpg",
+    "title": "绯红黑金流体丝绸海报",
+    "platform": "本机本地项目内部素材库",
+    "model_hint": "商业视觉示范",
+    "license": "CC0 公开演示",
+    "source_type": "local_internal"
+  },
+  {
+    "id": "mkt_03_hankou_archway",
+    "filename": "mkt_03_hankou_archway.jpg",
+    "title": "汉口红砖玻璃拱门导视",
+    "platform": "本机本地项目内部素材库",
+    "model_hint": "建筑插画示范",
+    "license": "CC0 公开演示",
+    "source_type": "local_internal"
+  },
+  {
+    "id": "mkt_04_cobalt_hummingbird",
+    "filename": "mkt_04_cobalt_hummingbird.jpg",
+    "title": "靛蓝烫金折纸蜂鸟礼袋",
+    "platform": "本机本地项目内部素材库",
+    "model_hint": "文创视觉示范",
+    "license": "CC0 公开演示",
+    "source_type": "local_internal"
+  },
+  {
+    "id": "mkt_05_midnight_gold_vip",
+    "filename": "mkt_05_midnight_gold_vip.jpg",
+    "title": "午夜黑金建筑线条邀请函",
+    "platform": "本机本地项目内部素材库",
+    "model_hint": "平面视觉示范",
+    "license": "CC0 公开演示",
+    "source_type": "local_internal"
+  },
+  {
+    "id": "mkt_06_bagong_summit_3d",
+    "filename": "mkt_06_bagong_summit_3d.jpg",
+    "title": "红砖历史展馆曲面 LED 峰会厅",
+    "platform": "本机本地项目内部素材库",
+    "model_hint": "空间视觉示范",
+    "license": "CC0 公开演示",
+    "source_type": "local_internal"
+  },
+  {
+    "id": "mkt_07_bagong_woodblock",
+    "filename": "mkt_07_bagong_woodblock.jpg",
+    "title": "武汉巴公房子套色木刻版画",
+    "platform": "本机本地项目内部素材库",
+    "model_hint": "版画插画示范",
+    "license": "CC0 公开演示",
+    "source_type": "local_internal"
+  },
+  {
+    "id": "mkt_08_wuhan_noodle_art",
+    "filename": "mkt_08_wuhan_noodle_art.jpg",
+    "title": "武汉暖灯陶瓷碗鱼籽炸酱面",
+    "platform": "本机本地项目内部素材库",
+    "model_hint": "美食摄影示范",
+    "license": "CC0 公开演示",
+    "source_type": "local_internal"
+  },
+  {
+    "id": "mkt_09_hankou_eatery",
+    "filename": "mkt_09_hankou_eatery.jpg",
+    "title": "汉口老街暖灯红砖面馆门头",
+    "platform": "本机本地项目内部素材库",
+    "model_hint": "街景插画示范",
+    "license": "CC0 公开演示",
+    "source_type": "local_internal"
+  },
+  {
+    "id": "mkt_10_wiki_ai_opera",
+    "filename": "mkt_10_wiki_ai_opera.jpg",
+    "title": "《空间歌剧院》Théâtre D'opéra Spatial",
+    "platform": "Wikimedia Commons (公开知名 AIGC 案例)",
+    "model_hint": "Midjourney v3",
+    "license": "Public Domain (USCO)",
+    "source_type": "online_public",
+    "source_url": "https://commons.wikimedia.org/wiki/Category:AI-generated_images"
+  },
+  {
+    "id": "mkt_11_wiki_ai_astronaut",
+    "filename": "mkt_11_wiki_ai_astronaut.jpg",
+    "title": "《宇航员骑马》Stable Diffusion 经典样本",
+    "platform": "Wikimedia Commons (公开 AIGC 样本)",
+    "model_hint": "Stable Diffusion v1.4",
+    "license": "CC0 Public Domain",
+    "source_type": "online_public",
+    "source_url": "https://commons.wikimedia.org/wiki/Category:AI-generated_images"
+  },
+  {
+    "id": "wiki_ai_122473559",
+    "filename": "wiki_ai_122473559.jpg",
+    "title": "Comparison between Dall-E2 and Stable Diffusion.",
+    "platform": "Wikimedia Commons (全网公开 AIGC 作品)",
+    "model_hint": "公开互联网 AI 生成作品",
+    "license": "Public domain",
+    "source_type": "online_public",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Comparison_between_Dall-E2_and_Stable_Diffusion.png"
+  },
+  {
+    "id": "wiki_ai_122476717",
+    "filename": "wiki_ai_122476717.jpg",
+    "title": "Comparison between DallE2 and Stable Diffusion.p",
+    "platform": "Wikimedia Commons (全网公开 AIGC 作品)",
+    "model_hint": "公开互联网 AI 生成作品",
+    "license": "Public domain",
+    "source_type": "online_public",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Comparison_between_DallE2_and_Stable_Diffusion.png"
+  },
+  {
+    "id": "wiki_ai_120317263",
+    "filename": "wiki_ai_120317263.jpg",
+    "title": "DALL-E 2 artificial intelligence digital image g",
+    "platform": "Wikimedia Commons (全网公开 AIGC 作品)",
+    "model_hint": "公开互联网 AI 生成作品",
+    "license": "Public domain",
+    "source_type": "online_public",
+    "source_url": "https://commons.wikimedia.org/wiki/File:DALL-E_2_artificial_intelligence_digital_image_generated_photo.jpg"
+  },
+  {
+    "id": "wiki_ai_126378943",
+    "filename": "wiki_ai_126378943.jpg",
+    "title": "DALL-E radish.jpg",
+    "platform": "Wikimedia Commons (全网公开 AIGC 作品)",
+    "model_hint": "公开互联网 AI 生成作品",
+    "license": "Public domain",
+    "source_type": "online_public",
+    "source_url": "https://commons.wikimedia.org/wiki/File:DALL-E_radish.jpg"
+  }
+]

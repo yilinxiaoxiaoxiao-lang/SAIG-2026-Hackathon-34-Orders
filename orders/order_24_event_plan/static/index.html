@@ -1,0 +1,372 @@
+<!doctype html><html lang="zh-CN">
+<script src="http://127.0.0.1:8000/api/voice-polyfill.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><title>江岸区墨以文化 · 文化活动策划与报名助手</title><link rel="stylesheet" href="/style.css">
+<body class="studio">
+<header><div class="wrap"><div class="logo"><span class="seal">墨<br>以</span>墨以文化　·　江岸活动策展室</div><div class="actions"><small>武汉　/　江岸</small><select id="picker" aria-label="切换活动"></select></div></div></header>
+<main class="wrap">
+<div class="desk">
+<section id="hero" aria-live="polite"></section>
+<form id="newForm">
+<div class="row"><h2>一句话 AI 策划活动</h2><button id="voice" type="button">🎙 中文语音</button></div>
+<label>活动主题<input required name="theme" maxlength="48" placeholder="沿黎黄陂路找一扇老窗，刻成一张版画"></label>
+<div class="fields"><label>集合地点<input required name="location" maxlength="48" value="武汉市江岸区黎黄陂路"></label><label>开始时间<input required type="datetime-local" name="event_time"></label></div>
+<div class="fields trio"><label>目标人群<input required name="audience" maxlength="80" value="城市文化爱好者"></label><label>人数上限<input required name="capacity" type="number" value="20" min="1" max="5000"></label><label>预算（元）<input required name="budget" type="number" value="2000" min="0" max="10000000" step=".01"></label></div>
+<div class="row"><label><input type="checkbox" checked id="model"> 联网策划与生图</label><button class="primary" type="submit">一键策划并生成海报 ↗</button></div>
+<small id="err" role="status">Tavily 检索　·　DeepSeek 1214 策划　·　百炼绘图</small>
+</form></div>
+<section class="collection"><div class="row"><h3>已策划活动图库　<small id="count"></small></h3><span class="kicker">SAVED LIBRARY</span></div><div id="shelf"></div></section>
+<nav class="tabs" id="nav"></nav><section id="view"></section>
+<footer class="row muted">江岸区墨以文化　/　文化活动策划与报名助手<label><input type="checkbox" id="ai" checked> 复盘使用大模型，失败自动切换本地模板</label></footer></main>
+<dialog id="feedback"><form id="review"><h2>记录参与反馈</h2><label>满意度（1–5 分）<input name="rating" type="number" min="1" max="5" required></label><label>反馈内容<textarea name="feedback" maxlength="400" rows="4" placeholder="请勿填写联系方式"></textarea></label><div class="actions"><button class="primary">保存反馈</button><button type="button" onclick="$('#feedback').close()">取消</button></div></form></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="/roster.js"></script>
+<script>
+const $=s=>document.querySelector(s), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const paths=['M5 3h10l4 4v14H5z M9 10h6M9 14h6M9 18h4','M4 20l4-1L21 6l-3-3L5 16z M14 7l3 3M12 20h9','M3 3h18v18H3z M3 17l6-6 4 4 3-3 5 5 M15 7h1v1h-1z','M2 20v-2a6 5 0 0112 0v2 M8 4a4 4 0 100 8 4 4 0 000-8 M16 8l2 2 4-4','M4 17h16l-2-4V9a6 6 0 00-12 0v4z M10 20q2 2 4 0','M4 3v17h17 M8 15V9M13 15V5M18 15v-4','M3 5h18v16H3z M3 10h18M8 3v4M16 3v4','M12 22S4 14 4 9a8 8 0 1116 0q0 5-8 13 M12 6a3 3 0 100 6 3 3 0 000-6','M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5']
+const icon=i=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="${paths[i]}"/></svg>`
+const tabs=['策划案总览','多渠道文案','活动海报','报名与签到','自动提醒','一页复盘'], demo='demo-lihuangpi-printmaking'
+let e,base,tab=0,rows,channel=0,timer,revision=0
+function toast(s){clearTimeout(timer);$('#toast').textContent=s;$('#toast').hidden=false;timer=setTimeout(()=>$('#toast').hidden=true,3200)}
+async function api(url,method='GET',body){
+ const r=await fetch(url,{method,headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+ const v=await r.json();if(!r.ok)throw Error(typeof v.detail==='string'?v.detail:'请检查输入格式与范围');return v
+}
+window.onunhandledrejection=x=>toast(x.reason.message)
+const styles=['红砖木刻版画风','民国烫金沙龙风','宣纸水彩手作风','暖金胶片实拍风']
+const tones=['文艺策展风','小红书高互动种草','朋友圈极简邀约']
+const keys=['wechat_mp','xiaohongshu','moments']
+const pending=new Set()
+let version=0
+function sources(refs){
+ return refs?.length?'<details><summary>Tavily 检索参考 · '+refs.length+' 条</summary>'+refs.map(x=>'<p>'+link(x.url,esc(x.title||x.url))+'</p>').join('')+'</details>':'<small>未使用联网检索资料</small>'
+}
+async function list(id=demo){
+ const items=await api('/api/events')
+ $('#picker').innerHTML=items.map(x=>`<option value="${x.id}">${esc(x.theme)}</option>`).join('')
+ $('#picker').value=id
+ $('#count').textContent=items.length+' 场'
+ $('#shelf').innerHTML=items.map((x,j)=>`<button data-id="${x.id}" onclick="selectEvent(this.dataset.id)"><img loading="lazy" alt="" src="/api/events/${x.id}/thumbnail.jpg?v=${version}"><span><small>NO. ${String(j+1).padStart(2,'0')}</small><br>${esc(x.theme)}</span></button>`).join('')
+ await show(0)
+}
+function selectEvent(id){$('#picker').value=id;show(tab)}
+$('#picker').onchange=()=>show(tab)
+const start=new Date()
+start.setDate(start.getDate()+7)
+start.setHours(14,0,0,0)
+$('#newForm').elements.event_time.value=new Date(start-start.getTimezoneOffset()*60000).toISOString().slice(0,16)
+$('#voice').onclick=function(){
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition
+ if(!Speech)return toast('此浏览器不支持语音识别，请键入主题')
+ const rec=new Speech()
+ rec.lang='zh-CN'
+ rec.onresult=x=>$('#newForm').elements.theme.value=x.results[0][0].transcript.slice(0,48)
+ rec.onerror=()=>toast('未能识别，请检查麦克风权限或手动输入')
+ rec.onend=()=>{this.disabled=false;this.textContent='🎙 中文语音'}
+ rec.start();this.disabled=true;this.textContent='正在听…'
+}
+$('#newForm').onsubmit=async function(x){
+ x.preventDefault()
+ const b=x.submitter,live=$('#model').checked
+ b.disabled=true;b.textContent='策划中…'
+ $('#err').textContent=live?'正在检索、撰写方案与绘制主视觉…':'正在生成本地方案…'
+ try{
+  const v=await api('/api/events','POST',{...Object.fromEntries(new FormData(this)),use_llm:live,ai_studio:live})
+  await list(v.id)
+  $('#err').textContent=(v.source==='LLM'?'DeepSeek 1214':'本地模板')+' · '+(v.poster_warning?'已使用本地海报。'+v.poster_warning.replace('原海报已保留。',''):v.poster_source||'本地海报')
+ }catch(err){$('#err').textContent=err.message}
+ finally{b.disabled=false;b.textContent='一键策划并生成海报 ↗'}
+}
+async function generate(b,kind){
+ const url=base,id=e.id,key=url+kind
+ if(pending.has(key))return toast('本场任务仍在处理中')
+ const data={style:$('#style .primary').textContent,custom_prompt:$('#prompt').value}
+ pending.add(key);b.disabled=true
+ const label=b.textContent
+ b.textContent='正在绘制…'
+ try{
+  const v=await api(url+'/'+kind,'POST',data)
+  version=Date.now()
+  $('#shelf [data-id="'+id+'"] img').src=url+'/thumbnail.jpg?v='+version
+  if(base===url && $('#picker').value===id)await show(tab)
+  toast('海报已保存')
+ }catch(err){toast(err.message)}
+ finally{pending.delete(key);b.disabled=false;b.textContent=label}
+}
+function options(id,items,active){
+ return `<div class="actions choices" id="${id}">${items.map(x=>button(x,"choose(this)",x===active?'primary':'')).join('')}</div>`
+}
+function choose(b){b.parentNode.querySelector('.primary').classList.remove('primary');b.classList.add('primary')}
+const card=(name,body)=>`<article class="card"><h3>${name}</h3>${body}</article>`
+const table=a=>a.length?`<div class="scroll"><table><thead><tr>${Object.keys(a[0]).map(k=>'<th>'+esc(k)+'</th>').join('')}</tr></thead><tbody>${a.map(r=>'<tr>'+Object.entries(r).map(([k,v])=>'<td data-label="'+esc(k)+'">'+esc(v)+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`:'暂无记录'
+const metrics=o=>'<div class="metrics">'+Object.entries(o).map(([k,v])=>`<div class="metric">${esc(k)}<b>${esc(v)}</b></div>`).join('')+'</div>'
+const link=(url,title,download=false)=>`<a class="btn" ${download?'download':'target="_blank" rel="noopener"'} href="${esc(url)}">${download?icon(8):''}${title}</a>`
+const exportsFor=k=>link(base+'/export/'+k+'.md','导出 Markdown',true)+link(base+'/export/'+k+(k==='plan'?'.pdf':'.html'),k==='plan'?'导出 PDF':'导出打印版 HTML',true)
+const button=(title,action,cls='',disabled=false)=>`<button class="${cls}" onclick="${action}" ${disabled?'disabled':''}>${title}</button>`
+const heading=(title,buttons='')=>`<div class="row heading"><h2>${title}</h2><div class="actions">${buttons}</div></div>`
+async function show(i){
+ const seq=++revision,url='/api/events/'+$('#picker').value
+ const [data,extra]=await Promise.all([api(url),i===3?api(url+'/registrations'):i===4?api(url+'/reminders'):null])
+ if(seq!==revision)return
+ e=data;base=url;tab=i
+ document.querySelectorAll('#shelf button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.id===e.id))
+ const current=$('#shelf [aria-pressed=true]');if(current)$('#shelf').scrollLeft=current.offsetLeft-12
+ $('#hero').innerHTML=`<div class="heroText"><div class="kicker">MOYI　/　EVENT NO. ${String($('#picker').selectedIndex+1).padStart(2,'0')}</div><h1>${esc(e.theme)}</h1>
+ <div class="meta"><span>${icon(6)}${esc(e.event_time)}</span><span>${icon(7)}${esc(e.location)}</span></div>
+ <div class="numbers"><span>${e.contacts_purged?'已归档':e.id===demo?'示例活动':e.remaining?'报名中':'已满额'}　<b>${e.capacity-e.remaining} / ${e.capacity}</b> 人</span><span>预算 <b>¥${e.budget.toLocaleString()}</b></span></div></div>
+ <button class="cover" onclick="show(2);$('#nav').scrollIntoView()" aria-label="查看本场海报"><img src="${base}/poster.png?v=${version}" alt="活动海报"></button>`
+ $('#nav').innerHTML=tabs.map((t,j)=>button(icon(j)+t,'show('+j+')',j===i?'active':'')).join('')
+ const p=e.plan,closed=e.contacts_purged,r=e.recap
+ let html=''
+ if(i===0)html=heading('活动执行方案',exportsFor('plan'))+`<div class="grid"><div>${card('时间流程',table(p.schedule))}${card('人员分工',table(p.staff))}${card('风险预案',table(p.risks))}</div><div>${card('活动定位与亮点','<p>'+esc(p.positioning)+'</p><div class="actions">'+p.highlights.map(x=>'<span class="tag">'+esc(x)+'</span>').join('')+'</div>')}${card('预算估算',table(p.budget)+'<div class="row total">合计 <b>¥ '+p.total.toFixed(2)+'</b></div>')}${card('物资清单',table(p.materials))}<small>策划来源 · ${esc(e.source)}</small>${sources(e.references)}</div></div>`
+ if(i===1)html=copyPanel()
+ if(i===2)html=heading('活动海报',link(base+'/poster.png','下载 PNG',true))+`<div class="grid two"><img class="poster" src="${base}/poster.png?v=${version}" alt="活动海报"><div>
+ ${card('主视觉画风',options('style',styles,e.poster_style||styles[0])+'<label>画面描述（选填）<textarea id="prompt" rows="3" maxlength="500" placeholder="例如，梧桐树影投在红砖拱窗上"></textarea></label>'+button('🎨 百炼 AI 实时重绘活动海报',"generate(this,\'ai-poster\')",'primary')+'<p>当前底图 · '+esc(e.poster_source||(e.id===demo?'共享素材 · 汉口版画':'本地插画'))+'</p><small>'+esc(e.poster_warning?.replace('原海报已保留。','已使用本地插画。')||'重绘成功后将替换本场海报，失败保留原图。')+'</small>')}
+ ${card('扫码报名','<p>1080 × 1920 px　/　9:16 竖版</p>'+link('/signup/'+e.id,'打开报名页 ↗')+'<p>'+esc(e.register_url)+'</p><small>本机地址仅供本机演示。手机扫码请配置局域网 EVENT_BASE_URL 并重启。</small>')}</div></div>`
+ if(i===3){
+ html=rosterPanel()+
+ '<div class="card danger"><h3>隐私红线保护</h3><p>归档前将保存统计复盘。销毁后清空原始反馈与备注，关闭报名、签到与提醒，无法恢复。</p>'+button(closed?'已归档':'一键脱敏销毁个人联系方式','purge(this)','',closed)+extra.privacy_audit_logs.map(x=>'<p>审计记录 · '+esc(x.created_at)+' 已销毁 '+x.affected+' 条</p>').join('')+'</div>'
+ }
+ if(i===4)html=heading('自动提醒','<small>仅模拟发送，不会产生短信费用</small>')+'<div class="grid two">'+extra.reminders.map(x=>card('行前 '+(x.reminder_type==='before_24h'?24:2)+' 小时','<small>'+esc(x.scheduled_at.replace('T',' '))+' · '+(x.status==='sent'?'已模拟发送':'待触发')+'</small><p>'+esc(x.message)+'</p>'+button('模拟发送',"run(this,'/reminders/trigger','POST',{reminder_type:'"+x.reminder_type+"'})",'primary',closed))).join('')+'</div>'+card('发送记录',table(extra.reminder_logs.reverse().map(x=>({时间:x.sent_at,收件人:x.masked_phone,渠道:x.channel,提醒:x.message,状态:x.status}))))
+ if(i===5)html=heading('一页复盘',`<input style="width:164px;margin:0" id="spent" aria-label="实际支出" type="number" min="0" step=".01" placeholder="实付金额（可选）" value="${r?.actual_spend??''}" ${closed?'disabled':''}>`+button(r?'刷新复盘':'生成复盘',"run(this,'/recap/generate','POST',{use_llm:$('#ai').checked,actual_spend:$('#spent').value||null})",'primary',closed)+(r?exportsFor('recap'):''))+(r?metrics(r.stats)+card('活动回顾',Object.entries(r.sections).map(([k,v])=>'<b>'+esc(k)+'</b><p>'+esc(v)+'</p>').join('')+'<small>来源 · '+esc(r.source)+'　数据为生成时快照</small>'):card('等待生成','生成后可查看出席情况、满意度、反馈与预算概况。'))
+ $('#view').innerHTML=html
+ if(i===1)mountChat()
+ if(i===3)mountRoster(extra)
+ const nav=$('#nav'),activeTab=nav.querySelector('.active')
+ nav.scrollLeft+=activeTab.getBoundingClientRect().left-nav.getBoundingClientRect().left-12
+}
+async function run(b,path,method='POST',body){const url=base;b.disabled=true;b.textContent='处理中…';try{const v=await api(url+path,method,body);if(url===base)await show(tab);toast(v.count?'已模拟发送 '+v.count+' 条':'已更新')}catch(err){toast(err.message);await show(tab)}}
+function purge(b){if(confirm('确认永久销毁本场联系方式、备注与反馈原文并归档？此操作无法撤销。'))run(b,'/privacy/purge-contacts')}
+function edit(j){const x=rows[j],f=$('#review');f.rating.value=x.rating||5;f.elements.feedback.value=x.feedback;$('#feedback').showModal();f.onsubmit=async ev=>{ev.preventDefault();await api(base+'/registrations/'+x.id+'/feedback','PATCH',Object.fromEntries(new FormData(f)));$('#feedback').close();signalChange(x.event_id);await syncRoster()}}
+
+const chats=new Map()
+const shortcuts=['✨ 加网感与 Emoji','🔥 换爆款反差开头','✂️ 精简到 150 字','📸 突出拍照与手作体验']
+function chatState(){
+ const id=base+'/'+keys[channel]
+ if(!chats.has(id))chats.set(id,{history:[],draft:'',busy:false})
+ return chats.get(id)
+}
+function copyPanel(){
+ const ch=keys[channel],m=e.copy_meta?.[ch],cr=m?.compliance_report||e.initial_report||e.compliance_report,c=e.copywriting
+ const state=chatState(),text=[c.wechat,c.xiaohongshu,c.moments.join('\n\n')][channel]
+ const editor=card(['公众号推文','小红书笔记','朋友圈文案'][channel],
+  '<div class="row"><div class="actions">'+['公众号','小红书','朋友圈'].map((x,j)=>button(x,'channel='+j+';show(1)',channel===j?'primary':'')).join('')+'</div><div class="actions">'+
+  button('↩ 撤销上一版','sendEdit(null,true)','',!e.copy_undo?.[ch]||state.busy)+button('一键复制','copyText()')+'</div></div>'+
+  '<div class="row tools">'+options('tone',tones,m?.tone||tones[channel])+button('✨ DeepSeek 1214 实时重写',"sendEdit('')",'primary',state.busy)+'</div>'+
+  '<p id="copy" class="copy">'+esc(text)+'</p><small>'+esc(m?.model||e.source)+' · '+esc(cr.statement)+' '+(m?'本渠道':'初稿三渠道')+'替换记录　'+esc(cr.replaced_words.join('、')||'无')+'</small>'+sources(m?.references||e.references))
+ return heading('多渠道文案','<span class="badge green">✓ 已检查广告极限词</span>')+
+ `<div class="copyGrid">${editor}<aside class="card chat">
+ <h3>💬 AI 改稿小助手</h3>
+ <div id="messages" role="log" aria-live="polite"></div>
+ <fieldset id="compose"><legend>快捷改稿</legend>
+ <div class="actions">${shortcuts.map((x,j)=>button(x,'sendEdit(shortcuts['+j+'])')).join('')}</div>
+ <textarea id="advice" maxlength="2000" rows="3" aria-label="修改意见" placeholder="例如，只改第二段，突出零基础也能完成作品"></textarea>
+ <div class="row">${button('🎙️ 语音说修改意见','dictate(this)')}${button('发给 AI 改稿','sendEdit()','primary')}</div>
+ </fieldset></aside></div>`
+}
+function mountChat(){
+ const state=chatState(),box=$('#advice'),log=$('#messages')
+ const messages=state.history.length?[...state.history]:[{role:'assistant',content:'想改哪一段？告诉我想要的语气、字数或重点，我会直接更新这篇文案。'}]
+ if(state.busy)messages.push({role:'assistant',content:'正在处理，请稍候…'})
+ log.innerHTML=messages.map(x=>'<div class="'+x.role+'">'+esc(x.content)+'</div>').join('')
+ log.scrollTop=log.scrollHeight
+ $('#compose').disabled=state.busy
+ box.value=state.draft
+ box.oninput=()=>state.draft=box.value
+ box.onkeydown=ev=>{
+  if(ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing){ev.preventDefault();sendEdit()}
+ }
+}
+function dictate(b){
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition
+ if(!Speech)return toast('语音识别不可用，请键入修改意见')
+ const rec=new Speech(),box=$('#advice'),label=b.textContent
+ rec.lang='zh-CN'
+ rec.onresult=x=>{
+  if(!box.isConnected)return
+  box.value=(box.value+x.results[0][0].transcript).slice(0,2000)
+  box.oninput();box.focus()
+ }
+ rec.onerror=()=>toast('未能识别，请检查麦克风权限或手动输入')
+ rec.onend=()=>{b.disabled=false;b.textContent=label}
+ rec.start();b.disabled=true;b.textContent='正在听…'
+}
+async function sendEdit(request,undo=false){
+ const state=chatState(),url=base,ch=keys[channel]
+ if(state.busy)return
+ const instruction=request===undefined?state.draft.trim():request
+ if(request===undefined&&!instruction)return $('#advice').focus()
+ const data={channel:ch,tone:$('#tone .primary').textContent,current_text:$('#copy').textContent,
+             instruction:instruction||'',chat_history:state.history.slice(-8)}
+ if(instruction)state.history.push({role:'user',content:instruction})
+ state.busy=true;mountChat()
+ try{
+  const v=await api(url+'/ai-copy'+(undo?'/undo':''),'POST',data)
+  if(instruction){
+   state.history.push({role:'assistant',content:v.assistant_reply})
+   if(request===undefined)state.draft=''
+  }else if(undo)state.history.splice(-2)
+  else state.history=[]
+  state.busy=false
+  if(tab!==1||url!==base||ch!==keys[channel]||url!=='/api/events/'+$('#picker').value)return
+  await show(1)
+  if(tab===1&&url===base&&ch===keys[channel]){
+   $('#copy').classList.add('updated')
+   toast(undo?'已撤销到上一版':'已按你的要求更新')
+  }
+ }catch(err){
+  if(state.busy&&instruction)state.history.pop()
+  if(tab===1&&state===chatState()&&state.busy){
+   state.busy=false
+   await show(1)
+  }
+  toast(err.message)
+ }finally{
+  state.busy=false
+  if(tab===1&&state===chatState())mountChat()
+ }
+}
+async function copyText(){await navigator.clipboard.writeText($('#copy').innerText);toast('文案已复制')}
+list()
+</script><!-- SAIG_GLOBAL_PROGRESS_HUD -->
+<script>
+(function(){
+  if (window.__saigProgressInstalled) return;
+  window.__saigProgressInstalled = true;
+
+  const style = document.createElement('style');
+  style.textContent = `
+    #saig-top-bar{position:fixed;top:0;left:0;height:4px;width:0%;z-index:2147483647;background:linear-gradient(90deg,#06b6d4,#3b82f6,#f59e0b);box-shadow:0 0 12px rgba(56,189,248,.75);transition:width .25s ease,opacity .35s ease;opacity:0;pointer-events:none;}
+    #saig-hud{position:fixed;right:20px;bottom:20px;z-index:2147483646;min-width:300px;max-width:420px;background:rgba(15,23,42,.95);color:#f8fafc;border:1px solid rgba(56,189,248,.45);border-radius:14px;padding:13px 16px;box-shadow:0 16px 38px rgba(2,6,23,.45);font:13px/1.45 "Microsoft YaHei",system-ui,sans-serif;backdrop-filter:blur(10px);display:none;}
+    #saig-hud.show{display:block;animation:saigPop .18s ease;}
+    @keyframes saigPop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    #saig-hud .sh-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;}
+    #saig-hud .sh-title{font-weight:700;color:#e0f2fe;display:flex;align-items:center;gap:7px;}
+    #saig-hud .sh-spin{width:13px;height:13px;border:2px solid rgba(56,189,248,.3);border-top-color:#38bdf8;border-radius:50%;animation:saigSpin .75s linear infinite;display:inline-block;}
+    @keyframes saigSpin{to{transform:rotate(360deg)}}
+    #saig-hud .sh-pct{font:700 13px Consolas,monospace;color:#38bdf8;}
+    #saig-hud .sh-track{width:100%;height:7px;background:rgba(148,163,184,.2);border-radius:999px;overflow:hidden;margin-bottom:7px;}
+    #saig-hud .sh-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#0284c7,#38bdf8,#fbbf24);transition:width .25s ease;}
+    #saig-hud .sh-stage{font-size:12px;color:#cbd5e1;display:flex;justify-content:space-between;gap:8px;}
+  `;
+  document.head.appendChild(style);
+
+  const bar = document.createElement('div');
+  bar.id = 'saig-top-bar';
+  const hud = document.createElement('div');
+  hud.id = 'saig-hud';
+  hud.innerHTML = `<div class="sh-top"><span class="sh-title"><span class="sh-spin" id="saig-spin"></span><span id="saig-title">正在处理任务...</span></span><span class="sh-pct" id="saig-pct">0%</span></div><div class="sh-track"><div class="sh-fill" id="saig-fill"></div></div><div class="sh-stage"><span id="saig-stage">已提交请求，处理中...</span><span id="saig-time">0.0s</span></div>`;
+
+  function mount() {
+    if (!bar.parentNode && document.body) document.body.appendChild(bar);
+    if (!hud.parentNode && document.body) document.body.appendChild(hud);
+  }
+  if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
+
+  function getStages(url) {
+    const u = String(url || '').toLowerCase();
+    if(u.endsWith('/ai-copy')) return ['DeepSeek 正在改写并检查文案…'];
+    if(u.endsWith('/ai-poster')) return ['等待百炼绘图与二维码合成…'];
+    if(u.endsWith('/api/events')) return ['正在准备策划案、三渠道文案与海报…'];
+    if (u.includes('web-audit')) return [
+      '1/4 Codex 6.3 视觉识图提取主题与画风词...',
+      '2/4 Tavily 中英双语全网实时搜图...',
+      '3/4 下载同类公开图并执行 OpenCV ORB 像素比对...',
+      '4/4 DeepSeek 1214 撰写版权核查结论...'
+    ];
+    if (u.includes('generate-single-ai') || u.includes('/api/media/image')) return [
+      '1/3 正在构建商业视觉提示词...',
+      '2/3 调用阿里云百炼 wan2.7-image 实时生图...',
+      '3/3 合成 300 DPI 出血、裁切线与成品印刷 PDF...'
+    ];
+    if (u.includes('/api/generate') && location.port === '8022') return [
+      '1/4 Tavily 全网抓取景点建筑资料与实景图...',
+      '2/4 DeepSeek 1214 提炼建筑构件与三套画风词...',
+      '3/4 百炼 wan2.7-image 并发绘制三种文创画风...',
+      '4/4 自动套明信片/帆布袋/冰箱贴并出 300 DPI PDF...'
+    ];
+    if (u.includes('/api/media/tts')) return ['正在调用阿里云百炼 qwen3-tts-flash 合成语音...'];
+    if (u.includes('batch') || u.includes('generate') || u.includes('detect') || u.includes('analyze') || u.includes('audit') || u.includes('plan')) {
+      return ['1/3 正在校验输入数据与参数...', '2/3 AI 模型与引擎正在运算处理...', '3/3 正在封装可视化结果与交付文件...'];
+    }
+    return ['正在处理请求，请稍候...'];
+  }
+
+  let active = 0, pct = 0, t0 = 0, timer = null, hideTimer = null, stages = ['正在处理任务...'];
+
+  function updateUI(p, stageText, done, err) {
+    mount();
+    pct = p;
+    bar.style.opacity = '1';
+    bar.style.width = p + '%';
+    hud.classList.add('show');
+    document.getElementById('saig-fill').style.width = p + '%';
+    document.getElementById('saig-pct').textContent = Math.round(p) + '%';
+    document.getElementById('saig-stage').textContent = stageText;
+    const elapsed = ((Date.now() - t0) / 1000).toFixed(1) + 's';
+    document.getElementById('saig-time').textContent = elapsed;
+    const spin = document.getElementById('saig-spin');
+    const title = document.getElementById('saig-title');
+    if (done) {
+      spin.style.display = 'none';
+      title.textContent = err ? '处理结束（存在提示）' : '✓ 任务处理完成';
+      document.getElementById('saig-pct').style.color = err ? '#fbbf24' : '#34d399';
+    } else {
+      spin.style.display = 'inline-block';
+      title.textContent = 'AI 任务处理中';
+      document.getElementById('saig-pct').style.color = '#38bdf8';
+    }
+  }
+
+  function startTask(url) {
+    clearTimeout(hideTimer);
+    active++;
+    if (active === 1) {
+      t0 = Date.now();
+      stages = getStages(url);
+      pct = 8;
+      updateUI(pct, stages[0], false, false);
+      clearInterval(timer);
+      timer = setInterval(() => {
+        const sec = (Date.now() - t0) / 1000;
+        const target = Math.min(95, 10 + (1 - Math.exp(-sec / 12)) * 86);
+        const idx = Math.min(stages.length - 1, Math.floor((target / 96) * stages.length));
+        updateUI(target, stages[idx], false, false);
+      }, 180);
+    }
+  }
+
+  function endTask(ok) {
+    active = Math.max(0, active - 1);
+    if (active === 0) {
+      clearInterval(timer);
+      updateUI(100, ok ? '全部结果已就绪' : '请查看页面返回提示', true, !ok);
+      hideTimer = setTimeout(() => {
+        bar.style.opacity = '0';
+        hud.classList.remove('show');
+        setTimeout(() => { bar.style.width = '0%'; }, 350);
+      }, 1100);
+    }
+  }
+
+  const origFetch = window.fetch.bind(window);
+  window.fetch = async function(input, init) {
+    const url = typeof input === 'string' ? input : (input && input.url) || '';
+    const method = ((init && init.method) || (input && input.method) || 'GET').toUpperCase();
+    const isPolling = /\/api\/(orders|health|config\/status|tavily-status|sample|themes|corpus|stats)/i.test(url) && method === 'GET';
+    const track = !isPolling && (method !== 'GET' || /generate|detect|analyze|audit|export|download|search/i.test(url));
+    if (!track) return origFetch(input, init);
+    startTask(url);
+    try {
+      const resp = await origFetch(input, init);
+      endTask(resp.ok);
+      return resp;
+    } catch (e) {
+      endTask(false);
+      throw e;
+    }
+  };
+})();
+</script>
+
+  <script src="/static/sagi_theme.js" defer></script>
+</html>

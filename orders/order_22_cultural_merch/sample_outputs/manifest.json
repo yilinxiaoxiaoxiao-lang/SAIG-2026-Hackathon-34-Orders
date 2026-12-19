@@ -1,0 +1,956 @@
+{
+  "job_id": "sample",
+  "theme_id": "bagong_house",
+  "theme": "巴公房子",
+  "architecture_fidelity_notes": {
+    "template": "巴公房子",
+    "features": [
+      "三角街角双翼立面",
+      "清水红砖与灰白隅石线脚",
+      "铜绿穹顶塔楼",
+      "对称拱窗与连续廊柱阳台"
+    ],
+    "supplement": "",
+    "drawn": [],
+    "conclusion": "按任务书保留构件，零魔改戏说。非测绘复原。"
+  },
+  "styles": [
+    {
+      "id": "woodblock_redbrick",
+      "name": "红砖版画风",
+      "palette": [
+        "#F5EFE4",
+        "#231915",
+        "#A63A2B",
+        "#3D6B59",
+        "#DAA064"
+      ],
+      "png": "/api/files/sample/woodblock_redbrick.png",
+      "svg": "/api/files/sample/woodblock_redbrick.svg",
+      "architecture_fidelity_notes": {
+        "template": "巴公房子",
+        "features": [
+          "三角街角双翼立面",
+          "清水红砖与灰白隅石线脚",
+          "铜绿穹顶塔楼",
+          "对称拱窗与连续廊柱阳台"
+        ],
+        "supplement": "",
+        "drawn": [],
+        "conclusion": "按任务书保留构件，零魔改戏说。非测绘复原。"
+      },
+      "metadata": {
+        "Software": "MOYI 22",
+        "AI_Generated": "true",
+        "AI_Disclosure": "AI 生成 / 程序化原创图案（无第三方版权素材）",
+        "Theme": "巴公房子",
+        "Style": "红砖版画风",
+        "Architecture_Check": "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。"
+      },
+      "prints": [
+        {
+          "product_id": "postcard",
+          "png": "/api/files/sample/woodblock_redbrick_postcard.png",
+          "pdf": "/api/files/sample/woodblock_redbrick_postcard.pdf",
+          "mockup": "/api/files/sample/woodblock_redbrick_postcard_mockup.png",
+          "id": "postcard",
+          "name": "明信片",
+          "trim_mm": [
+            148,
+            100
+          ],
+          "bleed_mm": 3,
+          "total_mm": [
+            154,
+            106
+          ],
+          "pixels": [
+            1819,
+            1252
+          ],
+          "dpi": 300
+        },
+        {
+          "product_id": "tote_bag",
+          "png": "/api/files/sample/woodblock_redbrick_tote_bag.png",
+          "pdf": "/api/files/sample/woodblock_redbrick_tote_bag.pdf",
+          "mockup": "/api/files/sample/woodblock_redbrick_tote_bag_mockup.png",
+          "id": "tote_bag",
+          "name": "帆布袋",
+          "trim_mm": [
+            240,
+            280
+          ],
+          "bleed_mm": 3,
+          "total_mm": [
+            246,
+            286
+          ],
+          "pixels": [
+            2906,
+            3378
+          ],
+          "dpi": 300
+        },
+        {
+          "product_id": "fridge_magnet",
+          "png": "/api/files/sample/woodblock_redbrick_fridge_magnet.png",
+          "pdf": "/api/files/sample/woodblock_redbrick_fridge_magnet.pdf",
+          "mockup": "/api/files/sample/woodblock_redbrick_fridge_magnet_mockup.png",
+          "id": "fridge_magnet",
+          "name": "冰箱贴",
+          "trim_mm": [
+            70,
+            50
+          ],
+          "bleed_mm": 3,
+          "total_mm": [
+            76,
+            56
+          ],
+          "pixels": [
+            898,
+            661
+          ],
+          "dpi": 300
+        }
+      ]
+    },
+    {
+      "id": "republic_goldfoil",
+      "name": "民国烫金插画风",
+      "palette": [
+        "#162636",
+        "#D9B46A",
+        "#8F2D22",
+        "#224654",
+        "#F2D89B"
+      ],
+      "png": "/api/files/sample/republic_goldfoil.png",
+      "svg": "/api/files/sample/republic_goldfoil.svg",
+      "architecture_fidelity_notes": {
+        "template": "巴公房子",
+        "features": [
+          "三角街角双翼立面",
+          "清水红砖与灰白隅石线脚",
+          "铜绿穹顶塔楼",
+          "对称拱窗与连续廊柱阳台"
+        ],
+        "supplement": "",
+        "drawn": [],
+        "conclusion": "按任务书保留构件，零魔改戏说。非测绘复原。"
+      },
+      "metadata": {
+        "Software": "MOYI 22",
+        "AI_Generated": "true",
+        "AI_Disclosure": "AI 生成 / 程序化原创图案（无第三方版权素材）",
+        "Theme": "巴公房子",
+        "Style": "民国烫金插画风",
+        "Architecture_Check": "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。"
+      },
+      "prints": [
+        {
+          "product_id": "postcard",
+          "png": "/api/files/sample/republic_goldfoil_postcard.png",
+          "pdf": "/api/files/sample/republic_goldfoil_postcard.pdf",
+          "mockup": "/api/files/sample/republic_goldfoil_postcard_mockup.png",
+          "id": "postcard",
+          "name": "明信片",
+          "trim_mm": [
+            148,
+            100
+          ],
+          "bleed_mm": 3,
+          "total_mm": [
+            154,
+            106
+          ],
+          "pixels": [
+            1819,
+            1252
+          ],
+          "dpi": 300
+        },
+        {
+          "product_id": "tote_bag",
+          "png": "/api/files/sample/republic_goldfoil_tote_bag.png",
+          "pdf": "/api/files/sample/republic_goldfoil_tote_bag.pdf",
+          "mockup": "/api/files/sample/republic_goldfoil_tote_bag_mockup.png",
+          "id": "tote_bag",
+          "name": "帆布袋",
+          "trim_mm": [
+            240,
+            280
+          ],
+          "bleed_mm": 3,
+          "total_mm": [
+            246,
+            286
+          ],
+          "pixels": [
+            2906,
+            3378
+          ],
+          "dpi": 300
+        },
+        {
+          "product_id": "fridge_magnet",
+          "png": "/api/files/sample/republic_goldfoil_fridge_magnet.png",
+          "pdf": "/api/files/sample/republic_goldfoil_fridge_magnet.pdf",
+          "mockup": "/api/files/sample/republic_goldfoil_fridge_magnet_mockup.png",
+          "id": "fridge_magnet",
+          "name": "冰箱贴",
+          "trim_mm": [
+            70,
+            50
+          ],
+          "bleed_mm": 3,
+          "total_mm": [
+            76,
+            56
+          ],
+          "pixels": [
+            898,
+            661
+          ],
+          "dpi": 300
+        }
+      ]
+    },
+    {
+      "id": "watercolor_sketch",
+      "name": "水彩手绘风",
+      "palette": [
+        "#FAF6EE",
+        "#493F39",
+        "#C65D47",
+        "#5B8A7E",
+        "#E8C688"
+      ],
+      "png": "/api/files/sample/watercolor_sketch.png",
+      "svg": "/api/files/sample/watercolor_sketch.svg",
+      "architecture_fidelity_notes": {
+        "template": "巴公房子",
+        "features": [
+          "三角街角双翼立面",
+          "清水红砖与灰白隅石线脚",
+          "铜绿穹顶塔楼",
+          "对称拱窗与连续廊柱阳台"
+        ],
+        "supplement": "",
+        "drawn": [],
+        "conclusion": "按任务书保留构件，零魔改戏说。非测绘复原。"
+      },
+      "metadata": {
+        "Software": "MOYI 22",
+        "AI_Generated": "true",
+        "AI_Disclosure": "AI 生成 / 程序化原创图案（无第三方版权素材）",
+        "Theme": "巴公房子",
+        "Style": "水彩手绘风",
+        "Architecture_Check": "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。"
+      },
+      "prints": [
+        {
+          "product_id": "postcard",
+          "png": "/api/files/sample/watercolor_sketch_postcard.png",
+          "pdf": "/api/files/sample/watercolor_sketch_postcard.pdf",
+          "mockup": "/api/files/sample/watercolor_sketch_postcard_mockup.png",
+          "id": "postcard",
+          "name": "明信片",
+          "trim_mm": [
+            148,
+            100
+          ],
+          "bleed_mm": 3,
+          "total_mm": [
+            154,
+            106
+          ],
+          "pixels": [
+            1819,
+            1252
+          ],
+          "dpi": 300
+        },
+        {
+          "product_id": "tote_bag",
+          "png": "/api/files/sample/watercolor_sketch_tote_bag.png",
+          "pdf": "/api/files/sample/watercolor_sketch_tote_bag.pdf",
+          "mockup": "/api/files/sample/watercolor_sketch_tote_bag_mockup.png",
+          "id": "tote_bag",
+          "name": "帆布袋",
+          "trim_mm": [
+            240,
+            280
+          ],
+          "bleed_mm": 3,
+          "total_mm": [
+            246,
+            286
+          ],
+          "pixels": [
+            2906,
+            3378
+          ],
+          "dpi": 300
+        },
+        {
+          "product_id": "fridge_magnet",
+          "png": "/api/files/sample/watercolor_sketch_fridge_magnet.png",
+          "pdf": "/api/files/sample/watercolor_sketch_fridge_magnet.pdf",
+          "mockup": "/api/files/sample/watercolor_sketch_fridge_magnet_mockup.png",
+          "id": "fridge_magnet",
+          "name": "冰箱贴",
+          "trim_mm": [
+            70,
+            50
+          ],
+          "bleed_mm": 3,
+          "total_mm": [
+            76,
+            56
+          ],
+          "pixels": [
+            898,
+            661
+          ],
+          "dpi": 300
+        }
+      ]
+    }
+  ],
+  "products": {
+    "postcard": {
+      "id": "postcard",
+      "name": "明信片",
+      "trim_mm": [
+        148,
+        100
+      ],
+      "bleed_mm": 3,
+      "total_mm": [
+        154,
+        106
+      ],
+      "pixels": [
+        1819,
+        1252
+      ],
+      "dpi": 300
+    },
+    "tote_bag": {
+      "id": "tote_bag",
+      "name": "帆布袋",
+      "trim_mm": [
+        240,
+        280
+      ],
+      "bleed_mm": 3,
+      "total_mm": [
+        246,
+        286
+      ],
+      "pixels": [
+        2906,
+        3378
+      ],
+      "dpi": 300
+    },
+    "fridge_magnet": {
+      "id": "fridge_magnet",
+      "name": "冰箱贴",
+      "trim_mm": [
+        70,
+        50
+      ],
+      "bleed_mm": 3,
+      "total_mm": [
+        76,
+        56
+      ],
+      "pixels": [
+        898,
+        661
+      ],
+      "dpi": 300
+    }
+  },
+  "engine": "MOYI 22 · 离线程序化绘图",
+  "external_ai": {
+    "requested": false,
+    "configured": true,
+    "used": false
+  },
+  "pack_url": "/api/download-pack/sample",
+  "blender_url": "/api/blender-script",
+  "manifest_url": "/api/files/sample/manifest.json",
+  "provenance": {
+    "csv": "/api/provenance/export?format=csv&job_id=sample",
+    "xlsx": "/api/provenance/export?format=xlsx&job_id=sample"
+  },
+  "columns": [
+    "资产编号",
+    "资产名称",
+    "所属主题",
+    "美学风格",
+    "素材类别",
+    "来源类型",
+    "生成或获取方式",
+    "授权依据与合规说明",
+    "AI显式与元数据标识状态",
+    "历史建筑原貌核对说明",
+    "文件路径"
+  ],
+  "assets": [
+    [
+      "MY001",
+      "街景构件清单",
+      "巴公房子",
+      "全系列",
+      "建筑历史参考",
+      "自有原创",
+      "从任务书提取构件并自行整理",
+      "仅记录事实及自编构件清单",
+      "不适用",
+      "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。",
+      "manifest.json"
+    ],
+    [
+      "MY002",
+      "标题及底栏排版",
+      "巴公房子",
+      "全系列",
+      "字体资源",
+      "自有原创",
+      "系统字体调用 msyh.ttc, simhei.ttf, simsun.ttc, STSONG.TTF, STKAITI.TTF",
+      "自有排版，字库归原权利人，不分发字体，商用前复核授权",
+      "不适用",
+      "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。",
+      "系统字体目录"
+    ],
+    [
+      "MY003",
+      "摄影棚模型",
+      "巴公房子",
+      "全系列",
+      "3D 样机几何",
+      "自有原创",
+      "米制建模与三点布光",
+      "自绘几何与算法生成，无外部图像",
+      "不适用",
+      "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。",
+      "blender_merch_mockup.py"
+    ],
+    [
+      "MY004",
+      "红砖版画风笔触",
+      "巴公房子",
+      "红砖版画风",
+      "纸张肌理与程序化笔刷",
+      "自有原创",
+      "固定种子纹理与矢量线条",
+      "自绘几何与算法生成，无外部图像",
+      "不适用",
+      "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。",
+      "woodblock_redbrick.svg"
+    ],
+    [
+      "MY005",
+      "红砖版画风原稿",
+      "巴公房子",
+      "红砖版画风",
+      "原创图案",
+      "自有原创",
+      "手工参数化立面 SVG",
+      "自绘几何与算法生成，无外部图像",
+      "显式 AI 生成",
+      "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。",
+      "woodblock_redbrick.svg"
+    ],
+    [
+      "MY006",
+      "红砖版画风主图",
+      "巴公房子",
+      "红砖版画风",
+      "原创图案",
+      "AI生成",
+      "SVG 渲染与纸纹合成",
+      "自绘几何与算法生成，无外部图像",
+      "AI 生成 · 显式及元数据",
+      "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。",
+      "woodblock_redbrick.png"
+    ],
+    [
+      "MY007",
+      "明信片印刷稿.png",
+      "巴公房子",
+      "红砖版画风",
+      "原创图案",
+      "AI生成",
+      "300 DPI / 3mm 出血",
+      "自绘几何与算法生成，无外部图像",
+      "AI 生成 · 显式及元数据",
+      "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。",
+      "woodblock_redbrick_postcard.png"
+    ],
+    [
+      "MY008",
+      "明信片印刷稿.pdf",
+      "巴公房子",
+      "红砖版画风",
+      "原创图案",
+      "AI生成",
+      "300 DPI / 3mm 出血",
+      "自绘几何与算法生成，无外部图像",
+      "AI 生成 · 显式及元数据",
+      "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。",
+      "woodblock_redbrick_postcard.pdf"
+    ],
+    [
+      "MY009",
+      "明信片样机",
+      "巴公房子",
+      "红砖版画风",
+      "3D 样机几何",
+      "AI生成",
+      "2.5D 材质合成",
+      "自绘几何与算法生成，无外部图像",
+      "AI 生成 · 显式及元数据",
+      "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。",
+      "woodblock_redbrick_postcard_mockup.png"
+    ],
+    [
+      "MY010",
+      "帆布袋印刷稿.png",
+      "巴公房子",
+      "红砖版画风",
+      "原创图案",
+      "AI生成",
+      "300 DPI / 3mm 出血",
+      "自绘几何与算法生成，无外部图像",
+      "AI 生成 · 显式及元数据",
+      "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。",
+      "woodblock_redbrick_tote_bag.png"
+    ],
+    [
+      "MY011",
+      "帆布袋印刷稿.pdf",
+      "巴公房子",
+      "红砖版画风",
+      "原创图案",
+      "AI生成",
+      "300 DPI / 3mm 出血",
+      "自绘几何与算法生成，无外部图像",
+      "AI 生成 · 显式及元数据",
+      "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。",
+      "woodblock_redbrick_tote_bag.pdf"
+    ],
+    [
+      "MY012",
+      "帆布袋样机",
+      "巴公房子",
+      "红砖版画风",
+      "3D 样机几何",
+      "AI生成",
+      "2.5D 材质合成",
+      "自绘几何与算法生成，无外部图像",
+      "AI 生成 · 显式及元数据",
+      "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。",
+      "woodblock_redbrick_tote_bag_mockup.png"
+    ],
+    [
+      "MY013",
+      "冰箱贴印刷稿.png",
+      "巴公房子",
+      "红砖版画风",
+      "原创图案",
+      "AI生成",
+      "300 DPI / 3mm 出血",
+      "自绘几何与算法生成，无外部图像",
+      "AI 生成 · 显式及元数据",
+      "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。",
+      "woodblock_redbrick_fridge_magnet.png"
+    ],
+    [
+      "MY014",
+      "冰箱贴印刷稿.pdf",
+      "巴公房子",
+      "红砖版画风",
+      "原创图案",
+      "AI生成",
+      "300 DPI / 3mm 出血",
+      "自绘几何与算法生成，无外部图像",
+      "AI 生成 · 显式及元数据",
+      "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。",
+      "woodblock_redbrick_fridge_magnet.pdf"
+    ],
+    [
+      "MY015",
+      "冰箱贴样机",
+      "巴公房子",
+      "红砖版画风",
+      "3D 样机几何",
+      "AI生成",
+      "2.5D 材质合成",
+      "自绘几何与算法生成，无外部图像",
+      "AI 生成 · 显式及元数据",
+      "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。",
+      "woodblock_redbrick_fridge_magnet_mockup.png"
+    ],
+    [
+      "MY016",
+      "民国烫金插画风笔触",
+      "巴公房子",
+      "民国烫金插画风",
+      "纸张肌理与程序化笔刷",
+      "自有原创",
+      "固定种子纹理与矢量线条",
+      "自绘几何与算法生成，无外部图像",
+      "不适用",
+      "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。",
+      "republic_goldfoil.svg"
+    ],
+    [
+      "MY017",
+      "民国烫金插画风原稿",
+      "巴公房子",
+      "民国烫金插画风",
+      "原创图案",
+      "自有原创",
+      "手工参数化立面 SVG",
+      "自绘几何与算法生成，无外部图像",
+      "显式 AI 生成",
+      "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。",
+      "republic_goldfoil.svg"
+    ],
+    [
+      "MY018",
+      "民国烫金插画风主图",
+      "巴公房子",
+      "民国烫金插画风",
+      "原创图案",
+      "AI生成",
+      "SVG 渲染与纸纹合成",
+      "自绘几何与算法生成，无外部图像",
+      "AI 生成 · 显式及元数据",
+      "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。",
+      "republic_goldfoil.png"
+    ],
+    [
+      "MY019",
+      "明信片印刷稿.png",
+      "巴公房子",
+      "民国烫金插画风",
+      "原创图案",
+      "AI生成",
+      "300 DPI / 3mm 出血",
+      "自绘几何与算法生成，无外部图像",
+      "AI 生成 · 显式及元数据",
+      "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。",
+      "republic_goldfoil_postcard.png"
+    ],
+    [
+      "MY020",
+      "明信片印刷稿.pdf",
+      "巴公房子",
+      "民国烫金插画风",
+      "原创图案",
+      "AI生成",
+      "300 DPI / 3mm 出血",
+      "自绘几何与算法生成，无外部图像",
+      "AI 生成 · 显式及元数据",
+      "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。",
+      "republic_goldfoil_postcard.pdf"
+    ],
+    [
+      "MY021",
+      "明信片样机",
+      "巴公房子",
+      "民国烫金插画风",
+      "3D 样机几何",
+      "AI生成",
+      "2.5D 材质合成",
+      "自绘几何与算法生成，无外部图像",
+      "AI 生成 · 显式及元数据",
+      "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。",
+      "republic_goldfoil_postcard_mockup.png"
+    ],
+    [
+      "MY022",
+      "帆布袋印刷稿.png",
+      "巴公房子",
+      "民国烫金插画风",
+      "原创图案",
+      "AI生成",
+      "300 DPI / 3mm 出血",
+      "自绘几何与算法生成，无外部图像",
+      "AI 生成 · 显式及元数据",
+      "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。",
+      "republic_goldfoil_tote_bag.png"
+    ],
+    [
+      "MY023",
+      "帆布袋印刷稿.pdf",
+      "巴公房子",
+      "民国烫金插画风",
+      "原创图案",
+      "AI生成",
+      "300 DPI / 3mm 出血",
+      "自绘几何与算法生成，无外部图像",
+      "AI 生成 · 显式及元数据",
+      "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。",
+      "republic_goldfoil_tote_bag.pdf"
+    ],
+    [
+      "MY024",
+      "帆布袋样机",
+      "巴公房子",
+      "民国烫金插画风",
+      "3D 样机几何",
+      "AI生成",
+      "2.5D 材质合成",
+      "自绘几何与算法生成，无外部图像",
+      "AI 生成 · 显式及元数据",
+      "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。",
+      "republic_goldfoil_tote_bag_mockup.png"
+    ],
+    [
+      "MY025",
+      "冰箱贴印刷稿.png",
+      "巴公房子",
+      "民国烫金插画风",
+      "原创图案",
+      "AI生成",
+      "300 DPI / 3mm 出血",
+      "自绘几何与算法生成，无外部图像",
+      "AI 生成 · 显式及元数据",
+      "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。",
+      "republic_goldfoil_fridge_magnet.png"
+    ],
+    [
+      "MY026",
+      "冰箱贴印刷稿.pdf",
+      "巴公房子",
+      "民国烫金插画风",
+      "原创图案",
+      "AI生成",
+      "300 DPI / 3mm 出血",
+      "自绘几何与算法生成，无外部图像",
+      "AI 生成 · 显式及元数据",
+      "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。",
+      "republic_goldfoil_fridge_magnet.pdf"
+    ],
+    [
+      "MY027",
+      "冰箱贴样机",
+      "巴公房子",
+      "民国烫金插画风",
+      "3D 样机几何",
+      "AI生成",
+      "2.5D 材质合成",
+      "自绘几何与算法生成，无外部图像",
+      "AI 生成 · 显式及元数据",
+      "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。",
+      "republic_goldfoil_fridge_magnet_mockup.png"
+    ],
+    [
+      "MY028",
+      "水彩手绘风笔触",
+      "巴公房子",
+      "水彩手绘风",
+      "纸张肌理与程序化笔刷",
+      "自有原创",
+      "固定种子纹理与矢量线条",
+      "自绘几何与算法生成，无外部图像",
+      "不适用",
+      "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。",
+      "watercolor_sketch.svg"
+    ],
+    [
+      "MY029",
+      "水彩手绘风原稿",
+      "巴公房子",
+      "水彩手绘风",
+      "原创图案",
+      "自有原创",
+      "手工参数化立面 SVG",
+      "自绘几何与算法生成，无外部图像",
+      "显式 AI 生成",
+      "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。",
+      "watercolor_sketch.svg"
+    ],
+    [
+      "MY030",
+      "水彩手绘风主图",
+      "巴公房子",
+      "水彩手绘风",
+      "原创图案",
+      "AI生成",
+      "SVG 渲染与纸纹合成",
+      "自绘几何与算法生成，无外部图像",
+      "AI 生成 · 显式及元数据",
+      "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。",
+      "watercolor_sketch.png"
+    ],
+    [
+      "MY031",
+      "明信片印刷稿.png",
+      "巴公房子",
+      "水彩手绘风",
+      "原创图案",
+      "AI生成",
+      "300 DPI / 3mm 出血",
+      "自绘几何与算法生成，无外部图像",
+      "AI 生成 · 显式及元数据",
+      "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。",
+      "watercolor_sketch_postcard.png"
+    ],
+    [
+      "MY032",
+      "明信片印刷稿.pdf",
+      "巴公房子",
+      "水彩手绘风",
+      "原创图案",
+      "AI生成",
+      "300 DPI / 3mm 出血",
+      "自绘几何与算法生成，无外部图像",
+      "AI 生成 · 显式及元数据",
+      "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。",
+      "watercolor_sketch_postcard.pdf"
+    ],
+    [
+      "MY033",
+      "明信片样机",
+      "巴公房子",
+      "水彩手绘风",
+      "3D 样机几何",
+      "AI生成",
+      "2.5D 材质合成",
+      "自绘几何与算法生成，无外部图像",
+      "AI 生成 · 显式及元数据",
+      "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。",
+      "watercolor_sketch_postcard_mockup.png"
+    ],
+    [
+      "MY034",
+      "帆布袋印刷稿.png",
+      "巴公房子",
+      "水彩手绘风",
+      "原创图案",
+      "AI生成",
+      "300 DPI / 3mm 出血",
+      "自绘几何与算法生成，无外部图像",
+      "AI 生成 · 显式及元数据",
+      "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。",
+      "watercolor_sketch_tote_bag.png"
+    ],
+    [
+      "MY035",
+      "帆布袋印刷稿.pdf",
+      "巴公房子",
+      "水彩手绘风",
+      "原创图案",
+      "AI生成",
+      "300 DPI / 3mm 出血",
+      "自绘几何与算法生成，无外部图像",
+      "AI 生成 · 显式及元数据",
+      "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。",
+      "watercolor_sketch_tote_bag.pdf"
+    ],
+    [
+      "MY036",
+      "帆布袋样机",
+      "巴公房子",
+      "水彩手绘风",
+      "3D 样机几何",
+      "AI生成",
+      "2.5D 材质合成",
+      "自绘几何与算法生成，无外部图像",
+      "AI 生成 · 显式及元数据",
+      "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。",
+      "watercolor_sketch_tote_bag_mockup.png"
+    ],
+    [
+      "MY037",
+      "冰箱贴印刷稿.png",
+      "巴公房子",
+      "水彩手绘风",
+      "原创图案",
+      "AI生成",
+      "300 DPI / 3mm 出血",
+      "自绘几何与算法生成，无外部图像",
+      "AI 生成 · 显式及元数据",
+      "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。",
+      "watercolor_sketch_fridge_magnet.png"
+    ],
+    [
+      "MY038",
+      "冰箱贴印刷稿.pdf",
+      "巴公房子",
+      "水彩手绘风",
+      "原创图案",
+      "AI生成",
+      "300 DPI / 3mm 出血",
+      "自绘几何与算法生成，无外部图像",
+      "AI 生成 · 显式及元数据",
+      "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。",
+      "watercolor_sketch_fridge_magnet.pdf"
+    ],
+    [
+      "MY039",
+      "冰箱贴样机",
+      "巴公房子",
+      "水彩手绘风",
+      "3D 样机几何",
+      "AI生成",
+      "2.5D 材质合成",
+      "自绘几何与算法生成，无外部图像",
+      "AI 生成 · 显式及元数据",
+      "三角街角双翼立面 清水红砖与灰白隅石线脚 铜绿穹顶塔楼 对称拱窗与连续廊柱阳台。按任务书保留构件，零魔改戏说。非测绘复原。",
+      "watercolor_sketch_fridge_magnet_mockup.png"
+    ]
+  ],
+  "summary": {
+    "styles": 3,
+    "prints": 9,
+    "mockups": 9,
+    "assets": 39,
+    "files": {
+      "asset_provenance.csv": 15470,
+      "asset_provenance.xlsx": 8591,
+      "republic_goldfoil.png": 5715502,
+      "republic_goldfoil.svg": 109862,
+      "republic_goldfoil_fridge_magnet.pdf": 566491,
+      "republic_goldfoil_fridge_magnet.png": 617916,
+      "republic_goldfoil_fridge_magnet_mockup.png": 567539,
+      "republic_goldfoil_postcard.pdf": 1849943,
+      "republic_goldfoil_postcard.png": 2441428,
+      "republic_goldfoil_postcard_mockup.png": 894458,
+      "republic_goldfoil_tote_bag.pdf": 4574563,
+      "republic_goldfoil_tote_bag.png": 6264547,
+      "republic_goldfoil_tote_bag_mockup.png": 374786,
+      "watercolor_sketch.png": 7630274,
+      "watercolor_sketch.svg": 135680,
+      "watercolor_sketch_fridge_magnet.pdf": 443401,
+      "watercolor_sketch_fridge_magnet.png": 697361,
+      "watercolor_sketch_fridge_magnet_mockup.png": 556564,
+      "watercolor_sketch_postcard.pdf": 1613922,
+      "watercolor_sketch_postcard.png": 2856150,
+      "watercolor_sketch_postcard_mockup.png": 907419,
+      "watercolor_sketch_tote_bag.pdf": 4319679,
+      "watercolor_sketch_tote_bag.png": 7592932,
+      "watercolor_sketch_tote_bag_mockup.png": 376264,
+      "woodblock_redbrick.png": 5798069,
+      "woodblock_redbrick.svg": 113714,
+      "woodblock_redbrick_fridge_magnet.pdf": 457754,
+      "woodblock_redbrick_fridge_magnet.png": 613695,
+      "woodblock_redbrick_fridge_magnet_mockup.png": 549371,
+      "woodblock_redbrick_postcard.pdf": 1570986,
+      "woodblock_redbrick_postcard.png": 2399935,
+      "woodblock_redbrick_postcard_mockup.png": 870365,
+      "woodblock_redbrick_tote_bag.pdf": 4020534,
+      "woodblock_redbrick_tote_bag.png": 6126253,
+      "woodblock_redbrick_tote_bag_mockup.png": 364140
+    }
+  }
+}

@@ -1,0 +1,54 @@
+main.wrap{margin:12px auto}
+aside,section,.hero,#delivery26{border-radius:14px}
+small,label{color:#706f6b}
+.hero{display:flex;gap:14px;padding:14px 22px;margin-bottom:10px;background:#252422}
+.hero>div{padding:0;min-width:0}
+.hero>div+div{border:0}
+.hero h2{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.hero .price{margin-left:auto;text-align:right;white-space:nowrap;flex-shrink:0}
+.hero :is(a,button),#delivery26 :is(a,button){display:inline-flex;align-items:center;justify-content:center;font-size:13px;height:40px}
+#lock26{color:white;background:transparent;border-color:#ffffff60}
+#delivery26,#delivery26>div{display:flex;align-items:center;gap:6px;white-space:nowrap}
+#delivery26{height:54px;padding:0 12px;background:white;border:1px solid var(--line);margin-bottom:14px;overflow:auto;scrollbar-width:thin}
+#delivery26 :is(button,a,select){padding:0 10px;height:36px;font-size:12px;width:auto;margin:0}
+#delivery26 #flow26>*{gap:5px;padding:0 6px;border:none;border-radius:20px}
+#flow26 i{display:grid;place-items:center;border-radius:50%;width:20px;height:20px;font:600 12px Arial;background:#eeedea;color:#706f6b}
+#flow26 #to3d,#flow26>*:hover,#delivery26 #sheet26{background:#fff1e6;color:#a83d05}
+#to3d i{background:#f97316;color:#252422}
+#pk26{border-left:1px solid var(--line);padding-left:14px;margin-left:8px}
+#delta26{font-size:12px;color:#b7440c;cursor:help;font-variant-numeric:tabular-nums}
+#delta26 span{display:none}
+#send26{margin-left:auto}
+#delivery26 .focus26{outline:2px solid #f97316}
+#history26Panel{padding:12px 18px;margin-bottom:12px;background:white;border-radius:14px;font-size:13px;line-height:2}
+#history26List{max-height:140px;overflow:auto}
+#cv{height:clamp(420px,calc(100vh - 440px),680px)}
+#three,#three.sun{background:radial-gradient(ellipse at 50% 45%,#504f4b,#222220 82%)}
+#layers,#views,#tourState{position:absolute;display:flex;align-items:center;background:rgba(24,24,27,.78);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);padding:4px;border-radius:24px;gap:2px;z-index:2;color:white;width:max-content;max-width:calc(100% - 24px);overflow:auto;scrollbar-width:none}
+#layers{left:12px;top:12px}
+#views{left:50%;transform:translateX(-50%);bottom:12px}
+#views>div{background:none;box-shadow:none;border-radius:0;padding:0 0 0 4px;border-left:1px solid #ffffff35;flex-wrap:nowrap}
+#views button,#layers button{height:36px;border:0;border-radius:20px;font-size:12px;padding:0 10px;color:#fafafa;background:transparent}
+#views button:hover,#layers button:hover{background:#ffffff22}
+#views .active,#layers [aria-pressed=true]{background:#f97316;color:#211b14}
+#views #tour{color:#ffac70}
+#views #tour[aria-pressed=true]{animation:breathe 1.5s ease-in-out infinite alternate;color:#fff}
+@keyframes breathe{from{background:#11624f}to{background:#199875}}
+#tourState{right:12px;top:14px;padding:10px;font-size:12px}
+#coords{top:65px;z-index:1}
+#three .wm{right:16px;top:23px;color:#d5d4ce;background:none;font-size:11px;padding:0}
+#three:has(#tourState:not([hidden])) .wm{display:none}
+#views button:disabled{cursor:default}
+.tabs{overflow:auto;scrollbar-width:none}
+.tabs button{padding:0 11px;height:36px}
+footer :is(button,a),.quick button,#parse26,#agentForm button{height:36px;padding-block:0;line-height:34px}
+#openBrief{width:100%;margin:14px 0 4px;height:40px;text-align:left;font-size:13px;background:#fff4ea;border-color:#ffceb0;color:#963c09}
+#openBrief:after{content:'＋';float:right}
+#openBrief[aria-expanded=true]:after{content:'−'}
+#beo{display:grid;grid-template-rows:1fr;transition:grid-template-rows .24s}
+#beo[inert]{grid-template-rows:0fr}
+#beo>div{overflow:hidden}
+#message26{resize:vertical;line-height:1.6}
+@media(max-width:1350px){#three .wm{display:none}#tourState{top:64px}#views button{padding:0 7px}}
+@media(max-width:1050px){.hero{flex-wrap:wrap;gap:8px}.hero>div:first-child{width:100%}.hero .price{margin-left:0;margin-right:auto}.hero strong{font-size:18px}}
+@media(max-width:600px){.hero{padding:12px}.hero .price{width:100%;text-align:left}.hero :is(a,button){padding:0 8px}#views{left:12px;transform:none}#layers button{padding:0 6px}}

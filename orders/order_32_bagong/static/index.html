@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" href="/static/bagong_concierge.png" />
+  <title>1910 巴公房子 · 双语智慧礼宾与移步换景路线</title>
+  <link rel="stylesheet" href="/static/house.css" />
+  <script defer src="/static/house.js"></script>
+</head>
+<body>
+  <header class="bg-header">
+    <div class="bg-nav">
+      <div class="bg-brand">
+        <span class="bg-year">1910</span>
+        <div>
+          <strong>巴公房子 · 双语礼宾</strong>
+          <small>Bagong House Concierge · 移步换景漫游</small>
+        </div>
+      </div>
+      <div class="bg-nav-tools">
+        <label class="bg-llm-pill" title="开启后所有问答均由 DeepSeek 1214 结合权威史料进行多轮自然口语回复">
+          <input type="checkbox" id="useLlm" checked />
+          <span class="bg-llm-dot"></span>
+          <span id="llmLabel">DeepSeek 1214 智能对话</span>
+        </label>
+        <div class="bg-lang-group" role="group" aria-label="语言切换">
+          <button type="button" id="zh" class="on">中文</button>
+          <button type="button" id="en">EN</button>
+          <button type="button" id="auto">自动</button>
+        </div>
+        <button type="button" id="voiceBtn" class="bg-tool-btn">🔊 礼宾男声 · 开</button>
+        <a id="portalLink" class="bg-tool-btn">← 总控台</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="bg-main">
+    <!-- Top 4-Step Interactive Flowchart -->
+    <section class="bg-flow-card" aria-label="核心功能导览流程图">
+      <div class="bg-flow-head">
+        <span class="bg-flow-pill">🏛️ #32 巴公房子双语礼宾 · 4 步体验路线</span>
+        <span class="bg-flow-sub">点任意节点快速体验：入住服务问答 → 楼内+周边移步换景 → 百年史料考据 → 1F 人工转接</span>
+      </div>
+      <div class="bg-flow-steps">
+        <button type="button" class="bg-flow-node is-active" data-flow="checkin">
+          <span class="bg-fnum">1</span>
+          <div><strong>入住与设施问答</strong><small>入住退房 · Wi-Fi · 行李寄存</small></div>
+        </button>
+        <span class="bg-farrow">→</span>
+        <button type="button" class="bg-flow-node" data-flow="route">
+          <span class="bg-fnum">2</span>
+          <div><strong>楼内 + 周边移步换景</strong><small>6 大实景画面 + SVG 步行路线</small></div>
+        </button>
+        <span class="bg-farrow">→</span>
+        <button type="button" class="bg-flow-node" data-flow="history">
+          <span class="bg-fnum">3</span>
+          <div><strong>百年历史与权威考据</strong><small>万里茶道 · 拒编野史 · 附来源</small></div>
+        </button>
+        <span class="bg-farrow">→</span>
+        <button type="button" class="bg-flow-node" data-flow="handoff">
+          <span class="bg-fnum">4</span>
+          <div><strong>1F 前台人工转接</strong><small>隐私自动拦截 · 脱敏建单排队</small></div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Core Split Workspace: Left Scenic Route Walkthrough | Right Multi-Turn DeepSeek Concierge -->
+    <section class="bg-workspace">
+      <!-- LEFT: 移步换景实景舞台 + 交互式 SVG 步行路线图 -->
+      <div class="bg-left">
+        <div class="bg-scene-card">
+          <div class="bg-scene-viewport">
+            <img id="sceneImg" src="/static/bagong_map.png" alt="巴公房子实景画面" />
+            <div class="bg-scene-overlay">
+              <div class="bg-scene-badges">
+                <span class="bg-zone-badge" id="sceneZone">楼内 · 第 1/6 站</span>
+                <span class="bg-walk-badge" id="sceneWalk">📍 起点 · 1F 大堂</span>
+              </div>
+              <div class="bg-scene-caption">
+                <h2 id="sceneTitle">1F 复古红砖礼宾大堂</h2>
+                <p id="sceneDesc">百年俄式红砖拱门与黄铜吊灯交映，办理入住、行李寄存与双语礼宾接待均从这里启程。</p>
+              </div>
+            </div>
+          </div>
+          <div class="bg-scene-controls">
+            <button type="button" id="prevStopBtn" class="bg-ctl-btn">← 上一站</button>
+            <div class="bg-scene-dots" id="sceneDots"></div>
+            <button type="button" id="narrateStopBtn" class="bg-ctl-btn accent">🔊 听管家讲这一站</button>
+            <button type="button" id="nextStopBtn" class="bg-ctl-btn primary">下一站（移步换景）→</button>
+          </div>
+        </div>
+
+        <!-- Interactive SVG Walking Route Map -->
+        <div class="bg-route-card" id="routeSection">
+          <div class="bg-route-head">
+            <div>
+              <h3>🗺️ 巴公房子楼内 → 汉口历史街区「移步换景」路线图</h3>
+              <small>点击地图任意站点，画面立即切换实景并同步管家双语讲解与步行导航</small>
+            </div>
+            <span class="bg-route-legend">● 楼内 3 站　｜　● 周边步行 3 站</span>
+          </div>
+          <div id="routeSvgWrap" class="bg-route-svg-wrap"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Multi-Turn DeepSeek 1214 Intelligent Concierge -->
+      <div class="bg-right">
+        <div class="bg-chat-card">
+          <div class="bg-chat-head">
+            <div class="bg-concierge-id">
+              <img src="/static/bagong_concierge.png" alt="1910礼宾管家" class="bg-avatar" />
+              <div>
+                <div class="bg-chat-title">
+                  <strong>1910 礼宾管家 · DeepSeek 智能对话</strong>
+                  <span class="bg-live-tag" id="chatEngineTag">DeepSeek 1214 就绪</span>
+                </div>
+                <small id="chatSub">支持中英文多轮自由提问 · 自动结合当前漫游景点与权威史料回答</small>
+              </div>
+            </div>
+            <div class="bg-role-bar" role="group" aria-label="访客身份切换">
+              <button type="button" class="bg-role-btn on" data-role="foreign">🌍 海外外宾</button>
+              <button type="button" class="bg-role-btn" data-role="student">🎒 研学学生</button>
+              <button type="button" class="bg-role-btn" data-role="lady1910">👒 1910小姐</button>
+              <button type="button" class="bg-role-btn" data-role="gent1910">🎩 汉口少爷</button>
+            </div>
+          </div>
+
+          <div id="chatLog" class="bg-chat-log" aria-live="polite"></div>
+
+          <div class="bg-quick-bar" id="quickBar"></div>
+
+          <div id="privacyAlert" class="bg-privacy-alert" hidden role="alert"></div>
+
+          <form id="chatForm" class="bg-chat-form">
+            <button type="button" id="micBtn" class="bg-mic-btn" title="语音输入">🎙️</button>
+            <input
+              id="questionInput"
+              type="text"
+              maxlength="500"
+              autocomplete="off"
+              placeholder="问管家任何问题（如：去汉口江滩怎么走？早餐几点？巴公房子谁建的？）"
+              required
+            />
+            <button type="submit" id="sendBtn" class="bg-send-btn">发送 ↑</button>
+          </form>
+          <div class="bg-chat-foot">
+            <span>🛡️ 实时隐私保护：请勿输入身份证号或护照号（系统将自动本地拦截，绝不落盘）</span>
+            <button type="button" id="handoffBtn" class="bg-handoff-link">🛎️ 转交 1F 人工前台 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Clean 1F Concierge Desk & Optional Collapsible KB -->
+    <section class="bg-bottom-grid" id="handoffSection">
+      <div class="bg-card">
+        <div class="bg-card-head">
+          <div>
+            <h3>🛎️ 1F 前台人工礼宾转接工单</h3>
+            <small>需延迟退房或人工协助时一键建单，仅转交脱敏主题，不传输证件原文</small>
+          </div>
+          <div class="bg-ticket-actions">
+            <select id="prioritySelect">
+              <option value="normal">普通优先级</option>
+              <option value="urgent">加急处理</option>
+            </select>
+            <button type="button" id="lateCheckoutBtn" class="bg-ctl-btn primary">申请延迟退房</button>
+            <button type="button" id="humanHelpBtn" class="bg-ctl-btn">预约人工协助</button>
+          </div>
+        </div>
+        <div id="ticketQueue" class="bg-ticket-list"></div>
+      </div>
+
+      <details class="bg-card bg-kb-drawer" id="kbDrawer">
+        <summary>
+          <span>📚 查看 26 条巴公房子双语权威知识库与史料来源（点此展开核验）</span>
+          <span class="bg-kb-pill" id="kbCountPill">加载中…</span>
+        </summary>
+        <div id="kbList" class="bg-kb-list"></div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="bg-footer">
+    1910 巴公房子双语智慧礼宾 · 隐私红线自动开启（身份证/护照零留存） · 历史问答严守公开史料来源
+  </footer>
+  <div id="toast" class="bg-toast" hidden role="status"></div>
+  <script src="/static/sagi_theme.js" defer></script>
+</body>
+</html>

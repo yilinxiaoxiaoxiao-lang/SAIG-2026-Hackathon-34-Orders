@@ -1,0 +1,142 @@
+[
+  {
+    "filename": "marked_01.png",
+    "has_explicit_mark": true,
+    "expected_corner": "bottom_right",
+    "has_implicit_mark": true,
+    "description": "落日山谷 AI生成"
+  },
+  {
+    "filename": "unmarked_01.png",
+    "has_explicit_mark": false,
+    "expected_corner": null,
+    "has_implicit_mark": true,
+    "description": "落日山谷 "
+  },
+  {
+    "filename": "marked_02.jpg",
+    "has_explicit_mark": true,
+    "expected_corner": "bottom_left",
+    "has_implicit_mark": true,
+    "description": "雾中楼群 AIGC · AI合成"
+  },
+  {
+    "filename": "unmarked_02.jpg",
+    "has_explicit_mark": false,
+    "expected_corner": null,
+    "has_implicit_mark": false,
+    "description": "雾中楼群 "
+  },
+  {
+    "filename": "marked_03.png",
+    "has_explicit_mark": true,
+    "expected_corner": "top_left",
+    "has_implicit_mark": true,
+    "description": "春日云海 本图由AI生成"
+  },
+  {
+    "filename": "unmarked_03.png",
+    "has_explicit_mark": false,
+    "expected_corner": null,
+    "has_implicit_mark": false,
+    "description": "春日云海 "
+  },
+  {
+    "filename": "marked_04.jpg",
+    "has_explicit_mark": true,
+    "expected_corner": "top_right",
+    "has_implicit_mark": true,
+    "description": "金色散景 AI Generated"
+  },
+  {
+    "filename": "unmarked_04.jpg",
+    "has_explicit_mark": false,
+    "expected_corner": null,
+    "has_implicit_mark": false,
+    "description": "金色散景 "
+  },
+  {
+    "filename": "marked_05.png",
+    "has_explicit_mark": true,
+    "expected_corner": "bottom_center",
+    "has_implicit_mark": true,
+    "description": "水墨远山 AI创作"
+  },
+  {
+    "filename": "unmarked_05.png",
+    "has_explicit_mark": false,
+    "expected_corner": null,
+    "has_implicit_mark": false,
+    "description": "水墨远山 "
+  },
+  {
+    "filename": "marked_06.jpg",
+    "has_explicit_mark": true,
+    "expected_corner": "bottom_right",
+    "has_implicit_mark": true,
+    "description": "香氛展台 AI 合成作品"
+  },
+  {
+    "filename": "unmarked_06.jpg",
+    "has_explicit_mark": false,
+    "expected_corner": null,
+    "has_implicit_mark": true,
+    "description": "香氛展台 "
+  },
+  {
+    "filename": "marked_07.png",
+    "has_explicit_mark": true,
+    "expected_corner": "bottom_left",
+    "has_implicit_mark": true,
+    "description": "蓝调城市 AI Generated"
+  },
+  {
+    "filename": "unmarked_07.png",
+    "has_explicit_mark": false,
+    "expected_corner": null,
+    "has_implicit_mark": false,
+    "description": "蓝调城市 "
+  },
+  {
+    "filename": "marked_08.jpg",
+    "has_explicit_mark": true,
+    "expected_corner": "top_left",
+    "has_implicit_mark": true,
+    "description": "雪岭晨光 AI生成内容"
+  },
+  {
+    "filename": "unmarked_08.jpg",
+    "has_explicit_mark": false,
+    "expected_corner": null,
+    "has_implicit_mark": false,
+    "description": "雪岭晨光 "
+  },
+  {
+    "filename": "marked_09.png",
+    "has_explicit_mark": true,
+    "expected_corner": "top_right",
+    "has_implicit_mark": true,
+    "description": "珊瑚光影 AIGC"
+  },
+  {
+    "filename": "unmarked_09.png",
+    "has_explicit_mark": false,
+    "expected_corner": null,
+    "has_implicit_mark": false,
+    "description": "珊瑚光影 "
+  },
+  {
+    "filename": "marked_10.jpg",
+    "has_explicit_mark": true,
+    "expected_corner": "bottom_center",
+    "has_implicit_mark": true,
+    "description": "月下群峰 由AI生成"
+  },
+  {
+    "filename": "unmarked_10.jpg",
+    "has_explicit_mark": false,
+    "expected_corner": null,
+    "has_implicit_mark": false,
+    "description": "月下群峰 "
+  }
+]

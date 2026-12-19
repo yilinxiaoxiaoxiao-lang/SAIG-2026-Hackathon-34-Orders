@@ -1,0 +1,82 @@
+[
+  {
+    "point_code": "P01",
+    "point_name": "迎宾签到区",
+    "item_name": "签到背景板",
+    "quantity": 1,
+    "required": "是",
+    "length": 6,
+    "width": 3
+  },
+  {
+    "point_code": "P02",
+    "point_name": "签到打卡墙",
+    "item_name": "异形KT板立体打卡墙",
+    "quantity": 1,
+    "required": "是",
+    "length": 5,
+    "width": 3
+  },
+  {
+    "point_code": "P03",
+    "point_name": "主舞台背景桁架",
+    "item_name": "桁架喷绘",
+    "quantity": 1,
+    "required": "是",
+    "length": 12,
+    "width": 4.5
+  },
+  {
+    "point_code": "P04",
+    "point_name": "主舞台P2.6高清LED屏",
+    "item_name": "P2.6高清LED屏",
+    "quantity": 1,
+    "required": "是",
+    "length": 8,
+    "width": 4
+  },
+  {
+    "point_code": "P05",
+    "point_name": "主舞台地面",
+    "item_name": "主舞台拉绒地毯",
+    "quantity": 1,
+    "required": "是",
+    "length": 12,
+    "width": 6
+  },
+  {
+    "point_code": "P06",
+    "point_name": "品牌标识",
+    "item_name": "亚克力发光字",
+    "quantity": 6,
+    "required": "是"
+  },
+  {
+    "point_code": "P07",
+    "point_name": "会场导视",
+    "item_name": "立式指引牌",
+    "quantity": 8,
+    "required": "是"
+  },
+  {
+    "point_code": "P08",
+    "point_name": "户外注水道旗",
+    "item_name": "户外注水道旗",
+    "quantity": 20,
+    "required": "是"
+  },
+  {
+    "point_code": "P09",
+    "point_name": "新品展示区",
+    "item_name": "展品陈列台",
+    "quantity": 4,
+    "required": "是"
+  },
+  {
+    "point_code": "P10",
+    "point_name": "音控区",
+    "item_name": "音响灯光套组",
+    "quantity": 1,
+    "required": "是"
+  }
+]

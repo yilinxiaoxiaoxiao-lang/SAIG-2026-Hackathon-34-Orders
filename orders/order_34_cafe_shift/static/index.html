@@ -1,0 +1,1916 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-font="normal" data-contrast="normal">
+<head>
+<script src="http://127.0.0.1:8000/api/voice-polyfill.js"></script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>助残机器人咖啡厅远程上岗排班系统 · T06 数命 SPU 社区</title>
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --surface: #ffffff;
+      --surface-alt: #f3ece2;
+      --text: #261b14;
+      --text-muted: #5c493d;
+      --border: #d8c8b8;
+      --primary: #7c3f1d;
+      --primary-text: #ffffff;
+      --secondary: #1e6b54;
+      --secondary-text: #ffffff;
+      --accent: #b85d19;
+      --danger: #a62b21;
+      --focus-ring: #005fcc;
+      --chip-bg: #efe5d8;
+      --chip-highlight: #d8efe6;
+      --base-font: 16px;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(38, 27, 20, 0.08);
+    }
+
+    html[data-font="large"] {
+      --base-font: 21px;
+    }
+
+    html[data-contrast="high"] {
+      --bg: #000000;
+      --surface: #0d0d0d;
+      --surface-alt: #1a1a1a;
+      --text: #ffffff;
+      --text-muted: #f0f0f0;
+      --border: #ffffff;
+      --primary: #ffd600;
+      --primary-text: #000000;
+      --secondary: #00e5ff;
+      --secondary-text: #000000;
+      --accent: #ffd600;
+      --danger: #ff6b6b;
+      --focus-ring: #00ffaa;
+      --chip-bg: #1f1f1f;
+      --chip-highlight: #00382e;
+      --shadow: none;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: var(--base-font);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Skip Link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--primary);
+      color: var(--primary-text);
+      padding: 0.75rem 1.25rem;
+      font-weight: 700;
+      z-index: 9999;
+      border-radius: 0 0 8px 0;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      left: 0;
+      outline: 4px solid var(--focus-ring);
+    }
+
+    /* Unmistakable Keyboard Focus */
+    :focus-visible {
+      outline: 3px solid var(--focus-ring) !important;
+      outline-offset: 2px !important;
+    }
+
+    button, select, input, a.btn-link {
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.08s ease, background-color 0.12s ease;
+    }
+    html[data-font="large"] .btn,
+    html[data-font="large"] select,
+    html[data-font="large"] input {
+      min-height: 52px;
+    }
+    .btn:hover {
+      filter: brightness(0.96);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--secondary-text);
+      border-color: var(--secondary);
+    }
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+    html[data-contrast="high"] .btn-danger {
+      color: #000000;
+      font-weight: 800;
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: 0.25rem 0.65rem;
+      font-size: 0.85rem;
+    }
+    .btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+      box-shadow: inset 0 0 0 2px var(--surface);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    select, input[type="text"], input[type="number"] {
+      min-height: 44px;
+      padding: 0.45rem 0.75rem;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    /* Sticky Accessibility & Voice Toolbar */
+    .a11y-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 2px solid var(--border);
+      padding: 0.65rem 1.25rem;
+      box-shadow: var(--shadow);
+    }
+    .a11y-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+    .a11y-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .voice-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      flex: 1 1 480px;
+      justify-content: flex-end;
+    }
+    .voice-input {
+      min-width: 220px;
+      flex: 1 1 220px;
+      max-width: 340px;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 1.25rem;
+    }
+
+    header.hero {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .hero h1 {
+      margin: 0 0 0.3rem 0;
+      font-size: 1.55rem;
+      line-height: 1.3;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--text-muted);
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+    .badge-ok {
+      background: var(--chip-highlight);
+      border-color: var(--secondary);
+    }
+    .badge-warn {
+      background: #fff1d6;
+      color: #6b3e00;
+      border-color: #d99b26;
+    }
+    html[data-contrast="high"] .badge-warn {
+      background: #332900;
+      color: #ffd600;
+      border-color: #ffd600;
+    }
+
+    /* Live Announcement Banner */
+    .live-banner {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-left: 6px solid var(--secondary);
+      border-radius: var(--radius);
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .nav-tab[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.25rem;
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-title {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    .kpi-box {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+    }
+    .kpi-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .kpi-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-top: 0.2rem;
+    }
+
+    /* Timer Display */
+    .timer-display {
+      font-variant-numeric: tabular-nums;
+      font-size: 2.1rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 0.75rem 1rem;
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+      margin: 0.75rem 0;
+    }
+
+    /* Schedule Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 900px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.65rem;
+      vertical-align: top;
+      text-align: left;
+    }
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+    }
+    .slot-cell-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem;
+      margin-bottom: 0.4rem;
+    }
+    .emp-chip {
+      background: var(--chip-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 0.4rem 0.55rem;
+      margin-bottom: 0.4rem;
+      font-size: 0.88rem;
+    }
+    .emp-chip.is-mine {
+      background: var(--chip-highlight);
+      border-color: var(--secondary);
+      border-width: 2px;
+    }
+    .emp-chip-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.3rem;
+      font-weight: 700;
+    }
+    .emp-chip-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    /* Training list */
+    .training-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.65rem 0.8rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 0.55rem;
+      background: var(--surface-alt);
+    }
+
+    /* Roster grid */
+    .roster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+    .roster-card {
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem;
+      background: var(--surface-alt);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 500;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-box {
+      background: var(--surface);
+      border: 3px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 560px;
+      width: 100%;
+      padding: 1.25rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    .hidden {
+      display: none !important;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">跳转到主要工作内容</a>
+
+  <!-- Accessibility & Voice Control Bar -->
+  <div class="a11y-bar" role="region" aria-label="无障碍交互与语音控制工具栏">
+    <div class="a11y-inner">
+      <div class="a11y-group">
+        <button
+          id="btnFontToggle"
+          type="button"
+          class="btn"
+          aria-pressed="false"
+          aria-label="一键切换大字模式，放大全局文字与按键"
+        >
+          🔍 大字模式
+        </button>
+        <button
+          id="btnContrastToggle"
+          type="button"
+          class="btn"
+          aria-pressed="false"
+          aria-label="一键切换高对比度模式，黑白黄高视觉对比"
+        >
+          🌓 高对比度
+        </button>
+        <button
+          id="btnAutoSpeak"
+          type="button"
+          class="btn"
+          aria-pressed="true"
+          aria-label="切换操作结果自动读屏朗读"
+        >
+          🔊 自动播报: 开
+        </button>
+        <button
+          id="btnSpeakSummary"
+          type="button"
+          class="btn btn-secondary"
+          aria-label="一键朗读当前排班与我的上岗摘要"
+        >
+          📢 朗读摘要
+        </button>
+        <button
+          id="btnStopSpeak"
+          type="button"
+          class="btn"
+          aria-label="停止当前语音朗读"
+        >
+          ⏹ 停止朗读
+        </button>
+      </div>
+
+      <div class="voice-box" role="search" aria-label="语音指令与快捷指令区">
+        <button
+          id="btnMicVoice"
+          type="button"
+          class="btn btn-primary"
+          aria-pressed="false"
+          aria-label="开启麦克风语音识别指令，支持说查我的班次、开始上岗打卡、结束下班结算"
+        >
+          🎙️ 语音指令
+        </button>
+        <input
+          id="voiceTextInput"
+          type="text"
+          class="voice-input"
+          placeholder="输入/模拟指令：查我的班次"
+          aria-label="语音指令文本兜底输入框，可输入查我的班次、开始上岗打卡、结束下班结算"
+        />
+        <button
+          id="btnRunVoiceText"
+          type="button"
+          class="btn"
+          aria-label="执行输入的语音或文本指令"
+        >
+          执行
+        </button>
+        <button
+          type="button"
+          class="btn btn-sm quick-voice-btn"
+          data-cmd="查我的班次"
+          aria-label="模拟语音指令：查我的班次"
+        >
+          🗣️ 查我的班次
+        </button>
+        <button
+          type="button"
+          class="btn btn-sm quick-voice-btn"
+          data-cmd="开始上岗打卡"
+          aria-label="模拟语音指令：开始上岗打卡"
+        >
+          🗣️ 开始上岗打卡
+        </button>
+        <button
+          type="button"
+          class="btn btn-sm quick-voice-btn"
+          data-cmd="结束下班结算"
+          aria-label="模拟语音指令：结束下班结算"
+        >
+          🗣️ 结束下班结算
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <header class="hero">
+      <div>
+        <h1>☕ 助残机器人咖啡厅 · 远程上岗排班与工时结算系统</h1>
+        <p>
+          T06 数命 SPU 社区 · 专为 <strong>20 位残疾人同胞远程咖啡师</strong> 打造的无障碍协同平台（纯虚构示范数据 · 全程键盘与读屏友好）
+        </p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0.45rem;align-items:flex-end;">
+        <label for="currentEmployeeSelect" style="font-weight:700;">当前操作残疾人同胞身份：</label>
+        <select
+          id="currentEmployeeSelect"
+          aria-label="选择当前操作的残疾人同胞远程咖啡师"
+        ></select>
+      </div>
+    </header>
+
+    <!-- ARIA Live Status Region -->
+    <div id="liveBanner" class="live-banner" role="status" aria-live="polite">
+      <div>
+        <strong>系统播报：</strong>
+        <span id="liveMessage">欢迎来到助残机器人咖啡厅远程上岗平台，系统已加载 20 位残疾人同胞排班档案。</span>
+      </div>
+      <button
+        id="btnSpeakLastMsg"
+        type="button"
+        class="btn btn-sm"
+        aria-label="再次朗读当前系统播报内容"
+      >
+        🔊 朗读本条
+      </button>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs" role="tablist" aria-label="功能分区导航">
+      <button
+        class="btn nav-tab"
+        role="tab"
+        id="tabBtnWorkbench"
+        aria-selected="true"
+        aria-controls="panelWorkbench"
+        data-target="panelWorkbench"
+      >
+        🧑‍🍳 我的工作台与上岗打卡
+      </button>
+      <button
+        class="btn nav-tab"
+        role="tab"
+        id="tabBtnSchedule"
+        aria-selected="false"
+        aria-controls="panelSchedule"
+        data-target="panelSchedule"
+      >
+        📅 一周自动排班总表
+      </button>
+      <button
+        class="btn nav-tab"
+        role="tab"
+        id="tabBtnSettlement"
+        aria-selected="false"
+        aria-controls="panelSettlement"
+        data-target="panelSettlement"
+      >
+        💰 工时核算与薪资导出
+      </button>
+      <button
+        class="btn nav-tab"
+        role="tab"
+        id="tabBtnRoster"
+        aria-selected="false"
+        aria-controls="panelRoster"
+        data-target="panelRoster"
+      >
+        👥 20位残疾人同胞档案
+      </button>
+    </nav>
+
+    <main id="main-content" tabindex="-1">
+      <!-- PANEL 1: WORKBENCH (My Shifts + Training + Real-time Timer) -->
+      <section id="panelWorkbench" role="tabpanel" aria-labelledby="tabBtnWorkbench">
+        <div class="grid-2">
+          <!-- Profile & My Shifts -->
+          <article class="card" aria-label="当前残疾人同胞个人资料与我的本周班次">
+            <div class="card-header">
+              <h2 class="card-title" id="wbEmpHeading">我的远程咖啡师工作卡</h2>
+              <button
+                id="btnSpeakMyShifts"
+                type="button"
+                class="btn btn-secondary btn-sm"
+                aria-label="一键语音朗读当前残疾人同胞的个人资料与本周全部班次"
+              >
+                🔊 朗读我的班次
+              </button>
+            </div>
+            <div id="wbProfileBox"></div>
+            <h3 style="margin:1rem 0 0.5rem 0;font-size:1.05rem;">📌 我的本周排班明细</h3>
+            <div id="wbMyShiftsBox" aria-live="polite"></div>
+          </article>
+
+          <!-- Real-Time Shift Timer & Settlement -->
+          <article class="card" aria-label="远程上岗实时计时与下班结算">
+            <div class="card-header">
+              <h2 class="card-title">⏱️ 上岗打卡与实时工时计时器</h2>
+              <span id="timerStatusBadge" class="badge">待上岗</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center;margin-bottom:0.5rem;">
+              <label for="clockShiftSelect" style="font-weight:700;">本次上岗班次：</label>
+              <select id="clockShiftSelect" aria-label="选择本次上岗打卡班次">
+                <option value="早班">早班 (08:00-12:00 · 标准时薪)</option>
+                <option value="中班">中班 (12:30-16:30 · 标准时薪)</option>
+                <option value="晚班">晚班 (17:00-21:00 · 含¥12关怀津贴)</option>
+              </select>
+            </div>
+
+            <div class="timer-display" id="liveTimerClock" role="timer" aria-label="当前在岗计时器">
+              00:00:00
+            </div>
+            <p id="liveTimerMeta" style="text-align:center;color:var(--text-muted);margin:0 0 0.85rem 0;">
+              尚未开始计时 · 点击“开始上岗打卡”或使用语音指令“开始上岗打卡”
+            </p>
+
+            <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
+              <button
+                id="btnClockIn"
+                type="button"
+                class="btn btn-primary"
+                aria-label="为当前残疾人同胞开始上岗打卡并启动实时计时"
+              >
+                🟢 开始上岗打卡
+              </button>
+              <button
+                id="btnClockOut"
+                type="button"
+                class="btn btn-danger"
+                aria-label="结束下班并按实时分钟数自动核算薪资"
+              >
+                🔴 结束下班结算
+              </button>
+              <button
+                id="btnClockOutSim4h"
+                type="button"
+                class="btn"
+                aria-label="按完整标准班次240分钟快速模拟下班结算，便于演示检验公式"
+              >
+                ⚡ 模拟完整班次结算(240分)
+              </button>
+            </div>
+            <div id="latestSettlementBox" style="margin-top:0.9rem;"></div>
+          </article>
+        </div>
+
+        <!-- Online Training Check-in Card -->
+        <article class="card" aria-label="在线岗前无障碍培训打卡">
+          <div class="card-header">
+            <h2 class="card-title">🎓 在线岗前培训模块与打卡确认</h2>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <button
+                id="btnCompleteAllTraining"
+                type="button"
+                class="btn btn-secondary btn-sm"
+                aria-label="为当前残疾人同胞一键完成全部三个岗前培训模块打卡"
+              >
+                ✅ 一键完成全部培训打卡
+              </button>
+              <button
+                id="btnSpeakTraining"
+                type="button"
+                class="btn btn-sm"
+                aria-label="朗读当前残疾人同胞的培训完成状态"
+              >
+                🔊 朗读培训进度
+              </button>
+            </div>
+          </div>
+          <div id="trainingModulesBox"></div>
+        </article>
+      </section>
+
+      <!-- PANEL 2: WEEKLY SCHEDULE -->
+      <section id="panelSchedule" class="hidden" role="tabpanel" aria-labelledby="tabBtnSchedule">
+        <article class="card" aria-label="一周自动排班引擎控制面板">
+          <div class="card-header">
+            <h2 class="card-title">📅 一周三班制自动排班引擎（100% 契合可工作时段）</h2>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
+              <label for="perShiftSelect" style="font-weight:700;">每班人数：</label>
+              <select id="perShiftSelect" aria-label="选择每个班次需要安排的远程咖啡师人数">
+                <option value="1">1 位同胞/班 (21班次)</option>
+                <option value="2" selected>2 位同胞/班 (42班次)</option>
+                <option value="3">3 位同胞/班 (63班次)</option>
+              </select>
+              <label style="display:inline-flex;align-items:center;gap:0.35rem;font-weight:600;cursor:pointer;">
+                <input type="checkbox" id="chkPreferTrained" checked aria-label="优先安排已完成培训的残疾人同胞" />
+                优先已培训
+              </label>
+              <button
+                id="btnGenerateSchedule"
+                type="button"
+                class="btn btn-primary"
+                aria-label="一键重新生成本周自动排班表，保证百分之百满足每人可工作时段"
+              >
+                ⚡ 一键重新排班
+              </button>
+              <button
+                id="btnExplainSchedule"
+                type="button"
+                class="btn btn-secondary"
+                aria-label="调用 DeepSeek 智能模型生成本次排班的温和解读说明"
+              >
+                🤖 DeepSeek 排班解读
+              </button>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="scheduleMetricsGrid" aria-label="排班约束校验指标"></div>
+
+          <div
+            id="llmExplanationBox"
+            class="live-banner"
+            style="margin-bottom:1rem;border-left-color:var(--primary);"
+            aria-label="DeepSeek 智能排班说明"
+          >
+            <div id="llmExplanationText">点击上方“🤖 DeepSeek 排班解读”，获取本次排班的公平性与无障碍协同分析。</div>
+            <button
+              id="btnSpeakExplanation"
+              type="button"
+              class="btn btn-sm"
+              aria-label="语音朗读 DeepSeek 排班说明"
+            >
+              🔊 朗读解读
+            </button>
+          </div>
+
+          <div class="table-wrap">
+            <table id="scheduleTable" aria-label="助残机器人咖啡厅一周早中晚排班矩阵表">
+              <thead>
+                <tr>
+                  <th scope="col" style="width:130px;">班次 / 星期</th>
+                  <th scope="col">周一</th>
+                  <th scope="col">周二</th>
+                  <th scope="col">周三</th>
+                  <th scope="col">周四</th>
+                  <th scope="col">周五</th>
+                  <th scope="col">周六</th>
+                  <th scope="col">周日</th>
+                </tr>
+              </thead>
+              <tbody id="scheduleTbody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- PANEL 3: SETTLEMENT & CSV -->
+      <section id="panelSettlement" class="hidden" role="tabpanel" aria-labelledby="tabBtnSettlement">
+        <article class="card" aria-label="工时统计与薪资结算明细">
+          <div class="card-header">
+            <h2 class="card-title">💰 工时核算与薪资结算中心</h2>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <a
+                href="/api/settlement/export.csv"
+                download="cafe_settlement_report.csv"
+                class="btn btn-primary btn-link"
+                aria-label="导出所有残疾人同胞的工时与薪资结算明细 CSV 报表"
+              >
+                📥 导出结算明细 CSV
+              </a>
+              <button
+                id="btnSpeakSettlementSummary"
+                type="button"
+                class="btn btn-secondary"
+                aria-label="语音朗读工时与薪资结算汇总"
+              >
+                🔊 朗读结算汇总
+              </button>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="settlementKpiGrid"></div>
+          <p style="color:var(--text-muted);font-size:0.9rem;margin:0 0 0.85rem 0;">
+            透明核算公式：<strong>基础薪资 = round(实际工时分钟 × 时薪标准 ÷ 60, 2)</strong>；晚班额外加发 <strong>¥12.00 远程关怀津贴</strong>；实发总额 = 基础薪资 + 关怀津贴。
+          </p>
+
+          <div class="table-wrap">
+            <table aria-label="工时与薪资结算明细记录表">
+              <thead>
+                <tr>
+                  <th scope="col">结算单号</th>
+                  <th scope="col">残疾人同胞</th>
+                  <th scope="col">班次与工位</th>
+                  <th scope="col">上岗 / 下班时间</th>
+                  <th scope="col">实际工时</th>
+                  <th scope="col">时薪标准</th>
+                  <th scope="col">基础薪资</th>
+                  <th scope="col">关怀津贴</th>
+                  <th scope="col">实发总额</th>
+                  <th scope="col">无障碍操作</th>
+                </tr>
+              </thead>
+              <tbody id="settlementTbody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- PANEL 4: 20 EMPLOYEES ROSTER -->
+      <section id="panelRoster" class="hidden" role="tabpanel" aria-labelledby="tabBtnRoster">
+        <article class="card" aria-label="20位虚构残疾人同胞远程咖啡师档案花名册">
+          <div class="card-header">
+            <h2 class="card-title">👥 20 位残疾人同胞远程咖啡师档案（全虚构示范数据）</h2>
+            <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
+              <input
+                id="rosterSearchInput"
+                type="text"
+                placeholder="按称呼、工号或特长筛选..."
+                aria-label="按称呼、工号或咖啡特长搜索残疾人同胞档案"
+              />
+            </div>
+          </div>
+          <div class="roster-grid" id="rosterGrid"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- Manual Adjust Modal -->
+  <div id="adjustModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="adjustModalTitle">
+    <div class="modal-box">
+      <div class="card-header">
+        <h2 class="card-title" id="adjustModalTitle">手动微调班次</h2>
+        <button id="btnCloseAdjustModal" type="button" class="btn btn-sm" aria-label="关闭手动微调班次窗口">✕ 关闭</button>
+      </div>
+      <p id="adjustModalDesc" style="margin-top:0;color:var(--text-muted);"></p>
+      <div id="adjustCurrentList" style="margin-bottom:0.9rem;"></div>
+
+      <div style="display:flex;flex-direction:column;gap:0.65rem;">
+        <label for="adjustAddSelect" style="font-weight:700;">添加一位残疾人同胞到本班次（系统自动校验可工作时段）：</label>
+        <select id="adjustAddSelect" aria-label="选择要排入本班次的残疾人同胞"></select>
+        <div style="display:flex;gap:0.5rem;justify-content:flex-end;margin-top:0.5rem;">
+          <button id="btnConfirmAddToSlot" type="button" class="btn btn-primary" aria-label="确认添加选中同胞到当前班次">
+            ➕ 确认排入本班次
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const state = {
+        days: [],
+        shifts: [],
+        shiftTimes: {},
+        employees: [],
+        schedule: null,
+        activeSessions: {},
+        settlements: [],
+        settlementSummary: {},
+        currentEmployeeId: "EMP-001",
+        autoSpeak: true,
+        adjustTarget: null,
+        timerHandle: null,
+        recognition: null,
+        listening: false,
+      };
+
+      const el = (id) => document.getElementById(id);
+
+      function speak(text) {
+        if (!text || !("speechSynthesis" in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = "zh-CN";
+          utter.rate = 0.98;
+          utter.pitch = 1.0;
+          window.speechSynthesis.speak(utter);
+        } catch (err) {
+          console.warn("speechSynthesis error:", err);
+        }
+      }
+
+      function announce(msg, shouldSpeak = null) {
+        el("liveMessage").textContent = msg;
+        const doSpeak = shouldSpeak === null ? state.autoSpeak : shouldSpeak;
+        if (doSpeak) speak(msg);
+      }
+
+      async function api(url, opts = {}) {
+        const res = await fetch(url, {
+          headers: { "Content-Type": "application/json" },
+          ...opts,
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          const detail = data.detail || `请求失败 (${res.status})`;
+          throw new Error(detail);
+        }
+        return data;
+      }
+
+      function getCurrentEmp() {
+        return state.employees.find((e) => e.id === state.currentEmployeeId) || state.employees[0];
+      }
+
+      function fmtDuration(secTotal) {
+        const s = Math.max(0, Math.floor(secTotal));
+        const hh = String(Math.floor(s / 3600)).padStart(2, "0");
+        const mm = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+        const ss = String(s % 60).padStart(2, "0");
+        return `${hh}:${mm}:${ss}`;
+      }
+
+      /* ---------------- Accessibility Toggles ---------------- */
+      function initA11yPrefs() {
+        const savedFont = localStorage.getItem("cafe_font") || "normal";
+        const savedContrast = localStorage.getItem("cafe_contrast") || "normal";
+        const savedAutoSpeak = localStorage.getItem("cafe_autospeak");
+
+        document.documentElement.setAttribute("data-font", savedFont);
+        el("btnFontToggle").setAttribute("aria-pressed", String(savedFont === "large"));
+
+        document.documentElement.setAttribute("data-contrast", savedContrast);
+        el("btnContrastToggle").setAttribute("aria-pressed", String(savedContrast === "high"));
+
+        if (savedAutoSpeak !== null) {
+          state.autoSpeak = savedAutoSpeak === "true";
+        }
+        updateAutoSpeakBtn();
+      }
+
+      function updateAutoSpeakBtn() {
+        const btn = el("btnAutoSpeak");
+        btn.setAttribute("aria-pressed", String(state.autoSpeak));
+        btn.textContent = state.autoSpeak ? "🔊 自动播报: 开" : "🔇 自动播报: 关";
+      }
+
+      function toggleFontMode(forceLarge = null) {
+        const cur = document.documentElement.getAttribute("data-font");
+        const next = forceLarge === true ? "large" : cur === "large" ? "normal" : "large";
+        document.documentElement.setAttribute("data-font", next);
+        localStorage.setItem("cafe_font", next);
+        el("btnFontToggle").setAttribute("aria-pressed", String(next === "large"));
+        announce(next === "large" ? "已开启大字模式，文字与按钮已放大。" : "已恢复标准字体大小。");
+      }
+
+      function toggleContrastMode(forceHigh = null) {
+        const cur = document.documentElement.getAttribute("data-contrast");
+        const next = forceHigh === true ? "high" : cur === "high" ? "normal" : "high";
+        document.documentElement.setAttribute("data-contrast", next);
+        localStorage.setItem("cafe_contrast", next);
+        el("btnContrastToggle").setAttribute("aria-pressed", String(next === "high"));
+        announce(next === "high" ? "已开启高对比度模式，采用黑底白字高亮配色。" : "已恢复温暖咖啡厅标准配色。");
+      }
+
+      /* ---------------- Tabs ---------------- */
+      function switchTab(panelId) {
+        const tabs = document.querySelectorAll(".nav-tab");
+        tabs.forEach((t) => {
+          const active = t.dataset.target === panelId;
+          t.setAttribute("aria-selected", String(active));
+          el(t.dataset.target).classList.toggle("hidden", !active);
+        });
+      }
+
+      /* ---------------- Renderers ---------------- */
+      function renderEmployeeSelector() {
+        const sel = el("currentEmployeeSelect");
+        const prev = state.currentEmployeeId;
+        sel.innerHTML = "";
+        state.employees.forEach((e) => {
+          const opt = document.createElement("option");
+          opt.value = e.id;
+          opt.textContent = `${e.code} · ${e.name}（${e.preferred_shift}偏好 · ¥${e.hourly_rate}/时）`;
+          sel.appendChild(opt);
+        });
+        if (state.employees.some((e) => e.id === prev)) {
+          sel.value = prev;
+        } else if (state.employees.length) {
+          state.currentEmployeeId = state.employees[0].id;
+          sel.value = state.currentEmployeeId;
+        }
+      }
+
+      function getEmployeeShifts(empId) {
+        const list = (state.schedule && state.schedule.assignments) || [];
+        return list.filter((a) => a.employee_id === empId);
+      }
+
+      function renderWorkbench() {
+        const emp = getCurrentEmp();
+        if (!emp) return;
+
+        el("wbEmpHeading").textContent = `${emp.name}（${emp.code} · 残疾人同胞远程咖啡师）`;
+        el("wbProfileBox").innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.65rem;">
+            <span class="badge badge-ok">偏好班次：${emp.preferred_shift}</span>
+            <span class="badge">时薪标准：¥${emp.hourly_rate.toFixed(2)}/时</span>
+            <span class="badge ${emp.training_completed ? "badge-ok" : "badge-warn"}">
+              ${emp.training_completed ? "✅ 岗前培训已完成" : "⏳ 待完成培训打卡"}
+            </span>
+          </div>
+          <p style="margin:0.25rem 0;"><strong>协同工位：</strong>${emp.robot_station}</p>
+          <p style="margin:0.25rem 0;"><strong>咖啡特长：</strong>${emp.specialty}</p>
+          <p style="margin:0.25rem 0;"><strong>无障碍偏好：</strong>${emp.accessibility_preference}（${emp.support_channel}）</p>
+          <p style="margin:0.25rem 0;color:var(--text-muted);">“${emp.intro}”</p>
+        `;
+
+        const myShifts = getEmployeeShifts(emp.id);
+        const box = el("wbMyShiftsBox");
+        if (!myShifts.length) {
+          box.innerHTML = `<p style="color:var(--text-muted);">本周暂无分配班次，可点击“一键重新排班”生成。</p>`;
+        } else {
+          box.innerHTML = myShifts
+            .map(
+              (s) => `
+              <div class="training-item">
+                <div>
+                  <strong>${s.day} ${s.shift}</strong>（${s.time_range}）· ${s.robot_station}
+                  ${s.preferred_match ? '<span class="badge badge-ok">偏好匹配</span>' : ""}
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-sm"
+                  onclick="window.__speakSingleShift('${s.day} ${s.shift}，时间 ${s.time_range}，协同工位 ${s.robot_station}')"
+                  aria-label="朗读 ${s.day} ${s.shift} 排班详情"
+                >
+                  🔊 朗读
+                </button>
+              </div>
+            `
+            )
+            .join("");
+        }
+
+        // Training modules
+        const tBox = el("trainingModulesBox");
+        tBox.innerHTML = emp.training_modules
+          .map(
+            (m) => `
+            <div class="training-item">
+              <div>
+                <strong>[${m.id}] ${m.title}</strong>
+                <span style="color:var(--text-muted);font-size:0.88rem;">（约 ${m.minutes} 分钟）</span>
+                <span class="badge ${m.completed ? "badge-ok" : "badge-warn"}" style="margin-left:0.4rem;">
+                  ${m.completed ? "✅ 已打卡完成" : "⏳ 未打卡"}
+                </span>
+              </div>
+              <button
+                type="button"
+                class="btn btn-sm ${m.completed ? "" : "btn-primary"}"
+                data-module-id="${m.id}"
+                data-next-state="${!m.completed}"
+                aria-label="${m.completed ? "取消" : "确认完成"}培训模块 ${m.title}"
+                onclick="window.__toggleTraining('${m.id}', ${!m.completed})"
+              >
+                ${m.completed ? "已打卡（可撤回）" : "✓ 确认完成打卡"}
+              </button>
+            </div>
+          `
+          )
+          .join("");
+
+        renderTimerState();
+      }
+
+      function renderTimerState() {
+        const emp = getCurrentEmp();
+        if (!emp) return;
+        const session = state.activeSessions[emp.id];
+        const badge = el("timerStatusBadge");
+        const clock = el("liveTimerClock");
+        const meta = el("liveTimerMeta");
+
+        if (session) {
+          badge.textContent = `在岗计时中 · ${session.shift}`;
+          badge.className = "badge badge-ok";
+          el("btnClockIn").disabled = true;
+          el("btnClockOut").disabled = false;
+          el("btnClockOutSim4h").disabled = false;
+          el("clockShiftSelect").value = session.shift;
+
+          const startMs = new Date(session.clock_in_at).getTime();
+          const elapsedSec = Math.max(0, (Date.now() - startMs) / 1000);
+          clock.textContent = fmtDuration(elapsedSec);
+          const mins = (elapsedSec / 60).toFixed(2);
+          const estPay = ((elapsedSec / 3600) * session.hourly_rate).toFixed(2);
+          meta.textContent = `上岗时间：${session.clock_in_at} · 已工作 ${mins} 分钟 · 实时预计基础薪资 ¥${estPay}`;
+        } else {
+          badge.textContent = "待上岗";
+          badge.className = "badge";
+          el("btnClockIn").disabled = false;
+          el("btnClockOut").disabled = true;
+          el("btnClockOutSim4h").disabled = true;
+          clock.textContent = "00:00:00";
+          meta.textContent = `尚未开始计时 · 点击“开始上岗打卡”或使用语音指令“开始上岗打卡”`;
+        }
+      }
+
+      function renderSchedule() {
+        const sch = state.schedule;
+        if (!sch) return;
+        const m = sch.metrics || {};
+
+        el("scheduleMetricsGrid").innerHTML = `
+          <div class="kpi-box">
+            <div class="kpi-label">可工作时段满足率</div>
+            <div class="kpi-value">${m.availability_satisfaction_rate ?? 100}%</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">排班冲突 / 越界校验</div>
+            <div class="kpi-value">${m.conflicts_count ?? 0} 冲突 / ${m.out_of_bounds_count ?? 0} 越界</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">偏好班次匹配率</div>
+            <div class="kpi-value">${m.preferred_shift_match_rate ?? 0}%</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">人均周排班分布</div>
+            <div class="kpi-value">${m.min_shifts_per_employee ?? 0} ~ ${m.max_shifts_per_employee ?? 0} 班</div>
+          </div>
+        `;
+
+        const tbody = el("scheduleTbody");
+        tbody.innerHTML = "";
+        const map = {};
+        (sch.assignments || []).forEach((a) => {
+          const k = `${a.day}-${a.shift}`;
+          (map[k] = map[k] || []).push(a);
+        });
+
+        state.shifts.forEach((shift) => {
+          const tr = document.createElement("tr");
+          const th = document.createElement("th");
+          th.scope = "row";
+          th.innerHTML = `<div>${shift}</div><div style="font-size:0.82rem;font-weight:400;color:var(--text-muted);">${state.shiftTimes[shift] || ""}</div>`;
+          tr.appendChild(th);
+
+          state.days.forEach((day) => {
+            const td = document.createElement("td");
+            const k = `${day}-${shift}`;
+            const items = map[k] || [];
+
+            const head = document.createElement("div");
+            head.className = "slot-cell-head";
+            head.innerHTML = `<span style="font-size:0.78rem;color:var(--text-muted);">${items.length} 人在岗</span>`;
+            const adjBtn = document.createElement("button");
+            adjBtn.type = "button";
+            adjBtn.className = "btn btn-sm";
+            adjBtn.textContent = "调整";
+            adjBtn.setAttribute("aria-label", `手动微调 ${day} ${shift} 的排班人员`);
+            adjBtn.addEventListener("click", () => openAdjustModal(day, shift));
+            head.appendChild(adjBtn);
+            td.appendChild(head);
+
+            items.forEach((a) => {
+              const chip = document.createElement("div");
+              chip.className = `emp-chip ${a.employee_id === state.currentEmployeeId ? "is-mine" : ""}`;
+              chip.innerHTML = `
+                <div class="emp-chip-top">
+                  <span>${a.employee_name}</span>
+                  <span>${a.preferred_match ? "★" : ""}</span>
+                </div>
+                <div class="emp-chip-meta">${a.employee_code} · ${a.training_completed ? "已培训" : "待培训"}</div>
+              `;
+              td.appendChild(chip);
+            });
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderSettlements() {
+        const s = state.settlementSummary || {};
+        el("settlementKpiGrid").innerHTML = `
+          <div class="kpi-box">
+            <div class="kpi-label">已结算班次笔数</div>
+            <div class="kpi-value">${s.total_records ?? 0} 笔</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">累计核算工时</div>
+            <div class="kpi-value">${(s.total_minutes ?? 0).toFixed(2)} 分钟</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">累计基础薪资</div>
+            <div class="kpi-value">¥${(s.total_base_pay ?? 0).toFixed(2)}</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">晚班关怀津贴</div>
+            <div class="kpi-value">¥${(s.total_subsidy ?? 0).toFixed(2)}</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">实发薪资总额</div>
+            <div class="kpi-value">¥${(s.total_pay ?? 0).toFixed(2)}</div>
+          </div>
+        `;
+
+        const tbody = el("settlementTbody");
+        if (!state.settlements.length) {
+          tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;color:var(--text-muted);padding:1.25rem;">暂无下班结算记录 · 请在“我的工作台”打卡上岗并结束下班结算。</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = state.settlements
+          .map(
+            (r) => `
+            <tr>
+              <td>${r.record_id}</td>
+              <td><strong>${r.employee_name}</strong><br/><span style="font-size:0.8rem;color:var(--text-muted);">${r.employee_code} · 残疾人同胞</span></td>
+              <td>${r.day} ${r.shift}<br/><span style="font-size:0.8rem;color:var(--text-muted);">${r.robot_station}</span></td>
+              <td style="font-size:0.82rem;">起：${r.clock_in_at}<br/>止：${r.clock_out_at}</td>
+              <td>${r.worked_minutes.toFixed(2)} 分<br/><span style="font-size:0.8rem;color:var(--text-muted);">(${r.worked_hours.toFixed(4)} 时)</span></td>
+              <td>¥${r.hourly_rate.toFixed(2)}/时</td>
+              <td>¥${r.base_pay.toFixed(2)}</td>
+              <td>¥${r.subsidy.toFixed(2)}</td>
+              <td><strong>¥${r.total_pay.toFixed(2)}</strong></td>
+              <td>
+                <button
+                  type="button"
+                  class="btn btn-sm"
+                  aria-label="朗读 ${r.employee_name} 的结算单 ${r.record_id}"
+                  onclick="window.__speakSingleShift('残疾人同胞 ${r.employee_name}，${r.day} ${r.shift}，工作 ${r.worked_minutes} 分钟，基础薪资 ${r.base_pay} 元，关怀津贴 ${r.subsidy} 元，实发总额 ${r.total_pay} 元')"
+                >
+                  🔊 朗读
+                </button>
+              </td>
+            </tr>
+          `
+          )
+          .join("");
+      }
+
+      function renderRoster() {
+        const q = (el("rosterSearchInput").value || "").trim().toLowerCase();
+        const filtered = state.employees.filter((e) => {
+          if (!q) return true;
+          return (
+            e.name.toLowerCase().includes(q) ||
+            e.code.toLowerCase().includes(q) ||
+            e.specialty.toLowerCase().includes(q) ||
+            e.accessibility_preference.toLowerCase().includes(q)
+          );
+        });
+        el("rosterGrid").innerHTML = filtered
+          .map(
+            (e) => `
+            <article class="roster-card" aria-label="${e.name}，${e.role_label}">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;margin-bottom:0.4rem;">
+                <strong>${e.code} · ${e.name}</strong>
+                <span class="badge ${e.training_completed ? "badge-ok" : "badge-warn"}">
+                  ${e.training_completed ? "已培训" : "待培训"}
+                </span>
+              </div>
+              <div style="font-size:0.86rem;color:var(--text-muted);margin-bottom:0.35rem;">
+                身份：${e.role_label} · 时薪 ¥${e.hourly_rate.toFixed(2)} · 偏好 ${e.preferred_shift}
+              </div>
+              <div style="font-size:0.88rem;margin-bottom:0.25rem;"><strong>特长：</strong>${e.specialty}</div>
+              <div style="font-size:0.88rem;margin-bottom:0.25rem;"><strong>无障碍需求：</strong>${e.accessibility_preference}</div>
+              <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:0.55rem;">
+                可工作时段（${e.available_slots.length}个）：${e.available_slots.join("、")}
+              </div>
+              <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+                <button
+                  type="button"
+                  class="btn btn-sm btn-primary"
+                  onclick="window.__selectEmployee('${e.id}')"
+                  aria-label="切换当前操作身份为 ${e.name}"
+                >
+                  切换为TA
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-sm"
+                  onclick="window.__speakSingleShift('${e.code} 残疾人同胞 ${e.name}，擅长 ${e.specialty}，偏好 ${e.preferred_shift}，时薪 ${e.hourly_rate} 元')"
+                  aria-label="语音朗读 ${e.name} 的个人档案"
+                >
+                  🔊 朗读
+                </button>
+              </div>
+            </article>
+          `
+          )
+          .join("");
+      }
+
+      /* ---------------- Manual Adjust Modal ---------------- */
+      function openAdjustModal(day, shift) {
+        state.adjustTarget = { day, shift };
+        const slotKey = `${day}-${shift}`;
+        el("adjustModalTitle").textContent = `手动微调：${day} ${shift}（${state.shiftTimes[shift] || ""}）`;
+        el("adjustModalDesc").textContent = `系统将严格校验所选残疾人同胞是否在 ${slotKey} 开放可工作时段，保障零冲突、零越界。`;
+
+        const current = (state.schedule.assignments || []).filter(
+          (a) => a.day === day && a.shift === shift
+        );
+        const curBox = el("adjustCurrentList");
+        if (!current.length) {
+          curBox.innerHTML = `<p style="color:var(--text-muted);">当前班次暂未排入人员。</p>`;
+        } else {
+          curBox.innerHTML =
+            `<div style="font-weight:700;margin-bottom:0.4rem;">当前班次已排定：</div>` +
+            current
+              .map(
+                (a) => `
+              <div class="training-item">
+                <span><strong>${a.employee_code} · ${a.employee_name}</strong>（${a.robot_station}）</span>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-danger"
+                  aria-label="从 ${slotKey} 移出 ${a.employee_name}"
+                  onclick="window.__removeFromSlot('${day}', '${shift}', '${a.employee_id}')"
+                >
+                  移出本班
+                </button>
+              </div>
+            `
+              )
+              .join("");
+        }
+
+        const sel = el("adjustAddSelect");
+        sel.innerHTML = "";
+        state.employees.forEach((e) => {
+          const isAvail = e.available_slots.includes(slotKey);
+          const opt = document.createElement("option");
+          opt.value = e.id;
+          opt.textContent = `${isAvail ? "[可工作]" : "[未开放时段]"} ${e.code} · ${e.name}（偏好${e.preferred_shift}）`;
+          sel.appendChild(opt);
+        });
+
+        el("adjustModal").classList.add("open");
+        el("btnCloseAdjustModal").focus();
+      }
+
+      function closeAdjustModal() {
+        el("adjustModal").classList.remove("open");
+        state.adjustTarget = null;
+      }
+
+      /* ---------------- Actions ---------------- */
+      async function refreshAll() {
+        const data = await api("/api/bootstrap");
+        state.days = data.days;
+        state.shifts = data.shifts;
+        state.shiftTimes = data.shift_times;
+        state.employees = data.employees;
+        state.schedule = data.schedule;
+        state.activeSessions = data.active_sessions || {};
+        state.settlements = data.settlements || [];
+        state.settlementSummary = data.settlement_summary || {};
+        if (data.last_explanation && data.last_explanation.text) {
+          el("llmExplanationText").textContent = `${data.last_explanation.text}（来源：${data.last_explanation.source}）`;
+        }
+        renderEmployeeSelector();
+        renderWorkbench();
+        renderSchedule();
+        renderSettlements();
+        renderRoster();
+      }
+
+      window.__speakSingleShift = (text) => speak(text);
+
+      window.__selectEmployee = (empId) => {
+        state.currentEmployeeId = empId;
+        el("currentEmployeeSelect").value = empId;
+        renderWorkbench();
+        renderSchedule();
+        switchTab("panelWorkbench");
+        const emp = getCurrentEmp();
+        announce(`已切换为残疾人同胞 ${emp.name}，工号 ${emp.code}。`);
+      };
+
+      window.__toggleTraining = async (moduleId, completed) => {
+        try {
+          const emp = getCurrentEmp();
+          const res = await api("/api/training/toggle", {
+            method: "POST",
+            body: JSON.stringify({
+              employee_id: emp.id,
+              module_id: moduleId,
+              completed,
+            }),
+          });
+          await refreshAll();
+          const updated = res.employee;
+          announce(
+            `已更新残疾人同胞 ${updated.name} 的培训模块 ${moduleId} 状态。${
+              updated.training_completed ? "全部岗前培训已完成！" : ""
+            }`
+          );
+        } catch (err) {
+          announce(`培训更新失败：${err.message}`);
+        }
+      };
+
+      window.__removeFromSlot = async (day, shift, eid) => {
+        try {
+          state.schedule = await api("/api/schedule/adjust", {
+            method: "POST",
+            body: JSON.stringify({ day, shift, action: "remove", employee_id: eid }),
+          });
+          renderSchedule();
+          renderWorkbench();
+          openAdjustModal(day, shift);
+          announce(`已从 ${day} ${shift} 移出该班次人员。`);
+        } catch (err) {
+          announce(`调整失败：${err.message}`);
+        }
+      };
+
+      async function doClockIn(shiftOverride = null) {
+        const emp = getCurrentEmp();
+        const shift = shiftOverride || el("clockShiftSelect").value;
+        try {
+          const res = await api("/api/attendance/clock-in", {
+            method: "POST",
+            body: JSON.stringify({ employee_id: emp.id, shift }),
+          });
+          await refreshAll();
+          announce(res.message);
+        } catch (err) {
+          announce(`上岗打卡提示：${err.message}`);
+        }
+      }
+
+      async function doClockOut(overrideMinutes = null) {
+        const emp = getCurrentEmp();
+        try {
+          const payload = { employee_id: emp.id };
+          if (overrideMinutes !== null) payload.override_minutes = overrideMinutes;
+          const res = await api("/api/attendance/clock-out", {
+            method: "POST",
+            body: JSON.stringify(payload),
+          });
+          await refreshAll();
+          const rec = res.record;
+          el("latestSettlementBox").innerHTML = `
+            <div class="live-banner" style="margin:0;border-left-color:var(--primary);">
+              <div>
+                <strong>最新结算凭证 ${rec.record_id}：</strong>
+                ${rec.day}${rec.shift} · 工时 ${rec.worked_minutes.toFixed(2)} 分钟 ·
+                基础 ¥${rec.base_pay.toFixed(2)} + 津贴 ¥${rec.subsidy.toFixed(2)} =
+                <strong>实发 ¥${rec.total_pay.toFixed(2)}</strong>
+              </div>
+            </div>
+          `;
+          announce(res.message);
+        } catch (err) {
+          announce(`下班结算提示：${err.message}`);
+        }
+      }
+
+      function buildMyShiftsSpeech() {
+        const emp = getCurrentEmp();
+        if (!emp) return "暂无员工数据。";
+        const shifts = getEmployeeShifts(emp.id);
+        if (!shifts.length) {
+          return `残疾人同胞 ${emp.name}，工号 ${emp.code}，本周暂未安排班次。`;
+        }
+        const detail = shifts
+          .map((s) => `${s.day}${s.shift}，时间${s.time_range}，${s.robot_station}`)
+          .join("；");
+        return `残疾人同胞 ${emp.name}，本周共有 ${shifts.length} 个远程咖啡师班次：${detail}。`;
+      }
+
+      /* ---------------- Voice Command Engine ---------------- */
+      function executeVoiceCommand(rawText) {
+        const cmd = (rawText || "").trim();
+        if (!cmd) {
+          announce("请输入或说出语音指令，例如：查我的班次、开始上岗打卡、结束下班结算。");
+          return;
+        }
+        el("voiceTextInput").value = cmd;
+
+        if (cmd.includes("查") && (cmd.includes("班次") || cmd.includes("排班"))) {
+          switchTab("panelWorkbench");
+          const speechText = buildMyShiftsSpeech();
+          announce(`已为您查询班次。${speechText}`, true);
+          return;
+        }
+        if (cmd.includes("上岗") || cmd.includes("开始打卡") || cmd.includes("签到")) {
+          switchTab("panelWorkbench");
+          doClockIn();
+          return;
+        }
+        if (cmd.includes("下班") || cmd.includes("结算") || cmd.includes("结束")) {
+          switchTab("panelWorkbench");
+          doClockOut();
+          return;
+        }
+        if (cmd.includes("重新排班") || cmd.includes("自动排班")) {
+          switchTab("panelSchedule");
+          el("btnGenerateSchedule").click();
+          return;
+        }
+        if (cmd.includes("高对比度")) {
+          toggleContrastMode(true);
+          return;
+        }
+        if (cmd.includes("大字")) {
+          toggleFontMode(true);
+          return;
+        }
+        announce(`已收到指令“${cmd}”，支持指令包括：查我的班次、开始上岗打卡、结束下班结算、一键自动排班、开启大字模式、开启高对比度。`);
+      }
+
+      function toggleMicRecognition() {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const btn = el("btnMicVoice");
+        if (!SR) {
+          announce("当前浏览器暂不支持麦克风语音识别，请直接使用右侧“文本兜底输入框”或“🗣️ 模拟语音指令按钮”。");
+          el("voiceTextInput").focus();
+          return;
+        }
+        if (state.listening && state.recognition) {
+          state.recognition.stop();
+          return;
+        }
+        const rec = new SR();
+        rec.lang = "zh-CN";
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+        state.recognition = rec;
+        state.listening = true;
+        btn.setAttribute("aria-pressed", "true");
+        btn.textContent = "🎙️ 正在聆听...";
+        announce("麦克风已开启，请说出：查我的班次、开始上岗打卡，或结束下班结算。", false);
+
+        rec.onresult = (event) => {
+          const transcript = event.results[0][0].transcript;
+          executeVoiceCommand(transcript);
+        };
+        rec.onerror = (event) => {
+          announce(`语音识别未成功（${event.error}），您可使用右侧模拟语音指令按钮完成操作。`);
+        };
+        rec.onend = () => {
+          state.listening = false;
+          btn.setAttribute("aria-pressed", "false");
+          btn.textContent = "🎙️ 语音指令";
+        };
+        rec.start();
+      }
+
+      /* ---------------- Event Wiring ---------------- */
+      function bindEvents() {
+        el("btnFontToggle").addEventListener("click", () => toggleFontMode());
+        el("btnContrastToggle").addEventListener("click", () => toggleContrastMode());
+        el("btnAutoSpeak").addEventListener("click", () => {
+          state.autoSpeak = !state.autoSpeak;
+          localStorage.setItem("cafe_autospeak", String(state.autoSpeak));
+          updateAutoSpeakBtn();
+          announce(state.autoSpeak ? "已开启自动播报" : "已关闭自动播报", state.autoSpeak);
+        });
+        el("btnStopSpeak").addEventListener("click", () => {
+          if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        });
+        el("btnSpeakSummary").addEventListener("click", () => {
+          const m = (state.schedule && state.schedule.metrics) || {};
+          const text = `助残机器人咖啡厅本周已排定 ${m.total_assignments || 0} 班次，可工作时段满足率 ${m.availability_satisfaction_rate || 100}%，零冲突零越界。${buildMyShiftsSpeech()}`;
+          announce(text, true);
+        });
+        el("btnSpeakLastMsg").addEventListener("click", () => {
+          speak(el("liveMessage").textContent);
+        });
+
+        el("btnMicVoice").addEventListener("click", toggleMicRecognition);
+        el("btnRunVoiceText").addEventListener("click", () => executeVoiceCommand(el("voiceTextInput").value));
+        el("voiceTextInput").addEventListener("keydown", (ev) => {
+          if (ev.key === "Enter") executeVoiceCommand(el("voiceTextInput").value);
+        });
+        document.querySelectorAll(".quick-voice-btn").forEach((b) => {
+          b.addEventListener("click", () => executeVoiceCommand(b.dataset.cmd));
+        });
+
+        document.querySelectorAll(".nav-tab").forEach((tab) => {
+          tab.addEventListener("click", () => switchTab(tab.dataset.target));
+        });
+
+        el("currentEmployeeSelect").addEventListener("change", (ev) => {
+          state.currentEmployeeId = ev.target.value;
+          renderWorkbench();
+          renderSchedule();
+          const emp = getCurrentEmp();
+          announce(`当前工作台已切换至残疾人同胞 ${emp.name}（${emp.code}）。`);
+        });
+
+        el("btnSpeakMyShifts").addEventListener("click", () => speak(buildMyShiftsSpeech()));
+        el("btnSpeakTraining").addEventListener("click", () => {
+          const emp = getCurrentEmp();
+          const done = emp.training_modules.filter((m) => m.completed).length;
+          speak(`残疾人同胞 ${emp.name} 当前已完成 ${done} 项岗前培训模块，共 ${emp.training_modules.length} 项。`);
+        });
+
+        el("btnCompleteAllTraining").addEventListener("click", async () => {
+          try {
+            const emp = getCurrentEmp();
+            await api("/api/training/toggle", {
+              method: "POST",
+              body: JSON.stringify({ employee_id: emp.id, complete_all: true }),
+            });
+            await refreshAll();
+            announce(`残疾人同胞 ${emp.name} 已完成全部岗前无障碍培训打卡！`);
+          } catch (err) {
+            announce(`培训打卡失败：${err.message}`);
+          }
+        });
+
+        el("btnClockIn").addEventListener("click", () => doClockIn());
+        el("btnClockOut").addEventListener("click", () => doClockOut(null));
+        el("btnClockOutSim4h").addEventListener("click", () => doClockOut(240));
+
+        el("btnGenerateSchedule").addEventListener("click", async () => {
+          try {
+            const perShift = parseInt(el("perShiftSelect").value, 10) || 2;
+            const preferTrained = el("chkPreferTrained").checked;
+            state.schedule = await api("/api/schedule/generate", {
+              method: "POST",
+              body: JSON.stringify({ per_shift: perShift, prefer_trained: preferTrained }),
+            });
+            renderSchedule();
+            renderWorkbench();
+            const m = state.schedule.metrics;
+            announce(
+              `已完成一键排班！共安排 ${m.total_assignments} 班次，可工作时段满足率 ${m.availability_satisfaction_rate}%，冲突 ${m.conflicts_count} 项。`
+            );
+          } catch (err) {
+            announce(`重新排班失败：${err.message}`);
+          }
+        });
+
+        el("btnExplainSchedule").addEventListener("click", async () => {
+          const box = el("llmExplanationText");
+          box.textContent = "正在调用 DeepSeek 1214 生成排班公平性与无障碍协同解读...";
+          try {
+            const res = await api("/api/schedule/explain", { method: "POST" });
+            box.textContent = `${res.text}（来源：${res.source}）`;
+            announce(`排班解读已生成。${res.text}`);
+          } catch (err) {
+            box.textContent = `解读生成失败：${err.message}`;
+          }
+        });
+
+        el("btnSpeakExplanation").addEventListener("click", () => {
+          speak(el("llmExplanationText").textContent);
+        });
+
+        el("btnSpeakSettlementSummary").addEventListener("click", () => {
+          const s = state.settlementSummary || {};
+          speak(
+            `当前共有 ${s.total_records || 0} 笔结算记录，累计工时 ${(s.total_minutes || 0).toFixed(2)} 分钟，实发薪资总额 ${(s.total_pay || 0).toFixed(2)} 元。`
+          );
+        });
+
+        el("rosterSearchInput").addEventListener("input", renderRoster);
+
+        el("btnCloseAdjustModal").addEventListener("click", closeAdjustModal);
+        el("adjustModal").addEventListener("click", (ev) => {
+          if (ev.target === el("adjustModal")) closeAdjustModal();
+        });
+        document.addEventListener("keydown", (ev) => {
+          if (ev.key === "Escape" && el("adjustModal").classList.contains("open")) {
+            closeAdjustModal();
+          }
+        });
+        el("btnConfirmAddToSlot").addEventListener("click", async () => {
+          if (!state.adjustTarget) return;
+          const { day, shift } = state.adjustTarget;
+          const eid = el("adjustAddSelect").value;
+          try {
+            state.schedule = await api("/api/schedule/adjust", {
+              method: "POST",
+              body: JSON.stringify({ day, shift, action: "add", employee_id: eid }),
+            });
+            renderSchedule();
+            renderWorkbench();
+            openAdjustModal(day, shift);
+            announce(`已成功将选中残疾人同胞排入 ${day} ${shift}。`);
+          } catch (err) {
+            announce(`排班拦截提示：${err.message}`);
+          }
+        });
+      }
+
+      async function boot() {
+        initA11yPrefs();
+        bindEvents();
+        await refreshAll();
+        state.timerHandle = setInterval(renderTimerState, 1000);
+      }
+
+      boot().catch((err) => {
+        el("liveMessage").textContent = `初始化加载异常：${err.message}`;
+      });
+    })();
+  </script>
+<!-- SAIG_GLOBAL_PROGRESS_HUD -->
+<script>
+(function(){
+  if (window.__saigProgressInstalled) return;
+  window.__saigProgressInstalled = true;
+
+  const style = document.createElement('style');
+  style.textContent = `
+    #saig-top-bar{position:fixed;top:0;left:0;height:4px;width:0%;z-index:2147483647;background:linear-gradient(90deg,#06b6d4,#3b82f6,#f59e0b);box-shadow:0 0 12px rgba(56,189,248,.75);transition:width .25s ease,opacity .35s ease;opacity:0;pointer-events:none;}
+    #saig-hud{position:fixed;right:20px;bottom:20px;z-index:2147483646;min-width:300px;max-width:420px;background:rgba(15,23,42,.95);color:#f8fafc;border:1px solid rgba(56,189,248,.45);border-radius:14px;padding:13px 16px;box-shadow:0 16px 38px rgba(2,6,23,.45);font:13px/1.45 "Microsoft YaHei",system-ui,sans-serif;backdrop-filter:blur(10px);display:none;}
+    #saig-hud.show{display:block;animation:saigPop .18s ease;}
+    @keyframes saigPop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    #saig-hud .sh-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;}
+    #saig-hud .sh-title{font-weight:700;color:#e0f2fe;display:flex;align-items:center;gap:7px;}
+    #saig-hud .sh-spin{width:13px;height:13px;border:2px solid rgba(56,189,248,.3);border-top-color:#38bdf8;border-radius:50%;animation:saigSpin .75s linear infinite;display:inline-block;}
+    @keyframes saigSpin{to{transform:rotate(360deg)}}
+    #saig-hud .sh-pct{font:700 13px Consolas,monospace;color:#38bdf8;}
+    #saig-hud .sh-track{width:100%;height:7px;background:rgba(148,163,184,.2);border-radius:999px;overflow:hidden;margin-bottom:7px;}
+    #saig-hud .sh-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#0284c7,#38bdf8,#fbbf24);transition:width .25s ease;}
+    #saig-hud .sh-stage{font-size:12px;color:#cbd5e1;display:flex;justify-content:space-between;gap:8px;}
+  `;
+  document.head.appendChild(style);
+
+  const bar = document.createElement('div');
+  bar.id = 'saig-top-bar';
+  const hud = document.createElement('div');
+  hud.id = 'saig-hud';
+  hud.innerHTML = `<div class="sh-top"><span class="sh-title"><span class="sh-spin" id="saig-spin"></span><span id="saig-title">正在处理任务...</span></span><span class="sh-pct" id="saig-pct">0%</span></div><div class="sh-track"><div class="sh-fill" id="saig-fill"></div></div><div class="sh-stage"><span id="saig-stage">已提交请求，处理中...</span><span id="saig-time">0.0s</span></div>`;
+
+  function mount() {
+    if (!bar.parentNode && document.body) document.body.appendChild(bar);
+    if (!hud.parentNode && document.body) document.body.appendChild(hud);
+  }
+  if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
+
+  function getStages(url) {
+    const u = String(url || '').toLowerCase();
+    if (u.includes('web-audit')) return [
+      '1/4 Codex 6.3 视觉识图提取主题与画风词...',
+      '2/4 Tavily 中英双语全网实时搜图...',
+      '3/4 下载同类公开图并执行 OpenCV ORB 像素比对...',
+      '4/4 DeepSeek 1214 撰写版权核查结论...'
+    ];
+    if (u.includes('generate-single-ai') || u.includes('/api/media/image')) return [
+      '1/3 正在构建商业视觉提示词...',
+      '2/3 调用阿里云百炼 wan2.7-image 实时生图...',
+      '3/3 合成 300 DPI 出血、裁切线与成品印刷 PDF...'
+    ];
+    if (u.includes('/api/generate') && location.port === '8022') return [
+      '1/4 Tavily 全网抓取景点建筑资料与实景图...',
+      '2/4 DeepSeek 1214 提炼建筑构件与三套画风词...',
+      '3/4 百炼 wan2.7-image 并发绘制三种文创画风...',
+      '4/4 自动套明信片/帆布袋/冰箱贴并出 300 DPI PDF...'
+    ];
+    if (u.includes('/api/media/tts')) return ['正在调用阿里云百炼 qwen3-tts-flash 合成语音...'];
+    if (u.includes('batch') || u.includes('generate') || u.includes('detect') || u.includes('analyze') || u.includes('audit') || u.includes('plan')) {
+      return ['1/3 正在校验输入数据与参数...', '2/3 AI 模型与引擎正在运算处理...', '3/3 正在封装可视化结果与交付文件...'];
+    }
+    return ['正在处理请求，请稍候...'];
+  }
+
+  let active = 0, pct = 0, t0 = 0, timer = null, hideTimer = null, stages = ['正在处理任务...'];
+
+  function updateUI(p, stageText, done, err) {
+    mount();
+    pct = p;
+    bar.style.opacity = '1';
+    bar.style.width = p + '%';
+    hud.classList.add('show');
+    document.getElementById('saig-fill').style.width = p + '%';
+    document.getElementById('saig-pct').textContent = Math.round(p) + '%';
+    document.getElementById('saig-stage').textContent = stageText;
+    const elapsed = ((Date.now() - t0) / 1000).toFixed(1) + 's';
+    document.getElementById('saig-time').textContent = elapsed;
+    const spin = document.getElementById('saig-spin');
+    const title = document.getElementById('saig-title');
+    if (done) {
+      spin.style.display = 'none';
+      title.textContent = err ? '处理结束（存在提示）' : '✓ 任务处理完成';
+      document.getElementById('saig-pct').style.color = err ? '#fbbf24' : '#34d399';
+    } else {
+      spin.style.display = 'inline-block';
+      title.textContent = 'AI 任务处理中';
+      document.getElementById('saig-pct').style.color = '#38bdf8';
+    }
+  }
+
+  function startTask(url) {
+    clearTimeout(hideTimer);
+    active++;
+    if (active === 1) {
+      t0 = Date.now();
+      stages = getStages(url);
+      pct = 8;
+      updateUI(pct, stages[0], false, false);
+      clearInterval(timer);
+      timer = setInterval(() => {
+        const sec = (Date.now() - t0) / 1000;
+        const target = Math.min(95, 10 + (1 - Math.exp(-sec / 12)) * 86);
+        const idx = Math.min(stages.length - 1, Math.floor((target / 96) * stages.length));
+        updateUI(target, stages[idx], false, false);
+      }, 180);
+    }
+  }
+
+  function endTask(ok) {
+    active = Math.max(0, active - 1);
+    if (active === 0) {
+      clearInterval(timer);
+      updateUI(100, ok ? '全部结果已就绪' : '请查看页面返回提示', true, !ok);
+      hideTimer = setTimeout(() => {
+        bar.style.opacity = '0';
+        hud.classList.remove('show');
+        setTimeout(() => { bar.style.width = '0%'; }, 350);
+      }, 1100);
+    }
+  }
+
+  const origFetch = window.fetch.bind(window);
+  window.fetch = async function(input, init) {
+    const url = typeof input === 'string' ? input : (input && input.url) || '';
+    const method = ((init && init.method) || (input && input.method) || 'GET').toUpperCase();
+    const isPolling = /\/api\/(orders|health|config\/status|tavily-status|sample|themes|corpus|stats)/i.test(url) && method === 'GET';
+    const track = !isPolling && (method !== 'GET' || /generate|detect|analyze|audit|export|download|search/i.test(url));
+    if (!track) return origFetch(input, init);
+    startTask(url);
+    try {
+      const resp = await origFetch(input, init);
+      endTask(resp.ok);
+      return resp;
+    } catch (e) {
+      endTask(false);
+      throw e;
+    }
+  };
+})();
+</script>
+
+  <script src="/static/sagi_theme.js" defer></script>
+</body>
+</html>

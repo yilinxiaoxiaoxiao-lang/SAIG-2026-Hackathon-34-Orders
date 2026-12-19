@@ -1,0 +1,977 @@
+[
+  {
+    "id": "EMP-001",
+    "code": "SPU-C01",
+    "name": "星禾晨光",
+    "role_label": "残疾人同胞远程咖啡师",
+    "is_fictional": true,
+    "specialty": "手冲耶加雪菲远程控水",
+    "accessibility_preference": "偏好读屏与语音播报提示",
+    "support_channel": "语音同步与节奏提醒伙伴",
+    "intro": "我用稳准的节奏控水，让每杯手冲都点亮晨光。",
+    "preferred_shift": "早班",
+    "hourly_rate": 42.0,
+    "robot_station": "1号手冲协同工位",
+    "available_slots": [
+      "周一-早班",
+      "周一-中班",
+      "周二-中班",
+      "周三-早班",
+      "周四-早班",
+      "周四-中班",
+      "周五-早班",
+      "周六-晚班"
+    ],
+    "training_modules": [
+      {
+        "id": "M1",
+        "title": "远程机械臂咖啡制作与安全急停规范",
+        "minutes": 25,
+        "completed": true,
+        "completed_at": "2026-12-16T10:00:00+08:00"
+      },
+      {
+        "id": "M2",
+        "title": "手冲与意式标准化出品协同实操",
+        "minutes": 30,
+        "completed": true,
+        "completed_at": "2026-12-16T14:30:00+08:00"
+      },
+      {
+        "id": "M3",
+        "title": "无障碍点单播报与顾客温情服务礼仪",
+        "minutes": 20,
+        "completed": true,
+        "completed_at": "2026-12-17T09:20:00+08:00"
+      }
+    ],
+    "training_completed": true,
+    "last_training_checkin": "2026-12-17T09:20:00+08:00"
+  },
+  {
+    "id": "EMP-002",
+    "code": "SPU-C02",
+    "name": "云朵拿铁",
+    "role_label": "残疾人同胞远程咖啡师",
+    "is_fictional": true,
+    "specialty": "拿铁拉花图案转译与出品检查",
+    "accessibility_preference": "偏好大字高对比度界面",
+    "support_channel": "视觉示意卡与双人复核",
+    "intro": "我用清晰的步骤核对细节，让奶泡像云朵一样温柔。",
+    "preferred_shift": "中班",
+    "hourly_rate": 45.0,
+    "robot_station": "2号意式萃取工位",
+    "available_slots": [
+      "周一-中班",
+      "周二-中班",
+      "周三-早班",
+      "周三-中班",
+      "周四-中班",
+      "周五-晚班",
+      "周日-中班"
+    ],
+    "training_modules": [
+      {
+        "id": "M1",
+        "title": "远程机械臂咖啡制作与安全急停规范",
+        "minutes": 25,
+        "completed": true,
+        "completed_at": "2026-12-16T10:00:00+08:00"
+      },
+      {
+        "id": "M2",
+        "title": "手冲与意式标准化出品协同实操",
+        "minutes": 30,
+        "completed": true,
+        "completed_at": "2026-12-16T14:30:00+08:00"
+      },
+      {
+        "id": "M3",
+        "title": "无障碍点单播报与顾客温情服务礼仪",
+        "minutes": 20,
+        "completed": true,
+        "completed_at": "2026-12-17T09:20:00+08:00"
+      }
+    ],
+    "training_completed": true,
+    "last_training_checkin": "2026-12-17T09:20:00+08:00"
+  },
+  {
+    "id": "EMP-003",
+    "code": "SPU-C03",
+    "name": "清风麦穗",
+    "role_label": "残疾人同胞远程咖啡师",
+    "is_fictional": true,
+    "specialty": "冷萃恒温管理与风味记录",
+    "accessibility_preference": "偏好键盘全快捷操作",
+    "support_channel": "定时语音提示与远程记录协同",
+    "intro": "我把时间酿成清甜，每一滴冷萃都有麦穗的香气。",
+    "preferred_shift": "晚班",
+    "hourly_rate": 48.0,
+    "robot_station": "3号微奶泡拉花工位",
+    "available_slots": [
+      "周一-晚班",
+      "周二-早班",
+      "周二-中班",
+      "周三-晚班",
+      "周四-晚班",
+      "周六-中班",
+      "周日-晚班"
+    ],
+    "training_modules": [
+      {
+        "id": "M1",
+        "title": "远程机械臂咖啡制作与安全急停规范",
+        "minutes": 25,
+        "completed": true,
+        "completed_at": "2026-12-16T10:00:00+08:00"
+      },
+      {
+        "id": "M2",
+        "title": "手冲与意式标准化出品协同实操",
+        "minutes": 30,
+        "completed": true,
+        "completed_at": "2026-12-16T14:30:00+08:00"
+      },
+      {
+        "id": "M3",
+        "title": "无障碍点单播报与顾客温情服务礼仪",
+        "minutes": 20,
+        "completed": true,
+        "completed_at": "2026-12-17T09:20:00+08:00"
+      }
+    ],
+    "training_completed": true,
+    "last_training_checkin": "2026-12-17T09:20:00+08:00"
+  },
+  {
+    "id": "EMP-004",
+    "code": "SPU-C04",
+    "name": "暖阳松果",
+    "role_label": "残疾人同胞远程咖啡师",
+    "is_fictional": true,
+    "specialty": "意式浓缩萃取参数微调",
+    "accessibility_preference": "偏好触觉反馈与读屏确认",
+    "support_channel": "参数播报搭档与一键复核",
+    "intro": "我以细腻手感守住萃取标准，让浓缩温暖而稳定。",
+    "preferred_shift": "早班",
+    "hourly_rate": 50.0,
+    "robot_station": "4号冷萃出品工位",
+    "available_slots": [
+      "周一-早班",
+      "周一-中班",
+      "周二-早班",
+      "周三-晚班",
+      "周五-中班",
+      "周六-早班",
+      "周日-早班",
+      "周日-中班"
+    ],
+    "training_modules": [
+      {
+        "id": "M1",
+        "title": "远程机械臂咖啡制作与安全急停规范",
+        "minutes": 25,
+        "completed": true,
+        "completed_at": "2026-12-16T10:00:00+08:00"
+      },
+      {
+        "id": "M2",
+        "title": "手冲与意式标准化出品协同实操",
+        "minutes": 30,
+        "completed": true,
+        "completed_at": "2026-12-16T14:30:00+08:00"
+      },
+      {
+        "id": "M3",
+        "title": "无障碍点单播报与顾客温情服务礼仪",
+        "minutes": 20,
+        "completed": true,
+        "completed_at": "2026-12-17T09:20:00+08:00"
+      }
+    ],
+    "training_completed": true,
+    "last_training_checkin": "2026-12-17T09:20:00+08:00"
+  },
+  {
+    "id": "EMP-005",
+    "code": "SPU-C05",
+    "name": "月照茶田",
+    "role_label": "残疾人同胞远程咖啡师",
+    "is_fictional": true,
+    "specialty": "茶咖融合饮品配方整理",
+    "accessibility_preference": "偏好视觉字幕与清晰图标",
+    "support_channel": "配方图示板与逐步确认",
+    "intro": "我用清楚配方连接茶与咖啡，调出月色般的平衡感。",
+    "preferred_shift": "中班",
+    "hourly_rate": 46.0,
+    "robot_station": "5号温情客服协同台",
+    "available_slots": [
+      "周一-中班",
+      "周二-晚班",
+      "周四-中班",
+      "周五-中班",
+      "周六-早班",
+      "周六-中班",
+      "周日-中班"
+    ],
+    "training_modules": [
+      {
+        "id": "M1",
+        "title": "远程机械臂咖啡制作与安全急停规范",
+        "minutes": 25,
+        "completed": true,
+        "completed_at": "2026-12-16T10:00:00+08:00"
+      },
+      {
+        "id": "M2",
+        "title": "手冲与意式标准化出品协同实操",
+        "minutes": 30,
+        "completed": true,
+        "completed_at": "2026-12-16T14:30:00+08:00"
+      },
+      {
+        "id": "M3",
+        "title": "无障碍点单播报与顾客温情服务礼仪",
+        "minutes": 20,
+        "completed": true,
+        "completed_at": "2026-12-17T09:20:00+08:00"
+      }
+    ],
+    "training_completed": true,
+    "last_training_checkin": "2026-12-17T09:20:00+08:00"
+  },
+  {
+    "id": "EMP-006",
+    "code": "SPU-C06",
+    "name": "星河滤纸",
+    "role_label": "残疾人同胞远程咖啡师",
+    "is_fictional": true,
+    "specialty": "手冲滤杯流速校准与粉层观察",
+    "accessibility_preference": "偏好语音计时与关键节点播报",
+    "support_channel": "拍档手势确认与语音同步",
+    "intro": "我专注每一次注水节点，让星河的清澈落进杯中。",
+    "preferred_shift": "晚班",
+    "hourly_rate": 44.0,
+    "robot_station": "1号手冲协同工位",
+    "available_slots": [
+      "周一-晚班",
+      "周三-中班",
+      "周四-晚班",
+      "周五-早班",
+      "周五-中班",
+      "周六-晚班",
+      "周日-晚班"
+    ],
+    "training_modules": [
+      {
+        "id": "M1",
+        "title": "远程机械臂咖啡制作与安全急停规范",
+        "minutes": 25,
+        "completed": true,
+        "completed_at": "2026-12-16T10:00:00+08:00"
+      },
+      {
+        "id": "M2",
+        "title": "手冲与意式标准化出品协同实操",
+        "minutes": 30,
+        "completed": true,
+        "completed_at": "2026-12-16T14:30:00+08:00"
+      },
+      {
+        "id": "M3",
+        "title": "无障碍点单播报与顾客温情服务礼仪",
+        "minutes": 20,
+        "completed": true,
+        "completed_at": "2026-12-17T09:20:00+08:00"
+      }
+    ],
+    "training_completed": true,
+    "last_training_checkin": "2026-12-17T09:20:00+08:00"
+  },
+  {
+    "id": "EMP-007",
+    "code": "SPU-C07",
+    "name": "柔风豆仓",
+    "role_label": "残疾人同胞远程咖啡师",
+    "is_fictional": true,
+    "specialty": "咖啡豆库存清点与批次归档",
+    "accessibility_preference": "偏好键盘快捷录入与读屏核验",
+    "support_channel": "条形码播报与远程清单互检",
+    "intro": "我让豆仓账目清清楚楚，每批风味都有归处。",
+    "preferred_shift": "早班",
+    "hourly_rate": 52.0,
+    "robot_station": "2号意式萃取工位",
+    "available_slots": [
+      "周二-中班",
+      "周三-早班",
+      "周四-早班",
+      "周四-中班",
+      "周五-早班",
+      "周六-晚班",
+      "周日-早班",
+      "周日-中班"
+    ],
+    "training_modules": [
+      {
+        "id": "M1",
+        "title": "远程机械臂咖啡制作与安全急停规范",
+        "minutes": 25,
+        "completed": true,
+        "completed_at": "2026-12-16T10:00:00+08:00"
+      },
+      {
+        "id": "M2",
+        "title": "手冲与意式标准化出品协同实操",
+        "minutes": 30,
+        "completed": true,
+        "completed_at": "2026-12-16T14:30:00+08:00"
+      },
+      {
+        "id": "M3",
+        "title": "无障碍点单播报与顾客温情服务礼仪",
+        "minutes": 20,
+        "completed": true,
+        "completed_at": "2026-12-17T09:20:00+08:00"
+      }
+    ],
+    "training_completed": true,
+    "last_training_checkin": "2026-12-17T09:20:00+08:00"
+  },
+  {
+    "id": "EMP-008",
+    "code": "SPU-C08",
+    "name": "晨露杯沿",
+    "role_label": "残疾人同胞远程咖啡师",
+    "is_fictional": true,
+    "specialty": "杯具清洁消毒与出品卫检",
+    "accessibility_preference": "偏好高对比度待办清单",
+    "support_channel": "语音打卡与结伴轮检查",
+    "intro": "我认真守护每道杯沿洁净，让安心从细节开始。",
+    "preferred_shift": "中班",
+    "hourly_rate": 45.0,
+    "robot_station": "3号微奶泡拉花工位",
+    "available_slots": [
+      "周一-中班",
+      "周二-中班",
+      "周三-早班",
+      "周三-中班",
+      "周四-中班",
+      "周五-晚班",
+      "周六-中班"
+    ],
+    "training_modules": [
+      {
+        "id": "M1",
+        "title": "远程机械臂咖啡制作与安全急停规范",
+        "minutes": 25,
+        "completed": true,
+        "completed_at": "2026-12-16T10:00:00+08:00"
+      },
+      {
+        "id": "M2",
+        "title": "手冲与意式标准化出品协同实操",
+        "minutes": 30,
+        "completed": true,
+        "completed_at": "2026-12-16T14:30:00+08:00"
+      },
+      {
+        "id": "M3",
+        "title": "无障碍点单播报与顾客温情服务礼仪",
+        "minutes": 20,
+        "completed": true,
+        "completed_at": "2026-12-17T09:20:00+08:00"
+      }
+    ],
+    "training_completed": true,
+    "last_training_checkin": "2026-12-17T09:20:00+08:00"
+  },
+  {
+    "id": "EMP-009",
+    "code": "SPU-C09",
+    "name": "松间微雨",
+    "role_label": "残疾人同胞远程咖啡师",
+    "is_fictional": true,
+    "specialty": "烘焙曲线回看与批次风味标注",
+    "accessibility_preference": "偏好读屏图表与数据语音摘要",
+    "support_channel": "远程复核员逐项确认",
+    "intro": "我在曲线里读懂豆子，让每炉香气都清晰可循。",
+    "preferred_shift": "晚班",
+    "hourly_rate": 48.0,
+    "robot_station": "4号冷萃出品工位",
+    "available_slots": [
+      "周一-晚班",
+      "周二-早班",
+      "周二-中班",
+      "周三-晚班",
+      "周四-晚班",
+      "周五-中班",
+      "周五-晚班",
+      "周日-晚班"
+    ],
+    "training_modules": [
+      {
+        "id": "M1",
+        "title": "远程机械臂咖啡制作与安全急停规范",
+        "minutes": 25,
+        "completed": true,
+        "completed_at": "2026-12-16T10:00:00+08:00"
+      },
+      {
+        "id": "M2",
+        "title": "手冲与意式标准化出品协同实操",
+        "minutes": 30,
+        "completed": true,
+        "completed_at": "2026-12-16T14:30:00+08:00"
+      },
+      {
+        "id": "M3",
+        "title": "无障碍点单播报与顾客温情服务礼仪",
+        "minutes": 20,
+        "completed": true,
+        "completed_at": "2026-12-17T09:20:00+08:00"
+      }
+    ],
+    "training_completed": true,
+    "last_training_checkin": "2026-12-17T09:20:00+08:00"
+  },
+  {
+    "id": "EMP-010",
+    "code": "SPU-C10",
+    "name": "橘灯小路",
+    "role_label": "残疾人同胞远程咖啡师",
+    "is_fictional": true,
+    "specialty": "订单分拣与取餐路径提示",
+    "accessibility_preference": "偏好大字高对比度界面",
+    "support_channel": "图标路线板与语音接力",
+    "intro": "我把每张订单排得明明白白，让取餐一路顺畅。",
+    "preferred_shift": "早班",
+    "hourly_rate": 43.0,
+    "robot_station": "5号温情客服协同台",
+    "available_slots": [
+      "周一-早班",
+      "周一-中班",
+      "周二-早班",
+      "周三-晚班",
+      "周四-早班",
+      "周四-中班",
+      "周六-早班",
+      "周日-早班",
+      "周日-中班"
+    ],
+    "training_modules": [
+      {
+        "id": "M1",
+        "title": "远程机械臂咖啡制作与安全急停规范",
+        "minutes": 25,
+        "completed": true,
+        "completed_at": "2026-12-16T10:00:00+08:00"
+      },
+      {
+        "id": "M2",
+        "title": "手冲与意式标准化出品协同实操",
+        "minutes": 30,
+        "completed": true,
+        "completed_at": "2026-12-16T14:30:00+08:00"
+      },
+      {
+        "id": "M3",
+        "title": "无障碍点单播报与顾客温情服务礼仪",
+        "minutes": 20,
+        "completed": true,
+        "completed_at": "2026-12-17T09:20:00+08:00"
+      }
+    ],
+    "training_completed": true,
+    "last_training_checkin": "2026-12-17T09:20:00+08:00"
+  },
+  {
+    "id": "EMP-011",
+    "code": "SPU-C11",
+    "name": "山海奶泡",
+    "role_label": "残疾人同胞远程咖啡师",
+    "is_fictional": true,
+    "specialty": "奶泡质地判断与温度复核",
+    "accessibility_preference": "偏好语音温度播报与触觉提示",
+    "support_channel": "双人复核与即时语音确认",
+    "intro": "我用细致判断稳住奶泡质地，让口感如山般柔顺。",
+    "preferred_shift": "中班",
+    "hourly_rate": 42.0,
+    "robot_station": "1号手冲协同工位",
+    "available_slots": [
+      "周一-中班",
+      "周二-晚班",
+      "周三-中班",
+      "周五-中班",
+      "周六-早班",
+      "周六-中班",
+      "周日-中班"
+    ],
+    "training_modules": [
+      {
+        "id": "M1",
+        "title": "远程机械臂咖啡制作与安全急停规范",
+        "minutes": 25,
+        "completed": true,
+        "completed_at": "2026-12-16T10:00:00+08:00"
+      },
+      {
+        "id": "M2",
+        "title": "手冲与意式标准化出品协同实操",
+        "minutes": 30,
+        "completed": true,
+        "completed_at": "2026-12-16T14:30:00+08:00"
+      },
+      {
+        "id": "M3",
+        "title": "无障碍点单播报与顾客温情服务礼仪",
+        "minutes": 20,
+        "completed": true,
+        "completed_at": "2026-12-17T09:20:00+08:00"
+      }
+    ],
+    "training_completed": true,
+    "last_training_checkin": "2026-12-17T09:20:00+08:00"
+  },
+  {
+    "id": "EMP-012",
+    "code": "SPU-C12",
+    "name": "竹影糖度",
+    "role_label": "残疾人同胞远程咖啡师",
+    "is_fictional": true,
+    "specialty": "糖浆配比与甜度档位校对",
+    "accessibility_preference": "偏好键盘全快捷操作",
+    "support_channel": "配方播报与核对手势约定",
+    "intro": "我把甜度调到刚刚好，让竹影般清爽留在舌尖。",
+    "preferred_shift": "晚班",
+    "hourly_rate": 45.0,
+    "robot_station": "2号意式萃取工位",
+    "available_slots": [
+      "周一-晚班",
+      "周二-中班",
+      "周二-晚班",
+      "周四-晚班",
+      "周五-早班",
+      "周五-中班",
+      "周六-晚班",
+      "周日-晚班"
+    ],
+    "training_modules": [
+      {
+        "id": "M1",
+        "title": "远程机械臂咖啡制作与安全急停规范",
+        "minutes": 25,
+        "completed": true,
+        "completed_at": "2026-12-16T10:00:00+08:00"
+      },
+      {
+        "id": "M2",
+        "title": "手冲与意式标准化出品协同实操",
+        "minutes": 30,
+        "completed": true,
+        "completed_at": "2026-12-16T14:30:00+08:00"
+      },
+      {
+        "id": "M3",
+        "title": "无障碍点单播报与顾客温情服务礼仪",
+        "minutes": 20,
+        "completed": true,
+        "completed_at": "2026-12-17T09:20:00+08:00"
+      }
+    ],
+    "training_completed": true,
+    "last_training_checkin": "2026-12-17T09:20:00+08:00"
+  },
+  {
+    "id": "EMP-013",
+    "code": "SPU-C13",
+    "name": "晴空刻度",
+    "role_label": "残疾人同胞远程咖啡师",
+    "is_fictional": true,
+    "specialty": "电子秤读数核对与配方计量",
+    "accessibility_preference": "偏好语音读数与按键确认",
+    "support_channel": "读数同步伙伴与复称流程",
+    "intro": "我凭刻度守住每一克精准，让香气有晴空的通透。",
+    "preferred_shift": "早班",
+    "hourly_rate": 48.0,
+    "robot_station": "3号微奶泡拉花工位",
+    "available_slots": [
+      "周一-早班",
+      "周一-中班",
+      "周三-早班",
+      "周四-早班",
+      "周四-中班",
+      "周五-早班",
+      "周六-晚班",
+      "周日-早班",
+      "周日-中班"
+    ],
+    "training_modules": [
+      {
+        "id": "M1",
+        "title": "远程机械臂咖啡制作与安全急停规范",
+        "minutes": 25,
+        "completed": true,
+        "completed_at": "2026-12-16T10:00:00+08:00"
+      },
+      {
+        "id": "M2",
+        "title": "手冲与意式标准化出品协同实操",
+        "minutes": 30,
+        "completed": true,
+        "completed_at": "2026-12-16T14:30:00+08:00"
+      },
+      {
+        "id": "M3",
+        "title": "无障碍点单播报与顾客温情服务礼仪",
+        "minutes": 20,
+        "completed": true,
+        "completed_at": "2026-12-17T09:20:00+08:00"
+      }
+    ],
+    "training_completed": true,
+    "last_training_checkin": "2026-12-17T09:20:00+08:00"
+  },
+  {
+    "id": "EMP-014",
+    "code": "SPU-C14",
+    "name": "细雨杯垫",
+    "role_label": "残疾人同胞远程咖啡师",
+    "is_fictional": true,
+    "specialty": "外带包装与防洒细节质检",
+    "accessibility_preference": "偏好清晰的图标流程与字幕",
+    "support_channel": "图示检查卡与结伴复核",
+    "intro": "我把每个细节都摆得稳妥，让细雨般的温柔随行。",
+    "preferred_shift": "中班",
+    "hourly_rate": 50.0,
+    "robot_station": "4号冷萃出品工位",
+    "available_slots": [
+      "周二-中班",
+      "周三-早班",
+      "周三-中班",
+      "周四-中班",
+      "周五-晚班",
+      "周六-中班",
+      "周日-中班"
+    ],
+    "training_modules": [
+      {
+        "id": "M1",
+        "title": "远程机械臂咖啡制作与安全急停规范",
+        "minutes": 25,
+        "completed": true,
+        "completed_at": "2026-12-16T10:00:00+08:00"
+      },
+      {
+        "id": "M2",
+        "title": "手冲与意式标准化出品协同实操",
+        "minutes": 30,
+        "completed": true,
+        "completed_at": "2026-12-16T14:30:00+08:00"
+      },
+      {
+        "id": "M3",
+        "title": "无障碍点单播报与顾客温情服务礼仪",
+        "minutes": 20,
+        "completed": true,
+        "completed_at": "2026-12-17T09:20:00+08:00"
+      }
+    ],
+    "training_completed": true,
+    "last_training_checkin": "2026-12-17T09:20:00+08:00"
+  },
+  {
+    "id": "EMP-015",
+    "code": "SPU-C15",
+    "name": "花影手帐",
+    "role_label": "残疾人同胞远程咖啡师",
+    "is_fictional": true,
+    "specialty": "培训课件整理与操作提示转写",
+    "accessibility_preference": "偏好语音输入与字幕校对",
+    "support_channel": "远程转写协同与分段复盘",
+    "intro": "我让操作要点清楚易读，帮助伙伴更快学会每个动作。",
+    "preferred_shift": "晚班",
+    "hourly_rate": 46.0,
+    "robot_station": "5号温情客服协同台",
+    "available_slots": [
+      "周一-晚班",
+      "周二-早班",
+      "周二-中班",
+      "周三-晚班",
+      "周四-晚班",
+      "周五-中班",
+      "周五-晚班",
+      "周六-中班"
+    ],
+    "training_modules": [
+      {
+        "id": "M1",
+        "title": "远程机械臂咖啡制作与安全急停规范",
+        "minutes": 25,
+        "completed": true,
+        "completed_at": "2026-12-16T10:00:00+08:00"
+      },
+      {
+        "id": "M2",
+        "title": "手冲与意式标准化出品协同实操",
+        "minutes": 30,
+        "completed": true,
+        "completed_at": "2026-12-16T14:30:00+08:00"
+      },
+      {
+        "id": "M3",
+        "title": "无障碍点单播报与顾客温情服务礼仪",
+        "minutes": 20,
+        "completed": true,
+        "completed_at": "2026-12-17T09:20:00+08:00"
+      }
+    ],
+    "training_completed": true,
+    "last_training_checkin": "2026-12-17T09:20:00+08:00"
+  },
+  {
+    "id": "EMP-016",
+    "code": "SPU-C16",
+    "name": "暖茶灯芯",
+    "role_label": "残疾人同胞远程咖啡师",
+    "is_fictional": true,
+    "specialty": "客服回复与特殊节日饮品推荐",
+    "accessibility_preference": "偏好语音转字幕与快捷短语",
+    "support_channel": "字幕同步与短语模板库",
+    "intro": "我用清楚的表达回应每份期待，让推荐带着暖意。",
+    "preferred_shift": "早班",
+    "hourly_rate": 44.0,
+    "robot_station": "1号手冲协同工位",
+    "available_slots": [
+      "周一-早班",
+      "周一-中班",
+      "周二-早班",
+      "周三-晚班",
+      "周四-早班",
+      "周四-中班",
+      "周五-中班",
+      "周日-早班",
+      "周日-中班"
+    ],
+    "training_modules": [
+      {
+        "id": "M1",
+        "title": "远程机械臂咖啡制作与安全急停规范",
+        "minutes": 25,
+        "completed": false,
+        "completed_at": null
+      },
+      {
+        "id": "M2",
+        "title": "手冲与意式标准化出品协同实操",
+        "minutes": 30,
+        "completed": false,
+        "completed_at": null
+      },
+      {
+        "id": "M3",
+        "title": "无障碍点单播报与顾客温情服务礼仪",
+        "minutes": 20,
+        "completed": false,
+        "completed_at": null
+      }
+    ],
+    "training_completed": false,
+    "last_training_checkin": null
+  },
+  {
+    "id": "EMP-017",
+    "code": "SPU-C17",
+    "name": "夜航罗盘",
+    "role_label": "残疾人同胞远程咖啡师",
+    "is_fictional": true,
+    "specialty": "排班协同与高峰节奏提醒",
+    "accessibility_preference": "偏好键盘全快捷操作",
+    "support_channel": "语音节点提醒与轮班卡片",
+    "intro": "我以清晰节奏安排轮转，让高峰也稳步向前。",
+    "preferred_shift": "中班",
+    "hourly_rate": 52.0,
+    "robot_station": "2号意式萃取工位",
+    "available_slots": [
+      "周一-中班",
+      "周二-晚班",
+      "周三-中班",
+      "周四-中班",
+      "周六-早班",
+      "周六-中班",
+      "周日-中班"
+    ],
+    "training_modules": [
+      {
+        "id": "M1",
+        "title": "远程机械臂咖啡制作与安全急停规范",
+        "minutes": 25,
+        "completed": true,
+        "completed_at": "2026-12-16T10:00:00+08:00"
+      },
+      {
+        "id": "M2",
+        "title": "手冲与意式标准化出品协同实操",
+        "minutes": 30,
+        "completed": false,
+        "completed_at": null
+      },
+      {
+        "id": "M3",
+        "title": "无障碍点单播报与顾客温情服务礼仪",
+        "minutes": 20,
+        "completed": true,
+        "completed_at": "2026-12-17T09:20:00+08:00"
+      }
+    ],
+    "training_completed": false,
+    "last_training_checkin": null
+  },
+  {
+    "id": "EMP-018",
+    "code": "SPU-C18",
+    "name": "稻田风筝",
+    "role_label": "残疾人同胞远程咖啡师",
+    "is_fictional": true,
+    "specialty": "外卖打包封口与标签复核",
+    "accessibility_preference": "偏好大字高对比度界面",
+    "support_channel": "标签播报与双人扫码确认",
+    "intro": "我核对每张标签封口无误，让咖啡像风筝准时抵达。",
+    "preferred_shift": "晚班",
+    "hourly_rate": 45.0,
+    "robot_station": "3号微奶泡拉花工位",
+    "available_slots": [
+      "周一-晚班",
+      "周二-中班",
+      "周二-晚班",
+      "周三-中班",
+      "周五-早班",
+      "周五-中班",
+      "周六-晚班",
+      "周日-晚班"
+    ],
+    "training_modules": [
+      {
+        "id": "M1",
+        "title": "远程机械臂咖啡制作与安全急停规范",
+        "minutes": 25,
+        "completed": false,
+        "completed_at": null
+      },
+      {
+        "id": "M2",
+        "title": "手冲与意式标准化出品协同实操",
+        "minutes": 30,
+        "completed": false,
+        "completed_at": null
+      },
+      {
+        "id": "M3",
+        "title": "无障碍点单播报与顾客温情服务礼仪",
+        "minutes": 20,
+        "completed": false,
+        "completed_at": null
+      }
+    ],
+    "training_completed": false,
+    "last_training_checkin": null
+  },
+  {
+    "id": "EMP-019",
+    "code": "SPU-C19",
+    "name": "林间暖石",
+    "role_label": "残疾人同胞远程咖啡师",
+    "is_fictional": true,
+    "specialty": "器具保养与滤网深度清洁",
+    "accessibility_preference": "偏好触觉标记与语音步骤提示",
+    "support_channel": "步骤播报与结伴清洁核查",
+    "intro": "我把器具养护得细致如初，让每杯出品稳定暖心。",
+    "preferred_shift": "早班",
+    "hourly_rate": 48.0,
+    "robot_station": "4号冷萃出品工位",
+    "available_slots": [
+      "周一-早班",
+      "周一-中班",
+      "周二-中班",
+      "周四-早班",
+      "周四-中班",
+      "周五-早班",
+      "周六-晚班",
+      "周日-早班",
+      "周日-中班"
+    ],
+    "training_modules": [
+      {
+        "id": "M1",
+        "title": "远程机械臂咖啡制作与安全急停规范",
+        "minutes": 25,
+        "completed": true,
+        "completed_at": "2026-12-16T10:00:00+08:00"
+      },
+      {
+        "id": "M2",
+        "title": "手冲与意式标准化出品协同实操",
+        "minutes": 30,
+        "completed": false,
+        "completed_at": null
+      },
+      {
+        "id": "M3",
+        "title": "无障碍点单播报与顾客温情服务礼仪",
+        "minutes": 20,
+        "completed": false,
+        "completed_at": null
+      }
+    ],
+    "training_completed": false,
+    "last_training_checkin": null
+  },
+  {
+    "id": "EMP-020",
+    "code": "SPU-C20",
+    "name": "晨曦白鹭",
+    "role_label": "残疾人同胞远程咖啡师",
+    "is_fictional": true,
+    "specialty": "品控记录归档与异常反馈追踪",
+    "accessibility_preference": "偏好读屏表单与语音摘要",
+    "support_channel": "表单核对伙伴与反馈闭环确认",
+    "intro": "我认真记下每个反馈节点，让品质改进有迹可循。",
+    "preferred_shift": "中班",
+    "hourly_rate": 43.0,
+    "robot_station": "5号温情客服协同台",
+    "available_slots": [
+      "周一-中班",
+      "周三-早班",
+      "周三-中班",
+      "周四-中班",
+      "周五-晚班",
+      "周六-中班",
+      "周日-中班"
+    ],
+    "training_modules": [
+      {
+        "id": "M1",
+        "title": "远程机械臂咖啡制作与安全急停规范",
+        "minutes": 25,
+        "completed": false,
+        "completed_at": null
+      },
+      {
+        "id": "M2",
+        "title": "手冲与意式标准化出品协同实操",
+        "minutes": 30,
+        "completed": false,
+        "completed_at": null
+      },
+      {
+        "id": "M3",
+        "title": "无障碍点单播报与顾客温情服务礼仪",
+        "minutes": 20,
+        "completed": false,
+        "completed_at": null
+      }
+    ],
+    "training_completed": false,
+    "last_training_checkin": null
+  }
+]

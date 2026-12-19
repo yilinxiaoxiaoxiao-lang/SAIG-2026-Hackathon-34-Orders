@@ -1,0 +1,149 @@
+{
+  "tax_rate": 0.06,
+  "items": [
+    {
+      "item_code": "H01",
+      "name": "舞台地台",
+      "unit": "㎡",
+      "pricing_method": "面积",
+      "unit_price": 380.0,
+      "point_id": "P01",
+      "category": "舞美",
+      "material": "钢架 / 地毯",
+      "quantity": 1,
+      "height": 0.35
+    },
+    {
+      "item_code": "H02",
+      "name": "LED 主屏",
+      "unit": "㎡",
+      "pricing_method": "面积",
+      "unit_price": 680.0,
+      "point_id": "P01",
+      "category": "视听",
+      "material": "P3 模组",
+      "quantity": 1,
+      "height": 2.2
+    },
+    {
+      "item_code": "H03",
+      "name": "灯光桁架",
+      "unit": "项",
+      "pricing_method": "项",
+      "unit_price": 8300.0,
+      "point_id": "P01",
+      "category": "灯光",
+      "material": "铝合金 / 射灯",
+      "quantity": 1,
+      "height": 3.4
+    },
+    {
+      "item_code": "H04",
+      "name": "主题背板",
+      "unit": "㎡",
+      "pricing_method": "面积",
+      "unit_price": 420.0,
+      "point_id": "P02",
+      "category": "美陈",
+      "material": "阻燃喷绘",
+      "quantity": 1,
+      "height": 2.4
+    },
+    {
+      "item_code": "H05",
+      "name": "交流桌椅组",
+      "unit": "件",
+      "pricing_method": "件",
+      "unit_price": 980.0,
+      "point_id": "P03",
+      "category": "家具",
+      "material": "胡桃木",
+      "quantity": 3,
+      "height": 0.85
+    },
+    {
+      "item_code": "H06",
+      "name": "展示台",
+      "unit": "件",
+      "pricing_method": "件",
+      "unit_price": 3200.0,
+      "point_id": "P04",
+      "category": "展陈",
+      "material": "木饰面",
+      "quantity": 1,
+      "height": 1.2
+    },
+    {
+      "item_code": "H07",
+      "name": "签到台",
+      "unit": "项",
+      "pricing_method": "项",
+      "unit_price": 2800.0,
+      "point_id": "P05",
+      "category": "接待",
+      "material": "烤漆板",
+      "quantity": 1,
+      "height": 1.1
+    },
+    {
+      "item_code": "H08",
+      "name": "品牌展亭",
+      "unit": "项",
+      "pricing_method": "项",
+      "unit_price": 7900.0,
+      "point_id": "P06",
+      "category": "展陈",
+      "material": "铝架 / 帆布",
+      "quantity": 1,
+      "height": 2.6
+    },
+    {
+      "item_code": "H09",
+      "name": "互动展亭",
+      "unit": "项",
+      "pricing_method": "项",
+      "unit_price": 6500.0,
+      "point_id": "P07",
+      "category": "展陈",
+      "material": "铝架 / 帆布",
+      "quantity": 1,
+      "height": 2.6
+    },
+    {
+      "item_code": "H10",
+      "name": "茶歇吧台",
+      "unit": "项",
+      "pricing_method": "项",
+      "unit_price": 4800.0,
+      "point_id": "P08",
+      "category": "餐饮",
+      "material": "木作 / 亚克力",
+      "quantity": 1,
+      "height": 1.1
+    },
+    {
+      "item_code": "H11",
+      "name": "休息桌椅组",
+      "unit": "件",
+      "pricing_method": "件",
+      "unit_price": 850.0,
+      "point_id": "P09",
+      "category": "家具",
+      "material": "实木",
+      "quantity": 3,
+      "height": 0.85
+    },
+    {
+      "item_code": "H12",
+      "name": "导览装置",
+      "unit": "件",
+      "pricing_method": "件",
+      "unit_price": 2100.0,
+      "point_id": "P10",
+      "category": "导视",
+      "material": "铝板 / UV",
+      "quantity": 1,
+      "height": 1.9
+    }
+  ]
+}

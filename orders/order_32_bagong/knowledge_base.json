@@ -1,0 +1,809 @@
+[
+  {
+    "id": "stay",
+    "category": "checkin_checkout",
+    "title_zh": "入住与退房",
+    "title_en": "Arrival & departure",
+    "keywords_zh": [
+      "入住",
+      "退房",
+      "离店",
+      "退室",
+      "住店",
+      "入住与退房"
+    ],
+    "keywords_en": [
+      "check in",
+      "check out",
+      "checkin",
+      "checkout",
+      "arrival",
+      "departure",
+      "Arrival & departure",
+      "arrive",
+      "leave my room"
+    ],
+    "answer_zh": "14:00 后可入住，请于离店当天 12:00 前退房。",
+    "answer_en": "Your room will be ready from 14:00. Please check out by 12:00 noon on your departure day.",
+    "source_zh": "",
+    "source_en": "",
+    "sources": [],
+    "is_history": false
+  },
+  {
+    "id": "bags",
+    "category": "checkin_checkout",
+    "title_zh": "行李寄存",
+    "title_en": "Luggage storage",
+    "keywords_zh": [
+      "行李",
+      "寄存",
+      "行李寄存"
+    ],
+    "keywords_en": [
+      "bags",
+      "luggage",
+      "baggage",
+      "storage",
+      "Luggage storage"
+    ],
+    "answer_zh": "早到或退房后，可到 1F 礼宾台寄存行李。请随身保管贵重物品。",
+    "answer_en": "Arriving early or leaving later? Our concierge on 1F can look after your bags. Please keep valuables with you.",
+    "source_zh": "",
+    "source_en": "",
+    "sources": [],
+    "is_history": false
+  },
+  {
+    "id": "late",
+    "category": "checkin_checkout",
+    "title_zh": "延迟退房",
+    "title_en": "Late check-out",
+    "keywords_zh": [
+      "延时",
+      "延迟",
+      "晚退",
+      "推迟",
+      "延后",
+      "延迟退房",
+      "晚点退",
+      "晚些退"
+    ],
+    "keywords_en": [
+      "late checkout",
+      "late check out",
+      "extend my stay",
+      "Late check-out"
+    ],
+    "answer_zh": "请提前联系 1F 前台。延迟退房视当日房态而定，前台会先与您确认时间和费用。",
+    "answer_en": "Please ask reception about late check-out. We’ll check availability and confirm any charge before you decide.",
+    "source_zh": "",
+    "source_en": "",
+    "sources": [],
+    "is_history": false
+  },
+  {
+    "id": "docs",
+    "category": "checkin_checkout",
+    "title_zh": "现场核验",
+    "title_en": "Document checks",
+    "keywords_zh": [
+      "证件",
+      "护照",
+      "身份证",
+      "登记",
+      "现场核验"
+    ],
+    "keywords_en": [
+      "passport",
+      "identification",
+      "documents",
+      "id card",
+      "show id",
+      "Document checks"
+    ],
+    "answer_zh": "入住时请在 1F 前台现场出示有效证件原件。请勿在聊天中发送号码或照片。",
+    "answer_en": "Please show your original, valid ID in person at the 1F front desk. Keep numbers and photos out of this chat.",
+    "source_zh": "",
+    "source_en": "",
+    "sources": [],
+    "is_history": false
+  },
+  {
+    "id": "wifi",
+    "category": "facilities",
+    "title_zh": "无线网络",
+    "title_en": "Wi-Fi",
+    "keywords_zh": [
+      "无线",
+      "上网",
+      "网络",
+      "无线网络"
+    ],
+    "keywords_en": [
+      "wifi",
+      "wi fi",
+      "internet",
+      "Wi-Fi",
+      "wireless"
+    ],
+    "answer_zh": "酒店提供免费高速 Wi-Fi。请向前台索取当前网络名称及连接指引。",
+    "answer_en": "High-speed Wi-Fi is complimentary. Reception can give you the current network name and help you connect.",
+    "source_zh": "",
+    "source_en": "",
+    "sources": [],
+    "is_history": false
+  },
+  {
+    "id": "desk",
+    "category": "facilities",
+    "title_zh": "礼宾服务",
+    "title_en": "Concierge",
+    "keywords_zh": [
+      "礼宾",
+      "前台",
+      "人工",
+      "礼宾服务"
+    ],
+    "keywords_en": [
+      "concierge",
+      "reception",
+      "front desk",
+      "Concierge"
+    ],
+    "answer_zh": "1F 大堂礼宾台提供 24 小时服务，可协助叫车和行程咨询。",
+    "answer_en": "Our concierge is available 24 hours a day in the 1F lobby for taxis and local advice.",
+    "source_zh": "",
+    "source_en": "",
+    "sources": [],
+    "is_history": false
+  },
+  {
+    "id": "smoke",
+    "category": "facilities",
+    "title_zh": "无烟空间",
+    "title_en": "Smoke-free interiors",
+    "keywords_zh": [
+      "烟",
+      "无烟空间"
+    ],
+    "keywords_en": [
+      "smoke",
+      "smoking",
+      "cigarette",
+      "vape",
+      "Smoke-free interiors"
+    ],
+    "answer_zh": "为保护历史建筑，所有室内区域包括客房均禁烟。",
+    "answer_en": "To protect the historic building, all indoor spaces, including guest rooms, are smoke-free.",
+    "source_zh": "",
+    "source_en": "",
+    "sources": [],
+    "is_history": false
+  },
+  {
+    "id": "laundry",
+    "category": "facilities",
+    "title_zh": "洗衣与叫车",
+    "title_en": "Laundry & taxis",
+    "keywords_zh": [
+      "洗衣",
+      "干洗",
+      "叫车",
+      "约车",
+      "洗衣与叫车"
+    ],
+    "keywords_en": [
+      "laundry",
+      "dry cleaning",
+      "taxi",
+      "cab",
+      "Laundry & taxis"
+    ],
+    "answer_zh": "洗衣或叫车请联系 1F 礼宾台。送洗前请确认价格与取回时间，叫车请告知目的地和出发时间。",
+    "answer_en": "Our 1F concierge can arrange laundry or a taxi. Please check prices and turnaround before sending laundry, or tell us when and where you’d like to travel.",
+    "source_zh": "",
+    "source_en": "",
+    "sources": [],
+    "is_history": false
+  },
+  {
+    "id": "power",
+    "category": "facilities",
+    "title_zh": "电源与转换插头",
+    "title_en": "Power & adapters",
+    "keywords_zh": [
+      "电压",
+      "电源",
+      "插头",
+      "转换",
+      "插座",
+      "电源与转换插头"
+    ],
+    "keywords_en": [
+      "adapter",
+      "adaptor",
+      "voltage",
+      "power",
+      "socket",
+      "plug",
+      "220v",
+      "Power & adapters"
+    ],
+    "answer_zh": "客房电源为 220V。国际转换插头可向前台借用，数量有限。插头不转换电压。",
+    "answer_en": "Rooms have 220V power. International plug adapters are available to borrow from reception while supplies last. They don’t convert voltage.",
+    "source_zh": "",
+    "source_en": "",
+    "sources": [],
+    "is_history": false
+  },
+  {
+    "id": "gallery",
+    "category": "facilities",
+    "title_zh": "文创与展览",
+    "title_en": "Exhibitions & gifts",
+    "keywords_zh": [
+      "展览",
+      "文创",
+      "展馆",
+      "文创与展览"
+    ],
+    "keywords_en": [
+      "gallery",
+      "exhibition",
+      "souvenir",
+      "Exhibitions & gifts"
+    ],
+    "answer_zh": "可到万里茶道主题展览空间看展，再逛文创、喝咖啡。开放安排请先咨询礼宾台。",
+    "answer_en": "Pair a visit to the Tea Road exhibition with coffee and a browse through local designs. Please check opening hours with the concierge.",
+    "source_zh": "",
+    "source_en": "",
+    "sources": [],
+    "is_history": false
+  },
+  {
+    "id": "food",
+    "category": "dining",
+    "title_zh": "早餐时段与菜单",
+    "title_en": "Breakfast hours & menu",
+    "keywords_zh": [
+      "早餐",
+      "早饭",
+      "过早",
+      "热干面",
+      "豆皮",
+      "早餐时段与菜单"
+    ],
+    "keywords_en": [
+      "breakfast",
+      "buffet",
+      "noodles",
+      "doupi",
+      "Breakfast hours & menu"
+    ],
+    "answer_zh": "早餐为 07:00–10:00。推荐尝尝武汉热干面、三鲜豆皮，也有西式自助，菜品以当日供应为准。",
+    "answer_en": "Breakfast runs from 07:00 to 10:00. Try Wuhan’s hot dry noodles with sesame sauce or sanxian doupi, a savoury sticky-rice parcel. A Western buffet is also available. Selections vary daily.",
+    "source_zh": "",
+    "source_en": "",
+    "sources": [],
+    "is_history": false
+  },
+  {
+    "id": "cafe",
+    "category": "dining",
+    "title_zh": "咖啡与街区餐饮",
+    "title_en": "Coffee & local dining",
+    "keywords_zh": [
+      "咖啡",
+      "吃饭",
+      "餐厅",
+      "午餐",
+      "晚餐",
+      "美食",
+      "餐饮",
+      "咖啡与街区餐饮"
+    ],
+    "keywords_en": [
+      "coffee",
+      "cafe",
+      "café",
+      "brunch",
+      "lunch",
+      "dinner",
+      "restaurant",
+      "eat",
+      "Coffee & local dining"
+    ],
+    "answer_zh": "可在巴公邸咖啡厅小坐，或沿黎黄陂路找早午餐。想吃本地小吃，可去江汉路一带，营业时间请当天确认。",
+    "answer_en": "Try the Bagong Mansion café for coffee, Lihuangpi Road for brunch or the streets around Jianghan Road for local snacks. Check opening hours on the day.",
+    "source_zh": "",
+    "source_en": "",
+    "sources": [],
+    "is_history": false
+  },
+  {
+    "id": "street",
+    "category": "nearby",
+    "title_zh": "黎黄陂路",
+    "title_en": "Lihuangpi Road",
+    "keywords_zh": [
+      "黎黄陂",
+      "街头博物馆",
+      "周边",
+      "附近",
+      "漫步",
+      "景点",
+      "黎黄陂路"
+    ],
+    "keywords_en": [
+      "lihuangpi",
+      "li huang pi",
+      "street museum",
+      "nearby",
+      "sightseeing",
+      "Lihuangpi Road"
+    ],
+    "answer_zh": "步行约 1–3 分钟即到黎黄陂路街头博物馆。沿街看老洋房和阳台细部，再到街角咖啡馆歇脚。",
+    "answer_en": "The Lihuangpi Road Street Museum is a 1–3 minute walk away. Look up at the balconies as you wander past the old villas, then pause for coffee.",
+    "source_zh": "",
+    "source_en": "",
+    "sources": [],
+    "is_history": false
+  },
+  {
+    "id": "shops",
+    "category": "nearby",
+    "title_zh": "江汉路步行街",
+    "title_en": "Jianghan Road",
+    "keywords_zh": [
+      "江汉路",
+      "购物",
+      "步行街",
+      "江汉路步行街"
+    ],
+    "keywords_en": [
+      "jianghan road",
+      "pedestrian",
+      "shopping",
+      "Jianghan Road"
+    ],
+    "answer_zh": "步行约 15–20 分钟到江汉路步行街，适合逛街、看老银行建筑、尝小吃。",
+    "answer_en": "Allow a 15–20 minute walk to Jianghan Road Pedestrian Street for shops, grand old banks and street snacks.",
+    "source_zh": "",
+    "source_en": "",
+    "sources": [],
+    "is_history": false
+  },
+  {
+    "id": "river",
+    "category": "nearby",
+    "title_zh": "汉口江滩",
+    "title_en": "Hankou Riverfront",
+    "keywords_zh": [
+      "江滩",
+      "江边",
+      "长江",
+      "汉口江滩"
+    ],
+    "keywords_en": [
+      "riverfront",
+      "riverside",
+      "bund",
+      "river beach",
+      "yangtze",
+      "Hankou Riverfront"
+    ],
+    "answer_zh": "步行约 5–10 分钟到汉口江滩，傍晚适合沿江散步、看两岸灯光。",
+    "answer_en": "Hankou Riverfront is a 5–10 minute walk away. Go at dusk to watch the lights come on across the Yangtze.",
+    "source_zh": "",
+    "source_en": "",
+    "sources": [],
+    "is_history": false
+  },
+  {
+    "id": "home",
+    "category": "nearby",
+    "title_zh": "宋庆龄汉口旧居",
+    "title_en": "Soong Ching-ling’s residence",
+    "keywords_zh": [
+      "宋庆龄",
+      "宋庆龄汉口旧居"
+    ],
+    "keywords_en": [
+      "soong",
+      "song qingling",
+      "Soong Ching-ling’s residence"
+    ],
+    "answer_zh": "步行约 10–15 分钟到宋庆龄汉口旧居，可了解她在武汉的经历。请先确认开放安排。",
+    "answer_en": "Walk about 10–15 minutes to Soong Ching-ling’s former residence for a glimpse of her years in Wuhan. Check access before setting out.",
+    "source_zh": "",
+    "source_en": "",
+    "sources": [],
+    "is_history": false
+  },
+  {
+    "id": "lane",
+    "category": "nearby",
+    "title_zh": "咸安坊与平和打包厂",
+    "title_en": "Lanes & industrial heritage",
+    "keywords_zh": [
+      "咸安坊",
+      "平和",
+      "打包厂",
+      "咸安坊与平和打包厂"
+    ],
+    "keywords_en": [
+      "xianfang",
+      "xian an",
+      "xian’an",
+      "xianan",
+      "pinghe",
+      "Lanes & industrial heritage"
+    ],
+    "answer_zh": "咸安坊步行约 10–15 分钟，可逛老里份。平和打包厂步行约 5–10 分钟，适合看工业建筑。",
+    "answer_en": "Explore the lanes of Xian’an Fang, about 10–15 minutes on foot, or walk 5–10 minutes to the Pinghe Packing Factory for industrial architecture.",
+    "source_zh": "",
+    "source_en": "",
+    "sources": [],
+    "is_history": false
+  },
+  {
+    "id": "boat",
+    "category": "nearby",
+    "title_zh": "古德寺与知音号",
+    "title_en": "Temple & theatre cruise",
+    "keywords_zh": [
+      "古德寺",
+      "知音号",
+      "古德寺与知音号"
+    ],
+    "keywords_en": [
+      "gude",
+      "zhiyin",
+      "cruise",
+      "Temple & theatre cruise"
+    ],
+    "answer_zh": "打车约 15–25 分钟到古德寺看特色拱廊，或约 10–20 分钟到知音号码头体验沉浸式演出。请按票面核对码头与场次，车程视路况而定。",
+    "answer_en": "Allow 15–25 minutes by taxi for Gude Temple’s arcades or 10–20 minutes for the Zhiyin theatre cruise, traffic permitting. Check the pier and boarding time on your ticket.",
+    "source_zh": "",
+    "source_en": "",
+    "sources": [],
+    "is_history": false
+  },
+  {
+    "id": "metro",
+    "category": "transport",
+    "title_zh": "附近地铁站",
+    "title_en": "Metro stations",
+    "keywords_zh": [
+      "地铁",
+      "大智路",
+      "三阳路",
+      "江汉路站",
+      "轨道交通",
+      "附近地铁站"
+    ],
+    "keywords_en": [
+      "metro",
+      "subway",
+      "dazhi",
+      "sanyang",
+      "jianghan road station",
+      "Metro stations",
+      "nearest station"
+    ],
+    "answer_zh": "江汉路站（2/6号线）步行约 15–20 分钟，大智路站（1/6号线）约 12–18 分钟，三阳路站（1/7号线）约 15–20 分钟。",
+    "answer_en": "Walk about 15–20 minutes to Jianghan Road (Lines 2 and 6), 12–18 to Dazhi Road (1 and 6) or 15–20 to Sanyang Road (1 and 7).",
+    "source_zh": "",
+    "source_en": "",
+    "sources": [],
+    "is_history": false
+  },
+  {
+    "id": "air",
+    "category": "transport",
+    "title_zh": "天河国际机场",
+    "title_en": "Tianhe Airport",
+    "keywords_zh": [
+      "机场",
+      "天河",
+      "航班",
+      "天河国际机场"
+    ],
+    "keywords_en": [
+      "airport",
+      "tianhe",
+      "flight",
+      "Tianhe Airport"
+    ],
+    "answer_zh": "武汉天河国际机场打车约 40–60 分钟。地铁 2 号线可直达江汉路站，再步行约 15–20 分钟或换乘出租车。返程请选天河机场方向列车，预留堵车时间。",
+    "answer_en": "Allow 40–60 minutes by taxi from Wuhan Tianhe International Airport, depending on traffic. Take Metro Line 2 directly to Jianghan Road, then walk 15–20 minutes or take a short taxi ride. For the return trip, board an airport-bound train.",
+    "source_zh": "",
+    "source_en": "",
+    "sources": [],
+    "is_history": false
+  },
+  {
+    "id": "rail",
+    "category": "transport",
+    "title_zh": "三大火车站",
+    "title_en": "Rail connections",
+    "keywords_zh": [
+      "汉口站",
+      "武昌站",
+      "武汉站",
+      "火车",
+      "高铁",
+      "动车",
+      "三大火车站"
+    ],
+    "keywords_en": [
+      "railway",
+      "train station",
+      "high speed rail",
+      "hankou station",
+      "wuchang station",
+      "wuhan station",
+      "Rail connections",
+      "bullet train",
+      "high speed train"
+    ],
+    "answer_zh": "打车参考：汉口站 20–30 分钟、武昌站 30–45 分钟、武汉站 35–55 分钟。汉口站可乘 2 号线至江汉路，武昌站和武汉站可乘 4 号线至洪山广场换 2 号线。请核对票面站名并预留堵车时间。",
+    "answer_en": "By taxi, allow 20–30 minutes from Hankou Station, 30–45 from Wuchang Station or 35–55 from Wuhan Station, depending on traffic. Take Line 2 from Hankou to Jianghan Road. From either of the other stations, take Line 4 to Hongshan Square and change to Line 2. Check the station on your ticket.",
+    "source_zh": "",
+    "source_en": "",
+    "sources": [],
+    "is_history": false
+  },
+  {
+    "id": "origin",
+    "category": "history",
+    "title_zh": "建造年代与巴诺夫兄弟",
+    "title_en": "The Panoff brothers",
+    "keywords_zh": [
+      "建造",
+      "建成",
+      "始建",
+      "年代",
+      "哪年",
+      "何时",
+      "谁建",
+      "兴建",
+      "谁修",
+      "投资",
+      "巴诺夫",
+      "历史",
+      "故事",
+      "来历",
+      "由来",
+      "建造年代与巴诺夫兄弟",
+      "建于",
+      "建的",
+      "建起",
+      "建楼",
+      "建成年份",
+      "建造者",
+      "建造时间",
+      "谁盖",
+      "哪一年"
+    ],
+    "keywords_en": [
+      "built",
+      "build",
+      "constructed",
+      "construction",
+      "panoff",
+      "history",
+      "story",
+      "origin",
+      "commissioned",
+      "The Panoff brothers",
+      "funded",
+      "financed",
+      "builder",
+      "how old is bagong house"
+    ],
+    "answer_zh": "据武汉市政府《巴公房子复活记》，巴公房子于 1901 年始建，1910 年建成。俄国茶商 J.K. 巴诺夫与齐诺·巴诺夫兄弟出资兴建了大巴公和小巴公两栋公寓。",
+    "answer_en": "Wuhan’s account dates construction to 1901–1910. Two Russian tea merchants, the Panoff brothers (named J.K. and Chino Banov in the city’s English account), commissioned the two apartment buildings known as Greater and Lesser Bagong.",
+    "source_zh": "武汉市政府 · 巴公房子复活记；新华社 · 武汉启动汉口历史风貌区改造；湖北日报 · 巴公房子焕新为复古酒店；武汉市政府英文网 · 巴公房子获柏林设计奖",
+    "source_en": "Wuhan Government · Bagong House Restored; Xinhua · Hankou Heritage District; Hubei Daily · A Heritage Hotel Reopens; Wuhan Government · Panoff Mansion",
+    "sources": [
+      {
+        "zh": "武汉市政府 · 巴公房子复活记",
+        "en": "Wuhan Government · Bagong House Restored",
+        "url": "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml"
+      },
+      {
+        "zh": "新华社 · 武汉启动汉口历史风貌区改造",
+        "en": "Xinhua · Hankou Heritage District",
+        "url": "https://www.xinhuanet.com/politics/2020-11/30/c_1126802477.htm"
+      },
+      {
+        "zh": "湖北日报 · 巴公房子焕新为复古酒店",
+        "en": "Hubei Daily · A Heritage Hotel Reopens",
+        "url": "https://news.hubeidaily.net/pc/c_3412620.html"
+      },
+      {
+        "zh": "武汉市政府英文网 · 巴公房子获柏林设计奖",
+        "en": "Wuhan Government · Panoff Mansion",
+        "url": "https://english.wuhan.gov.cn/H_1/NWP/202302/t20230216_2154594.shtml"
+      }
+    ],
+    "is_history": true
+  },
+  {
+    "id": "brick",
+    "category": "history",
+    "title_zh": "三角街角与红砖",
+    "title_en": "The red-brick corner",
+    "keywords_zh": [
+      "建筑",
+      "风格",
+      "外观",
+      "红砖",
+      "三角",
+      "清水墙",
+      "大巴公",
+      "小巴公",
+      "造型",
+      "三角街角与红砖"
+    ],
+    "keywords_en": [
+      "architecture",
+      "architectural",
+      "style",
+      "brick",
+      "triangle",
+      "triangular",
+      "facade",
+      "design",
+      "The red-brick corner",
+      "building style"
+    ],
+    "answer_zh": "在鄱阳街、洞庭街一带的三角地块上，大巴公与小巴公以锐角街角和清水红砖墙引人注目。市政府称其为近代古典复兴式，另有报道用文艺复兴式描述。可留意拱券与立柱。",
+    "answer_en": "On the triangular plot by Poyang and Dongting streets, look for the sharp corner and exposed red brick. The city describes the architecture as Classical Revival. Other coverage uses Renaissance Revival. Notice the arches and columns.",
+    "source_zh": "武汉市政府 · 巴公房子复活记；新华社 · 武汉启动汉口历史风貌区改造；武汉市水务局转载 · 武汉城市更新",
+    "source_en": "Wuhan Government · Bagong House Restored; Xinhua · Hankou Heritage District; Wuhan Water Authority · Urban Renewal",
+    "sources": [
+      {
+        "zh": "武汉市政府 · 巴公房子复活记",
+        "en": "Wuhan Government · Bagong House Restored",
+        "url": "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml"
+      },
+      {
+        "zh": "新华社 · 武汉启动汉口历史风貌区改造",
+        "en": "Xinhua · Hankou Heritage District",
+        "url": "https://www.xinhuanet.com/politics/2020-11/30/c_1126802477.htm"
+      },
+      {
+        "zh": "武汉市水务局转载 · 武汉城市更新",
+        "en": "Wuhan Water Authority · Urban Renewal",
+        "url": "https://swj.wuhan.gov.cn/tzdt/hykd/202602/t20260203_2723950.html"
+      }
+    ],
+    "is_history": true
+  },
+  {
+    "id": "tea",
+    "category": "history",
+    "title_zh": "汉口与万里茶道",
+    "title_en": "The Great Tea Road",
+    "keywords_zh": [
+      "茶道",
+      "茶路",
+      "茶叶",
+      "茶商",
+      "汉口与万里茶道"
+    ],
+    "keywords_en": [
+      "tea road",
+      "tea route",
+      "tea trade",
+      "tea merchant",
+      "The Great Tea Road"
+    ],
+    "answer_zh": "巴公房子是中俄万里茶道的重要遗存。汉口曾是茶叶贸易中心，商路经蒙古、俄罗斯延伸至欧洲。",
+    "answer_en": "Bagong House is a surviving link to the Great Tea Road. Hankou was a trading hub on a network that carried tea through Mongolia and Russia to Europe.",
+    "source_zh": "武汉市政府 · 江岸被世界看见",
+    "source_en": "Wuhan Government · Jiang’an in Focus",
+    "sources": [
+      {
+        "zh": "武汉市政府 · 江岸被世界看见",
+        "en": "Wuhan Government · Jiang’an in Focus",
+        "url": "https://www.wuhan.gov.cn/sy/kwh/202607/t20260706_2817301.shtml"
+      }
+    ],
+    "is_history": true
+  },
+  {
+    "id": "reuse",
+    "category": "history",
+    "title_zh": "文保与修缮",
+    "title_en": "Protection & restoration",
+    "keywords_zh": [
+      "文保",
+      "保护",
+      "修缮",
+      "改造",
+      "活化",
+      "酒店前身",
+      "文物",
+      "文保与修缮"
+    ],
+    "keywords_en": [
+      "protected",
+      "protection",
+      "heritage status",
+      "restored",
+      "restoration",
+      "renovation",
+      "converted",
+      "hotel today",
+      "Protection & restoration",
+      "renovated",
+      "preservation",
+      "restoration",
+      "heritage site"
+    ],
+    "answer_zh": "2021 年，巴公房子被列为湖北省文物保护单位。汉口历史风貌区保护修缮后，巴公邸酒店于 2024 年 12 月开业，楼内还设有万里茶道展览馆。",
+    "answer_en": "Bagong House received provincial heritage protection in Hubei in 2021. Following restoration, it reopened as the Bagong Mansion hotel in December 2024. The building also houses a Great Tea Road exhibition.",
+    "source_zh": "湖北日报 · 巴公房子焕新为复古酒店；武汉市政府 · 江岸被世界看见",
+    "source_en": "Hubei Daily · A Heritage Hotel Reopens; Wuhan Government · Jiang’an in Focus",
+    "sources": [
+      {
+        "zh": "湖北日报 · 巴公房子焕新为复古酒店",
+        "en": "Hubei Daily · A Heritage Hotel Reopens",
+        "url": "https://news.hubeidaily.net/pc/c_3412620.html"
+      },
+      {
+        "zh": "武汉市政府 · 江岸被世界看见",
+        "en": "Wuhan Government · Jiang’an in Focus",
+        "url": "https://www.wuhan.gov.cn/sy/kwh/202607/t20260706_2817301.shtml"
+      }
+    ],
+    "is_history": true
+  },
+  {
+    "id": "people",
+    "category": "history",
+    "title_zh": "住户与社区记忆",
+    "title_en": "Memories of home",
+    "keywords_zh": [
+      "居民",
+      "住户",
+      "社区",
+      "谁住",
+      "公寓",
+      "以前",
+      "前身",
+      "住户与社区记忆"
+    ],
+    "keywords_en": [
+      "residents",
+      "lived",
+      "community",
+      "apartments",
+      "used to be",
+      "Memories of home",
+      "resident",
+      "memory"
+    ],
+    "answer_zh": "这里最初是高等公寓，后来也成为许多居民的家。修缮团队回访老住户，用口述记录保存他们对老屋的记忆。",
+    "answer_en": "Originally upmarket apartments, these buildings became home to generations of residents. The restoration team interviewed former residents to preserve their memories of everyday life here.",
+    "source_zh": "武汉市政府 · 巴公房子复活记；武汉市政府 · 江岸被世界看见",
+    "source_en": "Wuhan Government · Bagong House Restored; Wuhan Government · Jiang’an in Focus",
+    "sources": [
+      {
+        "zh": "武汉市政府 · 巴公房子复活记",
+        "en": "Wuhan Government · Bagong House Restored",
+        "url": "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml"
+      },
+      {
+        "zh": "武汉市政府 · 江岸被世界看见",
+        "en": "Wuhan Government · Jiang’an in Focus",
+        "url": "https://www.wuhan.gov.cn/sy/kwh/202607/t20260706_2817301.shtml"
+      }
+    ],
+    "is_history": true
+  }
+]

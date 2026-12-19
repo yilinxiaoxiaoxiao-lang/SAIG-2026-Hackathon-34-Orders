@@ -1,0 +1,10 @@
+[2026-12-19 13:38:07] === SAIG 2026 本地启动与运行核验日志 (#30 · order_30_opc_shop) ===
+[2026-12-19 13:38:07] Working Directory : g:\Workspace\SAGI大赛\orders\order_30_opc_shop
+[2026-12-19 13:38:07] Launch Command    : python -m uvicorn app:app --host 127.0.0.1 --port 8030
+[2026-12-19 13:38:07] Frontend Entry    : static/index.html (含手机端响应式适配 + 浅色/深色主题切换)
+[2026-12-19 13:38:07] SQLite Databases  : 1 database(s) verified
+[2026-12-19 13:38:07]   DB -> data/opc_shop.db | tables=5 | rows=42 | [file_assets, audit_events, shops, products, orders]
+[2026-12-19 13:38:07] Health Probe      : GET http://127.0.0.1:8030/api/health -> HTTP 200 | {"status":"ok","service":"opc-shop","shop_count":6,"llm_model":"ccs-p48398b/deepseek-v4.1-flash-1214","lan_base_url":"http://198.18.0.1:8030"}
+[2026-12-19 13:38:07] Cloud Endpoint    : http://150.40.181.51:8030/ (HTTP 200 OK)
+[2026-12-19 13:38:07] Redline SelfCheck : PASS (真实后端+SQLite持久化 / 手机端适配 / 明暗主题切换 / 零违禁项)
+[2026-12-19 13:38:07] STATUS            : READY_FOR_DELIVERY

@@ -1,0 +1,37 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict')
+;(async()=>{
+const b=await chromium.launch({channel:'chrome',headless:true})
+try{
+const p=await b.newPage({viewport:{width:1440,height:1020}})
+p.on('pageerror',e=>console.log(e.message))
+await p.goto('http://127.0.0.1:8024/',{waitUntil:'domcontentloaded'})
+const click=name=>p.getByRole('button',{name,exact:true}).click({timeout:7000})
+await click('多渠道文案');await click('小红书');await p.getByText('小红书笔记',{exact:true}).waitFor()
+const copy=p.locator('#copy'),old=await copy.textContent()
+const prompt='把开头改成更有网感的武汉周末打卡语气，加上适量 emoji，并突出零基础也能带走版画作品。'
+await p.locator('#advice').fill(prompt)
+const done=p.waitForResponse(r=>r.url().endsWith('/ai-copy'),{timeout:105000})
+await p.locator('#advice').press('Enter')
+const r=await done,v=await r.json()
+console.log(r.status(),v.detail,v.model,v.assistant_reply,v.compliance_report,v.text?.slice(0,120))
+assert(r.ok());assert.equal(v.previous_text,old);assert.notEqual(old,v.text);assert(v.model.includes('1214')&&v.compliance_report.passed&&v.assistant_reply.length>=20)
+await p.locator('#copy.updated').waitFor()
+assert.equal(await copy.textContent(),v.text)
+const saved=await (await p.request.get(r.url().replace('/ai-copy',''))).json()
+assert.equal(saved.copywriting.xiaohongshu,v.text)
+await p.locator('#nav').evaluate(n=>n.scrollIntoView())
+await p.waitForTimeout(3500)
+await p.screenshot({path:'evidence/24-copy-chat.png'})
+await p.setViewportSize({width:390,height:844})
+for(const [label,h] of [['小红书','小红书笔记'],['朋友圈','朋友圈文案'],['公众号','公众号推文']]){
+ await click(label);await p.getByText(h,{exact:true}).waitFor()
+ const sizes=await p.evaluate(()=>[innerWidth,document.documentElement.scrollWidth,document.querySelector('.chat').getBoundingClientRect().right])
+ console.log(label,sizes);assert(sizes[1]===390&&sizes[2]<=390)
+ if(label==='小红书')await p.locator('.copyGrid').screenshot({path:'evidence/24-copy-mobile.png'})
+}
+await click('小红书');await click('↩ 撤销上一版')
+await p.waitForFunction(t=>document.querySelector('#copy').textContent===t,old)
+assert.equal((await (await p.request.get(r.url().replace('/ai-copy',''))).json()).copywriting.xiaohongshu,old)
+console.log('Undo persisted')
+}finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})
