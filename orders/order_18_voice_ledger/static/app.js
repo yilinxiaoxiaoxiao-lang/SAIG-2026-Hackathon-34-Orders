@@ -357,7 +357,8 @@ async function parse(answer=null) {
   finally{if(request===parseId)status.textContent='';}
   if(request!==parseId||box!==$('#preview')||text!==$('#transcript').value.trim())return;
   const q=data.followup_question, n=data.entries.length;
-  preview={text,token:crypto.randomUUID(),draft_id:data.draft_id,question:q};
+  const _uid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():('d-'+Date.now().toString(16)+'-'+Math.random().toString(16).slice(2,10));
+  preview={text,token:_uid,draft_id:data.draft_id,question:q};
   const defaults=data.entries.filter(r=>r.note).map(r=>esc(r.item));
   box.innerHTML=(q?`<section class="ask panel">
     <h2>🤖 AI 记账助手语音追问 <button class="text" data-do="replay">重新播放</button></h2>

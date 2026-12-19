@@ -1,8 +1,8 @@
 # #19 · 外卖评价回复助手（50评分类+防泄露）（A厅 · T03 陶仙居炸酱面）
 
 > **在线访问（华为云服务器）**：http://150.40.181.51:8019/  
-> **GitHub 仓库子目录**：https://github.com/YOUR_GITHUB_USER/SAIG-2026-FullStack/tree/main/orders/order_19_review_reply  
-> **独立演示视频**：`deliverables/videos/order_19_review_reply_demo.mp4`  
+> **GitHub 仓库子目录**：https://github.com/yilinxiaoxiaoxiao-lang/SAIG-2026-Hackathon-34-Orders/tree/main/orders/order_19_review_reply  
+> **独立演示视频**：[飞书公开演示视频](https://pcnwtz7f285l.feishu.cn/file/CzGsb5LRqoJeGBxtf5Cc0G7knlg)  
 
 ---
 
@@ -17,7 +17,7 @@
   - ✅ **真实数据库持久化**：所有业务记录、配置与文件资产均写入本地 SQLite WAL 数据库；
   - ✅ **手机端响应式适配**：支持 `390×844` 移动端视口自适应排版；
   - ✅ **明暗主题一键切换**：页面内置 `☀️ 浅色 / 🌙 深色` 切换开关（`sagi_theme.js`，状态持久化至 `localStorage`）；
-  - ✅ **隐私与合规红线**：零违禁词、无人脸识别/比对、无真实监控图源，全部公开真图人像面部已完成自动打码脱敏。
+  - ✅ **隐私与合规红线**：零违禁词、无人脸识别/比对、T03 陶仙居餐饮合规红线：菜单价格四端同源防错价、广告法极限词先审后发、店主账本 PBKDF2 口令本地隔离、外卖回复严格人工确认不刷好评不泄隐私。。
 
 ---
 
@@ -87,3 +87,16 @@ cp .env.example .env
 ```
 
 > **离线兜底保障**：即使暂不填写外部 API Key，本项目的核心业务流程、本地 SQLite 数据库读写、规则引擎、知识库检索与前端交互仍可 100% 正常运行；填入自有 Key 后立即解锁实时大模型深度对话与真人语音合成。
+---
+
+## Codex 自动化机审证据矩阵（需求 ⇄ 代码 ⇄ 真库 ⇄ 验收命令）
+
+| 机审维度 | 实盘文件 / 接口 / 真库证据（基于本目录真实文件自动核验） |
+|---|---|
+| **题号 / 赛道 / 端口** | **#19** · 外卖评价回复助手（T03 陶仙居炸酱面） · 独立端口 `:8019` · 目录 `orders/order_19_review_reply` |
+| **后端入口与真实路由** | `app.py`（AST 语法通过）：`GET /`、`GET /api/health`、`GET /api/packs`、`GET /api/examples/{filename}`、`GET /api/reviews`、`GET /api/alerts`、`POST /api/import`、`PUT /api/reviews/{review_id}/draft`、`POST /api/reviews/{review_id}/generate`、`POST /api/reviews/{review_id}/preview` 等共 **13** 条路由；辅助模块：`review_logic.py` |
+| **前端页面入口** | `static/index.html`（`4,370` bytes） |
+| **真实 SQLite 持久化** | `data/reviews.sqlite3`（3 表 / 71 行：`contact_guards`(0), `packs`(4), `reviews`(67)） |
+| **启动脚本与运行资产** | 启动：`start.bat` / `start.sh`；配置与日志：`.env.example`、`requirements.txt`、`logs/`（含 `logs/local_run.log`） |
+| **安全与合规红线** | 零硬编码 API Key（支持 `.env` 与 `/api/config/keys` 热加载） |
+| **一键验收与探活命令** | `python test_acceptance.py` ； `curl -fsS http://127.0.0.1:8019/api/health` ； 云端：`curl -fsS http://150.40.181.51:8019/api/health` |

@@ -1565,7 +1565,7 @@ $('review').onclick=()=>perform(async current=>{
  }catch(e){$('report').textContent='摘要暂不可用';throw e}
 })
 async function openWorkspace(){
- const primary='http://127.0.0.1:8027',backup='http://127.0.0.1:18027'
+ const baseHost=location.protocol+'//'+location.hostname,primary=baseHost+':8027',backup=baseHost+':18027'
  const probe=location.origin===backup&&location.hash==='#check-service'&&window.parent!==window
  if(probe||location.origin===primary){
   const response=await fetch('/api/health',{cache:'no-store'})
@@ -1953,7 +1953,9 @@ openWorkspace().catch(()=>{ $('connection').textContent='未连接';error('核�
     document.body.appendChild(dock);
     apply(mode);
 
-    // Probe /api/config/keys (present on T02-T06 & Portal; absent on 100% offline T01)
+    // Probe /api/config/keys (present on T02-T06 & Portal; skip on 100% offline T01 ports 8001-8010 to keep zero 404s)
+    const _curPort = Number(window.location.port || 0);
+    if (_curPort >= 8001 && _curPort <= 8010) return;
     fetch("/api/config/keys")
       .then((r) => (r.ok ? r.json() : null))
       .then((st) => {

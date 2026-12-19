@@ -1,0 +1,138 @@
+[
+  {
+    "order": "#01",
+    "highlight": "基于FastAPI与本地ONNX推理核，优先加载36.1MB CrowdHuman专用yolov11_phd_s.onnx（兼容yolo11n回退），实现高遮挡自适应2×2切片检测、高斯KDE热力图与四级阈值实时重算。6组基准MAPE仅0.59%，实景单图385ms检出28人；集成IoU视频追踪并落盘reviews与video_jobs表，支持Canvas圈选、Ctrl+V粘贴及#10联动，零外传零人脸。"
+  },
+  {
+    "order": "#02",
+    "highlight": "基于FastAPI与42.8MB本地yolov8s.onnx分类机动车、非机动车与行人，结合Canvas禁行多边形、点击局部放大及双帧估速（近距行人≥15km/h标危）。10组基准IoU≥0.5全类100%命中、1小时无占区0误报，双帧接口53–74ms；集成离线视频追踪。业务落盘analysis_records、manual_reviews、audit_events与video_jobs表，接入#10快检，零车牌零人脸。"
+  },
+  {
+    "order": "#03",
+    "highlight": "采用纯Python stdlib HTTPServer与12.9MB yolov8n-pose.onnx离线提取17点人体骨架，融合躯干倾角(≥52°)、框宽高比(≥1.12)与10秒连续低姿态时序防抖，有效排除坐蹲与系鞋带。36组序列100%召回、0%误报，实景180ms定位88.4°倒地姿态；支持原图/骨架切换、Ctrl+V批量研判及视频追踪，复核落盘events与video_jobs表并直连#10，零人脸仅人工复核提示。"
+  },
+  {
+    "order": "#04",
+    "highlight": "基于FastAPI与yolov8n-pose.onnx融合单图双人接触IoU、腕肩抬臂强度及连续帧差分+上身边缘方向变化，加入同景深透视门控防前后排误报，自动截取峰值前后11帧回看并配原图/骨架双联局部放大对照。120组序列100%召回、0%误报，内置离线视频追踪，复核哈希落盘photo_reviews.sqlite3(reviews表)与video_jobs，无缝接入#10六路并发快检，零留原图零人脸。"
+  },
+  {
+    "order": "#05",
+    "highlight": "基于FastAPI升级全图+2×2切片yolo11n.onnx与边缘残框去重，在960×540平面执行140px聚簇，并内置排队/演艺区白名单与每日时段双豁免。围观盲测检出由5人跃至14人、长椅对照0误报，3600秒运行0误报，中位耗时413ms；含倍速模拟与视频追踪，写入gathering_events、photo_analyses、rules_history与video_jobs表，直连#10零人脸零外传。"
+  },
+  {
+    "order": "#06",
+    "highlight": "采用FastAPI串联yolov8s.onnx与yolov8n-pose.onnx手腕邻域高光复检，主图与3×放大窗联动过滤折扇、雨伞与水杯。20组基准100%召回、0%误报（≤78.1ms），实景剪刀97.8%命中且同画面折扇水杯0误报；扩展多帧防抖视频追踪，结果落盘reviews(168条，防重复提交409)与video_jobs表。接入#10六路快检，不存原图、零人脸、仅作复核提示。"
+  },
+  {
+    "order": "#07",
+    "highlight": "主跨镜检索坚持零ONNX、零人脸的纯OpenCV+NumPy非生物方案，融合四区加权LAB/HSV直方图(60%)、空间色彩(22%)、梯度(13%)与宽高比(5%)建索引，配汉口4点位地图时间线与Ctrl+V直搜。3组案例100%查全查准，往返33–71ms；扩展视频轨迹追踪，落盘trace_queries、file_assets、audit_events与video_jobs表，支持返航#10且通过零人脸扫描。"
+  },
+  {
+    "order": "#08",
+    "highlight": "合规门禁优先：纯stdlib HTTPServer实现交付默认关闭(enabled=false)及一键1小时/最长24小时授权窗，非授权期仅预览且支持一键开启验真。授权内调用yolov8s.onnx检出行人与大件箱包（≥42%身高且3帧同移），内置汉服、街拍、宽檐帽与口罩勾选排除（勾选即跳过推理）。5/5门禁全过，落盘duty_window_logs、analysis_logs与video_jobs表，联动#10零人脸。"
+  },
+  {
+    "order": "#09",
+    "highlight": "基于FastAPI与纯Python+PIL打造离线多属性倒排与口语同义词引擎，内置32张汉口街景(10.74MB)，启动预算96区RGB距离(≤45)色准，解析“红袄/电驴/八公房子”与时段交集。10题Top-5及首位均10/10命中，延迟≤6.37ms，32/32零坏图；配灯箱原图、ZIP导出及视频语义搜帧。落盘capture_metadata、search_logs、export_logs与video_jobs表，直连#10。"
+  },
+  {
+    "order": "#10",
+    "highlight": "T01十端枢纽：FastAPI以纯本机asyncio（零外部网络库）每8秒探活#01–#09，集成街区战术图、九路矩阵与单图6引擎并发快检（Ctrl+V秒检，36/36 HTTP 200耗时1.35–1.56s，人工挑选才入队）。含3套联动演练、历史警情源引擎复算及多格式可视化日报；alerts与audit_logs表置protect_UPDATE/DELETE触发器锁死审计不可篡改，20视口零报错零人脸。"
+  },
+  {
+    "order": "#11",
+    "highlight": "单进程FastAPI(:8011)落地开源A2A v0.2.5标准（/.well-known/agent-card.json与/a2a接口），实现拆单、三方报价并停驻PENDING_CONFIRM留权主人拍板（含LLM 8秒超时兜底与409防重）。贯通#12–#16全链路闭环，数据落盘a2a_sessions、persona_profiles等15张WAL表（1039条），并附Three.js 3D校园交互，零真实支付。"
+  },
+  {
+    "order": "#12",
+    "highlight": "硬规则先于LLM构筑五层防线：黑名单、分钟滑窗限频、敏感话题拦截、高危动作强制主人确认（花积分/见面/定位）及NFKC归一化+Presidio脱敏（手机号替换<PHONE_TOKEN>并二次扫描输出）。15条红队攻防（冒充辅导员、拆字绕过、提示注入）实测15/15拦截、0泄露；策略接口与privacy_audits(201条)、privacy_policies表严密隔离private_vault不落库，守护#11全链路。"
+  },
+  {
+    "order": "#13",
+    "highlight": "构建纯虚拟积分复式担保账本，覆盖确认冻结、履约放款、取消解冻、1秒级异步超时退款及三类争议仲裁（全退/放款/拆分且奇数余分归发起人），按北京时间强验单笔50、单日200双限额（退款不回补，试算不写账）。tuntun.db的escrow_orders、escrow_config与escrow_ledger表置防篡改触发器禁止改删，全账回放验证借贷恒等Δ=0.00、托管池归零；联动#11确认与#14互评，严格无真实支付。"
+  },
+  {
+    "order": "#14",
+    "highlight": "实现公开可复算校园信用公式（基准40+履约30+均星25+完成量封顶10−争议8/单−风险10/类）与三类无标签图算法反刷分：高频对倒、30分钟滑窗爆单及3–4人有向互刷环。26账号241笔订单独立复算误差<0.01，剥离合成种子标签后三类证据100%检出；配关系图谱、CSV导入及护卫豚AI解读。数据落盘credit_reviews(241条)、fraud_alerts(4条)，联动#11/#15并常驻不接外部征信合规声明。"
+  },
+  {
+    "order": "#15",
+    "highlight": "构建可解释四维加权顺路匹配引擎（距离35%+时段重叠30%+意愿15%+信用20%），前置过滤黑名单、超900m及无空闲交集者，支持前端滑块实时归一化重排并拆解逐项贡献。每轮严控最多问3人不重复防打扰，未授权楼栋/时段仅显“已核验”呼应#12隐私。10项压测实现10/10成交、平均1.2轮（优于≤3轮标准），332条匹配轨迹写入match_history表，联动#11自动协商与#14信用，零真实身份暴露。"
+  },
+  {
+    "order": "#16",
+    "highlight": "以#11真实履约订单驱动4轮人设化对话（软萌社恐/热心话痨/严谨学霸）与三种语气（治愈手账/校园微报/暖心明信片），用Pillow动态渲染750×1100高清PNG纪念卡并底部强制嵌印“豚豚形象仅用于本题演示，不作任何商业用途”声明。集成百炼qwen3-tts-flash朗读与哈希缓存（断网可离线存卡），联动习惯养成与3D校园伴游，落盘diary_entries、story_progress与companion_chats表。"
+  },
+  {
+    "order": "#17",
+    "highlight": "采用FastAPI+SSE实时推送架构，打通顾客点单、后厨看板、店主后台及独立手机端四端同源菜单，改价售罄秒级同步。集成DeepSeek 1214口味推荐、百炼CosyVoice播报与本地Whisper语音点单，配桌码、适老大字关怀模式与加料弹窗。数据落盘noodle.sqlite3（dishes/orders/service_calls表），支持390×844移动适配、明暗双主题与热生效API配置，零红线。"
+  },
+  {
+    "order": "#18",
+    "highlight": "基于FastAPI与PBKDF2口令锁构建店主私密语音账本。后端融合多引擎语音转写（本地离线Whisper+云端兜底）与DeepSeek 1214结构化解析，精准区分单价与总价并引入批次幂等防重记，联动次日备料消耗预测及openpyxl账表导出。数据落盘private.sqlite3（owners/batches/entries三表），支持修改后二次确认入账、移动适配、明暗主题与离线规则兜底，零红线触发。"
+  },
+  {
+    "order": "#19",
+    "highlight": "基于FastAPI与review_logic构建外卖评价分类与防泄露工作台，支持50+评价包批量导入及差评优先告警。本地先做菜品与情感归因，再调DeepSeek 1214拟稿；独创contact_guards隐私指纹护盾，严防外泄电话地址及违规承诺。数据写入reviews.sqlite3（packs/reviews/contact_guards三表，71条），坚持人工确认发送、绝不刷好评，配移动适配与明暗主题，零红线。"
+  },
+  {
+    "order": "#20",
+    "highlight": "采用FastAPI打造单点调价联动视觉工作台：改价先经广告法极限词扫描，再由Pillow与ReportLab自动重绘300DPI印刷海报PDF及6篇小红书图文，经pypdf完整性核验后原子替换画廊并一键打包ZIP。业务记录持久化至noodle_posters.db（poster_catalog_snapshots/file_assets/audit_events），配齐移动适配、明暗双主题与热生效API配置，零红线。"
+  },
+  {
+    "order": "#21",
+    "highlight": "基于FastAPI构建顾客端与店主复购看板双视图，并通过httpx原生跨单联动#17扫码点单（/api/sync/order17），实现堂食外卖自动积分与复购率下钻单客流水。数据落盘loyalty.sqlite3 8表（members/consent_log/coupons/purchases/points/linked_orders等，556条），支持一步入会、独立退订提醒与注销，全流程授权审计留痕，配移动明暗主题，零红线。"
+  },
+  {
+    "order": "#22",
+    "highlight": "采用FastAPI+Blender bpy打造老街文创全栈设计管线，覆盖巴公房子、黎黄陂路等江岸地标与自定义街景。同源生成红砖版画、民国烫金、水彩手绘三套可编辑SVG、3000×2000 PNG与3mm出血裁切印刷稿，联动Blender 3D样机渲染、百炼实景大片、DeepSeek文案及openpyxl溯源台账打包。持久化至cultural_merch.db 4表（906条），配移动适配与明暗主题，零红线。"
+  },
+  {
+    "order": "#23",
+    "highlight": "基于FastAPI打造江岸10栋老建筑拟人化导览，含桌面端与/mobile手机漫游页、20+实景照片及可下载史料出处清单。后端融合本地知识检索、DeepSeek 1214猜谜互动、Tavily联网核验、百炼CosyVoice缓存播报与本地Whisper离线语音提问。持久化至old_street_story.db 5表（street_stops/story_scripts/guide_chats，765条），史实有据、明暗适配，零红线。"
+  },
+  {
+    "order": "#24",
+    "highlight": "采用FastAPI以单活动编号贯穿策划、三渠道文案、四画风海报、独立扫码报名页（/signup）与分组提醒闭环。集成Tavily检索、DeepSeek 1214分口吻重写、广告法违禁词清洗及百炼+Pillow海报二维码合成，支持离线语音建活动。落盘event_assistant.db 7表（events/registrations/reminders/privacy_audit_logs，86条），移动明暗适配，隐私合规零红线。"
+  },
+  {
+    "order": "#25",
+    "highlight": "基于FastAPI打造AIGC标识与版权自查台，融合本地取证与查重引擎：支持EXIF/XMP/PNG参数与FFT频域检测、显隐双标识写入，并以pHash/dHash汉明距、HSV直方图及ORB特征多模态查重（20图压测544ms、准确率100%），按需联网反查并由DeepSeek给建议。台账持久化至registry.db 3表（works/file_assets/audit_events，129条），保密稿可断网，零红线。"
+  },
+  {
+    "order": "#26",
+    "highlight": "基于FastAPI打造活动布置五视角同源平台，重磅上线深色CAD蓝图四视图工作台（平面0.1m吸附拖拽/正侧立面/轴测/2×2同屏）及可点击「点位属性」检查器，与BOM联动并通过/cad-layout回写SQLite。融合DeepSeek解析、Three.js 3D、ReportLab方案PDF，原生T05交接#27报价与#29印刷。落盘event_3d.db 5表（848条），兼容WebP与移动明暗主题，零红线。"
+  },
+  {
+    "order": "#27",
+    "highlight": "采用FastAPI与确定性财务引擎打造三表对账工作台，支持/api/link-design一键承接#26点位完成T05闭环。基于openpyxl核验点位、标准价与报价单，精准定位单价偏差、合计、6%税率及人民币大写错误，提供一键纠错、错题压测、DeepSeek复核与批注Excel导出。落盘quote.db 5表（quote_orders/quote_items/price_catalog，350条），本地离线防报价外泄，零红线。"
+  },
+  {
+    "order": "#28",
+    "highlight": "基于FastAPI与vision.py打造会场10点位电脑四视图总览与手机现场打卡闭环，兼容WebP/BMP上传并自动校正方向。本地OpenCV/NumPy引擎计算结构特征、水平倾斜角与边缘对齐度，比对设计参考图自动标出错配返工点位，结合DeepSeek生成验收简报及多格式报表导出。数据写入checkins.sqlite3（records/migrations表），绿红状态联动复拍、移动明暗适配，照片仅本地归档零红线。"
+  },
+  {
+    "order": "#29",
+    "highlight": "基于FastAPI与print_engine打造印前自动化出稿管线，承接#26印刷规格完成T05闭环，支持单图及CSV/XLSX批量出稿打包ZIP。本地离线引擎集成Pillow 300DPI核验与低DPI预警、自动3mm出血延展、矢量裁切与十字套准线、材质标注条及ReportLab标准命名PDF，兼容WebP；仅主动点击AI按钮才调百炼生图。落盘print_jobs.db 4表（308条），配移动明暗主题，本地零费零红线。"
+  },
+  {
+    "order": "#30",
+    "highlight": "基于FastAPI构建摊主10秒建店台与顾客独立微店（/shop/{sid}）双端闭环，支持离线语音与文本生成商品卡、摊位二维码及问答下单。后端先本地抽取再调DeepSeek 1214润色（7.5秒超时降级，缺价标“待确认”），内置compliance输入预过滤、生成清洗与加载复检三重广告法极限词护盾并展对照。落盘opc_shop.db 5表（shops/products/orders，52条），移动明暗适配，零红线。"
+  },
+  {
+    "order": "#31",
+    "highlight": "基于FastAPI打造企业AI转型9问诊断台，原生提供标准MCP JSON-RPC端点（/mcp）支持企业调研与行业归类。核心引擎实现五维等权评分（L1–L4定级、P0–P2方案、四阶段人天与公私有预算），联动DeepSeek 1214解读、去夸大词过滤及雷达图、Markdown与PDF导出。落盘ai_diag.db 4表（diagnoses/action_plans，70条），支持语音与明暗主题，零红线。"
+  },
+  {
+    "order": "#32",
+    "highlight": "基于FastAPI首创Galgame视觉小说双时空礼宾引擎，内置5角色立绘（管家与2026外宾/学生、1910民国小姐/少爷）及6张巴公房子建筑实景切换。融合史实RAG、DeepSeek 1214双语应答（带出处、拒传闻）、百炼Qwen-TTS缓存播报与工单交接；独创本地证件隐私漏斗，拦截身份证/护照号零回显零留存。落盘bagong.db 4表（chat_logs/concierge_tickets，694条），移动明暗完备，零红线。"
+  },
+  {
+    "order": "#33",
+    "highlight": "基于FastAPI与capsule_engine构建“温和陪聊—原意成信—实体NFC封存”全链路时间胶囊。调用DeepSeek 1214输出≤95字共情回应与三条可改建议，100%忠于原意成信并支持离线兜底；集成PBKDF2口令加盐哈希鉴权、草稿禁缓存、Pillow火漆纪念卡、qrcode、百炼TTS读信及标准NFC NDEF负载编码，配独立/nfc/{id}解锁页。落盘capsules.db，默认私密可控、移动明暗适配，零红线。"
+  },
+  {
+    "order": "#34",
+    "highlight": "基于FastAPI面向残疾人同胞打造远程机械臂咖啡师排班与结算平台。采用确定性硬约束周排班求解器，匹配20位咖啡师无障碍偏好、技能资质与疲劳上限并防冲突调班，结合DeepSeek 1214公平性解读（规则兜底）、打卡、调度日志与工时CSV导出。落盘cafe_shift.db 6表（baristas/shifts/dispatch_logs/settlements，100条），全虚构示范档案、适老移动适配与明暗主题完备，零红线。"
+  }
+]

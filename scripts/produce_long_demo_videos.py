@@ -163,9 +163,9 @@ ORDER_SCRIPTS: dict[str, dict[str, str]] = {
         "deep": "依据国家人工智能生成合成内容标识办法要求，本工具为创作者和机构提供一站式 AIGC 标识与版权自查能力。上传任意图片或选择内置样图后，系统可自动检测是否已包含显式提示角标与隐式元数据指纹，一键补写合规标识信息；同时结合视觉特征与联网核验接口排查潜在版权与相似图风险，输出清晰的合规结论与可下载审计报告，所有自查记录实时写入本地 SQLite 数据库留痕。",
     },
     "26": {
-        "hl": "3D 活动场地交互式布置 + 四视图场地锚点锁定 + 落地物料清单自动导出",
-        "tech": "FastAPI 后端 + Three.js 3D 场地引擎 + 四视图锚点定位 + SQLite 方案库",
-        "deep": "针对线下活动策划中平面图不直观、沟通返工率高的痛点，系统构建了可交互三维活动场地布置工作台。依托四视图场地实景锚点锁定空间比例，策划师可在三维场景中自由切换机位、调整主舞台、签到墙、展位与灯光音响布局，实时查看嘉宾动线与视野遮挡情况。所有调整后的空间坐标与器材清单均同步写入 SQLite 数据库，并可一键导出落地物料清单与多视角验收效果图交付甲方与搭建团队。",
+        "hl": "深色工程 CAD 蓝图四视图可点击物料 + 右侧点位属性实时编辑落库 + 10点位BOM与5页PDF",
+        "tech": "FastAPI 后端 + 零等待 SVG CAD 蓝图四视图引擎 + 0.1m 吸附拖拽 + SQLite 方案库",
+        "deep": "针对线下活动策划中平面图不直观、建模等待慢、点位报价不同步的痛点，系统打造了三步式工程蓝图工作台：第一步上传场地照并一句话输入需求或一键载入示范场地；第二步进入深色工程 CAD 蓝图四视图，无需等待 Blender 建模即可在平面图、正立面、侧立面、轴测图与二乘二四视图同屏中直接点击任意物料——舞台桁架、观众席座椅方阵、展亭与消防主通道清晰可辨，平面图支持零点一米吸附拖拽并实时触发碰撞冲突预警；右侧点位属性面板支持实时编辑坐标、宽高深、高度、数量、材质与单价，联动下方十点位含税报价并一键保存回写 SQLite 数据库，第三步直接生成五页甲方送审 PDF 并跨端流转至二十七号核价与二十九号印前出片。",
     },
     "27": {
         "hl": "Excel 物料表自动导入核算 + 多维度工艺报价引擎 + 利润率实时试算导出",
@@ -476,19 +476,18 @@ def run_long_choreography(page, oid: str) -> None:
         smooth_scroll(page, [(-900, 2000)])
         return
 
-    # T05 #26 Full-Feature 3D Event Pro Studio: Layers + Camera Angles + 5 Visual Tabs + Inline BOM + Delivery
+    # T05 #26 CAD Blueprint 4-View & Clickable Point Properties Studio
     if n == 26:
-        page.wait_for_timeout(3500)
-        smooth_scroll(page, [(340, 2800)])
-        safe_click(page, ["#layerFlow"], 2800)  # Toggle guest flow layer on 3D canvas
-        safe_click(page, ["#angles button:has-text('正视')"], 2600)
-        safe_click(page, ["#angles button:has-text('俯视')"], 2600)
-        safe_click(page, ["#angles button:has-text('鸟瞰')"], 2400)
-        safe_click(page, ["#tabs button[data-v='1']"], 3500)  # AI Concept Render
-        safe_click(page, ["#tabs button[data-v='3']"], 3500)  # 2D Blueprint
-        safe_click(page, ["#tabs button[data-v='2']"], 3500)  # Four-view
-        safe_click(page, ["#tabs button[data-v='0']"], 2500)  # Back to 3D
-        smooth_scroll(page, [(560, 4200), (480, 4000), (-1040, 2500)])  # Inspect BOM table + Delivery cards
+        page.wait_for_timeout(3500)  # Step 1: 场地与需求
+        safe_click(page, ["#demo1", "#to3d"], 4200)  # Enter Step 2: 深蓝工程蓝图平面图 + 点位属性
+        safe_click(page, ['#cadViewport svg g[data-pid="P03"]'], 3200)  # Click 观众席 -> inspect right panel
+        safe_click(page, ["button[data-cad-view='quad']"], 4500)  # 2x2 四视图同屏联动
+        safe_click(page, ["button[data-cad-view='front']"], 3600)  # 正立面图 X-Z
+        safe_click(page, ["button[data-cad-view='iso']"], 3600)  # 轴测 2.5D 蓝图
+        safe_click(page, ["button[data-cad-view='plan']"], 2600)  # 返回平面图
+        safe_click(page, ["#cadAddPoint"], 2800)  # 新增点位 & 实时冲突校验
+        smooth_scroll(page, [(560, 4000), (-560, 2200)])  # Inspect BOM table
+        safe_click(page, ["#toSend"], 3500)  # Step 3 送审 PDF 与 T05 跨端流转
         return
 
     # T06 #32 Bagong House: Full-bleed Galgame / Visual Novel Standing Sprites + Dialogue-Driven Scene Switching + DeepSeek 1214!

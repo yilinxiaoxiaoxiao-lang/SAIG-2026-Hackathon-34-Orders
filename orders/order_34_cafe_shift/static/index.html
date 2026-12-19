@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN" data-font="normal" data-contrast="normal">
 <head>
-<script src="http://127.0.0.1:8000/api/voice-polyfill.js"></script>
+<script>(function(){if(location.protocol.startsWith('http')){var s=document.createElement('script');s.src=location.protocol+'//'+location.hostname+':8000/api/voice-polyfill.js';(document.head||document.documentElement).appendChild(s);}})();</script>
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -2099,7 +2099,9 @@
     document.body.appendChild(dock);
     apply(mode);
 
-    // Probe /api/config/keys (present on T02-T06 & Portal; absent on 100% offline T01)
+    // Probe /api/config/keys (present on T02-T06 & Portal; skip on 100% offline T01 ports 8001-8010 to keep zero 404s)
+    const _curPort = Number(window.location.port || 0);
+    if (_curPort >= 8001 && _curPort <= 8010) return;
     fetch("/api/config/keys")
       .then((r) => (r.ok ? r.json() : null))
       .then((st) => {

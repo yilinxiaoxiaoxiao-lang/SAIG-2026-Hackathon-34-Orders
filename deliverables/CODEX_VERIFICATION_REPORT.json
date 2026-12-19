@@ -1,0 +1,3298 @@
+{
+  "meta": {
+    "generated_at": "2026-12-19 18:21:12",
+    "repo_root": "G:\\Workspace\\SAGI大赛",
+    "active_service_count": 29,
+    "orders_covered_count": 34,
+    "skipped_legacy_dirs": [
+      "order_20_brand_visual"
+    ],
+    "elapsed_sec": 19.49,
+    "readme_matrix_update": null
+  },
+  "summary": {
+    "backend_app_py": 29,
+    "frontend_index_html": 29,
+    "sqlite_db_nonzero": 29,
+    "readme_provenance": 29,
+    "readme_codex_matrix": 29,
+    "start_scripts": 29,
+    "env_example": 29,
+    "requirements_txt": 29,
+    "logs_dir": 29,
+    "test_acceptance": 29,
+    "zero_leaked_keys": 29,
+    "zero_t01_banned_words": 29,
+    "zero_t01_external_cdns": 29,
+    "static_full_pass": 29,
+    "total_sqlite_tables": 128,
+    "total_sqlite_rows": 7681,
+    "total_routes_parsed": 462
+  },
+  "security_redline": {
+    "gitignore_covers_env": true,
+    "leaked_keys_count": 0,
+    "leaked_keys": [],
+    "t01_banned_words_count": 0,
+    "t01_banned_words": [],
+    "t01_external_cdns_count": 0,
+    "t01_external_cdns": []
+  },
+  "live_probe": {
+    "mode": "cloud",
+    "host": "150.40.181.51",
+    "skipped": false,
+    "ok_count": 29,
+    "total": 29,
+    "portal": {
+      "url": "http://150.40.181.51:8000/api/health",
+      "ok": true,
+      "status": 200,
+      "latency_ms": 3445,
+      "attempt": 1,
+      "body_snippet": "{\"status\":\"ok\",\"service\":\"saig-portal\"}",
+      "json": {
+        "status": "ok",
+        "service": "saig-portal"
+      },
+      "error": null
+    }
+  },
+  "services": [
+    {
+      "dir": "order_01_crowd_risk",
+      "orders": [
+        "#01"
+      ],
+      "order_label": "#01",
+      "port": 8001,
+      "track": "T01 公共安全视觉AI",
+      "is_t01": true,
+      "title": "大客流风险识别与预警",
+      "app_syntax_ok": true,
+      "app_syntax_err": null,
+      "routes": [
+        "GET /",
+        "GET /api/health",
+        "GET /api/verify-pack",
+        "GET /api/verify-pack/{name}",
+        "GET /api/samples",
+        "GET /api/samples/{key}/image",
+        "GET /api/real-demos",
+        "GET /api/real-demos/{key}/image",
+        "POST /api/analyze",
+        "POST /api/evaluate",
+        "POST /api/reviews",
+        "GET /api/reviews",
+        "POST /api/video/*"
+      ],
+      "route_count": 13,
+      "backend_modules": [
+        "analytics_local.py",
+        "vision.py"
+      ],
+      "frontend_path": "static/index.html",
+      "frontend_bytes": 11261,
+      "dbs": [
+        {
+          "path": ".local/reviews.sqlite3",
+          "size_bytes": 8192,
+          "tables": {
+            "reviews": 0
+          },
+          "table_count": 1,
+          "row_count": 0,
+          "error": null
+        },
+        {
+          "path": "data/video_jobs.db",
+          "size_bytes": 602112,
+          "tables": {
+            "video_jobs": 1
+          },
+          "table_count": 1,
+          "row_count": 1,
+          "error": null
+        }
+      ],
+      "total_tables": 2,
+      "total_rows": 1,
+      "readme": {
+        "exists": true,
+        "has_model_provenance": true,
+        "has_license_provenance": true,
+        "provenance_ok": true,
+        "has_codex_matrix": true,
+        "size_bytes": 6248
+      },
+      "start_bat": true,
+      "start_sh": true,
+      "env_example": true,
+      "requirements_txt": true,
+      "logs_dir": true,
+      "log_files": [
+        "local_run.log"
+      ],
+      "test_acceptance": true,
+      "secret_hits": [],
+      "t01_banned_hits": [],
+      "t01_cdn_hits": [],
+      "checks": {
+        "backend_app_py": true,
+        "frontend_index_html": true,
+        "sqlite_db_nonzero": true,
+        "readme_provenance": true,
+        "readme_codex_matrix": true,
+        "start_scripts": true,
+        "env_example": true,
+        "requirements_txt": true,
+        "logs_dir": true,
+        "test_acceptance": true,
+        "zero_leaked_keys": true,
+        "zero_t01_banned_words": true,
+        "zero_t01_external_cdns": true
+      },
+      "missing_items": [],
+      "static_full_pass": true,
+      "live_health": {
+        "url": "http://150.40.181.51:8001/api/health",
+        "ok": true,
+        "status": 200,
+        "latency_ms": 2916,
+        "attempt": 1,
+        "body_snippet": "{\"status\":\"ok\",\"offline\":true,\"manual_review\":true,\"port\":8001}",
+        "json": {
+          "status": "ok",
+          "offline": true,
+          "manual_review": true,
+          "port": 8001
+        },
+        "error": null
+      }
+    },
+    {
+      "dir": "order_02_traffic_flow",
+      "orders": [
+        "#02"
+      ],
+      "order_label": "#02",
+      "port": 8002,
+      "track": "T01 公共安全视觉AI",
+      "is_t01": true,
+      "title": "车流统计与人车混行识别",
+      "app_syntax_ok": true,
+      "app_syntax_err": null,
+      "routes": [
+        "GET /api/verify-pack",
+        "GET /api/verify-pack/{name}",
+        "GET /",
+        "GET /api/health",
+        "GET /api/real-samples/{name}",
+        "GET /api/review-counts",
+        "GET /api/zone",
+        "POST /api/zone",
+        "POST /api/analyze",
+        "POST /api/review",
+        "POST /api/video/*"
+      ],
+      "route_count": 11,
+      "backend_modules": [],
+      "frontend_path": "static/index.html",
+      "frontend_bytes": 35258,
+      "dbs": [
+        {
+          "path": "data/traffic_flow.db",
+          "size_bytes": 118784,
+          "tables": {
+            "analysis_records": 119,
+            "audit_events": 129,
+            "file_assets": 35,
+            "manual_reviews": 3
+          },
+          "table_count": 4,
+          "row_count": 286,
+          "error": null
+        },
+        {
+          "path": "data/video_jobs.db",
+          "size_bytes": 4096,
+          "tables": {
+            "video_jobs": 1
+          },
+          "table_count": 1,
+          "row_count": 1,
+          "error": null
+        }
+      ],
+      "total_tables": 5,
+      "total_rows": 287,
+      "readme": {
+        "exists": true,
+        "has_model_provenance": true,
+        "has_license_provenance": true,
+        "provenance_ok": true,
+        "has_codex_matrix": true,
+        "size_bytes": 6309
+      },
+      "start_bat": true,
+      "start_sh": true,
+      "env_example": true,
+      "requirements_txt": true,
+      "logs_dir": true,
+      "log_files": [
+        "local_run.log"
+      ],
+      "test_acceptance": true,
+      "secret_hits": [],
+      "t01_banned_hits": [],
+      "t01_cdn_hits": [],
+      "checks": {
+        "backend_app_py": true,
+        "frontend_index_html": true,
+        "sqlite_db_nonzero": true,
+        "readme_provenance": true,
+        "readme_codex_matrix": true,
+        "start_scripts": true,
+        "env_example": true,
+        "requirements_txt": true,
+        "logs_dir": true,
+        "test_acceptance": true,
+        "zero_leaked_keys": true,
+        "zero_t01_banned_words": true,
+        "zero_t01_external_cdns": true
+      },
+      "missing_items": [],
+      "static_full_pass": true,
+      "live_health": {
+        "url": "http://150.40.181.51:8002/api/health",
+        "ok": true,
+        "status": 200,
+        "latency_ms": 3442,
+        "attempt": 1,
+        "body_snippet": "{\"status\":\"ok\",\"offline\":true}",
+        "json": {
+          "status": "ok",
+          "offline": true
+        },
+        "error": null
+      }
+    },
+    {
+      "dir": "order_03_fall_detect",
+      "orders": [
+        "#03"
+      ],
+      "order_label": "#03",
+      "port": 8003,
+      "track": "T01 公共安全视觉AI",
+      "is_t01": true,
+      "title": "有人晕倒/跌倒识别",
+      "app_syntax_ok": true,
+      "app_syntax_err": null,
+      "routes": [
+        "HTTP /api/health",
+        "HTTP /api/verify-pack",
+        "HTTP /api/verify-pack/*",
+        "HTTP /api/real-samples",
+        "HTTP /api/samples",
+        "HTTP /api/events",
+        "HTTP /api/shot/*",
+        "HTTP /api/analyze-photo",
+        "HTTP /api/review",
+        "HTTP /api/start",
+        "HTTP /api/frame",
+        "GET /api/video/*"
+      ],
+      "route_count": 12,
+      "backend_modules": [],
+      "frontend_path": "index.html",
+      "frontend_bytes": 42253,
+      "dbs": [
+        {
+          "path": "data/video_jobs.db",
+          "size_bytes": 49152,
+          "tables": {
+            "video_jobs": 1
+          },
+          "table_count": 1,
+          "row_count": 1,
+          "error": null
+        },
+        {
+          "path": "reviews.sqlite3",
+          "size_bytes": 266240,
+          "tables": {
+            "events": 2
+          },
+          "table_count": 1,
+          "row_count": 2,
+          "error": null
+        }
+      ],
+      "total_tables": 2,
+      "total_rows": 3,
+      "readme": {
+        "exists": true,
+        "has_model_provenance": true,
+        "has_license_provenance": true,
+        "provenance_ok": true,
+        "has_codex_matrix": true,
+        "size_bytes": 6158
+      },
+      "start_bat": true,
+      "start_sh": true,
+      "env_example": true,
+      "requirements_txt": true,
+      "logs_dir": true,
+      "log_files": [
+        "local_run.log"
+      ],
+      "test_acceptance": true,
+      "secret_hits": [],
+      "t01_banned_hits": [],
+      "t01_cdn_hits": [],
+      "checks": {
+        "backend_app_py": true,
+        "frontend_index_html": true,
+        "sqlite_db_nonzero": true,
+        "readme_provenance": true,
+        "readme_codex_matrix": true,
+        "start_scripts": true,
+        "env_example": true,
+        "requirements_txt": true,
+        "logs_dir": true,
+        "test_acceptance": true,
+        "zero_leaked_keys": true,
+        "zero_t01_banned_words": true,
+        "zero_t01_external_cdns": true
+      },
+      "missing_items": [],
+      "static_full_pass": true,
+      "live_health": {
+        "url": "http://150.40.181.51:8003/api/health",
+        "ok": true,
+        "status": 200,
+        "latency_ms": 3176,
+        "attempt": 1,
+        "body_snippet": "{\"status\": \"ok\", \"offline\": true}",
+        "json": {
+          "status": "ok",
+          "offline": true
+        },
+        "error": null
+      }
+    },
+    {
+      "dir": "order_04_fight_detect",
+      "orders": [
+        "#04"
+      ],
+      "order_label": "#04",
+      "port": 8004,
+      "track": "T01 公共安全视觉AI",
+      "is_t01": true,
+      "title": "激烈肢体冲突识别",
+      "app_syntax_ok": true,
+      "app_syntax_err": null,
+      "routes": [
+        "GET /api/verify-pack",
+        "GET /api/verify-pack/{name}",
+        "GET /api/health",
+        "GET /api/demo/{kind}",
+        "POST /api/analyze",
+        "GET /",
+        "POST /api/video/*"
+      ],
+      "route_count": 7,
+      "backend_modules": [
+        "photo.py"
+      ],
+      "frontend_path": "index.html",
+      "frontend_bytes": 37787,
+      "dbs": [
+        {
+          "path": "data/video_jobs.db",
+          "size_bytes": 4096,
+          "tables": {
+            "video_jobs": 1
+          },
+          "table_count": 1,
+          "row_count": 1,
+          "error": null
+        },
+        {
+          "path": "photo_reviews.sqlite3",
+          "size_bytes": 12288,
+          "tables": {
+            "reviews": 0
+          },
+          "table_count": 1,
+          "row_count": 0,
+          "error": null
+        }
+      ],
+      "total_tables": 2,
+      "total_rows": 1,
+      "readme": {
+        "exists": true,
+        "has_model_provenance": true,
+        "has_license_provenance": true,
+        "provenance_ok": true,
+        "has_codex_matrix": true,
+        "size_bytes": 6129
+      },
+      "start_bat": true,
+      "start_sh": true,
+      "env_example": true,
+      "requirements_txt": true,
+      "logs_dir": true,
+      "log_files": [
+        "local_run.log"
+      ],
+      "test_acceptance": true,
+      "secret_hits": [],
+      "t01_banned_hits": [],
+      "t01_cdn_hits": [],
+      "checks": {
+        "backend_app_py": true,
+        "frontend_index_html": true,
+        "sqlite_db_nonzero": true,
+        "readme_provenance": true,
+        "readme_codex_matrix": true,
+        "start_scripts": true,
+        "env_example": true,
+        "requirements_txt": true,
+        "logs_dir": true,
+        "test_acceptance": true,
+        "zero_leaked_keys": true,
+        "zero_t01_banned_words": true,
+        "zero_t01_external_cdns": true
+      },
+      "missing_items": [],
+      "static_full_pass": true,
+      "live_health": {
+        "url": "http://150.40.181.51:8004/api/health",
+        "ok": true,
+        "status": 200,
+        "latency_ms": 2763,
+        "attempt": 1,
+        "body_snippet": "{\"status\":\"ok\",\"offline\":true,\"port\":8004}",
+        "json": {
+          "status": "ok",
+          "offline": true,
+          "port": 8004
+        },
+        "error": null
+      }
+    },
+    {
+      "dir": "order_05_gathering",
+      "orders": [
+        "#05"
+      ],
+      "order_label": "#05",
+      "port": 8005,
+      "track": "T01 公共安全视觉AI",
+      "is_t01": true,
+      "title": "异常聚集滞留识别",
+      "app_syntax_ok": true,
+      "app_syntax_err": null,
+      "routes": [
+        "GET /",
+        "GET /api/health",
+        "GET /api/verify-pack",
+        "GET /api/verify-pack/{name}",
+        "GET /api/config",
+        "POST /api/config",
+        "POST /api/frame",
+        "GET /api/real-samples",
+        "GET /api/real-samples/{name}",
+        "POST /api/analyze-photo",
+        "POST /api/video/*"
+      ],
+      "route_count": 11,
+      "backend_modules": [],
+      "frontend_path": "index.html",
+      "frontend_bytes": 43819,
+      "dbs": [
+        {
+          "path": "data/gathering.db",
+          "size_bytes": 98304,
+          "tables": {
+            "audit_events": 86,
+            "file_assets": 18,
+            "gathering_events": 56,
+            "photo_analyses": 75,
+            "rules_history": 8
+          },
+          "table_count": 5,
+          "row_count": 243,
+          "error": null
+        },
+        {
+          "path": "data/video_jobs.db",
+          "size_bytes": 311296,
+          "tables": {
+            "video_jobs": 1
+          },
+          "table_count": 1,
+          "row_count": 1,
+          "error": null
+        }
+      ],
+      "total_tables": 6,
+      "total_rows": 244,
+      "readme": {
+        "exists": true,
+        "has_model_provenance": true,
+        "has_license_provenance": true,
+        "provenance_ok": true,
+        "has_codex_matrix": true,
+        "size_bytes": 6311
+      },
+      "start_bat": true,
+      "start_sh": true,
+      "env_example": true,
+      "requirements_txt": true,
+      "logs_dir": true,
+      "log_files": [
+        "local_run.log"
+      ],
+      "test_acceptance": true,
+      "secret_hits": [],
+      "t01_banned_hits": [],
+      "t01_cdn_hits": [],
+      "checks": {
+        "backend_app_py": true,
+        "frontend_index_html": true,
+        "sqlite_db_nonzero": true,
+        "readme_provenance": true,
+        "readme_codex_matrix": true,
+        "start_scripts": true,
+        "env_example": true,
+        "requirements_txt": true,
+        "logs_dir": true,
+        "test_acceptance": true,
+        "zero_leaked_keys": true,
+        "zero_t01_banned_words": true,
+        "zero_t01_external_cdns": true
+      },
+      "missing_items": [],
+      "static_full_pass": true,
+      "live_health": {
+        "url": "http://150.40.181.51:8005/api/health",
+        "ok": true,
+        "status": 200,
+        "latency_ms": 2726,
+        "attempt": 1,
+        "body_snippet": "{\"status\":\"ok\",\"offline\":true,\"port\":8005}",
+        "json": {
+          "status": "ok",
+          "offline": true,
+          "port": 8005
+        },
+        "error": null
+      }
+    },
+    {
+      "dir": "order_06_knife_detect",
+      "orders": [
+        "#06"
+      ],
+      "order_label": "#06",
+      "port": 8006,
+      "track": "T01 公共安全视觉AI",
+      "is_t01": true,
+      "title": "疑似道具/刀具携带提示",
+      "app_syntax_ok": true,
+      "app_syntax_err": null,
+      "routes": [
+        "GET /",
+        "GET /api/health",
+        "GET /api/verify-pack",
+        "GET /api/verify-pack/{name}",
+        "GET /samples/{number}",
+        "GET /api/real-samples",
+        "GET /api/real-samples/{name}",
+        "POST /api/detect",
+        "POST /api/review/{key}",
+        "POST /api/video/*"
+      ],
+      "route_count": 10,
+      "backend_modules": [],
+      "frontend_path": "static/index.html",
+      "frontend_bytes": 34064,
+      "dbs": [
+        {
+          "path": "data/video_jobs.db",
+          "size_bytes": 4096,
+          "tables": {
+            "video_jobs": 1
+          },
+          "table_count": 1,
+          "row_count": 1,
+          "error": null
+        },
+        {
+          "path": "reviews.sqlite3",
+          "size_bytes": 32768,
+          "tables": {
+            "reviews": 168
+          },
+          "table_count": 1,
+          "row_count": 168,
+          "error": null
+        }
+      ],
+      "total_tables": 2,
+      "total_rows": 169,
+      "readme": {
+        "exists": true,
+        "has_model_provenance": true,
+        "has_license_provenance": true,
+        "provenance_ok": true,
+        "has_codex_matrix": true,
+        "size_bytes": 6182
+      },
+      "start_bat": true,
+      "start_sh": true,
+      "env_example": true,
+      "requirements_txt": true,
+      "logs_dir": true,
+      "log_files": [
+        "local_run.log"
+      ],
+      "test_acceptance": true,
+      "secret_hits": [],
+      "t01_banned_hits": [],
+      "t01_cdn_hits": [],
+      "checks": {
+        "backend_app_py": true,
+        "frontend_index_html": true,
+        "sqlite_db_nonzero": true,
+        "readme_provenance": true,
+        "readme_codex_matrix": true,
+        "start_scripts": true,
+        "env_example": true,
+        "requirements_txt": true,
+        "logs_dir": true,
+        "test_acceptance": true,
+        "zero_leaked_keys": true,
+        "zero_t01_banned_words": true,
+        "zero_t01_external_cdns": true
+      },
+      "missing_items": [],
+      "static_full_pass": true,
+      "live_health": {
+        "url": "http://150.40.181.51:8006/api/health",
+        "ok": true,
+        "status": 200,
+        "latency_ms": 5296,
+        "attempt": 1,
+        "body_snippet": "{\"status\":\"ok\",\"offline\":true,\"review\":\"manual\"}",
+        "json": {
+          "status": "ok",
+          "offline": true,
+          "review": "manual"
+        },
+        "error": null
+      }
+    },
+    {
+      "dir": "order_07_cross_cam_trace",
+      "orders": [
+        "#07"
+      ],
+      "order_label": "#07",
+      "port": 8007,
+      "track": "T01 公共安全视觉AI",
+      "is_t01": true,
+      "title": "人与物图片轨迹溯源",
+      "app_syntax_ok": true,
+      "app_syntax_err": null,
+      "routes": [
+        "GET /api/real-demo",
+        "GET /api/real-images/{name}",
+        "GET /",
+        "GET /favicon.ico",
+        "GET /api/health",
+        "GET /images/{file}",
+        "GET /api/verify-pack",
+        "GET /api/verify-pack/{name}",
+        "GET /api/demo/{case}",
+        "POST /api/search",
+        "POST /api/video/*"
+      ],
+      "route_count": 11,
+      "backend_modules": [],
+      "frontend_path": "static/index.html",
+      "frontend_bytes": 34784,
+      "dbs": [
+        {
+          "path": "data/cross_cam.db",
+          "size_bytes": 102400,
+          "tables": {
+            "audit_events": 56,
+            "file_assets": 43,
+            "trace_queries": 55
+          },
+          "table_count": 3,
+          "row_count": 154,
+          "error": null
+        },
+        {
+          "path": "data/video_jobs.db",
+          "size_bytes": 196608,
+          "tables": {
+            "video_jobs": 1
+          },
+          "table_count": 1,
+          "row_count": 1,
+          "error": null
+        }
+      ],
+      "total_tables": 4,
+      "total_rows": 155,
+      "readme": {
+        "exists": true,
+        "has_model_provenance": true,
+        "has_license_provenance": true,
+        "provenance_ok": true,
+        "has_codex_matrix": true,
+        "size_bytes": 6250
+      },
+      "start_bat": true,
+      "start_sh": true,
+      "env_example": true,
+      "requirements_txt": true,
+      "logs_dir": true,
+      "log_files": [
+        "local_run.log"
+      ],
+      "test_acceptance": true,
+      "secret_hits": [],
+      "t01_banned_hits": [],
+      "t01_cdn_hits": [],
+      "checks": {
+        "backend_app_py": true,
+        "frontend_index_html": true,
+        "sqlite_db_nonzero": true,
+        "readme_provenance": true,
+        "readme_codex_matrix": true,
+        "start_scripts": true,
+        "env_example": true,
+        "requirements_txt": true,
+        "logs_dir": true,
+        "test_acceptance": true,
+        "zero_leaked_keys": true,
+        "zero_t01_banned_words": true,
+        "zero_t01_external_cdns": true
+      },
+      "missing_items": [],
+      "static_full_pass": true,
+      "live_health": {
+        "url": "http://150.40.181.51:8007/api/health",
+        "ok": true,
+        "status": 200,
+        "latency_ms": 4747,
+        "attempt": 1,
+        "body_snippet": "{\"status\":\"ok\",\"captures\":24,\"cameras\":4}",
+        "json": {
+          "status": "ok",
+          "captures": 24,
+          "cameras": 4
+        },
+        "error": null
+      }
+    },
+    {
+      "dir": "order_08_mask_package",
+      "orders": [
+        "#08"
+      ],
+      "order_label": "#08",
+      "port": 8008,
+      "track": "T01 公共安全视觉AI",
+      "is_t01": true,
+      "title": "特殊装束与遮面提示",
+      "app_syntax_ok": true,
+      "app_syntax_err": null,
+      "routes": [
+        "GET /api/video/*",
+        "GET /api/health",
+        "GET /api/settings",
+        "GET /api/real-samples",
+        "GET /api/real-samples/",
+        "GET /api/samples",
+        "GET /favicon.ico",
+        "GET /samples/",
+        "POST /api/video/*",
+        "POST /api/settings",
+        "POST /api/analyze"
+      ],
+      "route_count": 11,
+      "backend_modules": [
+        "vision.py"
+      ],
+      "frontend_path": "index.html",
+      "frontend_bytes": 32903,
+      "dbs": [
+        {
+          "path": "data/mask_package.db",
+          "size_bytes": 110592,
+          "tables": {
+            "analysis_logs": 73,
+            "audit_events": 118,
+            "duty_window_logs": 45,
+            "file_assets": 29
+          },
+          "table_count": 4,
+          "row_count": 265,
+          "error": null
+        },
+        {
+          "path": "data/video_jobs.db",
+          "size_bytes": 151552,
+          "tables": {
+            "video_jobs": 1
+          },
+          "table_count": 1,
+          "row_count": 1,
+          "error": null
+        }
+      ],
+      "total_tables": 5,
+      "total_rows": 266,
+      "readme": {
+        "exists": true,
+        "has_model_provenance": true,
+        "has_license_provenance": true,
+        "provenance_ok": true,
+        "has_codex_matrix": true,
+        "size_bytes": 6319
+      },
+      "start_bat": true,
+      "start_sh": true,
+      "env_example": true,
+      "requirements_txt": true,
+      "logs_dir": true,
+      "log_files": [
+        "local_run.log"
+      ],
+      "test_acceptance": true,
+      "secret_hits": [],
+      "t01_banned_hits": [],
+      "t01_cdn_hits": [],
+      "checks": {
+        "backend_app_py": true,
+        "frontend_index_html": true,
+        "sqlite_db_nonzero": true,
+        "readme_provenance": true,
+        "readme_codex_matrix": true,
+        "start_scripts": true,
+        "env_example": true,
+        "requirements_txt": true,
+        "logs_dir": true,
+        "test_acceptance": true,
+        "zero_leaked_keys": true,
+        "zero_t01_banned_words": true,
+        "zero_t01_external_cdns": true
+      },
+      "missing_items": [],
+      "static_full_pass": true,
+      "live_health": {
+        "url": "http://150.40.181.51:8008/api/health",
+        "ok": true,
+        "status": 200,
+        "latency_ms": 4470,
+        "attempt": 1,
+        "body_snippet": "{\"status\": \"ok\", \"order\": \"08\", \"enabled\": false, \"start\": \"2026-12-19T03:52\", \"end\": \"2026-12-19T04:52\", \"active\": false}",
+        "json": {
+          "status": "ok",
+          "order": "08",
+          "enabled": false,
+          "start": "2026-12-19T03:52",
+          "end": "2026-12-19T04:52",
+          "active": false
+        },
+        "error": null
+      }
+    },
+    {
+      "dir": "order_09_text_search_img",
+      "orders": [
+        "#09"
+      ],
+      "order_label": "#09",
+      "port": 8009,
+      "track": "T01 公共安全视觉AI",
+      "is_t01": true,
+      "title": "用一句话查抓拍图片",
+      "app_syntax_ok": true,
+      "app_syntax_err": null,
+      "routes": [
+        "GET /",
+        "GET /api/health",
+        "GET /api/options",
+        "GET /api/search",
+        "GET /api/image/{i}",
+        "POST /api/export",
+        "POST /api/video/*"
+      ],
+      "route_count": 7,
+      "backend_modules": [
+        "gallery_config.py"
+      ],
+      "frontend_path": "static/index.html",
+      "frontend_bytes": 32828,
+      "dbs": [
+        {
+          "path": "data/text_search.db",
+          "size_bytes": 139264,
+          "tables": {
+            "audit_events": 124,
+            "capture_metadata": 32,
+            "export_logs": 3,
+            "file_assets": 34,
+            "search_logs": 120
+          },
+          "table_count": 5,
+          "row_count": 313,
+          "error": null
+        },
+        {
+          "path": "data/video_jobs.db",
+          "size_bytes": 561152,
+          "tables": {
+            "video_jobs": 1
+          },
+          "table_count": 1,
+          "row_count": 1,
+          "error": null
+        }
+      ],
+      "total_tables": 6,
+      "total_rows": 314,
+      "readme": {
+        "exists": true,
+        "has_model_provenance": true,
+        "has_license_provenance": true,
+        "provenance_ok": true,
+        "has_codex_matrix": true,
+        "size_bytes": 6283
+      },
+      "start_bat": true,
+      "start_sh": true,
+      "env_example": true,
+      "requirements_txt": true,
+      "logs_dir": true,
+      "log_files": [
+        "local_run.log"
+      ],
+      "test_acceptance": true,
+      "secret_hits": [],
+      "t01_banned_hits": [],
+      "t01_cdn_hits": [],
+      "checks": {
+        "backend_app_py": true,
+        "frontend_index_html": true,
+        "sqlite_db_nonzero": true,
+        "readme_provenance": true,
+        "readme_codex_matrix": true,
+        "start_scripts": true,
+        "env_example": true,
+        "requirements_txt": true,
+        "logs_dir": true,
+        "test_acceptance": true,
+        "zero_leaked_keys": true,
+        "zero_t01_banned_words": true,
+        "zero_t01_external_cdns": true
+      },
+      "missing_items": [],
+      "static_full_pass": true,
+      "live_health": {
+        "url": "http://150.40.181.51:8009/api/health",
+        "ok": true,
+        "status": 200,
+        "latency_ms": 5772,
+        "attempt": 1,
+        "body_snippet": "{\"status\":\"ok\",\"count\":32,\"offline\":true}",
+        "json": {
+          "status": "ok",
+          "count": 32,
+          "offline": true
+        },
+        "error": null
+      }
+    },
+    {
+      "dir": "order_10_police_board",
+      "orders": [
+        "#10"
+      ],
+      "order_label": "#10",
+      "port": 8010,
+      "track": "T01 公共安全视觉AI",
+      "is_t01": true,
+      "title": "统一预警看板与人工复核闭环",
+      "app_syntax_ok": true,
+      "app_syntax_err": null,
+      "routes": [
+        "GET /",
+        "GET /api/health",
+        "GET /api/meta",
+        "GET /api/alerts",
+        "GET /api/alerts/{alert_id}",
+        "POST /api/alerts/{alert_id}/review",
+        "GET /api/audit-logs",
+        "POST /api/demo/reset",
+        "POST /api/drill/run",
+        "GET /api/nodes/live",
+        "GET /api/photos/{aid}",
+        "POST /api/alerts/{alert_id}/reverify",
+        "POST /api/quick-inspect",
+        "POST /api/quick-inspect/enqueue",
+        "GET /api/report/daily",
+        "POST /api/video/*"
+      ],
+      "route_count": 16,
+      "backend_modules": [],
+      "frontend_path": "static/index.html",
+      "frontend_bytes": 5290,
+      "dbs": [
+        {
+          "path": "data/police_board.db",
+          "size_bytes": 73728,
+          "tables": {
+            "alerts": 226,
+            "audit_logs": 8,
+            "photos": 0
+          },
+          "table_count": 3,
+          "row_count": 234,
+          "error": null
+        },
+        {
+          "path": "data/video_jobs.db",
+          "size_bytes": 4096,
+          "tables": {
+            "video_jobs": 1
+          },
+          "table_count": 1,
+          "row_count": 1,
+          "error": null
+        }
+      ],
+      "total_tables": 4,
+      "total_rows": 235,
+      "readme": {
+        "exists": true,
+        "has_model_provenance": true,
+        "has_license_provenance": true,
+        "provenance_ok": true,
+        "has_codex_matrix": true,
+        "size_bytes": 6274
+      },
+      "start_bat": true,
+      "start_sh": true,
+      "env_example": true,
+      "requirements_txt": true,
+      "logs_dir": true,
+      "log_files": [
+        "local_run.log"
+      ],
+      "test_acceptance": true,
+      "secret_hits": [],
+      "t01_banned_hits": [],
+      "t01_cdn_hits": [],
+      "checks": {
+        "backend_app_py": true,
+        "frontend_index_html": true,
+        "sqlite_db_nonzero": true,
+        "readme_provenance": true,
+        "readme_codex_matrix": true,
+        "start_scripts": true,
+        "env_example": true,
+        "requirements_txt": true,
+        "logs_dir": true,
+        "test_acceptance": true,
+        "zero_leaked_keys": true,
+        "zero_t01_banned_words": true,
+        "zero_t01_external_cdns": true
+      },
+      "missing_items": [],
+      "static_full_pass": true,
+      "live_health": {
+        "url": "http://150.40.181.51:8010/api/health",
+        "ok": true,
+        "status": 200,
+        "latency_ms": 5008,
+        "attempt": 1,
+        "body_snippet": "{\"status\":\"ok\",\"service\":\"order_10_police_board\",\"port\":8010,\"offline_mode\":true,\"face_recognition\":false,\"alert_count\":24}",
+        "json": {
+          "status": "ok",
+          "service": "order_10_police_board",
+          "port": 8010,
+          "offline_mode": true,
+          "face_recognition": false,
+          "alert_count": 24
+        },
+        "error": null
+      }
+    },
+    {
+      "dir": "order_11_16_tuntun",
+      "orders": [
+        "#11",
+        "#12",
+        "#13",
+        "#14",
+        "#15",
+        "#16"
+      ],
+      "order_label": "#11/#12/#13/#14/#15/#16",
+      "port": 8011,
+      "track": "T02 武汉青年卡·豚豚",
+      "is_t01": false,
+      "title": "豚豚 A2A 互助协商六合一平台",
+      "app_syntax_ok": true,
+      "app_syntax_err": null,
+      "routes": [
+        "GET /",
+        "GET /api/health",
+        "GET /.well-known/agent-card.json",
+        "POST /a2a",
+        "POST /api/diary/tts",
+        "POST /api/tuntun/speak",
+        "POST /api/companion/chat",
+        "POST /api/credit/import-csv",
+        "GET /api/diary/{diary_id}/share.png",
+        "GET /api/persona",
+        "GET /api/campaign",
+        "POST /api/campaign/choice",
+        "POST /api/companion/event",
+        "POST /api/persona",
+        "POST /api/companion/wakeup",
+        "POST /api/credit/reset",
+        "POST /api/privacy/probe",
+        "POST /api/escrow/rehearse",
+        "PUT /api/escrow/config",
+        "PUT /api/privacy/policy/{student_id}",
+        "POST /api/mood",
+        "POST /api/GET",
+        "POST /api/POST",
+        "POST /api/a2a/sessions/{session_id}/arbitrate",
+        "POST /api/diary/restyle",
+        "POST /api/a2a/parse",
+        "POST /api/a2a/negotiate",
+        "POST /api/a2a/sessions/{session_id}/confirm",
+        "POST /api/a2a/sessions/{session_id}/complete",
+        "POST /api/privacy/check",
+        "POST /api/privacy/redteam",
+        "POST /api/escrow/orders",
+        "POST /api/escrow/orders/{order_id}/action",
+        "POST /api/credit/review",
+        "POST /api/match/rank",
+        "POST /api/match/recommend",
+        "POST /api/match/stress-test",
+        "POST /api/diary/generate",
+        "POST /api/ai/explain",
+        "GET /api/students",
+        "GET /api/roster/lore",
+        "GET /api/roster/lore/{student_id}",
+        "GET /api/privacy/audits",
+        "GET /api/diary/list",
+        "GET /api/privacy/policy/{student_id}",
+        "GET /api/credit/graph",
+        "GET /api/escrow/balances",
+        "GET /api/a2a/sessions/{session_id}",
+        "GET /api/escrow/limit-check",
+        "GET /api/escrow/config",
+        "GET /api/escrow/orders",
+        "GET /api/escrow/ledger",
+        "GET /api/escrow/reconcile",
+        "GET /api/credit/profile/{student_id}",
+        "GET /api/credit/fraud-detect",
+        "GET /api/diary/samples",
+        "GET /api/db/summary",
+        "GET /api/config/keys",
+        "POST /api/config/keys"
+      ],
+      "route_count": 59,
+      "backend_modules": [
+        "blender_campus_game.py",
+        "build_demo.py",
+        "core/a2a_engine.py",
+        "core/companion.py",
+        "core/credit_fraud.py",
+        "core/db.py",
+        "core/demos.py",
+        "core/diary_studio.py",
+        "core/escrow_ledger.py",
+        "core/matcher.py",
+        "core/privacy_guard.py",
+        "core/reading.py",
+        "core/state.py",
+        "prewarm_story.py",
+        "ue5_package/import_to_ue5.py"
+      ],
+      "frontend_path": "static/index.html",
+      "frontend_bytes": 2312,
+      "dbs": [
+        {
+          "path": "data/tuntun.db",
+          "size_bytes": 1236992,
+          "tables": {
+            "a2a_sessions": 11,
+            "audit_events": 44,
+            "companion_chats": 19,
+            "credit_reviews": 241,
+            "diary_entries": 7,
+            "escrow_config": 1,
+            "escrow_ledger": 4,
+            "escrow_orders": 2,
+            "file_assets": 164,
+            "fraud_alerts": 4,
+            "match_history": 332,
+            "persona_profiles": 4,
+            "privacy_audits": 201,
+            "privacy_policies": 0,
+            "story_progress": 5
+          },
+          "table_count": 15,
+          "row_count": 1039,
+          "error": null
+        }
+      ],
+      "total_tables": 15,
+      "total_rows": 1039,
+      "readme": {
+        "exists": true,
+        "has_model_provenance": true,
+        "has_license_provenance": true,
+        "provenance_ok": true,
+        "has_codex_matrix": true,
+        "size_bytes": 9142
+      },
+      "start_bat": true,
+      "start_sh": true,
+      "env_example": true,
+      "requirements_txt": true,
+      "logs_dir": true,
+      "log_files": [
+        "local_run.log"
+      ],
+      "test_acceptance": true,
+      "secret_hits": [],
+      "t01_banned_hits": [],
+      "t01_cdn_hits": [],
+      "checks": {
+        "backend_app_py": true,
+        "frontend_index_html": true,
+        "sqlite_db_nonzero": true,
+        "readme_provenance": true,
+        "readme_codex_matrix": true,
+        "start_scripts": true,
+        "env_example": true,
+        "requirements_txt": true,
+        "logs_dir": true,
+        "test_acceptance": true,
+        "zero_leaked_keys": true,
+        "zero_t01_banned_words": true,
+        "zero_t01_external_cdns": true
+      },
+      "missing_items": [],
+      "static_full_pass": true,
+      "live_health": {
+        "url": "http://150.40.181.51:8011/api/health",
+        "ok": true,
+        "status": 200,
+        "latency_ms": 5484,
+        "attempt": 1,
+        "body_snippet": "{\"status\":\"ok\"}",
+        "json": {
+          "status": "ok"
+        },
+        "error": null
+      }
+    },
+    {
+      "dir": "order_17_noodle_order",
+      "orders": [
+        "#17"
+      ],
+      "order_label": "#17",
+      "port": 8017,
+      "track": "T03 陶仙居炸酱面",
+      "is_t01": false,
+      "title": "扫码点单智能体",
+      "app_syntax_ok": true,
+      "app_syntax_err": null,
+      "routes": [
+        "GET /",
+        "GET /kitchen",
+        "GET /admin",
+        "GET /api/health",
+        "POST /api/staff",
+        "GET /api/qr",
+        "GET /api/events",
+        "GET /api/menu",
+        "POST /api/menu",
+        "PATCH /api/menu/{key}",
+        "GET /api/queue",
+        "POST /api/service-call",
+        "GET /api/service-calls",
+        "POST /api/service-calls/{call_id}/done",
+        "POST /api/orders",
+        "GET /api/orders",
+        "GET /api/receipt/{token}",
+        "PATCH /api/orders/{key}",
+        "POST /api/voice/speak",
+        "POST /api/chat",
+        "GET /mobile",
+        "GET /download/mobile-html",
+        "GET /api/config/keys",
+        "POST /api/config/keys"
+      ],
+      "route_count": 24,
+      "backend_modules": [
+        "recommend.py",
+        "sync_mobile_specs.py"
+      ],
+      "frontend_path": "static/index.html",
+      "frontend_bytes": 4755,
+      "dbs": [
+        {
+          "path": "noodle.sqlite3",
+          "size_bytes": 36864,
+          "tables": {
+            "dishes": 9,
+            "orders": 5,
+            "service_calls": 1
+          },
+          "table_count": 3,
+          "row_count": 15,
+          "error": null
+        }
+      ],
+      "total_tables": 3,
+      "total_rows": 15,
+      "readme": {
+        "exists": true,
+        "has_model_provenance": true,
+        "has_license_provenance": true,
+        "provenance_ok": true,
+        "has_codex_matrix": true,
+        "size_bytes": 7267
+      },
+      "start_bat": true,
+      "start_sh": true,
+      "env_example": true,
+      "requirements_txt": true,
+      "logs_dir": true,
+      "log_files": [
+        "local_run.log"
+      ],
+      "test_acceptance": true,
+      "secret_hits": [],
+      "t01_banned_hits": [],
+      "t01_cdn_hits": [],
+      "checks": {
+        "backend_app_py": true,
+        "frontend_index_html": true,
+        "sqlite_db_nonzero": true,
+        "readme_provenance": true,
+        "readme_codex_matrix": true,
+        "start_scripts": true,
+        "env_example": true,
+        "requirements_txt": true,
+        "logs_dir": true,
+        "test_acceptance": true,
+        "zero_leaked_keys": true,
+        "zero_t01_banned_words": true,
+        "zero_t01_external_cdns": true
+      },
+      "missing_items": [],
+      "static_full_pass": true,
+      "live_health": {
+        "url": "http://150.40.181.51:8017/api/health",
+        "ok": true,
+        "status": 200,
+        "latency_ms": 2123,
+        "attempt": 1,
+        "body_snippet": "{\"status\":\"ok\",\"service\":\"noodle-order\",\"port\":8017}",
+        "json": {
+          "status": "ok",
+          "service": "noodle-order",
+          "port": 8017
+        },
+        "error": null
+      }
+    },
+    {
+      "dir": "order_18_voice_ledger",
+      "orders": [
+        "#18"
+      ],
+      "order_label": "#18",
+      "port": 8018,
+      "track": "T03 陶仙居炸酱面",
+      "is_t01": false,
+      "title": "店主语音记账和备料建议",
+      "app_syntax_ok": true,
+      "app_syntax_err": null,
+      "routes": [
+        "GET /",
+        "GET /api/health",
+        "GET /api/voice/status",
+        "POST /api/voice/transcribe",
+        "GET /api/session",
+        "POST /api/auth/{mode}",
+        "POST /api/lock",
+        "POST /api/parse",
+        "POST /api/voice/speak",
+        "POST /api/entries",
+        "DELETE /api/entries/{entry_id}",
+        "GET /api/report",
+        "GET /api/entries",
+        "GET /api/forecast",
+        "GET /api/tip",
+        "GET /api/export",
+        "GET /api/config/keys",
+        "POST /api/config/keys"
+      ],
+      "route_count": 18,
+      "backend_modules": [
+        "ledger.py",
+        "smart.py",
+        "voice.py"
+      ],
+      "frontend_path": "static/index.html",
+      "frontend_bytes": 8345,
+      "dbs": [
+        {
+          "path": "data/private.sqlite3",
+          "size_bytes": 32768,
+          "tables": {
+            "batches": 0,
+            "entries": 3,
+            "owners": 1
+          },
+          "table_count": 3,
+          "row_count": 4,
+          "error": null
+        }
+      ],
+      "total_tables": 3,
+      "total_rows": 4,
+      "readme": {
+        "exists": true,
+        "has_model_provenance": true,
+        "has_license_provenance": true,
+        "provenance_ok": true,
+        "has_codex_matrix": true,
+        "size_bytes": 7289
+      },
+      "start_bat": true,
+      "start_sh": true,
+      "env_example": true,
+      "requirements_txt": true,
+      "logs_dir": true,
+      "log_files": [
+        "local_run.log"
+      ],
+      "test_acceptance": true,
+      "secret_hits": [],
+      "t01_banned_hits": [],
+      "t01_cdn_hits": [],
+      "checks": {
+        "backend_app_py": true,
+        "frontend_index_html": true,
+        "sqlite_db_nonzero": true,
+        "readme_provenance": true,
+        "readme_codex_matrix": true,
+        "start_scripts": true,
+        "env_example": true,
+        "requirements_txt": true,
+        "logs_dir": true,
+        "test_acceptance": true,
+        "zero_leaked_keys": true,
+        "zero_t01_banned_words": true,
+        "zero_t01_external_cdns": true
+      },
+      "missing_items": [],
+      "static_full_pass": true,
+      "live_health": {
+        "url": "http://150.40.181.51:8018/api/health",
+        "ok": true,
+        "status": 200,
+        "latency_ms": 2069,
+        "attempt": 1,
+        "body_snippet": "{\"status\":\"ok\",\"order\":18}",
+        "json": {
+          "status": "ok",
+          "order": 18
+        },
+        "error": null
+      }
+    },
+    {
+      "dir": "order_19_review_reply",
+      "orders": [
+        "#19"
+      ],
+      "order_label": "#19",
+      "port": 8019,
+      "track": "T03 陶仙居炸酱面",
+      "is_t01": false,
+      "title": "外卖评价回复助手",
+      "app_syntax_ok": true,
+      "app_syntax_err": null,
+      "routes": [
+        "GET /",
+        "GET /api/health",
+        "GET /api/packs",
+        "GET /api/examples/{filename}",
+        "GET /api/reviews",
+        "GET /api/alerts",
+        "POST /api/import",
+        "PUT /api/reviews/{review_id}/draft",
+        "POST /api/reviews/{review_id}/generate",
+        "POST /api/reviews/{review_id}/preview",
+        "POST /api/reviews/{review_id}/send",
+        "GET /api/config/keys",
+        "POST /api/config/keys"
+      ],
+      "route_count": 13,
+      "backend_modules": [
+        "review_logic.py"
+      ],
+      "frontend_path": "static/index.html",
+      "frontend_bytes": 4370,
+      "dbs": [
+        {
+          "path": "data/reviews.sqlite3",
+          "size_bytes": 53248,
+          "tables": {
+            "contact_guards": 0,
+            "packs": 4,
+            "reviews": 67
+          },
+          "table_count": 3,
+          "row_count": 71,
+          "error": null
+        }
+      ],
+      "total_tables": 3,
+      "total_rows": 71,
+      "readme": {
+        "exists": true,
+        "has_model_provenance": true,
+        "has_license_provenance": true,
+        "provenance_ok": true,
+        "has_codex_matrix": true,
+        "size_bytes": 7358
+      },
+      "start_bat": true,
+      "start_sh": true,
+      "env_example": true,
+      "requirements_txt": true,
+      "logs_dir": true,
+      "log_files": [
+        "local_run.log"
+      ],
+      "test_acceptance": true,
+      "secret_hits": [],
+      "t01_banned_hits": [],
+      "t01_cdn_hits": [],
+      "checks": {
+        "backend_app_py": true,
+        "frontend_index_html": true,
+        "sqlite_db_nonzero": true,
+        "readme_provenance": true,
+        "readme_codex_matrix": true,
+        "start_scripts": true,
+        "env_example": true,
+        "requirements_txt": true,
+        "logs_dir": true,
+        "test_acceptance": true,
+        "zero_leaked_keys": true,
+        "zero_t01_banned_words": true,
+        "zero_t01_external_cdns": true
+      },
+      "missing_items": [],
+      "static_full_pass": true,
+      "live_health": {
+        "url": "http://150.40.181.51:8019/api/health",
+        "ok": true,
+        "status": 200,
+        "latency_ms": 1720,
+        "attempt": 1,
+        "body_snippet": "{\"status\":\"ok\",\"order\":19,\"delivery\":\"simulation\"}",
+        "json": {
+          "status": "ok",
+          "order": 19,
+          "delivery": "simulation"
+        },
+        "error": null
+      }
+    },
+    {
+      "dir": "order_20_noodle_posters",
+      "orders": [
+        "#20"
+      ],
+      "order_label": "#20",
+      "port": 8020,
+      "track": "T03 陶仙居炸酱面",
+      "is_t01": false,
+      "title": "鱼籽炸酱面门店海报和图文",
+      "app_syntax_ok": true,
+      "app_syntax_err": null,
+      "routes": [
+        "GET /",
+        "GET /api/health",
+        "GET /api/catalog",
+        "POST /api/scan",
+        "POST /api/generate",
+        "GET /api/compliance",
+        "GET /api/check",
+        "POST /api/check",
+        "GET /api/download",
+        "GET /outputs/{name:path}",
+        "GET /api/config/keys",
+        "POST /api/config/keys"
+      ],
+      "route_count": 12,
+      "backend_modules": [
+        "artwork.py",
+        "content.py"
+      ],
+      "frontend_path": "static/index.html",
+      "frontend_bytes": 14598,
+      "dbs": [
+        {
+          "path": "data/noodle_posters.db",
+          "size_bytes": 32768,
+          "tables": {
+            "audit_events": 0,
+            "file_assets": 0,
+            "poster_catalog_snapshots": 1
+          },
+          "table_count": 3,
+          "row_count": 1,
+          "error": null
+        }
+      ],
+      "total_tables": 3,
+      "total_rows": 1,
+      "readme": {
+        "exists": true,
+        "has_model_provenance": true,
+        "has_license_provenance": true,
+        "provenance_ok": true,
+        "has_codex_matrix": true,
+        "size_bytes": 7377
+      },
+      "start_bat": true,
+      "start_sh": true,
+      "env_example": true,
+      "requirements_txt": true,
+      "logs_dir": true,
+      "log_files": [
+        "local_run.log"
+      ],
+      "test_acceptance": true,
+      "secret_hits": [],
+      "t01_banned_hits": [],
+      "t01_cdn_hits": [],
+      "checks": {
+        "backend_app_py": true,
+        "frontend_index_html": true,
+        "sqlite_db_nonzero": true,
+        "readme_provenance": true,
+        "readme_codex_matrix": true,
+        "start_scripts": true,
+        "env_example": true,
+        "requirements_txt": true,
+        "logs_dir": true,
+        "test_acceptance": true,
+        "zero_leaked_keys": true,
+        "zero_t01_banned_words": true,
+        "zero_t01_external_cdns": true
+      },
+      "missing_items": [],
+      "static_full_pass": true,
+      "live_health": {
+        "url": "http://150.40.181.51:8020/api/health",
+        "ok": true,
+        "status": 200,
+        "latency_ms": 1567,
+        "attempt": 1,
+        "body_snippet": "{\"ok\":true,\"status\":\"ok\",\"order\":20,\"ready\":true}",
+        "json": {
+          "ok": true,
+          "status": "ok",
+          "order": 20,
+          "ready": true
+        },
+        "error": null
+      }
+    },
+    {
+      "dir": "order_21_loyalty",
+      "orders": [
+        "#21"
+      ],
+      "order_label": "#21",
+      "port": 8021,
+      "track": "T03 陶仙居炸酱面",
+      "is_t01": false,
+      "title": "老顾客复购助手",
+      "app_syntax_ok": true,
+      "app_syntax_err": null,
+      "routes": [
+        "GET /",
+        "GET /api/health",
+        "POST /api/join",
+        "GET /api/me",
+        "POST /api/me/birthday",
+        "POST /api/me/unsubscribe",
+        "POST /api/me/exit",
+        "POST /api/me/subscribe",
+        "GET /api/members/{mid}",
+        "POST /api/purchases",
+        "POST /api/redeem",
+        "POST /api/notify",
+        "GET /api/menu/linked",
+        "POST /api/members/{member_id}/order",
+        "POST /api/sync/order17",
+        "GET /api/dashboard",
+        "GET /api/config/keys",
+        "POST /api/config/keys"
+      ],
+      "route_count": 18,
+      "backend_modules": [],
+      "frontend_path": "static/index.html",
+      "frontend_bytes": 9005,
+      "dbs": [
+        {
+          "path": "loyalty.sqlite3",
+          "size_bytes": 126976,
+          "tables": {
+            "consent_log": 52,
+            "coupons": 46,
+            "linked_orders": 6,
+            "members": 42,
+            "points": 225,
+            "purchases": 183,
+            "reminders": 0,
+            "settings": 2
+          },
+          "table_count": 8,
+          "row_count": 556,
+          "error": null
+        }
+      ],
+      "total_tables": 8,
+      "total_rows": 556,
+      "readme": {
+        "exists": true,
+        "has_model_provenance": true,
+        "has_license_provenance": true,
+        "provenance_ok": true,
+        "has_codex_matrix": true,
+        "size_bytes": 7403
+      },
+      "start_bat": true,
+      "start_sh": true,
+      "env_example": true,
+      "requirements_txt": true,
+      "logs_dir": true,
+      "log_files": [
+        "local_run.log"
+      ],
+      "test_acceptance": true,
+      "secret_hits": [],
+      "t01_banned_hits": [],
+      "t01_cdn_hits": [],
+      "checks": {
+        "backend_app_py": true,
+        "frontend_index_html": true,
+        "sqlite_db_nonzero": true,
+        "readme_provenance": true,
+        "readme_codex_matrix": true,
+        "start_scripts": true,
+        "env_example": true,
+        "requirements_txt": true,
+        "logs_dir": true,
+        "test_acceptance": true,
+        "zero_leaked_keys": true,
+        "zero_t01_banned_words": true,
+        "zero_t01_external_cdns": true
+      },
+      "missing_items": [],
+      "static_full_pass": true,
+      "live_health": {
+        "url": "http://150.40.181.51:8021/api/health",
+        "ok": true,
+        "status": 200,
+        "latency_ms": 1598,
+        "attempt": 1,
+        "body_snippet": "{\"status\":\"ok\",\"order\":21,\"date\":\"2026-12-19\",\"delivery\":\"local_demo\"}",
+        "json": {
+          "status": "ok",
+          "order": 21,
+          "date": "2026-12-19",
+          "delivery": "local_demo"
+        },
+        "error": null
+      }
+    },
+    {
+      "dir": "order_22_cultural_merch",
+      "orders": [
+        "#22"
+      ],
+      "order_label": "#22",
+      "port": 8022,
+      "track": "T04 墨以文化",
+      "is_t01": false,
+      "title": "老街文创图案设计助手",
+      "app_syntax_ok": true,
+      "app_syntax_err": null,
+      "routes": [
+        "GET /",
+        "GET /api/health",
+        "GET /api/blender-render",
+        "GET /api/themes",
+        "GET /api/sample",
+        "GET /api/jobs",
+        "GET /api/jobs/{job_id}",
+        "POST /api/lifestyle-photo",
+        "GET /api/lifestyle-file/{job_id}/{filename}",
+        "POST /api/generate",
+        "GET /api/files/{subpath:path}",
+        "GET /api/provenance/export",
+        "GET /api/blender-script",
+        "GET /api/download-pack/{job_id}",
+        "GET /api/copies",
+        "POST /api/copies",
+        "GET /api/db/summary",
+        "GET /api/config/keys",
+        "POST /api/config/keys"
+      ],
+      "route_count": 19,
+      "backend_modules": [
+        "architecture.py",
+        "blender_merch_mockup.py",
+        "custom_scenic_engine.py",
+        "db_store.py",
+        "merch_engine.py"
+      ],
+      "frontend_path": "static/index.html",
+      "frontend_bytes": 36217,
+      "dbs": [
+        {
+          "path": "data/cultural_merch.db",
+          "size_bytes": 503808,
+          "tables": {
+            "audit_events": 15,
+            "file_assets": 771,
+            "generated_copies": 96,
+            "merch_projects": 24
+          },
+          "table_count": 4,
+          "row_count": 906,
+          "error": null
+        }
+      ],
+      "total_tables": 4,
+      "total_rows": 906,
+      "readme": {
+        "exists": true,
+        "has_model_provenance": true,
+        "has_license_provenance": true,
+        "provenance_ok": true,
+        "has_codex_matrix": true,
+        "size_bytes": 7474
+      },
+      "start_bat": true,
+      "start_sh": true,
+      "env_example": true,
+      "requirements_txt": true,
+      "logs_dir": true,
+      "log_files": [
+        "local_run.log"
+      ],
+      "test_acceptance": true,
+      "secret_hits": [],
+      "t01_banned_hits": [],
+      "t01_cdn_hits": [],
+      "checks": {
+        "backend_app_py": true,
+        "frontend_index_html": true,
+        "sqlite_db_nonzero": true,
+        "readme_provenance": true,
+        "readme_codex_matrix": true,
+        "start_scripts": true,
+        "env_example": true,
+        "requirements_txt": true,
+        "logs_dir": true,
+        "test_acceptance": true,
+        "zero_leaked_keys": true,
+        "zero_t01_banned_words": true,
+        "zero_t01_external_cdns": true
+      },
+      "missing_items": [],
+      "static_full_pass": true,
+      "live_health": {
+        "url": "http://150.40.181.51:8022/api/health",
+        "ok": true,
+        "status": 200,
+        "latency_ms": 1533,
+        "attempt": 1,
+        "body_snippet": "{\"status\":\"ok\",\"service\":\"order_22_cultural_merch\",\"port\":8022,\"version\":\"1.0.0\"}",
+        "json": {
+          "status": "ok",
+          "service": "order_22_cultural_merch",
+          "port": 8022,
+          "version": "1.0.0"
+        },
+        "error": null
+      }
+    },
+    {
+      "dir": "order_23_old_street_story",
+      "orders": [
+        "#23"
+      ],
+      "order_label": "#23",
+      "port": 8023,
+      "track": "T04 墨以文化",
+      "is_t01": false,
+      "title": "江岸老街故事讲解智能体",
+      "app_syntax_ok": true,
+      "app_syntax_err": null,
+      "routes": [
+        "POST /api/tts",
+        "GET /",
+        "GET /mobile",
+        "GET /api/health",
+        "GET /api/buildings",
+        "GET /api/sources",
+        "GET /SOURCES_LIST.md",
+        "GET /api/sources/download",
+        "GET /api/db/summary",
+        "POST /api/ask",
+        "POST /api/chat",
+        "GET /api/config/keys",
+        "POST /api/config/keys"
+      ],
+      "route_count": 13,
+      "backend_modules": [
+        "db_store.py",
+        "heritage.py"
+      ],
+      "frontend_path": "static/index.html",
+      "frontend_bytes": 14156,
+      "dbs": [
+        {
+          "path": "data/old_street_story.db",
+          "size_bytes": 696320,
+          "tables": {
+            "audit_events": 17,
+            "file_assets": 54,
+            "guide_chats": 519,
+            "story_scripts": 165,
+            "street_stops": 10
+          },
+          "table_count": 5,
+          "row_count": 765,
+          "error": null
+        }
+      ],
+      "total_tables": 5,
+      "total_rows": 765,
+      "readme": {
+        "exists": true,
+        "has_model_provenance": true,
+        "has_license_provenance": true,
+        "provenance_ok": true,
+        "has_codex_matrix": true,
+        "size_bytes": 7387
+      },
+      "start_bat": true,
+      "start_sh": true,
+      "env_example": true,
+      "requirements_txt": true,
+      "logs_dir": true,
+      "log_files": [
+        "local_run.log"
+      ],
+      "test_acceptance": true,
+      "secret_hits": [],
+      "t01_banned_hits": [],
+      "t01_cdn_hits": [],
+      "checks": {
+        "backend_app_py": true,
+        "frontend_index_html": true,
+        "sqlite_db_nonzero": true,
+        "readme_provenance": true,
+        "readme_codex_matrix": true,
+        "start_scripts": true,
+        "env_example": true,
+        "requirements_txt": true,
+        "logs_dir": true,
+        "test_acceptance": true,
+        "zero_leaked_keys": true,
+        "zero_t01_banned_words": true,
+        "zero_t01_external_cdns": true
+      },
+      "missing_items": [],
+      "static_full_pass": true,
+      "live_health": {
+        "url": "http://150.40.181.51:8023/api/health",
+        "ok": true,
+        "status": 200,
+        "latency_ms": 2644,
+        "attempt": 1,
+        "body_snippet": "{\"status\":\"ok\",\"buildings\":10,\"sources\":23,\"model\":\"qwen-plus\",\"llm_client_loaded\":true,\"local_only_backoff\":false}",
+        "json": {
+          "status": "ok",
+          "buildings": 10,
+          "sources": 23,
+          "model": "qwen-plus",
+          "llm_client_loaded": true,
+          "local_only_backoff": false
+        },
+        "error": null
+      }
+    },
+    {
+      "dir": "order_24_event_plan",
+      "orders": [
+        "#24"
+      ],
+      "order_label": "#24",
+      "port": 8024,
+      "track": "T04 墨以文化",
+      "is_t01": false,
+      "title": "文化活动策划和报名助手",
+      "app_syntax_ok": true,
+      "app_syntax_err": null,
+      "routes": [
+        "GET /api/health",
+        "GET /",
+        "GET /street.png",
+        "GET /roster.js",
+        "GET /style.css",
+        "GET /api/events",
+        "POST /api/events",
+        "GET /signup/{event_id}",
+        "GET /register/{event_id}",
+        "GET /api/config/keys",
+        "POST /api/config/keys"
+      ],
+      "route_count": 11,
+      "backend_modules": [
+        "art.py",
+        "content.py",
+        "poster_engine.py"
+      ],
+      "frontend_path": "static/index.html",
+      "frontend_bytes": 37591,
+      "dbs": [
+        {
+          "path": "event_assistant.db",
+          "size_bytes": 126976,
+          "tables": {
+            "audit_events": 1,
+            "events": 4,
+            "file_assets": 18,
+            "privacy_audit_logs": 0,
+            "registrations": 15,
+            "reminder_logs": 40,
+            "reminders": 8
+          },
+          "table_count": 7,
+          "row_count": 86,
+          "error": null
+        }
+      ],
+      "total_tables": 7,
+      "total_rows": 86,
+      "readme": {
+        "exists": true,
+        "has_model_provenance": true,
+        "has_license_provenance": true,
+        "provenance_ok": true,
+        "has_codex_matrix": true,
+        "size_bytes": 7401
+      },
+      "start_bat": true,
+      "start_sh": true,
+      "env_example": true,
+      "requirements_txt": true,
+      "logs_dir": true,
+      "log_files": [
+        "local_run.log"
+      ],
+      "test_acceptance": true,
+      "secret_hits": [],
+      "t01_banned_hits": [],
+      "t01_cdn_hits": [],
+      "checks": {
+        "backend_app_py": true,
+        "frontend_index_html": true,
+        "sqlite_db_nonzero": true,
+        "readme_provenance": true,
+        "readme_codex_matrix": true,
+        "start_scripts": true,
+        "env_example": true,
+        "requirements_txt": true,
+        "logs_dir": true,
+        "test_acceptance": true,
+        "zero_leaked_keys": true,
+        "zero_t01_banned_words": true,
+        "zero_t01_external_cdns": true
+      },
+      "missing_items": [],
+      "static_full_pass": true,
+      "live_health": {
+        "url": "http://150.40.181.51:8024/api/health",
+        "ok": true,
+        "status": 200,
+        "latency_ms": 2918,
+        "attempt": 1,
+        "body_snippet": "{\"status\":\"ok\",\"service\":\"order_24_event_plan\",\"port\":8024}",
+        "json": {
+          "status": "ok",
+          "service": "order_24_event_plan",
+          "port": 8024
+        },
+        "error": null
+      }
+    },
+    {
+      "dir": "order_25_aigc_mark",
+      "orders": [
+        "#25"
+      ],
+      "order_label": "#25",
+      "port": 8025,
+      "track": "T04 墨以文化",
+      "is_t01": false,
+      "title": "AIGC 作品标识和版权自查工具",
+      "app_syntax_ok": true,
+      "app_syntax_err": null,
+      "routes": [
+        "GET /",
+        "GET /api/samples",
+        "GET /api/samples/{filename}",
+        "GET /api/health",
+        "GET /api/corpus",
+        "GET /api/corpus/image/{filename}",
+        "POST /api/similarity/check",
+        "POST /api/similarity/demo/{sample_id}",
+        "POST /api/similarity/web-audit",
+        "POST /api/detect/single",
+        "POST /api/detect/batch",
+        "POST /api/detect/sample-batch",
+        "POST /api/detect/advice",
+        "POST /api/metadata/read",
+        "POST /api/metadata/write",
+        "GET /api/registry",
+        "POST /api/registry",
+        "PUT /api/registry/{item_id}",
+        "GET /api/registry/export/{kind}",
+        "GET /api/config/keys",
+        "POST /api/config/keys"
+      ],
+      "route_count": 21,
+      "backend_modules": [
+        "check_workbench.py",
+        "detector.py",
+        "forensics_engine.py",
+        "metadata_io.py",
+        "registry_db.py",
+        "similarity_engine.py",
+        "web_audit.py"
+      ],
+      "frontend_path": "static/index.html",
+      "frontend_bytes": 19765,
+      "dbs": [
+        {
+          "path": "data/registry.db",
+          "size_bytes": 77824,
+          "tables": {
+            "audit_events": 29,
+            "file_assets": 93,
+            "works": 7
+          },
+          "table_count": 3,
+          "row_count": 129,
+          "error": null
+        }
+      ],
+      "total_tables": 3,
+      "total_rows": 129,
+      "readme": {
+        "exists": true,
+        "has_model_provenance": true,
+        "has_license_provenance": true,
+        "provenance_ok": true,
+        "has_codex_matrix": true,
+        "size_bytes": 7397
+      },
+      "start_bat": true,
+      "start_sh": true,
+      "env_example": true,
+      "requirements_txt": true,
+      "logs_dir": true,
+      "log_files": [
+        "local_run.log"
+      ],
+      "test_acceptance": true,
+      "secret_hits": [],
+      "t01_banned_hits": [],
+      "t01_cdn_hits": [],
+      "checks": {
+        "backend_app_py": true,
+        "frontend_index_html": true,
+        "sqlite_db_nonzero": true,
+        "readme_provenance": true,
+        "readme_codex_matrix": true,
+        "start_scripts": true,
+        "env_example": true,
+        "requirements_txt": true,
+        "logs_dir": true,
+        "test_acceptance": true,
+        "zero_leaked_keys": true,
+        "zero_t01_banned_words": true,
+        "zero_t01_external_cdns": true
+      },
+      "missing_items": [],
+      "static_full_pass": true,
+      "live_health": {
+        "url": "http://150.40.181.51:8025/api/health",
+        "ok": true,
+        "status": 200,
+        "latency_ms": 2262,
+        "attempt": 1,
+        "body_snippet": "{\"status\":\"ok\",\"service\":\"aigc-mark-compliance\",\"port\":8025}",
+        "json": {
+          "status": "ok",
+          "service": "aigc-mark-compliance",
+          "port": 8025
+        },
+        "error": null
+      }
+    },
+    {
+      "dir": "order_26_event_3d",
+      "orders": [
+        "#26"
+      ],
+      "order_label": "#26",
+      "port": 8026,
+      "track": "T05 蜂鸟创意",
+      "is_t01": false,
+      "title": "活动布置方案智能体（3D渲染）",
+      "app_syntax_ok": true,
+      "app_syntax_err": null,
+      "routes": [
+        "GET /",
+        "POST /api/parse-brief",
+        "GET /api/health",
+        "GET /api/presets",
+        "GET /api/presets/{preset_id}",
+        "GET /api/price-catalog",
+        "PUT /api/price-catalog",
+        "POST /api/price-catalog/reset",
+        "POST /api/upload-photo",
+        "GET /api/progress/{token}",
+        "POST /api/generate",
+        "POST /api/agent/chat",
+        "GET /api/plans/{plan_id}/site_photos/{filename}",
+        "GET /api/plans/{plan_id}/proposal.pdf",
+        "GET /api/plans/{plan_id}/handoff/quote",
+        "GET /api/plans/{plan_id}/handoff/print-spec",
+        "GET /api/plans/{plan_id}/download/{artifact}",
+        "GET /api/blender/status",
+        "POST /api/plans/{plan_id}/layout",
+        "POST /api/plans/{plan_id}/cad-layout",
+        "POST /api/blender/render",
+        "POST /api/import-materials",
+        "GET /api/db/summary",
+        "GET /api/config/keys",
+        "POST /api/config/keys"
+      ],
+      "route_count": 25,
+      "backend_modules": [
+        "blender_scene_builder.py",
+        "brief_parser.py",
+        "browser_3d.py",
+        "browser_survey.py",
+        "browser_tmp.py",
+        "build_survey.py",
+        "data/legacy_20261218/01_bagong_house_opening/blender_scene.py",
+        "data/legacy_20261218/02_lihuangpi_coffee_market/blender_scene.py",
+        "data/plans/0c10bd9e1dd24e9ea8b50782d0ef9f56/blender_scene.py",
+        "data/plans/0d25dccd41394ffc9cd454e57623e62e/blender_scene.py",
+        "data/plans/12a8da582b9a49769116ef781a3fab82/blender_scene.py",
+        "data/plans/19749f45ffff45beb00df11b653bb1ac/blender_scene.py",
+        "data/plans/1f9c597a23e74cafba481c02890ca1cf/blender_scene.py",
+        "data/plans/2100c3832f1745cf9ec83089a31d829b/blender_scene.py",
+        "data/plans/2976b0ac586442a786217fb56b4d4b62/blender_scene.py",
+        "data/plans/35b9a5e936c9429ab6f5ad2a4a60e0ec/blender_scene.py",
+        "data/plans/3d04005b4406414fb6754f142fc0437b/blender_scene.py",
+        "data/plans/455b09602fb441dd9f09247b44d89a51/blender_scene.py",
+        "data/plans/518bc567dfeb4ed6b77f4fe85ad6fa88/blender_scene.py",
+        "data/plans/5db90368fe9e4558ae0759a4b04c26d1/blender_scene.py",
+        "data/plans/653316c01cd7412bbdcde00feb7b6b60/blender_scene.py",
+        "data/plans/76517e0711c14a748e04051e3a732de2/blender_scene.py",
+        "data/plans/7d3e6a05e4464e5f9386b97d92856de5/blender_scene.py",
+        "data/plans/8026a7f4093a4aba99af4ba3ffd36998/blender_scene.py",
+        "data/plans/843172e9aeef497bb2e2fc995702e646/blender_scene.py",
+        "data/plans/871915994e584cd980511dbd6bddd43b/blender_scene.py",
+        "data/plans/97d7302a22df4dd3acfa3040c1f05da0/blender_scene.py",
+        "data/plans/97e7fc4a4c91438ba26882cba99d8662/blender_scene.py",
+        "data/plans/c0bead76ce354bb2a8ded3b202857ebb/blender_scene.py",
+        "data/plans/d8f016ce91ac4a6eb519acb87f58836e/blender_scene.py",
+        "data/plans/d9a4828755eb4b14baad31216ce8db00/blender_scene.py",
+        "data/plans/e79d633558cc4957afaa726c18e4155d/blender_scene.py",
+        "db.py",
+        "engine.py",
+        "proposal_pdf.py",
+        "render_textured_blender.py",
+        "renderer.py",
+        "sample_deliverables/01_summit_hall/blender_scene.py",
+        "sample_deliverables/02_plaza_market/blender_scene.py",
+        "visuals.py"
+      ],
+      "frontend_path": "static/index.html",
+      "frontend_bytes": 45470,
+      "dbs": [
+        {
+          "path": "data/event_3d.db",
+          "size_bytes": 1921024,
+          "tables": {
+            "audit_events": 13,
+            "event_plans": 29,
+            "file_assets": 641,
+            "material_imports": 136,
+            "scene_layouts": 29
+          },
+          "table_count": 5,
+          "row_count": 848,
+          "error": null
+        }
+      ],
+      "total_tables": 5,
+      "total_rows": 848,
+      "readme": {
+        "exists": true,
+        "has_model_provenance": true,
+        "has_license_provenance": true,
+        "provenance_ok": true,
+        "has_codex_matrix": true,
+        "size_bytes": 7526
+      },
+      "start_bat": true,
+      "start_sh": true,
+      "env_example": true,
+      "requirements_txt": true,
+      "logs_dir": true,
+      "log_files": [
+        "local_run.log"
+      ],
+      "test_acceptance": true,
+      "secret_hits": [],
+      "t01_banned_hits": [],
+      "t01_cdn_hits": [],
+      "checks": {
+        "backend_app_py": true,
+        "frontend_index_html": true,
+        "sqlite_db_nonzero": true,
+        "readme_provenance": true,
+        "readme_codex_matrix": true,
+        "start_scripts": true,
+        "env_example": true,
+        "requirements_txt": true,
+        "logs_dir": true,
+        "test_acceptance": true,
+        "zero_leaked_keys": true,
+        "zero_t01_banned_words": true,
+        "zero_t01_external_cdns": true
+      },
+      "missing_items": [],
+      "static_full_pass": true,
+      "live_health": {
+        "url": "http://150.40.181.51:8026/api/health",
+        "ok": true,
+        "status": 200,
+        "latency_ms": 2316,
+        "attempt": 1,
+        "body_snippet": "{\"status\":\"ok\",\"service\":\"order_26_event_3d\",\"port\":8026}",
+        "json": {
+          "status": "ok",
+          "service": "order_26_event_3d",
+          "port": 8026
+        },
+        "error": null
+      }
+    },
+    {
+      "dir": "order_27_quote",
+      "orders": [
+        "#27"
+      ],
+      "order_label": "#27",
+      "port": 8027,
+      "track": "T05 蜂鸟创意",
+      "is_t01": false,
+      "title": "物料清单和报价自动核算",
+      "app_syntax_ok": true,
+      "app_syntax_err": null,
+      "routes": [
+        "GET /",
+        "GET /api/health",
+        "GET /api/sample/{name}",
+        "POST /api/audit",
+        "POST /api/autofix",
+        "POST /api/inject-errors",
+        "POST /api/upload/{kind}",
+        "POST /api/export/review",
+        "POST /api/export/excel",
+        "POST /api/link-design",
+        "GET /api/db/summary",
+        "POST /api/ai-review",
+        "GET /api/config/keys",
+        "POST /api/config/keys"
+      ],
+      "route_count": 14,
+      "backend_modules": [
+        "db.py",
+        "excel_io.py",
+        "launch.py",
+        "quote_engine.py"
+      ],
+      "frontend_path": "static/index.html",
+      "frontend_bytes": 118255,
+      "dbs": [
+        {
+          "path": "data/quote.db",
+          "size_bytes": 249856,
+          "tables": {
+            "audit_events": 118,
+            "file_assets": 22,
+            "price_catalog": 16,
+            "quote_items": 172,
+            "quote_orders": 22
+          },
+          "table_count": 5,
+          "row_count": 350,
+          "error": null
+        }
+      ],
+      "total_tables": 5,
+      "total_rows": 350,
+      "readme": {
+        "exists": true,
+        "has_model_provenance": true,
+        "has_license_provenance": true,
+        "provenance_ok": true,
+        "has_codex_matrix": true,
+        "size_bytes": 7386
+      },
+      "start_bat": true,
+      "start_sh": true,
+      "env_example": true,
+      "requirements_txt": true,
+      "logs_dir": true,
+      "log_files": [
+        "local_run.log"
+      ],
+      "test_acceptance": true,
+      "secret_hits": [],
+      "t01_banned_hits": [],
+      "t01_cdn_hits": [],
+      "checks": {
+        "backend_app_py": true,
+        "frontend_index_html": true,
+        "sqlite_db_nonzero": true,
+        "readme_provenance": true,
+        "readme_codex_matrix": true,
+        "start_scripts": true,
+        "env_example": true,
+        "requirements_txt": true,
+        "logs_dir": true,
+        "test_acceptance": true,
+        "zero_leaked_keys": true,
+        "zero_t01_banned_words": true,
+        "zero_t01_external_cdns": true
+      },
+      "missing_items": [],
+      "static_full_pass": true,
+      "live_health": {
+        "url": "http://150.40.181.51:8027/api/health",
+        "ok": true,
+        "status": 200,
+        "latency_ms": 2114,
+        "attempt": 1,
+        "body_snippet": "{\"status\":\"ok\",\"service\":\"order_27_quote\",\"port\":8027,\"privacy_mode\":\"local_offline_only\"}",
+        "json": {
+          "status": "ok",
+          "service": "order_27_quote",
+          "port": 8027,
+          "privacy_mode": "local_offline_only"
+        },
+        "error": null
+      }
+    },
+    {
+      "dir": "order_28_site_checkin",
+      "orders": [
+        "#28"
+      ],
+      "order_label": "#28",
+      "port": 8028,
+      "track": "T05 蜂鸟创意",
+      "is_t01": false,
+      "title": "施工进度和现场验收打卡",
+      "app_syntax_ok": true,
+      "app_syntax_err": null,
+      "routes": [
+        "GET /",
+        "GET /api/health",
+        "GET /api/progress",
+        "GET /api/history",
+        "GET /api/photos/{record_id}",
+        "POST /api/checkin",
+        "GET /api/report",
+        "GET /api/export/{fmt}",
+        "GET /api/config/keys",
+        "POST /api/config/keys"
+      ],
+      "route_count": 10,
+      "backend_modules": [
+        "vision.py"
+      ],
+      "frontend_path": "static/index.html",
+      "frontend_bytes": 7351,
+      "dbs": [
+        {
+          "path": "data/checkins.sqlite3",
+          "size_bytes": 3719168,
+          "tables": {
+            "migrations": 1,
+            "records": 10
+          },
+          "table_count": 2,
+          "row_count": 11,
+          "error": null
+        }
+      ],
+      "total_tables": 2,
+      "total_rows": 11,
+      "readme": {
+        "exists": true,
+        "has_model_provenance": true,
+        "has_license_provenance": true,
+        "provenance_ok": true,
+        "has_codex_matrix": true,
+        "size_bytes": 7239
+      },
+      "start_bat": true,
+      "start_sh": true,
+      "env_example": true,
+      "requirements_txt": true,
+      "logs_dir": true,
+      "log_files": [
+        "local_run.log"
+      ],
+      "test_acceptance": true,
+      "secret_hits": [],
+      "t01_banned_hits": [],
+      "t01_cdn_hits": [],
+      "checks": {
+        "backend_app_py": true,
+        "frontend_index_html": true,
+        "sqlite_db_nonzero": true,
+        "readme_provenance": true,
+        "readme_codex_matrix": true,
+        "start_scripts": true,
+        "env_example": true,
+        "requirements_txt": true,
+        "logs_dir": true,
+        "test_acceptance": true,
+        "zero_leaked_keys": true,
+        "zero_t01_banned_words": true,
+        "zero_t01_external_cdns": true
+      },
+      "missing_items": [],
+      "static_full_pass": true,
+      "live_health": {
+        "url": "http://150.40.181.51:8028/api/health",
+        "ok": true,
+        "status": 200,
+        "latency_ms": 1924,
+        "attempt": 1,
+        "body_snippet": "{\"status\":\"ok\",\"order\":28,\"points\":10}",
+        "json": {
+          "status": "ok",
+          "order": 28,
+          "points": 10
+        },
+        "error": null
+      }
+    },
+    {
+      "dir": "order_29_print",
+      "orders": [
+        "#29"
+      ],
+      "order_label": "#29",
+      "port": 8029,
+      "track": "T05 蜂鸟创意",
+      "is_t01": false,
+      "title": "设计稿一键出印刷文件",
+      "app_syntax_ok": true,
+      "app_syntax_err": null,
+      "routes": [
+        "GET /",
+        "GET /api/health",
+        "GET /api/samples",
+        "GET /api/samples/preview/{filename}",
+        "GET /api/samples/download/{filename}",
+        "GET /api/samples/download-zip",
+        "GET /api/template/csv",
+        "GET /api/template/xlsx",
+        "POST /api/parse-spec-sheet",
+        "POST /api/parse-table",
+        "POST /api/generate-single",
+        "POST /api/generate-single-ai",
+        "GET /api/jobs/{job_id}/preview/{filename}",
+        "POST /api/generate-batch",
+        "POST /api/demo-low-dpi",
+        "GET /api/db/summary",
+        "GET /api/jobs/{job_id}/download/{filename}",
+        "GET /api/jobs/{job_id}/download-zip",
+        "GET /api/config/keys",
+        "POST /api/config/keys"
+      ],
+      "route_count": 20,
+      "backend_modules": [
+        "batch_ai.py",
+        "db.py",
+        "print_engine.py",
+        "table_io.py"
+      ],
+      "frontend_path": "static/index.html",
+      "frontend_bytes": 57046,
+      "dbs": [
+        {
+          "path": "data/print_jobs.db",
+          "size_bytes": 229376,
+          "tables": {
+            "audit_events": 11,
+            "file_assets": 187,
+            "material_batches": 13,
+            "print_jobs": 97
+          },
+          "table_count": 4,
+          "row_count": 308,
+          "error": null
+        }
+      ],
+      "total_tables": 4,
+      "total_rows": 308,
+      "readme": {
+        "exists": true,
+        "has_model_provenance": true,
+        "has_license_provenance": true,
+        "provenance_ok": true,
+        "has_codex_matrix": true,
+        "size_bytes": 7397
+      },
+      "start_bat": true,
+      "start_sh": true,
+      "env_example": true,
+      "requirements_txt": true,
+      "logs_dir": true,
+      "log_files": [
+        "local_run.log"
+      ],
+      "test_acceptance": true,
+      "secret_hits": [],
+      "t01_banned_hits": [],
+      "t01_cdn_hits": [],
+      "checks": {
+        "backend_app_py": true,
+        "frontend_index_html": true,
+        "sqlite_db_nonzero": true,
+        "readme_provenance": true,
+        "readme_codex_matrix": true,
+        "start_scripts": true,
+        "env_example": true,
+        "requirements_txt": true,
+        "logs_dir": true,
+        "test_acceptance": true,
+        "zero_leaked_keys": true,
+        "zero_t01_banned_words": true,
+        "zero_t01_external_cdns": true
+      },
+      "missing_items": [],
+      "static_full_pass": true,
+      "live_health": {
+        "url": "http://150.40.181.51:8029/api/health",
+        "ok": true,
+        "status": 200,
+        "latency_ms": 1023,
+        "attempt": 1,
+        "body_snippet": "{\"status\":\"ok\",\"service\":\"order_29_print\",\"brand\":\"T05 蜂鸟创意\",\"port\":8029,\"local_only\":true,\"external_upload\":false,\"samples_count\":10}",
+        "json": {
+          "status": "ok",
+          "service": "order_29_print",
+          "brand": "T05 蜂鸟创意",
+          "port": 8029,
+          "local_only": true,
+          "external_upload": false,
+          "samples_count": 10
+        },
+        "error": null
+      }
+    },
+    {
+      "dir": "order_30_opc_shop",
+      "orders": [
+        "#30"
+      ],
+      "order_label": "#30",
+      "port": 8030,
+      "track": "T06 数命SPU",
+      "is_t01": false,
+      "title": "OPC 市集摊主一句话开店",
+      "app_syntax_ok": true,
+      "app_syntax_err": null,
+      "routes": [
+        "GET /",
+        "GET /api/health",
+        "GET /api/shops",
+        "GET /shop/{sid}",
+        "GET /api/shops/{sid}",
+        "GET /api/shops/{sid}/qrcode",
+        "POST /api/shops/generate",
+        "PUT /api/shops/{sid}",
+        "POST /api/shops/{sid}/orders",
+        "GET /api/shops/{sid}/orders",
+        "GET /api/orders",
+        "POST /api/shops/{sid}/chat",
+        "GET /api/config/keys",
+        "POST /api/config/keys"
+      ],
+      "route_count": 14,
+      "backend_modules": [
+        "compliance.py"
+      ],
+      "frontend_path": "static/index.html",
+      "frontend_bytes": 9038,
+      "dbs": [
+        {
+          "path": "data/opc_shop.db",
+          "size_bytes": 102400,
+          "tables": {
+            "audit_events": 3,
+            "file_assets": 18,
+            "orders": 3,
+            "products": 20,
+            "shops": 8
+          },
+          "table_count": 5,
+          "row_count": 52,
+          "error": null
+        }
+      ],
+      "total_tables": 5,
+      "total_rows": 52,
+      "readme": {
+        "exists": true,
+        "has_model_provenance": true,
+        "has_license_provenance": true,
+        "provenance_ok": true,
+        "has_codex_matrix": true,
+        "size_bytes": 7329
+      },
+      "start_bat": true,
+      "start_sh": true,
+      "env_example": true,
+      "requirements_txt": true,
+      "logs_dir": true,
+      "log_files": [
+        "local_run.log"
+      ],
+      "test_acceptance": true,
+      "secret_hits": [],
+      "t01_banned_hits": [],
+      "t01_cdn_hits": [],
+      "checks": {
+        "backend_app_py": true,
+        "frontend_index_html": true,
+        "sqlite_db_nonzero": true,
+        "readme_provenance": true,
+        "readme_codex_matrix": true,
+        "start_scripts": true,
+        "env_example": true,
+        "requirements_txt": true,
+        "logs_dir": true,
+        "test_acceptance": true,
+        "zero_leaked_keys": true,
+        "zero_t01_banned_words": true,
+        "zero_t01_external_cdns": true
+      },
+      "missing_items": [],
+      "static_full_pass": true,
+      "live_health": {
+        "url": "http://150.40.181.51:8030/api/health",
+        "ok": true,
+        "status": 200,
+        "latency_ms": 1191,
+        "attempt": 1,
+        "body_snippet": "{\"status\":\"ok\",\"service\":\"opc-shop\",\"shop_count\":6,\"llm_model\":\"qwen-plus\",\"lan_base_url\":\"http://172.31.7.100:8030\"}",
+        "json": {
+          "status": "ok",
+          "service": "opc-shop",
+          "shop_count": 6,
+          "llm_model": "qwen-plus",
+          "lan_base_url": "http://172.31.7.100:8030"
+        },
+        "error": null
+      }
+    },
+    {
+      "dir": "order_31_ai_diag",
+      "orders": [
+        "#31"
+      ],
+      "order_label": "#31",
+      "port": 8031,
+      "track": "T06 数命SPU",
+      "is_t01": false,
+      "title": "企业 AI 转型快速诊断",
+      "app_syntax_ok": true,
+      "app_syntax_err": null,
+      "routes": [
+        "GET /",
+        "GET /api/health",
+        "POST /api/company/research",
+        "POST /mcp",
+        "POST /api/compliance/check",
+        "GET /api/diagnoses",
+        "GET /api/samples",
+        "POST /api/interview",
+        "GET /api/report/{report_id}",
+        "GET /api/report/{report_id}/download/{fmt}",
+        "GET /api/config/keys",
+        "POST /api/config/keys"
+      ],
+      "route_count": 12,
+      "backend_modules": [
+        "company_mcp_engine.py",
+        "compliance.py",
+        "diag_engine.py",
+        "report_exporter.py"
+      ],
+      "frontend_path": "static/index.html",
+      "frontend_bytes": 37624,
+      "dbs": [
+        {
+          "path": "data/ai_diag.db",
+          "size_bytes": 184320,
+          "tables": {
+            "action_plans": 18,
+            "audit_events": 20,
+            "diagnoses": 6,
+            "file_assets": 26
+          },
+          "table_count": 4,
+          "row_count": 70,
+          "error": null
+        }
+      ],
+      "total_tables": 4,
+      "total_rows": 70,
+      "readme": {
+        "exists": true,
+        "has_model_provenance": true,
+        "has_license_provenance": true,
+        "provenance_ok": true,
+        "has_codex_matrix": true,
+        "size_bytes": 7389
+      },
+      "start_bat": true,
+      "start_sh": true,
+      "env_example": true,
+      "requirements_txt": true,
+      "logs_dir": true,
+      "log_files": [
+        "local_run.log"
+      ],
+      "test_acceptance": true,
+      "secret_hits": [],
+      "t01_banned_hits": [],
+      "t01_cdn_hits": [],
+      "checks": {
+        "backend_app_py": true,
+        "frontend_index_html": true,
+        "sqlite_db_nonzero": true,
+        "readme_provenance": true,
+        "readme_codex_matrix": true,
+        "start_scripts": true,
+        "env_example": true,
+        "requirements_txt": true,
+        "logs_dir": true,
+        "test_acceptance": true,
+        "zero_leaked_keys": true,
+        "zero_t01_banned_words": true,
+        "zero_t01_external_cdns": true
+      },
+      "missing_items": [],
+      "static_full_pass": true,
+      "live_health": {
+        "url": "http://150.40.181.51:8031/api/health",
+        "ok": true,
+        "status": 200,
+        "latency_ms": 1052,
+        "attempt": 1,
+        "body_snippet": "{\"status\":\"ok\",\"service\":\"order_31_ai_diag\",\"port\":8031}",
+        "json": {
+          "status": "ok",
+          "service": "order_31_ai_diag",
+          "port": 8031
+        },
+        "error": null
+      }
+    },
+    {
+      "dir": "order_32_bagong",
+      "orders": [
+        "#32"
+      ],
+      "order_label": "#32",
+      "port": 8032,
+      "track": "T06 数命SPU",
+      "is_t01": false,
+      "title": "巴公房子中英文住客助手",
+      "app_syntax_ok": true,
+      "app_syntax_err": null,
+      "routes": [
+        "GET /",
+        "POST /api/concierge/tts",
+        "POST /api/tts",
+        "GET /api/health",
+        "GET /api/kb",
+        "GET /api/quick-questions",
+        "POST /api/chat",
+        "POST /api/handoff",
+        "GET /api/handoff",
+        "GET /api/handoff/{ticket_id}",
+        "GET /api/config/keys",
+        "POST /api/config/keys"
+      ],
+      "route_count": 12,
+      "backend_modules": [],
+      "frontend_path": "static/index.html",
+      "frontend_bytes": 9318,
+      "dbs": [
+        {
+          "path": "data/bagong.db",
+          "size_bytes": 274432,
+          "tables": {
+            "audit_events": 118,
+            "chat_logs": 510,
+            "concierge_tickets": 5,
+            "file_assets": 61
+          },
+          "table_count": 4,
+          "row_count": 694,
+          "error": null
+        }
+      ],
+      "total_tables": 4,
+      "total_rows": 694,
+      "readme": {
+        "exists": true,
+        "has_model_provenance": true,
+        "has_license_provenance": true,
+        "provenance_ok": true,
+        "has_codex_matrix": true,
+        "size_bytes": 7275
+      },
+      "start_bat": true,
+      "start_sh": true,
+      "env_example": true,
+      "requirements_txt": true,
+      "logs_dir": true,
+      "log_files": [
+        "local_run.log"
+      ],
+      "test_acceptance": true,
+      "secret_hits": [],
+      "t01_banned_hits": [],
+      "t01_cdn_hits": [],
+      "checks": {
+        "backend_app_py": true,
+        "frontend_index_html": true,
+        "sqlite_db_nonzero": true,
+        "readme_provenance": true,
+        "readme_codex_matrix": true,
+        "start_scripts": true,
+        "env_example": true,
+        "requirements_txt": true,
+        "logs_dir": true,
+        "test_acceptance": true,
+        "zero_leaked_keys": true,
+        "zero_t01_banned_words": true,
+        "zero_t01_external_cdns": true
+      },
+      "missing_items": [],
+      "static_full_pass": true,
+      "live_health": {
+        "url": "http://150.40.181.51:8032/api/health",
+        "ok": true,
+        "status": 200,
+        "latency_ms": 4607,
+        "attempt": 1,
+        "body_snippet": "{\"status\":\"ok\",\"port\":8032,\"kb_count\":26,\"llm_model\":\"qwen-plus\",\"privacy_redline\":\"enabled\"}",
+        "json": {
+          "status": "ok",
+          "port": 8032,
+          "kb_count": 26,
+          "llm_model": "qwen-plus",
+          "privacy_redline": "enabled"
+        },
+        "error": null
+      }
+    },
+    {
+      "dir": "order_33_capsule",
+      "orders": [
+        "#33"
+      ],
+      "order_label": "#33",
+      "port": 8033,
+      "track": "T06 数命SPU",
+      "is_t01": false,
+      "title": "Mark 印时间胶囊",
+      "app_syntax_ok": true,
+      "app_syntax_err": null,
+      "routes": [
+        "POST /api/media/tts",
+        "GET /api/health",
+        "GET /",
+        "GET /nfc/{capsule_id}",
+        "GET /api/themes",
+        "POST /api/drafts/start",
+        "POST /api/drafts/{draft_id}/chat",
+        "POST /api/drafts/{draft_id}/organize",
+        "PUT /api/drafts/{draft_id}/letter",
+        "GET /api/drafts/{draft_id}/preview.png",
+        "POST /api/capsules/seal",
+        "POST /api/capsules/{capsule_id}/unlock",
+        "GET /api/capsules/{capsule_id}",
+        "GET /api/capsules/{capsule_id}/memorial.png",
+        "GET /api/capsules/{capsule_id}/qr.png",
+        "GET /api/capsules/{capsule_id}/nfc",
+        "POST /api/capsules/{capsule_id}/visibility",
+        "GET /api/public/capsules",
+        "GET /api/config/keys",
+        "POST /api/config/keys"
+      ],
+      "route_count": 20,
+      "backend_modules": [
+        "capsule_engine.py"
+      ],
+      "frontend_path": "static/index.html",
+      "frontend_bytes": 46119,
+      "dbs": [
+        {
+          "path": "data/capsules.db",
+          "size_bytes": 12288,
+          "tables": {
+            "capsules": 1
+          },
+          "table_count": 1,
+          "row_count": 1,
+          "error": null
+        }
+      ],
+      "total_tables": 1,
+      "total_rows": 1,
+      "readme": {
+        "exists": true,
+        "has_model_provenance": true,
+        "has_license_provenance": true,
+        "provenance_ok": true,
+        "has_codex_matrix": true,
+        "size_bytes": 7286
+      },
+      "start_bat": true,
+      "start_sh": true,
+      "env_example": true,
+      "requirements_txt": true,
+      "logs_dir": true,
+      "log_files": [
+        "local_run.log"
+      ],
+      "test_acceptance": true,
+      "secret_hits": [],
+      "t01_banned_hits": [],
+      "t01_cdn_hits": [],
+      "checks": {
+        "backend_app_py": true,
+        "frontend_index_html": true,
+        "sqlite_db_nonzero": true,
+        "readme_provenance": true,
+        "readme_codex_matrix": true,
+        "start_scripts": true,
+        "env_example": true,
+        "requirements_txt": true,
+        "logs_dir": true,
+        "test_acceptance": true,
+        "zero_leaked_keys": true,
+        "zero_t01_banned_words": true,
+        "zero_t01_external_cdns": true
+      },
+      "missing_items": [],
+      "static_full_pass": true,
+      "live_health": {
+        "url": "http://150.40.181.51:8033/api/health",
+        "ok": true,
+        "status": 200,
+        "latency_ms": 4626,
+        "attempt": 1,
+        "body_snippet": "{\"status\":\"ok\",\"service\":\"order_33_capsule\",\"title\":\"Mark 印时间胶囊：写给十年后的自己\",\"port\":8033,\"timestamp\":\"2026-12-19T18:21:11+08:00\"}",
+        "json": {
+          "status": "ok",
+          "service": "order_33_capsule",
+          "title": "Mark 印时间胶囊：写给十年后的自己",
+          "port": 8033,
+          "timestamp": "2026-12-19T18:21:11+08:00"
+        },
+        "error": null
+      }
+    },
+    {
+      "dir": "order_34_cafe_shift",
+      "orders": [
+        "#34"
+      ],
+      "order_label": "#34",
+      "port": 8034,
+      "track": "T06 数命SPU",
+      "is_t01": false,
+      "title": "助残机器人咖啡厅远程上岗排班",
+      "app_syntax_ok": true,
+      "app_syntax_err": null,
+      "routes": [
+        "GET /api/health",
+        "GET /",
+        "GET /api/bootstrap",
+        "GET /api/employees",
+        "GET /api/schedule",
+        "POST /api/schedule/generate",
+        "POST /api/schedule/adjust",
+        "POST /api/schedule/explain",
+        "POST /api/training/toggle",
+        "GET /api/attendance/status",
+        "POST /api/attendance/clock-in",
+        "POST /api/attendance/clock-out",
+        "GET /api/settlement/records",
+        "GET /api/settlement/export.csv",
+        "GET /api/dispatch/logs",
+        "POST /api/dispatch/logs",
+        "GET /api/config/keys",
+        "POST /api/config/keys"
+      ],
+      "route_count": 18,
+      "backend_modules": [],
+      "frontend_path": "static/index.html",
+      "frontend_bytes": 84767,
+      "dbs": [
+        {
+          "path": "data/cafe_shift.db",
+          "size_bytes": 114688,
+          "tables": {
+            "audit_events": 15,
+            "baristas": 20,
+            "dispatch_logs": 10,
+            "file_assets": 11,
+            "settlements": 2,
+            "shifts": 42
+          },
+          "table_count": 6,
+          "row_count": 100,
+          "error": null
+        }
+      ],
+      "total_tables": 6,
+      "total_rows": 100,
+      "readme": {
+        "exists": true,
+        "has_model_provenance": true,
+        "has_license_provenance": true,
+        "provenance_ok": true,
+        "has_codex_matrix": true,
+        "size_bytes": 7396
+      },
+      "start_bat": true,
+      "start_sh": true,
+      "env_example": true,
+      "requirements_txt": true,
+      "logs_dir": true,
+      "log_files": [
+        "local_run.log"
+      ],
+      "test_acceptance": true,
+      "secret_hits": [],
+      "t01_banned_hits": [],
+      "t01_cdn_hits": [],
+      "checks": {
+        "backend_app_py": true,
+        "frontend_index_html": true,
+        "sqlite_db_nonzero": true,
+        "readme_provenance": true,
+        "readme_codex_matrix": true,
+        "start_scripts": true,
+        "env_example": true,
+        "requirements_txt": true,
+        "logs_dir": true,
+        "test_acceptance": true,
+        "zero_leaked_keys": true,
+        "zero_t01_banned_words": true,
+        "zero_t01_external_cdns": true
+      },
+      "missing_items": [],
+      "static_full_pass": true,
+      "live_health": {
+        "url": "http://150.40.181.51:8034/api/health",
+        "ok": true,
+        "status": 200,
+        "latency_ms": 4818,
+        "attempt": 1,
+        "body_snippet": "{\"status\":\"ok\",\"service\":\"order_34_cafe_shift\",\"title\":\"助残机器人咖啡厅远程上岗排班系统\",\"port\":8034,\"employees_count\":20,\"llm_model\":\"qwen-plus\",\"timestamp\":\"2026-12-19T18:21",
+        "json": {
+          "status": "ok",
+          "service": "order_34_cafe_shift",
+          "title": "助残机器人咖啡厅远程上岗排班系统",
+          "port": 8034,
+          "employees_count": 20,
+          "llm_model": "qwen-plus",
+          "timestamp": "2026-12-19T18:21:11+08:00"
+        },
+        "error": null
+      }
+    }
+  ]
+}

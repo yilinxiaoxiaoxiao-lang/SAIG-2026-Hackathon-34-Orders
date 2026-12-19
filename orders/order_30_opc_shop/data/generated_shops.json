@@ -42,6 +42,8 @@
         "a": "请现场核对包装标注，并向摊主确认保存与使用方式。"
       }
     ],
+    "generation_mode": "llm",
+    "generation_ms": 6284,
     "compliance_report": {
       "passed": true,
       "rewritten_count": 2,
@@ -57,8 +59,138 @@
           "field": "摊主输入 1"
         }
       ]
+    }
+  },
+  {
+    "shop_id": "c2a9c0adcf39",
+    "name": "桂花米酒小铺",
+    "tagline": "我做手工桂花米酒和糯米糍，都是当天现做的小份装",
+    "category": "风味小食",
+    "booth_location": "黎黄陂路 B 区 08 号摊位",
+    "pickup_hours": "14:00-21:00",
+    "pickup_method": "现场自提",
+    "story": "我做手工桂花米酒和糯米糍，都是当天现做的小份装，桂花米酒 28 元一瓶 350ml，红糖糯米糍 15 元一盒 4 颗，在黎黄陂路 B 区 08 号摊位，每天 14:00-21:00 现场自提，微甜不腻",
+    "theme_color": "#914532",
+    "accent_color": "#F0DFBF",
+    "badge_text": "摊主自述",
+    "products": [
+      {
+        "id": "p1",
+        "name": "桂花米酒",
+        "price": 28.0,
+        "unit": "瓶",
+        "spec": "350ml",
+        "ingredients_or_material": "品名提及桂花、米酒，完整用料请向摊主确认",
+        "description": "桂花米酒 · 350ml，现场自提。",
+        "tags": [
+          "风味小食",
+          "现场自提"
+        ],
+        "stock_note": "余量请现场确认",
+        "icon_type": "bottle"
+      },
+      {
+        "id": "p2",
+        "name": "红糖糯米糍",
+        "price": 15.0,
+        "unit": "盒",
+        "spec": "4 颗",
+        "ingredients_or_material": "品名提及红糖、糯米，完整用料请向摊主确认",
+        "description": "红糖糯米糍 · 4 颗，现场自提。",
+        "tags": [
+          "风味小食",
+          "现场自提"
+        ],
+        "stock_note": "余量请现场确认",
+        "icon_type": "snack"
+      }
+    ],
+    "faq": [
+      {
+        "q": "在哪里取货？",
+        "a": "黎黄陂路 B 区 08 号摊位"
+      },
+      {
+        "q": "几点可以取？",
+        "a": "14:00-21:00 · 现场自提"
+      },
+      {
+        "q": "如何保存或使用？",
+        "a": "请现场核对包装标注，并向摊主确认保存与使用方式。"
+      }
+    ],
+    "compliance_report": {
+      "passed": true,
+      "rewritten_count": 0,
+      "hits": []
     },
-    "generation_mode": "llm",
-    "generation_ms": 6284
+    "generation_mode": "rule_fallback",
+    "generation_ms": 7895
+  },
+  {
+    "shop_id": "9f3571d66a6f",
+    "name": "桂花米酒小铺",
+    "tagline": "我做手工桂花米酒和糯米糍，都是当天现做的小份装",
+    "category": "风味小食",
+    "booth_location": "黎黄陂路 B 区 08 号摊位",
+    "pickup_hours": "14:00-21:00",
+    "pickup_method": "现场自提",
+    "story": "我做手工桂花米酒和糯米糍，都是当天现做的小份装，桂花米酒 28 元一瓶 350ml，红糖糯米糍 15 元一盒 4 颗，在黎黄陂路 B 区 08 号摊位，每天 14:00-21:00 现场自提，微甜不腻",
+    "theme_color": "#914532",
+    "accent_color": "#F0DFBF",
+    "badge_text": "摊主自述",
+    "products": [
+      {
+        "id": "p1",
+        "name": "桂花米酒",
+        "price": 28.0,
+        "unit": "瓶",
+        "spec": "350ml",
+        "ingredients_or_material": "品名提及桂花、米酒，完整用料请向摊主确认",
+        "description": "桂花米酒 · 350ml，现场自提。",
+        "tags": [
+          "风味小食",
+          "现场自提"
+        ],
+        "stock_note": "余量请现场确认",
+        "icon_type": "bottle"
+      },
+      {
+        "id": "p2",
+        "name": "红糖糯米糍",
+        "price": 15.0,
+        "unit": "盒",
+        "spec": "4 颗",
+        "ingredients_or_material": "品名提及红糖、糯米，完整用料请向摊主确认",
+        "description": "红糖糯米糍 · 4 颗，现场自提。",
+        "tags": [
+          "风味小食",
+          "现场自提"
+        ],
+        "stock_note": "余量请现场确认",
+        "icon_type": "snack"
+      }
+    ],
+    "faq": [
+      {
+        "q": "在哪里取货？",
+        "a": "黎黄陂路 B 区 08 号摊位"
+      },
+      {
+        "q": "几点可以取？",
+        "a": "14:00-21:00 · 现场自提"
+      },
+      {
+        "q": "如何保存或使用？",
+        "a": "请现场核对包装标注，并向摊主确认保存与使用方式。"
+      }
+    ],
+    "compliance_report": {
+      "passed": true,
+      "rewritten_count": 0,
+      "hits": []
+    },
+    "generation_mode": "rule_fallback",
+    "generation_ms": 11971
   }
 ]

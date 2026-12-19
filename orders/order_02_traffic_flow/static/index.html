@@ -608,7 +608,9 @@ action(async()=>{
     document.body.appendChild(dock);
     apply(mode);
 
-    // Probe /api/config/keys (present on T02-T06 & Portal; absent on 100% offline T01)
+    // Probe /api/config/keys (present on T02-T06 & Portal; skip on 100% offline T01 ports 8001-8010 to keep zero 404s)
+    const _curPort = Number(window.location.port || 0);
+    if (_curPort >= 8001 && _curPort <= 8010) return;
     fetch("/api/config/keys")
       .then((r) => (r.ok ? r.json() : null))
       .then((st) => {

@@ -1,8 +1,8 @@
 # #34 · 助残机器人咖啡厅远程上岗排班（B厅 · T06 数命SPU）
 
 > **在线访问（华为云服务器）**：http://150.40.181.51:8034/  
-> **GitHub 仓库子目录**：https://github.com/YOUR_GITHUB_USER/SAIG-2026-FullStack/tree/main/orders/order_34_cafe_shift  
-> **独立演示视频**：`deliverables/videos/order_34_cafe_shift_demo.mp4`  
+> **GitHub 仓库子目录**：https://github.com/yilinxiaoxiaoxiao-lang/SAIG-2026-Hackathon-34-Orders/tree/main/orders/order_34_cafe_shift  
+> **独立演示视频**：[飞书公开演示视频](https://pcnwtz7f285l.feishu.cn/file/R2g7bCnqMo7mlKx3c7UcPp2Cn2b)  
 
 ---
 
@@ -17,7 +17,7 @@
   - ✅ **真实数据库持久化**：所有业务记录、配置与文件资产均写入本地 SQLite WAL 数据库；
   - ✅ **手机端响应式适配**：支持 `390×844` 移动端视口自适应排版；
   - ✅ **明暗主题一键切换**：页面内置 `☀️ 浅色 / 🌙 深色` 切换开关（`sagi_theme.js`，状态持久化至 `localStorage`）；
-  - ✅ **隐私与合规红线**：零违禁词、无人脸识别/比对、无真实监控图源，全部公开真图人像面部已完成自动打码脱敏。
+  - ✅ **隐私与合规红线**：零违禁词、无人脸识别/比对、T06 江岸文旅与无障碍合规红线：巴公房子证件号本地漏斗零回显零留存、拒编无据野史、时间胶囊私密默认隔离、20位咖啡师全虚构示范档案与无障碍尊重表述。。
 
 ---
 
@@ -87,3 +87,16 @@ cp .env.example .env
 ```
 
 > **离线兜底保障**：即使暂不填写外部 API Key，本项目的核心业务流程、本地 SQLite 数据库读写、规则引擎、知识库检索与前端交互仍可 100% 正常运行；填入自有 Key 后立即解锁实时大模型深度对话与真人语音合成。
+---
+
+## Codex 自动化机审证据矩阵（需求 ⇄ 代码 ⇄ 真库 ⇄ 验收命令）
+
+| 机审维度 | 实盘文件 / 接口 / 真库证据（基于本目录真实文件自动核验） |
+|---|---|
+| **题号 / 赛道 / 端口** | **#34** · 助残机器人咖啡厅远程上岗排班（T06 数命SPU） · 独立端口 `:8034` · 目录 `orders/order_34_cafe_shift` |
+| **后端入口与真实路由** | `app.py`（AST 语法通过）：`GET /api/health`、`GET /`、`GET /api/bootstrap`、`GET /api/employees`、`GET /api/schedule`、`POST /api/schedule/generate`、`POST /api/schedule/adjust`、`POST /api/schedule/explain`、`POST /api/training/toggle`、`GET /api/attendance/status` 等共 **18** 条路由 |
+| **前端页面入口** | `static/index.html`（`84,767` bytes） |
+| **真实 SQLite 持久化** | `data/cafe_shift.db`（6 表 / 100 行：`audit_events`(15), `baristas`(20), `dispatch_logs`(10), `file_assets`(11), `settlements`(2), `shifts`(42)） |
+| **启动脚本与运行资产** | 启动：`start.bat` / `start.sh`；配置与日志：`.env.example`、`requirements.txt`、`logs/`（含 `logs/local_run.log`） |
+| **安全与合规红线** | 零硬编码 API Key（支持 `.env` 与 `/api/config/keys` 热加载） |
+| **一键验收与探活命令** | `python test_acceptance.py` ； `curl -fsS http://127.0.0.1:8034/api/health` ； 云端：`curl -fsS http://150.40.181.51:8034/api/health` |

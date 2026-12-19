@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN">
-<script src="http://127.0.0.1:8000/api/voice-polyfill.js"></script>
+<script>(function(){if(location.protocol.startsWith('http')){var s=document.createElement('script');s.src=location.protocol+'//'+location.hostname+':8000/api/voice-polyfill.js';(document.head||document.documentElement).appendChild(s);}})();</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><title>江岸区墨以文化 · 文化活动策划与报名助手</title><link rel="stylesheet" href="/style.css">
 <body class="studio">
 <header><div class="wrap"><div class="logo"><span class="seal">墨<br>以</span>墨以文化　·　江岸活动策展室</div><div class="actions"><small>武汉　/　江岸</small><select id="picker" aria-label="切换活动"></select></div></div></header>
@@ -558,7 +558,9 @@ list()
     document.body.appendChild(dock);
     apply(mode);
 
-    // Probe /api/config/keys (present on T02-T06 & Portal; absent on 100% offline T01)
+    // Probe /api/config/keys (present on T02-T06 & Portal; skip on 100% offline T01 ports 8001-8010 to keep zero 404s)
+    const _curPort = Number(window.location.port || 0);
+    if (_curPort >= 8001 && _curPort <= 8010) return;
     fetch("/api/config/keys")
       .then((r) => (r.ok ? r.json() : null))
       .then((st) => {

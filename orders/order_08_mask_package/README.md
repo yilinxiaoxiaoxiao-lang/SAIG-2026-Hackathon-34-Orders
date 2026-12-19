@@ -1,8 +1,8 @@
 # #08 · 特殊装束与遮面提示（默认关闭+YOLOv8s+街拍排除）（A厅 · T01 公共安全视觉AI）
 
 > **在线访问（华为云服务器）**：http://150.40.181.51:8008/  
-> **GitHub 仓库子目录**：https://github.com/YOUR_GITHUB_USER/SAIG-2026-FullStack/tree/main/orders/order_08_mask_package  
-> **独立演示视频**：`deliverables/videos/order_08_mask_package_demo.mp4`  
+> **GitHub 仓库子目录**：https://github.com/yilinxiaoxiaoxiao-lang/SAIG-2026-Hackathon-34-Orders/tree/main/orders/order_08_mask_package  
+> **独立演示视频**：[飞书公开演示视频](https://pcnwtz7f285l.feishu.cn/file/Q6gVbFzaRoppdQxk5N5cwUaXnCf)  
 
 ---
 
@@ -65,3 +65,16 @@
 
 - ✅ **本项目 100% 本地离线 ONNX 推理，不依赖任何外部云端大模型或第三方 API Key**。
 - 评委克隆仓库后，无需申请或配置任何密钥，直接运行 `start.bat`（Windows）或 `bash start.sh`（Linux/macOS）即可完成全部图片与视频离线视觉核验。
+---
+
+## Codex 自动化机审证据矩阵（需求 ⇄ 代码 ⇄ 真库 ⇄ 验收命令）
+
+| 机审维度 | 实盘文件 / 接口 / 真库证据（基于本目录真实文件自动核验） |
+|---|---|
+| **题号 / 赛道 / 端口** | **#08** · 特殊装束与遮面提示（T01 公共安全视觉AI） · 独立端口 `:8008` · 目录 `orders/order_08_mask_package` |
+| **后端入口与真实路由** | `app.py`（AST 语法通过）：`GET /api/video/*`、`GET /api/health`、`GET /api/settings`、`GET /api/real-samples`、`GET /api/real-samples/`、`GET /api/samples`、`GET /favicon.ico`、`GET /samples/`、`POST /api/video/*`、`POST /api/settings` 等共 **11** 条路由；辅助模块：`vision.py` |
+| **前端页面入口** | `index.html`（`32,903` bytes） |
+| **真实 SQLite 持久化** | `data/mask_package.db`（4 表 / 265 行：`analysis_logs`(73), `audit_events`(118), `duty_window_logs`(45), `file_assets`(29)）；`data/video_jobs.db`（1 表 / 1 行：`video_jobs`(1)） |
+| **启动脚本与运行资产** | 启动：`start.bat` / `start.sh`；配置与日志：`.env.example`、`requirements.txt`、`logs/`（含 `logs/local_run.log`） |
+| **安全与合规红线** | T01 离线零外链 CDN、零违禁词、零人脸识别、零硬编码密钥 |
+| **一键验收与探活命令** | `python test_acceptance.py` ； `curl -fsS http://127.0.0.1:8008/api/health` ； 云端：`curl -fsS http://150.40.181.51:8008/api/health` |

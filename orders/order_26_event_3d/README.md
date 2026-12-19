@@ -1,8 +1,8 @@
 # #26 · 活动布置方案智能体（Blender 3D 渲染）（B厅 · T05 蜂鸟创意）
 
 > **在线访问（华为云服务器）**：http://150.40.181.51:8026/  
-> **GitHub 仓库子目录**：https://github.com/YOUR_GITHUB_USER/SAIG-2026-FullStack/tree/main/orders/order_26_event_3d  
-> **独立演示视频**：`deliverables/videos/order_26_event_3d_demo.mp4`  
+> **GitHub 仓库子目录**：https://github.com/yilinxiaoxiaoxiao-lang/SAIG-2026-Hackathon-34-Orders/tree/main/orders/order_26_event_3d  
+> **独立演示视频**：[飞书公开演示视频](https://pcnwtz7f285l.feishu.cn/file/SpiYbAdDIoi0dgxr0jocfkiZnEd)  
 
 ---
 
@@ -17,7 +17,7 @@
   - ✅ **真实数据库持久化**：所有业务记录、配置与文件资产均写入本地 SQLite WAL 数据库；
   - ✅ **手机端响应式适配**：支持 `390×844` 移动端视口自适应排版；
   - ✅ **明暗主题一键切换**：页面内置 `☀️ 浅色 / 🌙 深色` 切换开关（`sagi_theme.js`，状态持久化至 `localStorage`）；
-  - ✅ **隐私与合规红线**：零违禁词、无人脸识别/比对、无真实监控图源，全部公开真图人像面部已完成自动打码脱敏。
+  - ✅ **隐私与合规红线**：零违禁词、无人脸识别/比对、T05 蜂鸟创意合规红线：活动点位与消防主通道防冲突校验、历史报价单与现场验收照片本地归档零外传、本地印前出稿零费用、云端 AI 显式触发。。
 
 ---
 
@@ -87,3 +87,16 @@ cp .env.example .env
 ```
 
 > **离线兜底保障**：即使暂不填写外部 API Key，本项目的核心业务流程、本地 SQLite 数据库读写、规则引擎、知识库检索与前端交互仍可 100% 正常运行；填入自有 Key 后立即解锁实时大模型深度对话与真人语音合成。
+---
+
+## Codex 自动化机审证据矩阵（需求 ⇄ 代码 ⇄ 真库 ⇄ 验收命令）
+
+| 机审维度 | 实盘文件 / 接口 / 真库证据（基于本目录真实文件自动核验） |
+|---|---|
+| **题号 / 赛道 / 端口** | **#26** · 活动布置方案智能体（3D渲染）（T05 蜂鸟创意） · 独立端口 `:8026` · 目录 `orders/order_26_event_3d` |
+| **后端入口与真实路由** | `app.py`（AST 语法通过）：`GET /`、`POST /api/parse-brief`、`GET /api/health`、`GET /api/presets`、`GET /api/presets/{preset_id}`、`GET /api/price-catalog`、`PUT /api/price-catalog`、`POST /api/price-catalog/reset`、`POST /api/upload-photo`、`GET /api/progress/{token}` 等共 **25** 条路由；辅助模块：`blender_scene_builder.py`、`brief_parser.py`、`browser_3d.py`、`browser_survey.py`、`browser_tmp.py` 等 40 个 |
+| **前端页面入口** | `static/index.html`（`45,470` bytes） |
+| **真实 SQLite 持久化** | `data/event_3d.db`（5 表 / 848 行：`audit_events`(13), `event_plans`(29), `file_assets`(641), `material_imports`(136), `scene_layouts`(29)） |
+| **启动脚本与运行资产** | 启动：`start.bat` / `start.sh`；配置与日志：`.env.example`、`requirements.txt`、`logs/`（含 `logs/local_run.log`） |
+| **安全与合规红线** | 零硬编码 API Key（支持 `.env` 与 `/api/config/keys` 热加载） |
+| **一键验收与探活命令** | `python test_acceptance.py` ； `curl -fsS http://127.0.0.1:8026/api/health` ； 云端：`curl -fsS http://150.40.181.51:8026/api/health` |

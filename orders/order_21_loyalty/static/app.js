@@ -600,7 +600,7 @@ async function mountMeal(box) {
     <input name="table_no" aria-label="桌号" inputmode="numeric" maxlength="3" pattern="[0-9]{1,3}" placeholder="桌号（选填，如 07）">
     <input name="address" aria-label="配送地址" maxlength="100" placeholder="配送地址（仅本地演示）" hidden disabled>
     <div class="dishes">${dishes.map(d=>`<article>
-      <img src="${esc(d.image_url.replace('http://127.0.0.1:8017',shop.origin))}" alt="${esc(d.name)}">
+      <img src="${esc((()=>{try{const u=new URL(d.image_url,shop.origin);return u.port==='8017'?shop.origin+u.pathname+u.search:d.image_url;}catch{return d.image_url;}})())}" alt="${esc(d.name)}">
       <b>${esc(d.name)}</b><div class="between"><strong>¥${d.price_yuan}</strong>
       <div class="step" data-id="${d.id}"><button type="button" aria-label="减少${esc(d.name)}" hidden>−</button><span></span><button type="button" aria-label="添加${esc(d.name)}">+</button></div></div>
     </article>`).join('')||'暂无在售菜品'}</div>

@@ -1,0 +1,7 @@
+# Order 08 - Mask & Unattended Package Detection (100% local offline ONNX inference)
+fastapi>=0.110
+python-multipart>=0.0.9
+opencv-python-headless>=4.9
+onnxruntime>=1.18
+numpy>=1.26
+Pillow>=10.0

@@ -4,7 +4,7 @@
 <script>
 if(location.protocol.startsWith('http')){
   const voiceScript=document.createElement('script');
-  voiceScript.src='http://127.0.0.1:8000/api/voice-polyfill.js';
+  voiceScript.src=location.protocol+'//'+location.hostname+':8000/api/voice-polyfill.js';
   document.head.appendChild(voiceScript);
 }
 </script>

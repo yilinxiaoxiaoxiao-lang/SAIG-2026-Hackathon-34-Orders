@@ -1,0 +1,5 @@
+# Order 34 - Accessible Robot Cafe Remote Shift Scheduler
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2.6
+httpx>=0.27

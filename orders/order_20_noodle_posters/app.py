@@ -52,8 +52,14 @@ def health():
 
 
 def public_catalog(cat):
+    arch = OUT/ARCHIVE
+    if not arch.is_file():
+        try:
+            cat = build(DEFAULT, fresh=False)
+        except Exception:
+            pass
     return {**{k:cat[k] for k in ("version","settings","items","created")},
-            "defaults":DEFAULT, "archive_size":(OUT/ARCHIVE).stat().st_size}
+            "defaults":DEFAULT, "archive_size":arch.stat().st_size if arch.is_file() else 0}
 
 
 @app.get("/api/catalog")

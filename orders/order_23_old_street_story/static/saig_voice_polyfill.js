@@ -92,7 +92,7 @@
       form.append("file", new Blob(s.chunks, { type }), "speech." + ext);
       s.limit = setTimeout(() => this.finish(s, "network"), 60000);
       try {
-        const response = await fetch("http://127.0.0.1:8000/api/media/stt", {
+        const response = await fetch(location.protocol + "//" + location.hostname + ":8000/api/media/stt", {
           method: "POST", body: form, signal: s.controller.signal
         });
         const data = await response.json();

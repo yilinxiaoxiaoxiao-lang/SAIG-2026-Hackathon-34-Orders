@@ -1,0 +1,346 @@
+{
+  "folder_token": "VzANfrE8ylESRQd5lgkc4duBn7e",
+  "folder_url": "https://pcnwtz7f285l.feishu.cn/drive/folder/VzANfrE8ylESRQd5lgkc4duBn7e",
+  "videos": [
+    {
+      "id": "01",
+      "code": "#01",
+      "title": "大客流风险识别与预警（YOLO11n 2×2切块+热力图）",
+      "mp4": "order_01_crowd_risk_demo.mp4",
+      "name": "#01_大客流风险识别与预警（YOLO11n 2×2切块+热力图）_演示视频.mp4",
+      "file_token": "OeDPbq8d7ocnfuxwLAyc6AiZnnf",
+      "url": "https://pcnwtz7f285l.feishu.cn/file/OeDPbq8d7ocnfuxwLAyc6AiZnnf",
+      "ok": true
+    },
+    {
+      "id": "02",
+      "code": "#02",
+      "title": "车流统计与人车混行识别（YOLOv8s实景+局部放大）",
+      "mp4": "order_02_traffic_flow_demo.mp4",
+      "name": "#02_车流统计与人车混行识别（YOLOv8s实景+局部放大）_演示视频.mp4",
+      "file_token": "DsWubdLGOobm9LxkBIDcmZyFn9e",
+      "url": "https://pcnwtz7f285l.feishu.cn/file/DsWubdLGOobm9LxkBIDcmZyFn9e",
+      "ok": true
+    },
+    {
+      "id": "03",
+      "code": "#03",
+      "title": "有人晕倒/跌倒识别（17点姿态骨架+10s时序防抖）",
+      "mp4": "order_03_fall_detect_demo.mp4",
+      "name": "#03_有人晕倒-跌倒识别（17点姿态骨架+10s时序防抖）_演示视频.mp4",
+      "file_token": "WytpbNHQboAJwvxcuUgcA1LKnEf",
+      "url": "https://pcnwtz7f285l.feishu.cn/file/WytpbNHQboAJwvxcuUgcA1LKnEf",
+      "ok": true
+    },
+    {
+      "id": "04",
+      "code": "#04",
+      "title": "激烈肢体冲突识别（双人姿态接触+骨架对照放大）",
+      "mp4": "order_04_fight_detect_demo.mp4",
+      "name": "#04_激烈肢体冲突识别（双人姿态接触+骨架对照放大）_演示视频.mp4",
+      "file_token": "NXU5bLHEvos4qix4XjfcVTbenZb",
+      "url": "https://pcnwtz7f285l.feishu.cn/file/NXU5bLHEvos4qix4XjfcVTbenZb",
+      "ok": true
+    },
+    {
+      "id": "05",
+      "code": "#05",
+      "title": "异常聚集滞留识别（YOLO11n切块+白名单豁免）",
+      "mp4": "order_05_gathering_demo.mp4",
+      "name": "#05_异常聚集滞留识别（YOLO11n切块+白名单豁免）_演示视频.mp4",
+      "file_token": "BfjebMUSmogVShx0y2NcLiusnKa",
+      "url": "https://pcnwtz7f285l.feishu.cn/file/BfjebMUSmogVShx0y2NcLiusnKa",
+      "ok": true
+    },
+    {
+      "id": "06",
+      "code": "#06",
+      "title": "疑似道具/刀具携带提示（YOLOv8s+3×局部放大）",
+      "mp4": "order_06_knife_detect_demo.mp4",
+      "name": "#06_疑似道具-刀具携带提示（YOLOv8s+3×局部放大）_演示视频.mp4",
+      "file_token": "OjzqbSw6poxs90xWsKPczfaCnCg",
+      "url": "https://pcnwtz7f285l.feishu.cn/file/OjzqbSw6poxs90xWsKPczfaCnCg",
+      "ok": true
+    },
+    {
+      "id": "07",
+      "code": "#07",
+      "title": "人与物图片轨迹溯源（LAB+HSV无脸跨镜检索）",
+      "mp4": "order_07_cross_cam_trace_demo.mp4",
+      "name": "#07_人与物图片轨迹溯源（LAB+HSV无脸跨镜检索）_演示视频.mp4",
+      "file_token": "GMjkbkTXXoTydtx3Balc3Z0jnFQ",
+      "url": "https://pcnwtz7f285l.feishu.cn/file/GMjkbkTXXoTydtx3Balc3Z0jnFQ",
+      "ok": true
+    },
+    {
+      "id": "08",
+      "code": "#08",
+      "title": "特殊装束与遮面提示（默认关闭+YOLOv8s+街拍排除）",
+      "mp4": "order_08_mask_package_demo.mp4",
+      "name": "#08_特殊装束与遮面提示（默认关闭+YOLOv8s+街拍排除）_演示视频.mp4",
+      "file_token": "Q6gVbFzaRoppdQxk5N5cwUaXnCf",
+      "url": "https://pcnwtz7f285l.feishu.cn/file/Q6gVbFzaRoppdQxk5N5cwUaXnCf",
+      "ok": true
+    },
+    {
+      "id": "09",
+      "code": "#09",
+      "title": "用一句话查抓拍图片（32图汉口街景+口语近义词）",
+      "mp4": "order_09_text_search_img_demo.mp4",
+      "name": "#09_用一句话查抓拍图片（32图汉口街景+口语近义词）_演示视频.mp4",
+      "file_token": "DBZTbbgEaohVYBxT0IPc7qMfnZg",
+      "url": "https://pcnwtz7f285l.feishu.cn/file/DBZTbbgEaohVYBxT0IPc7qMfnZg",
+      "ok": true
+    },
+    {
+      "id": "10",
+      "code": "#10",
+      "title": "统一预警看板与人工复核闭环（9路实时探活+6路实图快检）",
+      "mp4": "order_10_police_board_demo.mp4",
+      "name": "#10_统一预警看板与人工复核闭环（9路实时探活+6路实图快检）_演示视频.mp4",
+      "file_token": "Rrg4bzuwMoOtcMxns7gcduoHnN5",
+      "url": "https://pcnwtz7f285l.feishu.cn/file/Rrg4bzuwMoOtcMxns7gcduoHnN5",
+      "ok": true
+    },
+    {
+      "id": "11",
+      "code": "#11",
+      "title": "豚豚 A2A 互助协商引擎",
+      "mp4": "order_11_tuntun_demo.mp4",
+      "name": "#11_豚豚 A2A 互助协商引擎_演示视频.mp4",
+      "file_token": "UoeZb24pxo4lcIxilrtcO77OnSf",
+      "url": "https://pcnwtz7f285l.feishu.cn/file/UoeZb24pxo4lcIxilrtcO77OnSf",
+      "ok": true
+    },
+    {
+      "id": "12",
+      "code": "#12",
+      "title": "豚豚隐私边界与防套话护盾",
+      "mp4": "order_12_tuntun_demo.mp4",
+      "name": "#12_豚豚隐私边界与防套话护盾_演示视频.mp4",
+      "file_token": "VrizbyR6Yo515Xx6DuOcmKbLnsd",
+      "url": "https://pcnwtz7f285l.feishu.cn/file/VrizbyR6Yo515Xx6DuOcmKbLnsd",
+      "ok": true
+    },
+    {
+      "id": "13",
+      "code": "#13",
+      "title": "豚豚虚拟积分担保与复式账本",
+      "mp4": "order_13_tuntun_demo.mp4",
+      "name": "#13_豚豚虚拟积分担保与复式账本_演示视频.mp4",
+      "file_token": "BKRgbETTSoWRa2xAtehcaoOtn4d",
+      "url": "https://pcnwtz7f285l.feishu.cn/file/BKRgbETTSoWRa2xAtehcaoOtn4d",
+      "ok": true
+    },
+    {
+      "id": "14",
+      "code": "#14",
+      "title": "互评与校园信用规则（反刷分）",
+      "mp4": "order_14_tuntun_demo.mp4",
+      "name": "#14_互评与校园信用规则（反刷分）_演示视频.mp4",
+      "file_token": "K2vRb5dSXofwpWxL33Bc5MBnnMg",
+      "url": "https://pcnwtz7f285l.feishu.cn/file/K2vRb5dSXofwpWxL33Bc5MBnnMg",
+      "ok": true
+    },
+    {
+      "id": "15",
+      "code": "#15",
+      "title": "豚豚顺路多维需求匹配",
+      "mp4": "order_15_tuntun_demo.mp4",
+      "name": "#15_豚豚顺路多维需求匹配_演示视频.mp4",
+      "file_token": "HLnqbWTbDoE4UDxSrMpcuEDMnxf",
+      "url": "https://pcnwtz7f285l.feishu.cn/file/HLnqbWTbDoE4UDxSrMpcuEDMnxf",
+      "ok": true
+    },
+    {
+      "id": "16",
+      "code": "#16",
+      "title": "豚豚互助日记卡生成工坊",
+      "mp4": "order_16_tuntun_demo.mp4",
+      "name": "#16_豚豚互助日记卡生成工坊_演示视频.mp4",
+      "file_token": "PZS6b7hesojslJxBOiIc7ItInzf",
+      "url": "https://pcnwtz7f285l.feishu.cn/file/PZS6b7hesojslJxBOiIc7ItInzf",
+      "ok": true
+    },
+    {
+      "id": "17",
+      "code": "#17",
+      "title": "扫码点单智能体（顾客+后厨+后台）",
+      "mp4": "order_17_noodle_order_demo.mp4",
+      "name": "#17_扫码点单智能体（顾客+后厨+后台）_演示视频.mp4",
+      "file_token": "YV8jbCyKNoVP1TxSjqWcrpjAnhf",
+      "url": "https://pcnwtz7f285l.feishu.cn/file/YV8jbCyKNoVP1TxSjqWcrpjAnhf",
+      "ok": true
+    },
+    {
+      "id": "18",
+      "code": "#18",
+      "title": "店主语音记账和备料建议",
+      "mp4": "order_18_voice_ledger_demo.mp4",
+      "name": "#18_店主语音记账和备料建议_演示视频.mp4",
+      "file_token": "FZF1bQoOUojqZ5xaqqjc59uZnLd",
+      "url": "https://pcnwtz7f285l.feishu.cn/file/FZF1bQoOUojqZ5xaqqjc59uZnLd",
+      "ok": true
+    },
+    {
+      "id": "19",
+      "code": "#19",
+      "title": "外卖评价回复助手（50评分类+防泄露）",
+      "mp4": "order_19_review_reply_demo.mp4",
+      "name": "#19_外卖评价回复助手（50评分类+防泄露）_演示视频.mp4",
+      "file_token": "CzGsb5LRqoJeGBxtf5Cc0G7knlg",
+      "url": "https://pcnwtz7f285l.feishu.cn/file/CzGsb5LRqoJeGBxtf5Cc0G7knlg",
+      "ok": true
+    },
+    {
+      "id": "20",
+      "code": "#20",
+      "title": "鱼籽炸酱面门店海报和图文（AI美食大片）",
+      "mp4": "order_20_noodle_posters_demo.mp4",
+      "name": "#20_鱼籽炸酱面门店海报和图文（AI美食大片）_演示视频.mp4",
+      "file_token": "YfPtblF65ofU27xHipGcK8FCnGd",
+      "url": "https://pcnwtz7f285l.feishu.cn/file/YfPtblF65ofU27xHipGcK8FCnGd",
+      "ok": true
+    },
+    {
+      "id": "21",
+      "code": "#21",
+      "title": "老顾客复购助手（一步入会/退订+复购率）",
+      "mp4": "order_21_loyalty_demo.mp4",
+      "name": "#21_老顾客复购助手（一步入会-退订+复购率）_演示视频.mp4",
+      "file_token": "Om9Gb0EYqo2yarxh0fkc3yCynq4",
+      "url": "https://pcnwtz7f285l.feishu.cn/file/Om9Gb0EYqo2yarxh0fkc3yCynq4",
+      "ok": true
+    },
+    {
+      "id": "22",
+      "code": "#22",
+      "title": "老街文创图案设计助手（3D样机+印刷稿）",
+      "mp4": "order_22_cultural_merch_demo.mp4",
+      "name": "#22_老街文创图案设计助手（3D样机+印刷稿）_演示视频.mp4",
+      "file_token": "VjAgbiV11oZmScxrurfcVMIKnMd",
+      "url": "https://pcnwtz7f285l.feishu.cn/file/VjAgbiV11oZmScxrurfcVMIKnMd",
+      "ok": true
+    },
+    {
+      "id": "23",
+      "code": "#23",
+      "title": "江岸老街故事讲解智能体（10栋老建筑）",
+      "mp4": "order_23_old_street_story_demo.mp4",
+      "name": "#23_江岸老街故事讲解智能体（10栋老建筑）_演示视频.mp4",
+      "file_token": "Qp11bOVPbo8NERxAHnqcyd44ntc",
+      "url": "https://pcnwtz7f285l.feishu.cn/file/Qp11bOVPbo8NERxAHnqcyd44ntc",
+      "ok": true
+    },
+    {
+      "id": "24",
+      "code": "#24",
+      "title": "文化活动策划和报名助手",
+      "mp4": "order_24_event_plan_demo.mp4",
+      "name": "#24_文化活动策划和报名助手_演示视频.mp4",
+      "file_token": "JlNMbnE4LoItn7xuj4FcWO4tnth",
+      "url": "https://pcnwtz7f285l.feishu.cn/file/JlNMbnE4LoItn7xuj4FcWO4tnth",
+      "ok": true
+    },
+    {
+      "id": "25",
+      "code": "#25",
+      "title": "AIGC 作品标识和版权自查工具",
+      "mp4": "order_25_aigc_mark_demo.mp4",
+      "name": "#25_AIGC 作品标识和版权自查工具_演示视频.mp4",
+      "file_token": "NRdGbpkMmoYdAQxJC3zcgSDInve",
+      "url": "https://pcnwtz7f285l.feishu.cn/file/NRdGbpkMmoYdAQxJC3zcgSDInve",
+      "ok": true
+    },
+    {
+      "id": "26",
+      "code": "#26",
+      "title": "活动布置方案智能体（Blender 3D 渲染）",
+      "mp4": "order_26_event_3d_demo.mp4",
+      "name": "#26_活动布置方案智能体（Blender 3D 渲染）_演示视频.mp4",
+      "file_token": "SpiYbAdDIoi0dgxr0jocfkiZnEd",
+      "url": "https://pcnwtz7f285l.feishu.cn/file/SpiYbAdDIoi0dgxr0jocfkiZnEd",
+      "ok": true
+    },
+    {
+      "id": "27",
+      "code": "#27",
+      "title": "物料清单和报价自动核算",
+      "mp4": "order_27_quote_demo.mp4",
+      "name": "#27_物料清单和报价自动核算_演示视频.mp4",
+      "file_token": "DNIqbGQ2Zo8JBpxE94vcARN1nof",
+      "url": "https://pcnwtz7f285l.feishu.cn/file/DNIqbGQ2Zo8JBpxE94vcARN1nof",
+      "ok": true
+    },
+    {
+      "id": "28",
+      "code": "#28",
+      "title": "施工进度和现场验收打卡",
+      "mp4": "order_28_site_checkin_demo.mp4",
+      "name": "#28_施工进度和现场验收打卡_演示视频.mp4",
+      "file_token": "HwarbGDdnoktYFxd6AZcAFb5nch",
+      "url": "https://pcnwtz7f285l.feishu.cn/file/HwarbGDdnoktYFxd6AZcAFb5nch",
+      "ok": true
+    },
+    {
+      "id": "29",
+      "code": "#29",
+      "title": "设计稿一键出印刷文件",
+      "mp4": "order_29_print_demo.mp4",
+      "name": "#29_设计稿一键出印刷文件_演示视频.mp4",
+      "file_token": "Yp8MbdZRHoEF2exhDdJc5ddYnsv",
+      "url": "https://pcnwtz7f285l.feishu.cn/file/Yp8MbdZRHoEF2exhDdJc5ddYnsv",
+      "ok": true
+    },
+    {
+      "id": "30",
+      "code": "#30",
+      "title": "OPC 市集摊主一句话开店",
+      "mp4": "order_30_opc_shop_demo.mp4",
+      "name": "#30_OPC 市集摊主一句话开店_演示视频.mp4",
+      "file_token": "B3CybWfpCotU4axXhNwcaRgqnTd",
+      "url": "https://pcnwtz7f285l.feishu.cn/file/B3CybWfpCotU4axXhNwcaRgqnTd",
+      "ok": true
+    },
+    {
+      "id": "31",
+      "code": "#31",
+      "title": "企业 AI 转型快速诊断",
+      "mp4": "order_31_ai_diag_demo.mp4",
+      "name": "#31_企业 AI 转型快速诊断_演示视频.mp4",
+      "file_token": "ALwcbZA9SoIIg9xWH0WcBKW2nvw",
+      "url": "https://pcnwtz7f285l.feishu.cn/file/ALwcbZA9SoIIg9xWH0WcBKW2nvw",
+      "ok": true
+    },
+    {
+      "id": "32",
+      "code": "#32",
+      "title": "巴公房子中英文住客助手",
+      "mp4": "order_32_bagong_demo.mp4",
+      "name": "#32_巴公房子中英文住客助手_演示视频.mp4",
+      "file_token": "LtWfbFgJfoPJVlxaiPzcLaqpnXc",
+      "url": "https://pcnwtz7f285l.feishu.cn/file/LtWfbFgJfoPJVlxaiPzcLaqpnXc",
+      "ok": true
+    },
+    {
+      "id": "33",
+      "code": "#33",
+      "title": "Mark 印时间胶囊：写给十年后的自己",
+      "mp4": "order_33_capsule_demo.mp4",
+      "name": "#33_Mark 印时间胶囊：写给十年后的自己_演示视频.mp4",
+      "file_token": "HJmsbYQV4o7pbPxtdyacdPMOnbh",
+      "url": "https://pcnwtz7f285l.feishu.cn/file/HJmsbYQV4o7pbPxtdyacdPMOnbh",
+      "ok": true
+    },
+    {
+      "id": "34",
+      "code": "#34",
+      "title": "助残机器人咖啡厅远程上岗排班",
+      "mp4": "order_34_cafe_shift_demo.mp4",
+      "name": "#34_助残机器人咖啡厅远程上岗排班_演示视频.mp4",
+      "file_token": "R2g7bCnqMo7mlKx3c7UcPp2Cn2b",
+      "url": "https://pcnwtz7f285l.feishu.cn/file/R2g7bCnqMo7mlKx3c7UcPp2Cn2b",
+      "ok": true
+    }
+  ]
+}
