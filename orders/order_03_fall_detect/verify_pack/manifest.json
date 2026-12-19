@@ -48,11 +48,12 @@
     "file": "05_pos.jpg",
     "expected": true,
     "expected_label": "正例 · 应检出低姿态提示",
-    "origin": "公网实拍",
-    "source_name": "web_03_fall.jpg",
+    "origin": "AIGC 实景",
+    "source_name": "fall_05_aigc.jpg",
     "verified_hit": true,
     "verified_match": true,
-    "summary": "检出 5 人 · 低姿态 3 人 (118.2ms)"
+    "summary": "检出 5 人 · 低姿态 3 人 (118.2ms)",
+    "title": "广场地面躺卧倒地（正例·AIGC实景）"
   },
   {
     "index": 6,
